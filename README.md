@@ -15,8 +15,8 @@ The disc holds two executables, and both are covered. Each links back to a byte-
 <!-- progress:begin -->
 | Version | Disassembly progress | DOL match | Code disassembled | Data typed | Code split into source files |
 |---|---|---|---|---|---|
-| E3 2002 kiosk (`sys/main.dol`) | `█████████████████░░░` **89.5%** | 100% | 100.0% | 68.7% | 100.0% |
-| Debug leftover (`files/default.dol`) | `████████████████░░░░` **83.4%** | 100% | 100.0% | 64.6% | 85.6% |
+| E3 2002 kiosk (`sys/main.dol`) | `███████████████████░` **99.6%** | 100% | 100.0% | 98.8% | 100.0% |
+| Debug leftover (`files/default.dol`) | `███████████████████░` **95.0%** | 100% | 100.0% | 99.4% | 85.6% |
 <!-- progress:end -->
 
 How these are counted: [docs/progress.md](docs/progress.md).
@@ -67,6 +67,7 @@ speech, sounds, music, cutscenes and all other tables. What it cannot convert ye
   [Dinosaur Planet](docs/leftovers_dinosaur_planet.md) and [Diddy Kong Racing](docs/leftovers_diddy_kong_racing.md)
 * [Code map of the shipped executable](docs/code_map.md) and its [DLL modules](docs/data/dlls.md)
 * [The debug executable](docs/debug_build.md) and its [recovered source files](docs/source_files.md)
+* Layouts of the data tables in the [E3 build](docs/data/structs_main.md) and the [debug build](docs/data/structs_debug.md), each with a list of what is still unknown
 * Tables: [objects](docs/data/objects.md), [maps](docs/data/maps.md), [text](docs/data/text.md), [audio](docs/data/audio.md)
 * [Wiki](wiki/github/Home.md): articles on characters, places and things in this build, also in [MediaWiki markup](wiki/mediawiki)
 
