@@ -15,7 +15,7 @@ The disc holds two executables, and both are covered. Each links back to a byte-
 <!-- progress:begin -->
 | Version | Disassembly progress | DOL match | Code disassembled | Data typed | Code split into source files |
 |---|---|---|---|---|---|
-| E3 2002 kiosk (`sys/main.dol`) | `████████████████░░░░` **84.5%** | 100% | 99.9% | 68.6% | 84.9% |
+| E3 2002 kiosk (`sys/main.dol`) | `█████████████████░░░` **89.5%** | 100% | 99.9% | 68.7% | 99.9% |
 | Debug leftover (`files/default.dol`) | `████████████████░░░░` **83.4%** | 100% | 99.9% | 64.6% | 85.6% |
 <!-- progress:end -->
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Names the functions of the DLLs ("dynamic link libraries", the game's own word) in the shipped executable.
 
-    python3 tools/name_dlls.py            update symbols.txt, splits.txt, functions.tsv and docs/data/dlls.md
+    python3 tools/name_dlls.py            update symbols.txt, functions.tsv and docs/data/dlls.md
     python3 tools/name_dlls.py --check    only print what would change
 
 Reads main.dol, OBJECTS.tab and OBJECTS.bin from your own disc image in orig/GSAJ01_E3/ (through dtk). Nothing from the
@@ -160,6 +160,8 @@ class Game:
                 self.size[a] = int(m[5] or "0", 16)
             elif m[4] == "object":
                 self.data_size[a] = int(m[5] or "0", 16)
+            if a in self.names and "type:label" in line:      # a second name for the same address
+                continue
             self.names[a], self.at[a] = m[1], n
         self.code = [a for a in sorted(self.size) if a >= 0x800066C0]
         self.index = {a: i for i, a in enumerate(self.code)}
@@ -480,27 +482,13 @@ def write_tsv(rows, name_at, check):
     return len(out) - 1
 
 
-def unit_name(game, i):
-    return f"dlls/{i:03X}/{FILES[i][0] if i in FILES else game.owner[i] + '.c'}"
-
-
-def write_splits(game, check):
-    text = SPLITS.read_text(encoding="utf-8")
-    blocks = [b for b in re.split(r"\n(?=\S)", text.rstrip("\n")) if not re.match(r"dlls/", b)]
-    blocks = [b.rstrip("\n") for b in blocks]
-    units = []
-    for i, (lo, hi) in game.spans.items():
-        start, end = game.code[lo], game.code[hi] + game.size[game.code[hi]]
-        after = game.code[hi + 1] if hi + 1 < len(game.code) else end
-        end = after if after - end < 16 else end
-        units.append((start, f"{unit_name(game, i)}:\n\t.text       start:0x{start:08X} end:0x{end:08X}"))
-    for b in blocks[1:]:
-        m = re.search(r"\.(?:text|init)\s+start:0x([0-9A-Fa-f]+)", b)
-        units.append((int(m[1], 16) if m else 0, b))
-    units.sort()
-    if not check:
-        SPLITS.write_text("\n\n".join([blocks[0]] + [u for _, u in units]) + "\n", encoding="utf-8")
-    return sum(1 for _, u in units if u.startswith("dlls/"))
+def file_ranges():
+    """DLL id -> first and last address of its source files in splits.txt."""
+    ranges = {}
+    for i, start, end in re.findall(r"^dlls/([0-9A-F]{3})/\S+:\n\t\.text +start:0x(\w+) end:0x(\w+)", SPLITS.read_text(encoding="utf-8"), re.M):
+        old = ranges.get(int(i, 16), (start, end))
+        ranges[int(i, 16)] = min(old[0], start), max(old[1], end)
+    return ranges
 
 
 def write_doc(game, check):
@@ -509,7 +497,7 @@ def write_doc(game, check):
             m = re.match(r"Returns (\d+|0x[0-9A-F]+)\.$", t)
             return f"0x{int(m[1], 0):X}" if m else "varies"
         return "varies" if len(functions) > 9 and functions[9] else "-"
-    rows = []
+    rows, ranges = [], file_ranges()
     for i in range(COUNT):
         if i not in game.dlls:
             rows.append(f"| {i:03X} | (null pointer) | | | | | | |")
@@ -520,8 +508,7 @@ def write_doc(game, check):
         if not functions:
             rows.append(f"| {i:03X} | (removed) | {shown} | `{d:08X}` | | | | |")
             continue
-        lo, hi = game.spans.get(i, (None, None))
-        span = f"`{game.code[lo]:08X}`-`{game.code[hi] + game.size[game.code[hi]]:08X}`" if lo is not None else ""
+        span = "`{}`-`{}`".format(*ranges[i]) if i in ranges else ""
         source = f"`{FILES[i][0]}` ({FILES[i][1]})" if i in FILES else ""
         state = size_of(functions) if i >= FIRST_OBJECT_DLL else ""
         rows.append(f"| {i:03X} | `{game.owner[i]}` | {shown} | `{d:08X}` | {span} | {sum(1 for f in functions[3:] if f)} | {state} | {source} |")
@@ -573,7 +560,7 @@ An object definition in `OBJECTS.bin` holds a DLL id at offset 0x50. The object 
 `<platform1 control>No Longer supported` from exactly these slots. Slots 8 and up differ for each DLL.
 
 Object types 0 and 0x1F (the two player characters) skip the DLL: `objInit`, `objUpdate`, `objDraw` and `objFreeInternals` call the player
-code at `0x80292A1C`-`0x802B1358` directly.
+code at `0x80292A1C`-`0x802B1160` directly.
 
 ## Removed DLLs
 
@@ -583,7 +570,7 @@ any map can still create one of these objects.
 
 ## Table
 
-Address ranges cover the functions that certainly belong to the file. "Slots" counts the filled slots. "State" is what
+Address ranges are those of the source files in `splits.txt`; DLL 0CC has 17 files. "Slots" counts the filled slots. "State" is what
 `getStateSize` returns. The last column gives the original source file name and how it is known:
 
 - **proven**: a string in this executable, used by this DLL, holds the name.
@@ -632,9 +619,8 @@ def main():
         SYMBOLS.write_text("\n".join(game.lines) + "\n", encoding="utf-8")
     rows = describe(game, names, name_at)
     described = write_tsv(rows, name_at, args.check)
-    units = write_splits(game, args.check)
     write_doc(game, args.check)
-    print(f"{changed} symbols renamed, {described} functions described, {units} DLL source files")
+    print(f"{changed} symbols renamed, {described} functions described")
 
 
 if __name__ == "__main__":

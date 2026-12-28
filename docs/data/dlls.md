@@ -40,7 +40,7 @@ An object definition in `OBJECTS.bin` holds a DLL id at offset 0x50. The object 
 `<platform1 control>No Longer supported` from exactly these slots. Slots 8 and up differ for each DLL.
 
 Object types 0 and 0x1F (the two player characters) skip the DLL: `objInit`, `objUpdate`, `objDraw` and `objFreeInternals` call the player
-code at `0x80292A1C`-`0x802B1358` directly.
+code at `0x80292A1C`-`0x802B1160` directly.
 
 ## Removed DLLs
 
@@ -50,7 +50,7 @@ any map can still create one of these objects.
 
 ## Table
 
-Address ranges cover the functions that certainly belong to the file. "Slots" counts the filled slots. "State" is what
+Address ranges are those of the source files in `splits.txt`; DLL 0CC has 17 files. "Slots" counts the filled slots. "State" is what
 `getStateSize` returns. The last column gives the original source file name and how it is known:
 
 - **proven**: a string in this executable, used by this DLL, holds the name.
@@ -63,8 +63,8 @@ Without a file name in that column, the owner name comes from the object or was 
 | Id | Owner | Objects | Descriptor | Code | Slots | State | Source file |
 |---|---|---|---|---|---|---|---|
 | 000 | `dll_000` |  | `8030ACE0` | `8011A15C`-`8012B590` | 25 |  |  |
-| 001 | `camcontrol` |  | `803088F0` | `800FECD0`-`801011CC` | 27 |  | `camcontrol.c` (proven) |
-| 002 | `objseq` |  | `802FDC74` | `8007ED94`-`8008724C` | 33 |  |  |
+| 001 | `camcontrol` |  | `803088F0` | `800FECC4`-`801011CC` | 27 |  | `camcontrol.c` (proven) |
+| 002 | `objseq` |  | `802FDC74` | `8007EBA4`-`80087274` | 33 |  |  |
 | 003 | `dll_003` |  | `80300178` | `800D41B0`-`800D61E8` | 15 |  |  |
 | 004 | `dll_004` |  | `80300208` | `800D6B84`-`800D6C48` | 36 |  |  |
 | 005 | `dll_005` |  | `802FE2D8` | `80087274`-`8008C320` | 21 |  |  |
@@ -85,9 +85,9 @@ Without a file name in that column, the owner name comes from the object or was 
 | 014 | `curves` |  | `80300488` | `800DC2D4`-`800E4088` | 42 |  | `curves.c` (proven) |
 | 015 | `dll_015` |  | `80300570` | `800E4088`-`800E69C4` | 9 |  |  |
 | 016 | `dll_016` |  | `803001D0` | `800D61E8`-`800D6B84` | 6 |  |  |
-| 017 | `gameplay` |  | `803007D0` | `800E7374`-`800E8270` | 27 |  |  |
+| 017 | `gameplay` |  | `803007D0` | `800E69C4`-`800E8270` | 27 |  |  |
 | 018 | `modelfx` |  | `802FF408` | `800A3FF0`-`800A4ACC` | 6 |  | `modelfx.c` (probable) |
-| 019 | `baddieControl` |  | `80308ED8` | `8010ED38`-`80110E08` | 24 |  | `baddieControl.c` (probable) |
+| 019 | `baddieControl` |  | `80308ED8` | `8010EC04`-`80110E08` | 24 |  | `baddieControl.c` (probable) |
 | 01A | `dll_01A` |  | `802FF518` | `800B0354`-`800B3E50` | 3 |  |  |
 | 01B | `dll_01B` |  | `802FF580` | `800B3E50`-`800B7D0C` | 3 |  |  |
 | 01C | `dim_partfx` |  | `802FF718` | `800B7D0C`-`800B9B88` | 3 |  | `dim_partfx.c` (matched) |
@@ -114,23 +114,23 @@ Without a file name in that column, the owner name comes from the object or was 
 | 031 | `dll_031` |  | `8030B13C` | `8012D57C`-`8012F250` | 2 |  |  |
 | 032 | `dll_032` |  | `80308FF0` | `80112AEC`-`80112BB0` | 3 |  |  |
 | 033 | `n_rareware` |  | `80309018` | `80112BB0`-`80112DAC` | 3 |  |  |
-| 034 | `dll_034` |  | `8030917C` | `80112EAC`-`80113CD8` | 3 |  |  |
-| 035 | `dll_035` |  | `80309650` | `80114648`-`80117FF0` | 3 |  |  |
+| 034 | `dll_034` |  | `8030917C` | `80112DAC`-`80113CD8` | 3 |  |  |
+| 035 | `dll_035` |  | `80309650` | `80116604`-`80117FF0` | 3 |  |  |
 | 036 | `dll_036` |  | `803096D8` | `80117FF0`-`801189FC` | 3 |  |  |
 | 037 | `dll_037` |  | `80309BB4` | `801189FC`-`80119D60` | 3 |  |  |
 | 038 | `dll_038` |  | `80309C64` | `80119D60`-`8011A098` | 3 |  |  |
 | 039 | `dll_039` |  | `80309C90` | `8011A098`-`8011A144` | 3 |  |  |
 | 03A | `dll_03A` |  | `80309CB8` | `8011A144`-`8011A15C` | 3 |  |  |
 | 03B | `dll_03B` |  | `8030AE70` | `8012B590`-`8012B7E8` | 9 |  |  |
-| 03C | `picmenu` |  | `8030AEEC` | `8012B808`-`8012CC0C` | 13 |  | `picmenu.c` (matched) |
+| 03C | `picmenu` |  | `8030AEEC` | `8012B7E8`-`8012CC0C` | 13 |  | `picmenu.c` (matched) |
 | 03D | `control` |  | `8030AFBC` | `8012CC0C`-`8012D560` | 12 |  | `control.c` (matched) |
 | 03E | `dll_03E` |  | `8030B008` | `8012D560`-`8012D57C` | 3 |  |  |
 | 03F | `dll_03F` |  | `8030B160` | `8012F250`-`8012F378` | 3 |  |  |
 | 040 | `dll_040` |  | `8030B778` | `8012F378`-`8012F6AC` | 3 |  |  |
 | 041 | `dll_041` |  | `8030B920` | `8012F6AC`-`8012FAE8` | 4 |  |  |
-| 042 | `dll_042` |  | `8030BA30` | `80131D8C`-`80131D94` | 1 |  |  |
-| 043 | `dll_043` |  | `8030BA98` | `80131E38`-`80131E40` | 1 |  |  |
-| 044 | `dll_044` |  | `8030BA68` | `80131E2C`-`80131E34` | 1 |  |  |
+| 042 | `dll_042` |  | `8030BA30` | `801319E8`-`80131D94` | 1 |  |  |
+| 043 | `dll_043` |  | `8030BA98` | `80131E34`-`80131E40` | 1 |  |  |
+| 044 | `dll_044` |  | `8030BA68` | `80131D94`-`80131E34` | 1 |  |  |
 | 045 | `dll_045` |  | `803089C0` | `801011CC`-`80103E9C` | 9 |  |  |
 | 046 | `attention` |  | `80308A00` | `80103E9C`-`80105154` | 4 |  | `attention.c` (matched) |
 | 047 | `firstperson` |  | `80308A70` | `80105660`-`80106D10` | 4 |  | `firstperson.c` (probable) |
@@ -152,7 +152,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 057 | `dll_057` |  | `80308DA0` | `8010D618`-`8010DBAC` | 4 |  |  |
 | 058 | `dll_058` |  | `80308DD0` | `8010DBAC`-`8010DD44` | 4 |  |  |
 | 059 | `dll_059` |  | `80308E00` | `8010DD44`-`8010E4D4` | 4 |  |  |
-| 05A | `dll_05A` |  | `80308E94` | `8010E4DC`-`8010EC04` | 4 |  |  |
+| 05A | `dll_05A` |  | `80308E94` | `8010E4D4`-`8010EC04` | 4 |  |  |
 | 05B | `dll_05B` |  | `80302640` | `800EDE80`-`800EDE90` | 1 |  |  |
 | 05C | `modanimeflash1` |  | `80300BF0` | `800E8EC8`-`800E9198` | 1 |  | `modanimeflash1.c` (probable) |
 | 05D | `modgfx_05D` |  | `80300C74` | `800E9198`-`800E971C` | 1 |  |  |
@@ -261,26 +261,26 @@ Without a file name in that column, the owner name comes from the object or was 
 | 0C4 | `projcore3` |  | `80308860` | `800FEC54`-`800FEC8C` | 1 |  |  |
 | 0C5 | `projdfp1r` |  | `803088A8` | `800FEC8C`-`800FECC4` | 1 |  |  |
 | 0C6 | (null pointer) | | | | | | |
-| 0C7 | `Tricky` | Tricky | `8030BD94` | `80132E00`-`80142428` | 15 |  | `tricky.c` (object name) |
+| 0C7 | `Tricky` | Tricky | `8030BD94` | `801332E0`-`801424C8` | 15 |  | `tricky.c` (object name) |
 | 0C8 | (removed) |  | `8030F210` | | | | |
 | 0C9 | `animobj` | AnimDummy, AnimTrickyBadge, AnimTricky, AnimKyte, staffAnim, AnimStandardFir and 235 more | `8030F240` | `80162D5C`-`801632A8` | 5 | 0x140 | `animobj.c` (matched) |
 | 0CA | `AnimGreatfox` | AnimGreatfox | `8030F340` | `801632A8`-`80163A54` | 5 | 0x140 |  |
 | 0CB | `DepthOfFieldPoi` | DepthOfFieldPoi | `8030F378` | `80163A54`-`80163BF4` | 3 | 0x3 |  |
-| 0CC | `enemy` | GuardClaw, GCRobotPatrol, Vambat, Firebat, HagabonMK2, Mikaladon and 20 more | `8030C708` | `801424C8`-`8014706C` | 7 | 0x368 |  |
-| 0CD | `Snaplack` | Snaplack | `8030E9C8` | `80152360`-`80154F18` | 9 | 0x454 | `core_snowworm.c` (probable) |
+| 0CC | `enemy` | GuardClaw, GCRobotPatrol, Vambat, Firebat, HagabonMK2, Mikaladon and 20 more | `8030C708` | `801424C8`-`80152360` | 7 | 0x368 |  |
+| 0CD | `Snaplack` | Snaplack | `8030E9C8` | `80152360`-`80155034` | 9 | 0x454 | `core_snowworm.c` (probable) |
 | 0CE | `wall_crawler` |  | `8030EC00` | `8015758C`-`801584F8` | 9 | 0x40C | `wall_crawler.c` (probable) |
 | 0CF | `ChukChuk` | ChukChuk | `8030EAF0` | `801569D0`-`80156FB4` | 8 | 0x14 | `chuka.c` (matched) |
 | 0D0 | `chukachuck` | IceBall, IceBallSmall, ChukaChuck | `8030EB30` | `80156FB4`-`8015758C` | 7 | 0x2 | `chukachuck.c` (object name) |
 | 0D1 | `Snipluck` | Snipluck | `8030EAA0` | `80155034`-`801569D0` | 9 | 0x418 | `baby_snowworm.c` (probable) |
-| 0D2 | `CannonClaw` | CannonClaw | `8030ED10` | `8015A45C`-`8015A614` | 7 | 0x0 |  |
-| 0D3 | `Grimble` | Grimble | `8030ECD8` | `8015862C`-`8015A388` | 7 | 0x468 | `rope_baddie.c` (matched) |
+| 0D2 | `CannonClaw` | CannonClaw | `8030ED10` | `8015A388`-`8015A614` | 7 | 0x0 |  |
+| 0D3 | `Grimble` | Grimble | `8030ECD8` | `801584F8`-`8015A388` | 7 | 0x468 | `rope_baddie.c` (matched) |
 | 0D4 | `tumbleweedbush` | TumbleWeedBush1, TumbleWeedBush2, TumbleWeedBush3, TumbleWeedBush4 | `8030EDA8` | `8015A614`-`8015ACC8` | 8 | 0x54 | `tumbleweedbush.c` (matched) |
-| 0D5 | `Tumbleweed` | Tumbleweed1, Tumbleweed2, Tumbleweed3, Tumbleweed4, Tumbleweed1twig, Tumbleweed2twig and 1 more | `8030EDF4` | `8015AD9C`-`8015C440` | 11 | 0x2A4 |  |
+| 0D5 | `Tumbleweed` | Tumbleweed1, Tumbleweed2, Tumbleweed3, Tumbleweed4, Tumbleweed1twig, Tumbleweed2twig and 1 more | `8030EDF4` | `8015ACC8`-`8015C440` | 11 | 0x2A4 |  |
 | 0D6 | `skeetla` |  | `8030EEE0` | `8015C440`-`8015E950` | 7 | 0x4A0 | `skeetla.c` (matched) |
 | 0D7 | `SkeetlaWall` | SkeetlaWall | `8030EF18` | `8015E950`-`8015EAD4` | 8 | 0x7 |  |
 | 0D8 | `Kaldachom` | Kaldachom | `8030EF78` | `8015EAD4`-`8016070C` | 9 | 0x458 | `MMP_cratercritter.c` (probable) |
 | 0D9 | `KaldachomSpit` | KaldachomSpit | `8030EFB8` | `8016070C`-`80160DFC` | 7 | 0x4 | `MMP_critterspit.c` (matched) |
-| 0DA | `PinPonSpike` | PinPonSpike | `8030EFF0` | `80160F60`-`801612D0` | 7 | 0x0 |  |
+| 0DA | `PinPonSpike` | PinPonSpike | `8030EFF0` | `80160DFC`-`801612D0` | 7 | 0x0 |  |
 | 0DB | `Pollen` | Pollen | `8030F028` | `801612D0`-`801617D4` | 7 | 0x14 |  |
 | 0DC | `PollenFragment` | PollenFragment, DRHomingMissile | `8030F0C0` | `801617D4`-`8016213C` | 7 | 0x24 |  |
 | 0DD | `MikaBomb` | MikaBomb | `8030F0F8` | `8016213C`-`80162600` | 7 | 0x10 |  |
@@ -293,7 +293,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 0E4 | `staff` | sword, staff | `8030F41C` | `80163BF4`-`80165D94` | 20 | 0xC0 |  |
 | 0E5 | `Cannon` | Cannon | `8030F4A0` | `80165D94`-`80166448` | 7 | 0x1C | `cannon.c` (matched) |
 | 0E6 | `CannonBall` | CannonBall | `8030F4D8` | `80166448`-`80166648` | 7 | 0x2 | `cannonball.c` (matched) |
-| 0E7 | `projball` | projball | `8030F51C` | `80166654`-`80167248` | 7 | 0x70 | `projball.c` (object name) |
+| 0E7 | `projball` | projball | `8030F51C` | `80166648`-`80167248` | 7 | 0x70 | `projball.c` (object name) |
 | 0E8 | `FlameThrowerSpe` | FlameThrowerSpe, FlameBall, BossDarkorFlame | `8030F5B4` | `80167ACC`-`80167D58` | 10 | 0x2EC |  |
 | 0E9 | `tesla` |  | `8030F5F8` | `80167D58`-`8016888C` | 8 | 0x14 | `tesla.c` (matched) |
 | 0EA | `icebeam` | icebeam | `8030F638` | `8016888C`-`80168EC8` | 7 | 0x38 |  |
@@ -312,9 +312,9 @@ Without a file name in that column, the owner name comes from the object or was 
 | 0F7 | `warpPoint` | MMP_WarpPoint, SC_warppoint, WM_WarpPoint, WarpPoint, RestartPoint | `8030F9C0` | `8016EFB0`-`8016F6AC` | 7 | 0x10 |  |
 | 0F8 | `InvHit` | InvHit | `8030F9F8` | `8016F6AC`-`8016FE70` | 7 | 0xC |  |
 | 0F9 | `iceblast` | iceblast | `8030FA70` | `8016FE70`-`801700A0` | 7 | 0x4 |  |
-| 0FA | `flameblast` | flameblast | `8030FAA8` | `801700B0`-`8017032C` | 4 | 0x14 | `flameblast.c` (matched) |
+| 0FA | `flameblast` | flameblast | `8030FAA8` | `801700A0`-`8017032C` | 4 | 0x14 | `flameblast.c` (matched) |
 | 0FB | `door` | CFCageDoor, CFPowerDoor1, VFP_SmallRoundD, VFP_RoundDoor, VFP_Maindoor, VFP_Door2 and 15 more | `8030FAE0` | `8017032C`-`801712AC` | 7 | 0x20 |  |
-| 0FC | `SidekickBall` | SidekickBall | `8030FB44` | `801712C0`-`80171C90` | 5 | 0x2C0 | `sidekicktoy.c` (matched) |
+| 0FC | `SidekickBall` | SidekickBall | `8030FB44` | `801712AC`-`80171C90` | 5 | 0x2C0 | `sidekicktoy.c` (matched) |
 | 0FD | `Area` | Area | `8030FB90` | `80171C90`-`80171CCC` | 7 | 0x0 |  |
 | 0FE | `crate` |  | `8030F740` | `80169C14`-`8016A1E8` | 7 | 0xC | `crate.c` (matched) |
 | 0FF | `LevelName` | LevelName | `8030FBC8` | `80171CCC`-`80171FD4` | 7 | 0x18 |  |
@@ -418,7 +418,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 161 | (removed) | LaserBeam | `803C57F0` | | | | |
 | 162 | `CFPrisonGuard` | CFPrisonGuard | `80311990` | `80198AF4`-`8019923C` | 7 | 0xC | `cfprisonguard.c` (object name) |
 | 163 | `CFPrisonUncle` | CFPrisonUncle | `803119E8` | `8019923C`-`8019972C` | 7 | 0xA8 |  |
-| 164 | `GCRobotLightBea` | GCRobotLightBea, CFCloudCall | `80311A2C` | `8019973C`-`801999E4` | 7 | 0xC |  |
+| 164 | `GCRobotLightBea` | GCRobotLightBea, CFCloudCall | `80311A2C` | `8019972C`-`801999E4` | 7 | 0xC |  |
 | 165 | (removed) | CFScalesGalleon | `803C5800` | | | | |
 | 166 | (removed) | CF_ObjCreator | `803C5808` | | | | |
 | 167 | (removed) |  | `803C5810` | | | | |
@@ -429,7 +429,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 16C | (removed) |  | `803C57B0` | | | | |
 | 16D | (removed) |  | `803C5828` | | | | |
 | 16E | `SpiritDoorSpiri` | SpiritDoorSpiri | `80311AD8` | `80199E30`-`80199FB0` | 7 | 0x1 |  |
-| 16F | `GunPowderBarrel` | GunPowderBarrel, MetalBarrel | `80311B10` | `80199FC0`-`8019B7EC` | 8 | 0x54 | `CFbarrel.c` (matched) |
+| 16F | `GunPowderBarrel` | GunPowderBarrel, MetalBarrel | `80311B10` | `80199FB0`-`8019B7EC` | 8 | 0x54 | `CFbarrel.c` (matched) |
 | 170 | `CFBlastedRoof` | CFBlastedRoof, CFBlastedWall, CFBlastedTunnel, DRBlastedWall | `80311B50` | `8019B7EC`-`8019BC10` | 7 | 0x14 |  |
 | 171 | `CFexploder` | CFbrokenGrate, CFbrokenWall, CFExplodeWall, CFExplodeFloor, CFExplodeTunnel, LINKE_ExplodeFl and 10 more | `80311C88` | `8019BC10`-`8019C9CC` | 5 | 0x6E8 | `CFexploder.c` (matched) |
 | 172 | `CFForceField` | CFForceField | `80311D08` | `8019C9CC`-`8019CE28` | 7 | 0x8 |  |
@@ -522,13 +522,13 @@ Without a file name in that column, the owner name comes from the object or was 
 | 1C9 | `WGSH_Torch` | WGSH_Torch | `80315BA0` | `801C5370`-`801C5BA8` | 7 | 0x10 | `torch.c` (matched) |
 | 1CA | `NW_tree` | NW_tree, NW_treebridge, NW_treebridge2 | `80315BD8` | `801C5BA8`-`801C6064` | 4 | 0xC |  |
 | 1CB | `NW_geyser` | NW_geyser | `80315C10` | `801C6064`-`801C625C` | 3 | - |  |
-| 1CC | `NW_mammoth` | NW_mammothhelp, NW_mammothblue, NW_mammothwalk, NW_mammothguard | `80315D68` | `801C6268`-`801C7814` | 5 | 0x488 |  |
+| 1CC | `NW_mammoth` | NW_mammothhelp, NW_mammothblue, NW_mammothwalk, NW_mammothguard | `80315D68` | `801C625C`-`801C7814` | 5 | 0x488 |  |
 | 1CD | `NW_tricky` | NW_tricky | `80315DC8` | `801C7814`-`801C7BAC` | 4 | 0x8 | `NWtricky.c` (matched) |
 | 1CE | `NW_animice` | NW_animice1, NW_animice2, NW_animice3 | `80315E00` | `801C7BAC`-`801C7C3C` | 7 | 0x0 |  |
 | 1CF | `NW_ice1` | NW_ice1, NW_ice2, NW_ice3 | `80315E38` | `801C7C3C`-`801C7E18` | 7 | 0x4 |  |
 | 1D0 | `NW_levcontrol` | NW_levcontrol | `80315FA4` | `801C7E18`-`801C8608` | 4 | 0xC |  |
 | 1D1 | `SH_tricky` | SH_tricky | `80316038` | `801C8608`-`801C878C` | 3 | 0x1 |  |
-| 1D2 | `SHmushroom` | LINK_BlueMushro, SH_whitemushroo, BlueMushroom | `803160B4` | `801C87E4`-`801C9A60` | 4 | 0x140 | `SHmushroom.c` (matched) |
+| 1D2 | `SHmushroom` | LINK_BlueMushro, SH_whitemushroo, BlueMushroom | `803160B4` | `801C878C`-`801C9A60` | 4 | 0x140 | `SHmushroom.c` (matched) |
 | 1D3 | `SH_killermushro` | SH_killermushro | `8031615C` | `801C9A60`-`801CA51C` | 7 | 0x3C | `SHkillermushroom.c` (matched) |
 | 1D4 | `BombPlant` | BombPlant | `803161FC` | `801CA51C`-`801CAF8C` | 7 | 0x18 | `SHrocketmushroom.c` (matched) |
 | 1D5 | `BombPlantSpore` | BombPlantSpore | `80316244` | `801CAF8C`-`801CBB2C` | 4 | 0x2B0 | `SHspore.c` (matched) |
@@ -558,7 +558,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 1ED | `DIMSnowBall` | DIMSnowBall | `803142B4` | `801A8D28`-`801A933C` | 7 | 0x10 | `DIMsnowball.c` (matched) |
 | 1EE | `DIMSnowBallGene` | DIMSnowBallGene | `803142F0` | `801A933C`-`801A951C` | 7 | 0x4 |  |
 | 1EF | `DIMGate` | DIMGate, DIM2BossDoor | `80314328` | `801A951C`-`801A9738` | 7 | 0x1 |  |
-| 1F0 | `DIMIceWall` | DIMIceWall | `80314360` | `801A9764`-`801A98A4` | 3 | 0x2 |  |
+| 1F0 | `DIMIceWall` | DIMIceWall | `80314360` | `801A9738`-`801A98A4` | 3 | 0x2 |  |
 | 1F1 | `DIMBarrier` | DIMBarrier, DIM2CannonTarge | `80314398` | `801A98A4`-`801A9A9C` | 7 | 0x1 |  |
 | 1F2 | `DIMcannon` | DIMCannon, DIMCannonBall | `803143D0` | `801A9A9C`-`801AAE5C` | 7 | varies | `DIMcannon.c` (object name) |
 | 1F3 | `DIMLavaSmash` | DIMLavaSmash | `80314408` | `801AAE5C`-`801AB274` | 7 | 0x3 | `DIMlavasmash.c` (object name) |
@@ -571,7 +571,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 1FA | `dll_1FA` |  | `80314558` | `801AD324`-`801AD634` | 7 | 0xC |  |
 | 1FB | `dll_1FB` |  | `80314600` | `801AE068`-`801AE150` | 7 | 0x0 |  |
 | 1FC | `DIM_tricky` | DIM_tricky | `80314638` | `801AE150`-`801AE264` | 7 | 0x1 |  |
-| 1FD | `DIMTruthHornIce` | DIMTruthHornIce | `80314670` | `801AE290`-`801AE43C` | 5 | 0x6 |  |
+| 1FD | `DIMTruthHornIce` | DIMTruthHornIce | `80314670` | `801AE264`-`801AE43C` | 5 | 0x6 |  |
 | 1FE | `WORLDplanet` | WORLDplanet | `80319CF8` | `8020F6AC`-`802109EC` | 7 | 0x14 |  |
 | 1FF | `WORLDprops` | WORLDcloudr, WORLDdragrock, WORLDwalled, WORLDdarkice, WORLDcloudlayer, WORLDpath1 and 18 more | `80319E08` | `802109EC`-`80212168` | 7 | 0x284 |  |
 | 200 | `WORLDAsteroids` | WORLDAsteroids | `80319C70` | `8020F338`-`8020F6AC` | 7 | 0xC |  |
@@ -586,7 +586,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 209 | `DIM2Icicle` | DIM2Icicle | `80314878` | `801B0C7C`-`801B1090` | 7 | 0xC | `DIM2icicle.c` (matched) |
 | 20A | `DIM2LavaControl` | DIM2LavaControl | `803148B0` | `801B1090`-`801B1324` | 8 | 0x5 |  |
 | 20B | `dll_20B` |  | `803148F0` | `801B1324`-`801B153C` | 7 | 0x28 |  |
-| 20C | `DIM_Boss` | DIM_Boss | `80314B88` | `801B1D20`-`801B4D20` | 9 | 0x4D0 | `DIMBoss.c` (proven) |
+| 20C | `DIM_Boss` | DIM_Boss | `80314B88` | `801B153C`-`801B4E0C` | 9 | 0x4D0 | `DIMBoss.c` (proven) |
 | 20D | `DIM_BossGut` | DIM_BossGut | `80314C78` | `801B4E0C`-`801B4F24` | 7 | 0x0 |  |
 | 20E | `DIM_BossTonsil` | DIM_BossTonsil | `80314CB0` | `801B4F24`-`801B5E84` | 9 | 0x40C | `DIMbosstonsil.c` (object name) |
 | 20F | `DIM_BossGutSpik` | DIM_BossGutSpik | `80314CF0` | `801B5E84`-`801B67E8` | 9 | 0x428 |  |
@@ -595,7 +595,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 212 | `DIMbosscrackpar` | DIMbosscrackpar | `80314DA0` | `801B7058`-`801B7258` | 7 | 0x0 |  |
 | 213 | `DIMbossfiregrat` | DIMbossfiregrat, MMP_CraterFlame, CraterFlameBurs | `80314E00` | `801B7258`-`801B77F4` | 7 | 0x14 |  |
 | 214 | `SB_Galleon` | SB_Galleon | `803170B0` | `801D5E34`-`801D887C` | 12 | 0xA8 | `ship.c` (matched) |
-| 215 | `SB_Propeller` | SB_PropellerCen, SB_PropellerPie | `80317158` | `801D8884`-`801D8DB0` | 7 | 0x10 |  |
+| 215 | `SB_Propeller` | SB_PropellerCen, SB_PropellerPie | `80317158` | `801D887C`-`801D8DB0` | 7 | 0x10 |  |
 | 216 | `SB_ShipHead` | SB_ShipHead | `80317190` | `801D8DB0`-`801D94FC` | 7 | 0x10 | `shiphead.c` (matched) |
 | 217 | `SB_ShipMast` | SB_ShipMast | `803171C8` | `801D94FC`-`801D965C` | 7 | 0x0 |  |
 | 218 | `SB_ShipGun` | SB_ShipGun | `80317200` | `801D965C`-`801D9F0C` | 7 | 0x10 | `shipgun.c` (matched) |
@@ -655,7 +655,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 24E | `VFPDragHead` | VFPDragHead | `80318BD8` | `801FFB70`-`801FFFC4` | 7 | 0xC | `draghead.c` (matched) |
 | 24F | `VFP_coreplat` | VFP_coreplathol, VFP_coreplat | `80318C10` | `801FFFC4`-`802000F8` | 7 | 0x4 |  |
 | 250 | `VFP_PodiumPoint` | VFP_PodiumPoint | `80318C48` | `802000F8`-`80200330` | 7 | 0x6 |  |
-| 251 | `VFP_flamepoint` | VFP_flamepoint | `80318C80` | `8020036C`-`80200504` | 3 | 0x8 |  |
+| 251 | `VFP_flamepoint` | VFP_flamepoint | `80318C80` | `80200330`-`80200504` | 3 | 0x8 |  |
 | 252 | `VFP_lavapool` | VFP_lavapool | `80318CB8` | `80200504`-`802009CC` | 7 | 0x18 | `lavaflow.c` (matched) |
 | 253 | `VFP_lavastar` | VFP_lavastar | `80318CF0` | `802009CC`-`80200CB4` | 7 | 0x8 |  |
 | 254 | `VFP_SpellPlace` | VFP_SpellPlace | `80318D28` | `80200CB4`-`80200FE0` | 7 | 0x6 | `spellplace.c` (matched) |
@@ -709,7 +709,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 284 | `DrakorEnergy` | DrakorEnergy | `80318E88` | `80202D5C`-`802031FC` | 9 | 0xC | `DBbonedust.c` (matched) |
 | 285 | `DBkillboulder` |  | `80318EC8` | `802031FC`-`80203ABC` | 12 | 0x18 | `DBkillboulder.c` (matched) |
 | 286 | (removed) |  | `803C5D00` | | | | |
-| 287 | `DBstealerworm` | DBstealerworm | `803192F4` | `80203ABC`-`80207824` | 9 | 0x454 | `DBstealerworm.c` (object name) |
+| 287 | `DBstealerworm` | DBstealerworm | `803192F4` | `80203ABC`-`8020794C` | 9 | 0x454 | `DBstealerworm.c` (object name) |
 | 288 | (removed) |  | `803C5D08` | | | | |
 | 289 | (removed) |  | `803C5D10` | | | | |
 | 28A | (removed) |  | `803C5D18` | | | | |
@@ -726,7 +726,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 295 | `BossDrakor` | BossDrakor | `80319B68` | `8020D6C8`-`8020EB74` | 7 | 0x194 |  |
 | 296 | `BossDrakorDeath` | BossDrakorDeath, ThornBush | `80319C08` | `8020EB74`-`8020F338` | 7 | 0x7C |  |
 | 297 | `KT_RexLevel` | KT_RexLevel | `80319FE0` | `802147FC`-`80214A74` | 7 | 0x4 | `TREX_levelcontrol.c` (matched) |
-| 298 | `KT_Rex` | KT_Rex | `8031A094` | `80214BEC`-`80217D80` | 9 | 0x584 | `TREX_trex.c` (matched) |
+| 298 | `KT_Rex` | KT_Rex | `8031A094` | `80214A74`-`80217E90` | 9 | 0x584 | `TREX_trex.c` (matched) |
 | 299 | `KT_RexFloorSwit` | KT_RexFloorSwit | `8031A0D8` | `80217E90`-`80218924` | 7 | 0x14 |  |
 | 29A | `KT_Lazerwall` | KT_Lazerwall | `8031A110` | `80218924`-`80218F98` | 7 | 0x14 | `TREX_Lazerwall.c` (matched) |
 | 29B | `KT_Lazerlight` | KT_Lazerlight | `8031A148` | `80218F98`-`80219144` | 7 | 0x14 |  |
@@ -753,7 +753,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 2B0 | `DR_CageControl` | DR_CageControl | `8031A370` | `8021C9D4`-`8021CC28` | 7 | 0x4 | `DRcagecontrol.c` (object name) |
 | 2B1 | `DRexplodeDoor` | CCFoundGoldbar, DR_ExplodeDoor, ExplodePlankPro | `8031A338` | `8021C8A0`-`8021C9D4` | 7 | 0x4 | `DRexplodeDoor.c` (matched) |
 | 2B2 | (removed) | DR_Geezer | `803C5EA0` | | | | |
-| 2B3 | `DR_Chimmey` | DR_Chimmey | `8031A3A8` | `8021CC54`-`8021CECC` | 4 | 0x18 |  |
+| 2B3 | `DR_Chimmey` | DR_Chimmey | `8031A3A8` | `8021CC28`-`8021CECC` | 4 | 0x18 |  |
 | 2B4 | `DR_Cage` | DR_Cage | `8031A3EC` | `8021CECC`-`8021DAF4` | 8 | 0x28 | `DRcloudcage.c` (matched) |
 | 2B5 | (removed) | DR_Vines | `803C5EC0` | | | | |
 | 2B6 | `DRshackle` | DR_Shackle, DR_BigShackle | `8031A438` | `8021DAF4`-`8021E164` | 9 | 0x20 | `DRshackle.c` (matched) |
@@ -761,7 +761,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 2B8 | (removed) | DR_Rock | `803C5F10` | | | | |
 | 2B9 | `DRpushcart` | DrakorHoverPad, DR_PushCart | `8031A478` | `8021E164`-`8021FD6C` | 21 | 0x17C | `DRpushcart.c` (object name) |
 | 2BA | `DRhightop` | CC_HighTop, DR_HighTop | `8031A5E4` | `8021FD6C`-`80221F88` | 21 | 0xC28 | `DRhightop.c` (object name) |
-| 2BB | `BossDrakorFireH` | BossDrakorFireH, FirePipe, FireHole, FlameMuzzle, IceHole, SteamHoleNorm and 2 more | `8031A6B8` | `802224D8`-`8022304C` | 6 | 0x20 |  |
+| 2BB | `BossDrakorFireH` | BossDrakorFireH, FirePipe, FireHole, FlameMuzzle, IceHole, SteamHoleNorm and 2 more | `8031A6B8` | `802224A0`-`8022304C` | 6 | 0x20 |  |
 | 2BC | (removed) | DR_pulley | `803C5F38` | | | | |
 | 2BD | (removed) | DR_cradle | `803C5F30` | | | | |
 | 2BE | (removed) |  | `803C5F40` | | | | |
@@ -775,8 +775,8 @@ Without a file name in that column, the owner name comes from the object or was 
 | 2C6 | (removed) | DRSpecialLoader | `8031A7F0` | | | | |
 | 2C7 | (removed) | DR_LightHalo, DR_LightPoleYel, DR_LightLamp, DR_LightLampYel | `803C5F68` | | | | |
 | 2C8 | `DR_CloudPerch` | DR_CloudPerch | `8031A820` | `802234CC`-`80223784` | 9 | 0x10 |  |
-| 2C9 | `DR_EarthCallPad` | DR_EarthCallPad | `8031A860` | `802237A4`-`80223A50` | 8 | 0xC |  |
-| 2CA | `BarrelGenerator` | BarrelGenerator | `8031A8A0` | `80223AB8`-`80223D78` | 7 | 0x10 |  |
+| 2C9 | `DR_EarthCallPad` | DR_EarthCallPad | `8031A860` | `80223784`-`80223A50` | 8 | 0xC |  |
+| 2CA | `BarrelGenerator` | BarrelGenerator | `8031A8A0` | `80223A50`-`80223D78` | 7 | 0x10 |  |
 | 2CB | `DR_BarrelGrabbe` | DR_BarrelGrabbe | `8031A8F0` | `802250A4`-`802258BC` | 7 | 0x12C |  |
 | 2CC | `SPItem` | SPFruitSmall, SPEggSmall, SPFruitLarge, SPEggLarge, SPBombSpore, SPMoonSeed and 13 more | `80317870` | `801DE404`-`801DEA1C` | 7 | 0x94 |  |
 | 2CD | `SPShop` | SPShop | `80317770` | `801DC1D8`-`801DC80C` | 21 | 0x5 | `SPshop.c` (matched) |
@@ -791,7 +791,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 2D6 | `dll_2D6` |  | `8031AAF8` | `80227814`-`8022786C` | 7 | 0x0 |  |
 | 2D7 | `WCSabreChase` | WCSabreChase | `8031AB30` | `8022786C`-`802278C4` | 7 | 0x0 |  |
 | 2D8 | `WCLevelControl` | WCLevelControl | `8031AC68` | `802278C4`-`802294F8` | 21 | 0x18 | `WClevcontrol.c` (matched) |
-| 2D9 | `WCBeacon` | WCBeacon | `8031ACD8` | `8022950C`-`802298A4` | 5 | 0x8 | `WCbeacon.c` (matched) |
+| 2D9 | `WCBeacon` | WCBeacon | `8031ACD8` | `802294F8`-`802298A4` | 5 | 0x8 | `WCbeacon.c` (matched) |
 | 2DA | `WCPressureSwitc` | WCPressureSwitc | `8031AD48` | `80229DA4`-`8022A3B8` | 7 | 0x7C | `WCpressureswitch.c` (matched) |
 | 2DB | `WCPushBlock` | WCPushBlock | `8031AAA0` | `80226B08`-`80227814` | 7 | 0x27C | `WCpushblock.c` (object name) |
 | 2DC | `WCTile` | WCTile | `8031AD10` | `802298A4`-`80229DA4` | 7 | 0xC |  |
@@ -811,7 +811,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 2EA | `ARWArwing_2EA` | ARWArwing | `8031B0E8` | `8022CE64`-`80230718` | 7 | 0x484 |  |
 | 2EB | `rapidFireLaser` | rapidFireLaser, ANDAsteroid, AndrossRing, ARWArwingLaser, ARWArwingLaserB | `8031B1D0` | `80230718`-`80230F18` | 7 | 0x20 |  |
 | 2EC | `ARWArwingBomb` | ARWArwingBomb | `8031B208` | `80230F18`-`80231348` | 7 | 0xC |  |
-| 2ED | `ARWArwing_2ED` | ARWArwingBooste, ARWArwingGunFla, ARWArwingRoll | `8031B240` | `8023147C`-`802316A8` | 7 | varies | `ARWarwingattachment.c` (matched) |
+| 2ED | `ARWArwing_2ED` | ARWArwingBooste, ARWArwingGunFla, ARWArwingRoll | `8031B240` | `80231348`-`802316A8` | 7 | varies | `ARWarwingattachment.c` (matched) |
 | 2EE | `dll_2EE` |  | `8031B278` | `802316A8`-`802316D4` | 7 | 0x0 |  |
 | 2EF | `ARWCollectable` | ARWBombCollect, ARWLaserCollect, ARWContainerCol, ARWMushroomColl, ARWSporeCollect, ARWDinoEggColle and 1 more | `8031B2B0` | `802316D4`-`80231B7C` | 7 | 0x8 |  |
 | 2F0 | `ARWRing` | WCSunRing, WCMoonRing, ANDSilverRing, ARWGoldRing, ARWSilverRing | `8031B360` | `80231B7C`-`802329F4` | 7 | 0x24 |  |
@@ -830,7 +830,7 @@ Without a file name in that column, the owner name comes from the object or was 
 | 2FD | `LINKSnowGrass` | LINKSnowGrass, SH_YellowWhiteF, SH_BlueWhiteFlo, SH_RedYellowFlo, SH_BlueFlowerPa, WM_drape and 19 more | `8031B738` | `80236C0C`-`80236E14` | 7 | 0x0 |  |
 | 2FE | `SH_FernTree` | SH_FernTree, FernTree, smallfern, tallpalmtree, JungleTree, SnowTree1 and 4 more | `8031B820` | `80236E14`-`80237868` | 4 | 0x5C |  |
 | 2FF | `BrokenPipe` | BrokenPipe, MetalRafter, BoulderOne, RedBoulder, Cactus, SnowBoulder | `8031B858` | `80237868`-`802379AC` | 3 | 0x4 |  |
-| 300 | `CombustionSourc` | CombustionSourc, CombSrcTorchMod, ThusterSource | `8031B938` | `80237A0C`-`80238610` | 7 | 0x18 |  |
+| 300 | `CombustionSourc` | CombustionSourc, CombSrcTorchMod, ThusterSource | `8031B938` | `802379AC`-`80238610` | 7 | 0x18 |  |
 | 301 | `DustMoteSource` | DustMoteSource, TailLightSource, FireWorkSource | `8031B970` | `80238610`-`80238898` | 7 | 0x0 |  |
 | 302 | `CNTcounter` | CNTcounter | `8031B9A8` | `80238898`-`802389E4` | 7 | 0x8 |  |
 | 303 | `Timer` | Timer, CNTstopwatch | `8031B9E0` | `802389E4`-`80238F1C` | 7 | 0x20 |  |
@@ -842,5 +842,5 @@ Without a file name in that column, the owner name comes from the object or was 
 | 309 | `GF_LevelControl` | GF_LevelControl | `8031BB40` | `80239A40`-`80239E98` | 7 | 0x10 |  |
 | 30A | `Andross_30A` | Andross | `8031BBF8` | `80239E98`-`8023DEC8` | 7 | 0xA4 |  |
 | 30B | `Andross_30B` | Androsslefthand, Androssrighthan | `8031BD74` | `8023DEC8`-`8023E724` | 7 | 0x20 |  |
-| 30C | `AndrossBrain` | AndrossBrain | `8031BDD8` | `8023E794`-`8023E980` | 7 | 0x18 |  |
+| 30C | `AndrossBrain` | AndrossBrain | `8031BDD8` | `8023E724`-`8023E980` | 7 | 0x18 |  |
 | 30D | `FrontFox` | FrontFox, FrontPeppy, FrontSlippy, FrontRob, FrontPilotseat, FrontPilotseatP and 1 more | `8030B9F8` | `8012FAE8`-`801319E8` | 7 | 0x38 |  |
