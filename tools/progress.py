@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
-"""Measures documentation progress and writes it to README.md and docs/progress.md.
+"""Measures disassembly and documentation progress and writes both to README.md and docs/progress.md.
 
     python3 tools/progress.py            print the numbers
     python3 tools/progress.py --write    also update README.md and docs/progress.md
+
+Disassembly progress is measured on the generated assembly, so build each version first (configure.py, ninja).
+Documentation progress only needs the files in the repository.
+
+Disassembly, in bytes:
+  code        of the code sections: decoded to instructions (zero words between functions are padding and count)
+  data        of the data sections: with a known type (pointer, string, float, sized by the code that reads it, jump
+              table, exception table), not plain hexadecimal
+  source      of the code sections: assigned to a named source file in config/<version>/splits.txt
+Disassembly progress is the mean of the three.
 
 A function is
   identified  when its owner (engine module, source file, object or library) is known, even if its job is not:
@@ -13,6 +23,7 @@ A global is named when it is not lbl_/jumptable_/gap_<address>. Jump tables are 
 """
 import argparse
 import csv
+import hashlib
 import re
 from pathlib import Path
 
@@ -60,6 +71,85 @@ def measure(version):
     return c
 
 
+def split_ranges(version):
+    """Code ranges that splits.txt assigns to a named source file."""
+    ranges, unit = [], None
+    for line in (ROOT / "config" / version / "splits.txt").read_text(encoding="utf-8").splitlines():
+        if line and not line[0].isspace():
+            unit = line.rstrip(":").strip()
+        elif unit and unit != "Sections":
+            m = re.match(r"\s+(?:\.text|\.init)\s+start:0x([0-9A-Fa-f]+)\s+end:0x([0-9A-Fa-f]+)", line)
+            if m:
+                ranges.append((int(m[1], 16), int(m[2], 16)))
+    return ranges
+
+
+def object_kinds(version):
+    """Names of the data objects whose type is recorded in symbols.txt."""
+    text = (ROOT / "config" / version / "symbols.txt").read_text(encoding="utf-8")
+    return {line.split(" = ", 1)[0] for line in text.splitlines() if "type:object" in line and " data:" in line}
+
+
+STRING_ESCAPE = re.compile(r'\\(?:[0-7]{1,3}|.)')
+
+
+def directive_size(line):
+    """(bytes, typed) of one data directive."""
+    op, _, arg = line.strip().partition(" ")
+    if op in (".4byte", ".2byte", ".byte"):
+        values = arg.split(",")
+        raw = all(re.match(r"\s*(0x[0-9A-Fa-f]+|\d+)\s*$", v) for v in values)
+        return {".4byte": 4, ".2byte": 2, ".byte": 1}[op] * len(values), not raw
+    if op == ".rel":
+        return 4, True
+    if op in (".float", ".double"):
+        return (4 if op == ".float" else 8) * len(arg.split(",")), True
+    if op in (".string", ".asciz", ".ascii"):
+        body = STRING_ESCAPE.sub("x", arg[arg.index('"') + 1:arg.rindex('"')])
+        return len(body.encode("utf-8")) + (op != ".ascii"), True
+    if op == ".skip":
+        return int(arg, 0), False
+    return 0, False
+
+
+def measure_disassembly(version):
+    """Byte counts from the generated assembly, or None if this version has not been built."""
+    files = sorted((ROOT / "build" / version / "asm").rglob("*.s"))
+    if not files:
+        return None
+    kinds, ranges = object_kinds(version), split_ranges(version)
+    c = dict.fromkeys(("code", "code_done", "data", "data_done", "source"), 0)
+    c["source"] = sum(b - a for a, b in ranges)
+    code_line = re.compile(r"^/\* [0-9A-F]{8} [0-9A-F]{8}  ((?:[0-9A-F]{2} ){4})\*/\t(\S+)")
+    for path in files:
+        bss, name, size, entries = False, None, 0, []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = code_line.match(line)
+            if m:
+                c["code"] += 4
+                c["code_done"] += 4 * (m[2] != ".4byte" or m[1] == "00 00 00 00 ")
+            elif line.startswith((".section", ".text", ".data", ".rodata", ".bss")):
+                bss = "nobits" in line or line.startswith(".bss")
+            elif line.startswith(".obj "):
+                name, entries = line[5:].rsplit(",", 1)[0].strip().strip('"'), []
+            elif line.startswith(".endobj") and name is not None:
+                size = sum(n for n, _ in entries)
+                known = name in kinds or name.startswith(("jumptable_", "@etb_", "@eti_", "gap_"))
+                if not bss:
+                    c["data"] += size
+                    c["data_done"] += size if known else sum(n for n, typed in entries if typed)
+                name = None
+            elif name is not None and line.startswith("\t."):
+                entries.append(directive_size(line))
+    return c
+
+
+def dol_match(version):
+    expected = (ROOT / "config" / version / "build.sha1").read_text(encoding="utf-8").split()[0]
+    dol = ROOT / "build" / version / "main.dol"
+    return dol.exists() and hashlib.sha1(dol.read_bytes()).hexdigest() == expected
+
+
 def pct(part, whole):
     # Round down, so that 100.0% always means all of them.
     return int(1000 * part / whole) / 10 if whole else 100.0
@@ -69,15 +159,28 @@ def bar(value):
     return "█" * int(value / 5) + "░" * (20 - int(value / 5))
 
 
+def disassembly_tables(data):
+    head = ["| Version | Disassembly progress | DOL match | Code disassembled | Data typed | Code split into source files |",
+            "|---|---|---|---|---|---|"]
+    detail = ["| Version | Code bytes disassembled | Data bytes typed | Code bytes split into source files |", "|---|---|---|---|"]
+    for v, c in data.items():
+        parts = (c["code_done"] / c["code"], c["data_done"] / c["data"], c["source"] / c["code"])
+        total = int(1000 * sum(parts) / 3) / 10
+        head.append(f"| {VERSIONS[v]} | `{bar(total)}` **{total}%** | {'100%' if dol_match(v) else 'no'} | {pct(c['code_done'], c['code'])}% "
+                    f"| {pct(c['data_done'], c['data'])}% | {pct(c['source'], c['code'])}% |")
+        detail.append(f"| `{v}` | {c['code_done']:,} / {c['code']:,} | {c['data_done']:,} / {c['data']:,} | {c['source']:,} / {c['code']:,} |")
+    return "\n".join(head), "\n".join(detail)
+
+
 def tables(data):
-    head = ["| Version | Documentation progress | DOL match | Functions identified | Functions named | Functions described | Globals named |",
-            "|---|---|---|---|---|---|---|"]
+    head = ["| Version | Documentation progress | Functions identified | Functions named | Functions described | Globals named |",
+            "|---|---|---|---|---|---|"]
     detail = ["| Version | Functions identified | Functions named | Functions described | Globals named | Code bytes identified | Code bytes in named functions |",
               "|---|---|---|---|---|---|---|"]
     for v, c in data.items():
         n, d, g = c["named"] / c["fn"], c["desc"] / c["fn"], c["glob_named"] / c["glob"]
         total = int(1000 * (n + d + g) / 3) / 10
-        head.append(f"| {VERSIONS[v]} | `{bar(total)}` **{total}%** | 100% | {pct(c['ident'], c['fn'])}% | {pct(c['named'], c['fn'])}% "
+        head.append(f"| {VERSIONS[v]} | `{bar(total)}` **{total}%** | {pct(c['ident'], c['fn'])}% | {pct(c['named'], c['fn'])}% "
                     f"| {pct(c['desc'], c['fn'])}% | {pct(c['glob_named'], c['glob'])}% |")
         detail.append(f"| `{v}` | {c['ident']:,} / {c['fn']:,} | {c['named']:,} / {c['fn']:,} | {c['desc']:,} / {c['fn']:,} "
                       f"| {c['glob_named']:,} / {c['glob']:,} | {c['bytes_ident']:,} / {c['bytes']:,} | {c['bytes_named']:,} / {c['bytes']:,} |")
@@ -88,21 +191,41 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
+    asm = {v: measure_disassembly(v) for v in VERSIONS}
+    missing = [v for v, c in asm.items() if c is None]
+    if missing:
+        print(f"Not built, so no disassembly numbers: {', '.join(missing)}")
+    dis_head, dis_detail = disassembly_tables({v: c for v, c in asm.items() if c})
     head, detail = tables({v: measure(v) for v in VERSIONS})
-    print(head, detail, sep="\n\n")
+    print(dis_head, dis_detail, head, detail, sep="\n\n")
     if not args.write:
         return
+    if missing:
+        raise SystemExit("Build both versions before using --write")
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
     a, b = text.index(BEGIN) + len(BEGIN), text.index(END)
-    readme.write_text(f"{text[:a]}\n{head}\n{text[b:]}", encoding="utf-8")
+    readme.write_text(f"{text[:a]}\n{dis_head}\n{text[b:]}", encoding="utf-8")
     (ROOT / "docs" / "progress.md").write_text(f"""# Progress
 
 Generated by `python3 tools/progress.py --write`; do not edit by hand.
 
-{head}
+## Disassembly
+
+{dis_head}
 
 - **DOL match**: the disassembly links back to the original executable, byte for byte (`ninja` checks the SHA-1).
+- **Code disassembled**: bytes of the code sections decoded to instructions. What is left is data inside code.
+- **Data typed**: bytes of the data sections known to be a pointer, string, number or table, instead of plain hexadecimal.
+- **Code split into source files**: bytes of code assigned to a named source file in `config/<version>/splits.txt`.
+- **Disassembly progress**: the mean of the last three.
+
+{dis_detail}
+
+## Documentation
+
+{head}
+
 - **Functions identified**: the owner is known (engine module, source file, game object or library), even if the job of the function is not.
 - **Functions named**: has a name that says what it does, not `fn_<address>` or `<owner>_func<nn>`.
 - **Functions described**: has a description in `symbols/<version>/functions.tsv`.

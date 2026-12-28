@@ -13,10 +13,10 @@ The disc holds two executables, and both are covered. Each links back to a byte-
 ## Progress
 
 <!-- progress:begin -->
-| Version | Documentation progress | DOL match | Functions identified | Functions named | Functions described | Globals named |
-|---|---|---|---|---|---|---|
-| E3 2002 kiosk (`sys/main.dol`) | `░░░░░░░░░░░░░░░░░░░░` **1.8%** | 100% | 2.0% | 2.0% | 0.0% | 3.4% |
-| Debug leftover (`files/default.dol`) | `░░░░░░░░░░░░░░░░░░░░` **1.6%** | 100% | 0.9% | 0.9% | 0.0% | 3.9% |
+| Version | Disassembly progress | DOL match | Code disassembled | Data typed | Code split into source files |
+|---|---|---|---|---|---|
+| E3 2002 kiosk (`sys/main.dol`) | `████████░░░░░░░░░░░░` **40.7%** | 100% | 99.9% | 22.2% | 0.0% |
+| Debug leftover (`files/default.dol`) | `█████████░░░░░░░░░░░` **45.8%** | 100% | 99.9% | 37.4% | 0.0% |
 <!-- progress:end -->
 
 How these are counted: [docs/progress.md](docs/progress.md).
