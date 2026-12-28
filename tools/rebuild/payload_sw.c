@@ -41,8 +41,8 @@ enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_NOISE, T_WINGL, T_PLATEL, T_PLAT
 #define sfxPlay FN(0x8000BB28, u32, void *, u32)
 
 static struct {
-    s32 ready, mission, paused, frames, shown, status, plate, sure, scene, wait, tricky; u32 rnd;
-} st = { 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 12345 };
+    s32 ready, mission, paused, frames, shown, status, plate, sure, scene, wait, tricky, over, queen; u32 rnd;
+} st = { .mission = -1, .rnd = 12345 };
 /* ---------------------------------------------------------------- drawing */
 static void texInit(u8 *t) {
     FN(0x80258608, void, void *, void *, u16, u16, u32, u32, u32, u32)
@@ -205,20 +205,29 @@ static void state(const u16 *bits) {
 }
 static void toMenu(void) {
     u32 bit;
-    st.mission = -1; st.paused = 0; st.frames = 0; st.plate = 0; st.sure = 0;
+    st.mission = -1; st.paused = 0; st.over = 0; st.frames = 0; st.plate = 0; st.sure = 0;
     mainStartMap(41, 0, 1, -1);
     for (bit = 0xA63; bit <= 0xA67; bit++) mainSetBits(bit, 1);
+}
+static void quit(void) { folderLoad(mapGetFolder(41), 0x10000000); toMenu(); }
+/* in place of mapWarp: the title (place 0x12) and what follows the flight are not in the recording, the mission menu is */
+void hookWarp(int place, int fade) {
+    if ((ASSETS->options & O_MENU) && st.mission >= 0 && (place == 0x12 || ASSETS->mission[st.mission].map == 58)) st.over = 1;
+    else FN(0x800558EC, void, int, int)(place, fade);
 }
 enum { SEEN = 0x18B };  /* game bit: Fox has the staff */
 static void start(int n) {
     const Mission *m;
     if (n < 0 || n >= (int)ASSETS->missions) n = 0;
     m = &ASSETS->mission[n];
-    st.mission = n; st.frames = 0; st.scene = 0; st.wait = 0; st.tricky = 0; st.plate = 0; st.sure = 0;
+    st.mission = n; st.frames = 0; st.scene = 0; st.wait = 0; st.tricky = 0; st.over = 0; st.queen = 0; st.plate = 0; st.sure = 0;
     mainStartMap(m->map, m->point, m->player, -1);
     state(m->bits);
     /* noon, as in the recording: otherwise the clock goes on from the menu, and the landing is at dusk */
     G(f32, 0x803C6C5C) = G(f32, 0x803C5110) = *FN(0x800E6C84, f32 *, void)() = 43200.f;
+    /* the scene at the start (sequence 722, two minutes of the game's time) counts as seen: the recording has the
+     * display on from the first moment of the chase */
+    if (m->map == 48) mainSetBits(0x55F, 1);
     if (m->map == 7) {
         mainSetBits(0x3EA, 1);  /* the gate to the queen is open in the recording: no wall in it ... */
         mainSetBits(0x2CF, 1); mainSetBits(0x2C0, 1);  /* ... and no scene with the guards in front of it */
@@ -271,24 +280,83 @@ static void moveTo(u8 *p, f32 x, f32 y, f32 z) {
     int i;
     for (i = 0; i < 3; i++) { f32 *v = (f32 *)(p + place[i]); v[0] = x; v[1] = y; v[2] = z; }
 }
+/* The game makes him only at the "sideload" points of a level, once Fox is near one. None is near the staff, so
+ * this does what such a point does (0x8016A3B4). He walks only inside the areas of the level that its walk points
+ * enclose, and stands still for ever outside them: the nearest such spot is looked for around Fox. */
+#define walkGroup(v) FN(0x800DA944, int, f32 *, void *)(v, 0)
+static int tricky(u8 *fox) {  /* 1: he is here */
+    static const s8 way[16] = { 0, 49, 90, 118, 127, 118, 90, 49, 0, -49, -90, -118, -127, -118, -90, -49 };
+    f32 *f = (f32 *)(fox + 0x18), v[3];
+    u8 *q;
+    int r, i;
+    if (FN(0x8002D7D0, void *, void)()) return 1;
+    FN(0x800DAFE0, void, void)();  /* reads the walk points; else only he himself does */
+    for (r = 50; r < 700; r += 25) for (i = 0; i < 16; i++) {
+        v[0] = f[0] + r * way[(i + 4) & 15] / 127.f; v[1] = f[1]; v[2] = f[2] + r * way[i] / 127.f;
+        if (walkGroup(v)) goto found;
+    }
+    return 0;
+found:
+    q = FN(0x8002DC0C, u8 *, int, int)(0x18, 0x24);
+    q[4] = 2; q[5] = 4; q[7] = 0xFF;
+    for (i = 0; i < 3; i++) ((f32 *)(q + 8))[i] = v[i] + (i == 1 ? 5 : 0);
+    q = FN(0x8002FC10, void *, u8 *, int, int, int, void *)(q, 5, -1, -1, 0);
+    q = **(u8 ***)(q + 0xB8);  /* his food and the most of it: without any he only sits and waits for a GrubTub */
+    q[0] = q[1];
+    return 1;
+}
+/* the door in the gate to the queen is too small to see (OBJECTS.bin), but Fox would still run into it */
+static void openGate(void) {
+    int first, count, i;
+    u8 **list;
+    if (st.frames & 15) return;
+    list = FN(0x8002FD20, u8 **, int *, int *)(&first, &count);
+    for (i = 0; i < count; i++) if (*(s16 *)(list[i] + 0x46) == 270 && *(u8 **)(list[i] + 0x54))
+        *(s16 *)(*(u8 **)(list[i] + 0x54) + 0x58) &= ~1;  /* what objHitsOn (0x80039424) sets */
+}
+/* The first scene with the queen lasts 82 seconds in 2002. The six lines of the recording are over after 20; what
+ * follows in 2002, a call to Slippy over a hologram, is not in the recording. So the scene ends there. */
+#ifndef END
+#define END 1395  /* 60 per second */
+#endif
+static void queenScene(u8 *fox) {
+    int first, count, i, slot = G(u8, 0x803C6B94);
+    u8 **list;
+    if (st.queen || !slot || !(*(u16 *)(fox + 0xB0) & 0x1000) || *(f32 *)(fox + 0x0C) > -7100) return;
+    list = FN(0x8002FD20, u8 **, int *, int *)(&first, &count);
+    for (i = 0; i < count; i++) {
+        u8 *actor = *(u8 **)(list[i] + 0xB8), *object;
+        if (*(s16 *)(list[i] + 0x44) != 0x10 || !actor || actor[0x57] != slot || *(s16 *)(actor + 0x58) < END) continue;
+        object = *(u8 **)actor;
+        FN(0x800812DC, void, u8 *, u8 *, u8 *)(list[i], object ? object : list[i], actor);  /* animseqEndActor */
+        st.queen = 1;
+    }
+    if (st.queen) {
+        FN(0x8007F5C0, void, int)(slot);  /* animseqStop: also gives the camera back */
+        mainSetBits(0x1AB, 1);  /* seen; otherwise it would start again */
+    }
+}
 static int landing(void) {  /* 1: nothing else is drawn */
     u8 *p = objGetPlayer();
     int white;
     if (!(ASSETS->options & O_STAFF) || st.mission < 0 || ASSETS->mission[st.mission].map != 7 || !p) return 0;
+    openGate();
     if (st.scene == 0) {  /* the game does not call this while the Arwing lands */
         if (*(u16 *)(p + 0xB0) & 0x1000) st.wait = 0;
         else if (++st.wait > 4) { st.scene = mainGetBits(SEEN) ? 3 : 1; st.wait = 0; }
     }
     if (st.scene == 3 && st.wait > 200 && !st.tricky) {
         if (*(u16 *)(p + 0xB0) & 0x1000) st.wait = 201;
-        else if (++st.wait > 300) {
-            st.tricky = 1;  /* in the recording he walks with Fox from here on */
+        else if (++st.wait > 230) {
             mainSetBits(0x4E4, 1); mainSetBits(0x4E5, 1);
+            st.tricky = tricky(p);  /* in the recording he is seen three seconds after the scene with the staff */
+            if (!st.tricky) st.wait = 215;
 #ifdef DEBUG
             if (ASSETS->options & O_DEBUG) { moveTo(p, -7240, -798, -2938); mainSetBits(0x22, 1); }
 #endif
         }
     }
+    if (st.scene == 3) queenScene(p);
     if (!st.scene || st.wait > 200) return 0;
     st.wait++;
     white = st.wait * 10;
@@ -342,6 +410,9 @@ static void status(int a, int b) {  /* b: opacity of what is at the bottom, whic
     text(number(buffer + 4, v[3], 3), 569, 435, 1.f, 0xFFFFFF00 | b, -1);
     if ((ASSETS->options & O_MAP) && st.mission >= 0 && ASSETS->mission[st.mission].map == 7) pic1(T_MAP, 28, 374, b);
 }
+#ifndef RINGS
+#define RINGS 10
+#endif
 /* in place of the 2002 display of the Arwing flight (0x80122474) */
 void hookFlight(void *p, void *q, void *r) {
     void *ship = FN(0x8022FB48, void *, void)();
@@ -358,6 +429,11 @@ void hookFlight(void *p, void *q, void *r) {
     G(s16, 0x803C737C) = a;
     life = FN(0x8022F954, int, void *)(ship); most = FN(0x8022F944, int, void *)(ship);
     bombs = FN(0x8022F938, int, void *)(ship);
+    (*(u8 **)((u8 *)ship + 0xB8))[0x471] = RINGS;  /* rings to collect: ten in the trailer, one in this level of 2002 */
+#ifdef SAFE  /* test: a ship that cannot be destroyed, with SAFE rings */
+    (*(u8 **)((u8 *)ship + 0xB8))[0x468] = most;
+    (*(u8 **)((u8 *)ship + 0xB8))[0x470] = SAFE;
+#endif
     rings = FN(0x8022F8D8, int, void *)(ship); wanted = FN(0x8022F8CC, int, void *)(ship);
     if (rings > wanted) rings = wanted;
     if (life < 0) life = 0;
@@ -387,6 +463,8 @@ void hookHud(void *a, void *b, void *c) {
     st.frames++;
     if (alpha > 255) alpha = 255;
     FN(0x8011F570, void, void *, void *, void *)(a, b, c);
+    if (st.mission >= 0 && ASSETS->mission[st.mission].map == 48 && st.wait < 30 && objGetPlayer() && ++st.wait == 30)
+        FN(0x8000A14C, void, int, int)(0x28, 1);  /* the music of the chase, which the scene at the start turns on */
     if (landing() || G(u8, 0x803C72CE)) return;
     if ((ASSETS->options & O_HUD) && alpha > 0) status(alpha, alpha - 6 * G(s16, 0x803C63B4));
     if ((ASSETS->options & O_WINDOW) && G(u16, 0x803C5430) != 0xFFFF && G(s16, 0x803C7410)) {
@@ -411,9 +489,53 @@ static void show(int v, f32 x, f32 y) {
     if (v < 0) { text("-", x - 8, y, 1.f, 0xFFFF00FF, -1); v = -v; }
     text(number(buffer + 10, v, 6), x, y, 1.f, 0xFFFF00FF, -1);
 }
+/* for tests without pictures: values that `tools/emu.py gc --watch` can read */
+static void trace(u8 *fox) {
+    u32 *out = (u32 *)0x803E9F00;
+    u8 *t = FN(0x8002D7D0, u8 *, void)(), **list;
+    int first, count, i;
+    for (i = 0; i < 3; i++) out[i] = ((u32 *)(fox + 12))[i];
+    out[3] = (u32)t;
+    for (i = 0; i < 3; i++) out[4 + i] = t ? ((u32 *)(t + 12))[i] : 0;
+    list = FN(0x8002FD20, u8 **, int *, int *)(&first, &count);
+    for (i = 0; i < count; i++) if (*(u32 *)(list[i] + 0xB8) && *(u32 *)(list[i] + 0xB8) == G(u32, 0x803C79A4)) {
+        out[7] = ((u32 *)(list[i] + 12))[0]; out[8] = ((u32 *)(list[i] + 12))[2]; out[9] = *(s16 *)(*(u8 **)(list[i] + 0xB8) + 0x274);
+        out[10] = ((u32 *)(list[i] + 0xF4))[0]; out[11] = ((u32 *)(list[i] + 0xF8))[0];
+    }
+    if (G(u8, 0x803C6B94)) for (i = 0; i < count; i++) {  /* clock of the scene */
+        u8 *q = *(u8 **)(list[i] + 0xB8);
+        if (*(s16 *)(list[i] + 0x44) == 0x10 && q && q[0x57] == G(u8, 0x803C6B94)) { out[10] = *(u32 *)(q + 0x58); out[11] = *(u32 *)(q + 0x5C); break; }
+    }
+    out[12] = G(s8, 0x803C6B94); out[13] = *(u16 *)(fox + 0xB0);
+    out[20] = walkGroup((f32 *)(fox + 0x18));
+    if (t && *(u8 **)(t + 0xB8)) {
+        out[21] = walkGroup((f32 *)(t + 0x18));
+        u8 *q = *(u8 **)(t + 0xB8);
+        out[14] = *(u32 *)(q + 0x54); out[15] = *(u32 *)(q + 8); out[16] = *(u32 *)(q + 0x0C); out[17] = *(u16 *)(t + 0xB0);
+        out[22] = **(u32 **)q; out[18] = *(u32 *)(q + 0x14); out[19] = *(s16 *)(t + 0xA0);
+    }
+}
+#ifdef WALK
+/* for tests: pushes Fox along a list of points at the speed of a run; walls stop him as usual */
+static void walk(u8 *fox) {
+    static const s16 way[][2] = { WALK };
+    static int at;
+    f32 *v = (f32 *)(fox + 12), dx, dz, d;
+    if ((ASSETS->mission[st.mission].map == 7 && (st.scene != 3 || st.wait <= 200)) || at >= (int)(sizeof way / sizeof *way) || (*(u16 *)(fox + 0xB0) & 0x1000)) return;
+    dx = way[at][0] - v[0]; dz = way[at][1] - v[2];
+    d = dx * dx + dz * dz;
+    if (d < 400) { at++; return; }
+    d = FN(0x80290BC8, f32, f32)(d);
+    v[0] += 2.2f * dx / d; v[2] += 2.2f * dz / d;
+}
+#endif
 static void debug(void) {
     u8 *p = objGetPlayer();
     if (!p) return;
+    trace(p);
+#ifdef WALK
+    walk(p);
+#endif
     show(FN(((u32 *)*(u32 *)G(u32, 0x803C6580))[4], int, void)(), 120, 200); show(G(u8, 0x803C72D0), 220, 200);
     show(*(u16 *)(p + 0xB0), 320, 200); show(G(s16, 0x803C69B0), 420, 200);
     show((int)*(f32 *)(p + 0x0C), 120, 220); show((int)*(f32 *)(p + 0x10), 220, 220); show((int)*(f32 *)(p + 0x14), 320, 220);
@@ -422,6 +544,10 @@ static void debug(void) {
 #endif
 /* once a frame, before the menus of the shipped display: START leads back to the mission menu */
 void hookControl(void) {
+#ifdef DEBUG
+    G(u32, 0x803E9F5C) = (st.mission & 0xFF) << 24 | st.over << 16 | (st.scene & 0xF);
+#endif
+    if (st.over) { quit(); return; }
     if ((ASSETS->options & O_MENU) && st.mission >= 0 && objGetPlayer()) {
         u32 pressed = padGetPressed(0);
         if (st.paused) {
@@ -429,8 +555,7 @@ void hookControl(void) {
             if (pressed & 0x1200) { st.paused = 0; timeStop(0); }
             else if (pressed & 0x100) {
                 timeStop(0);
-                folderLoad(mapGetFolder(41), 0x10000000);
-                toMenu();
+                quit();
             }
         } else if (pressed & 0x1000) {
             padDisableButtons(0, 0x1000);
@@ -441,4 +566,4 @@ void hookControl(void) {
 }
 
 void *const table[] __attribute__((section(".head"), used)) = {
-    (void *)0x53573031, hookBoot, hookStart, hookMenu, hookPlace, hookHud, hookControl, hookFlight, hookStaff };
+    (void *)0x53573031, hookBoot, hookStart, hookMenu, hookPlace, hookHud, hookControl, hookFlight, hookStaff, hookWarp };

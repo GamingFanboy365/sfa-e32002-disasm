@@ -66,16 +66,20 @@ This tier is one part, `spaceworld`, and cannot be mixed with the parts of the o
 | Pepper's briefing for the Hollow (`gametext/WorldMap`, text 991) | The briefings of the other two missions: sentences of the disc, but nothing shows that the show had them |
 | Krystal's message with the staff, in the older recording (`streams/TTH/th01g_kr` to `th01k_kr`), instead of the one of 2002 | The pauses between the five speech files |
 | Five of the seven subtitle lines | The other two, translated from the Japanese ones |
-| - | The white screen after the landing that leads straight to the staff; the clock stands at noon; Krystal's floating head and the queen's door are hidden, and the scene of the guards at her gate is skipped |
+| - | The queen's first scene: six lines translated from the recording, with the queen's signs. No speech for it was found, so it is silent; it ends after these lines. The cameras are those of 2002 |
+| - | The white screen after the landing that leads straight to the staff; the clock stands at noon; Tricky is put beside Fox after the staff scene, with a full stomach, because he stays where he is without food; the scene of the guards at the queen's gate is skipped |
+| - | Krystal's floating head, the door in the queen's gate and the name "ThornTail Hollow" over the landing, all of 2002, are gone |
+| - | Ten rings in the flight, as in the film. The level of 2002 asks for one |
+| - | The opening scene of the Tyrannosaurus level is skipped: in the recording the chase starts at once |
 
 | Seen in the emulator | Not working or not tried |
 |---|---|
 | Menu with three missions, Pepper's briefing, START and A back to the menu | The message window was never seen on the screen |
-| The Hollow: landing, staff scene with subtitles, walking | Tricky did not appear within 900 frames after the staff scene. "ThornTail Hollow" is still written over the landing |
-| The queen's scene, with a test start only | It has the English text and the cameras of 2002; the show had the signs of the dinosaur language. Walking to it is not tried |
-| Start of the Tyrannosaurus level, some steps with Fox | He stands still for about 25 seconds first, then the floor is one flat colour. Both happen in the game of 2002, too, when it starts in this level. The chase itself is not tried |
-| Start of the flight, with the display of the show | It asks for one ring; the film shows about ten |
-| - | The new speech was not listened to; the files were matched by a program. The landscape of the Hollow is that of 2002 |
+| The Hollow: landing, staff scene with subtitles, the walk through the gate to the queen, her scene, and out again, with Tricky following all the way | The ThornTail that walks in after the lines is missing. The older speech was not listened to; the files were matched by a program. The landscape is that of 2002 |
+| The Tyrannosaurus level: Fox runs at once, a floor switch closes a wall of energy and stops the Tyrannosaurus | The fight was not played to its end, and its music was not listened to |
+| The flight with ten rings: a crash, too few rings and a success all lead back to the menu, the success after the table of high scores and A | It was flown by a test program with a ship that cannot be destroyed; collecting ten rings by hand is not tried |
+
+The walks were made by a test program that pushes Fox along a list of points, not with a controller.
 
 ## Rules
 

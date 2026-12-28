@@ -13,11 +13,17 @@ The **Space World 2001 version** came three months after the [E3 2001 version](E
 
 A report of 23 August names a forest stage, a "new space level" and the "T-Rex attack" [2]. A recording from the show floor has all three:
 
-- **[ThornTail Hollow](ThornTail-Hollow.md).** The [Arwing](Arwing.md) lands on the grass. [Fox](Fox-McCloud.md) finds the [staff](Staff.md) and hears the message of [Krystal](Krystal.md). Then he meets the sick queen of the EarthWalkers. She speaks the dinosaurs' own language, and he understands only "Ice Mountain".
+- **[ThornTail Hollow](ThornTail-Hollow.md).** The [Arwing](Arwing.md) lands on the grass. [Fox](Fox-McCloud.md) finds the [staff](Staff.md) and hears the message of [Krystal](Krystal.md). [Tricky](Tricky.md) joins him, and together they visit the sick queen of the EarthWalkers.
 - **An Arwing flight**, see [Arwing levels](Arwing-levels.md).
 - **The Tyrannosaurus** runs after Fox through a corridor with walls of energy.
 
-They were chosen in the mission menu that E3 had seen, now in Japanese. General Pepper has a new briefing: find the queen first.
+## The queen's language
+
+In 2002 the queen speaks English. At the show she spoke the dinosaurs' own language. The subtitles write it with ordinary signs, and only "Scales" and "Ice Mountain" can be read: `&%$) ※‡§$@/。スケール<` and `*+ '=&¥$%/+アイスマウンテン。` Fox answers: "Sorry, but I have no idea what you're saying." (translated)
+
+## The menu
+
+The three parts were chosen in the mission menu that E3 had seen, now in Japanese. General Pepper has a new briefing: find the queen first.
 
 ## Display
 
@@ -34,7 +40,7 @@ The portrait of Fox is gone. Health is a row of round emblems, with a star-shape
 
 ## Playing it again
 
-A script of this project makes a playable reconstruction from your own copy of the E3 2002 disc. It has the mission menu, the display and the older recording of Krystal's message. Two names, two subtitles and the places of the pictures on the screen are remade. The landscapes are those of 2002.
+A script of this project makes a playable reconstruction from your own copy of the E3 2002 disc. It has the mission menu, the display, the older recording of Krystal's message, the queen's signs and ten rings in the flight. Two names, the subtitles of the queen's scene, two more subtitles and the places of the pictures on the screen are remade. The landscapes are those of 2002.
 
 ## More
 

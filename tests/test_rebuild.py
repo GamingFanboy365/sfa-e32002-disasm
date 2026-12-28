@@ -30,7 +30,7 @@ class Rebuild(unittest.TestCase):
     def test_added_program_fits(self):
         code = (TOOLS / "rebuild/payload_sw.bin").read_bytes()
         self.assertLessEqual(spaceworld.LOAD + len(code), spaceworld.ASSETS)
-        magic, *entries = struct.unpack_from(">9I", code)
+        magic, *entries = struct.unpack_from(">10I", code)
         self.assertEqual(magic, spaceworld.MAGIC)
         for entry in entries:
             self.assertTrue(spaceworld.LOAD <= entry < spaceworld.LOAD + len(code), hex(entry))

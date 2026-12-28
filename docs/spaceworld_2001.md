@@ -26,8 +26,24 @@ Three months after [E3 2001](e3_2001.md), *Star Fox Adventures: Dinosaur Planet*
 | Map | The yellow one | the same |
 | Counter | Scarabs, three digits | Scarabs, and more at the left |
 
-The order of events in the Hollow: the Arwing lands on the grass, Fox finds the staff and hears Krystal's message, and meets the sick queen of the EarthWalkers. The queen speaks the language of the dinosaurs, shown as signs with one word that Fox understands,
-"Ice Mountain". He answers that he does not know what she is saying.
+The order of events in the Hollow: the Arwing lands on the grass, Fox finds the staff and hears Krystal's message, and meets the sick queen of the EarthWalkers. Tricky is at his side from about three seconds after the staff scene on. On the way Fox fights an orange enemy near tall grass, and the queen's gate stands open.
+
+### The scene with the queen
+
+It lasts about 45 seconds. The queen speaks the language of the dinosaurs. The "signs" of it are ordinary characters of the keyboard, not a font of their own, and a few words can be read among them:
+
+| Time in the recording | Who | Text | Meaning |
+|---|---|---|---|
+| 3:44 | Fox | 一体これは何の音だ？ (the character 音 is hard to read) | "What on earth is this sound?" |
+| 3:46 | Fox | オレはフォックス。チームのメンバーと | "I'm Fox. Together with my team" |
+| 3:50 | Fox | この星を救うためにやってきたんだ。 | "I came to save this planet." |
+| 3:53 | Queen | `&%$) ※‡§$@/。スケール<` | signs, then "Scales" |
+| 3:57 | Queen | `*+ '=&¥$%/+アイスマウンテン。` | signs, then "Ice Mountain" |
+| 4:01 | Fox | 悪いが、何言ってんだかわからないよ。 | "Sorry, but I have no idea what you're saying." |
+
+After that there is no text. A ThornTail walks in, Fox and Tricky are seen, and the queen closes her eyes. In 2002 the queen speaks English, and the scene goes on with a call to Slippy: 82 seconds.
+
+The place name "ThornTail Hollow" is not written over the landing, as it is in 2002.
 
 ## What is left on the disc
 
@@ -53,3 +69,5 @@ For the scene with the queen of the EarthWalkers no speech file could be matched
 ### The silent trailer: `crap starfox.h4m`
 
 Its display is the one of the show floor: the row of round emblems, the bar with the star-shaped emblem, the round button panel, the Scarab counter at the bottom right. So the film shows the game as it was around Space World 2001 (**Probable**).
+
+Two shots of `starfox.thp`, the title film of 2002, have this older display as well: the ride in a mine cart and the chase by the Tyrannosaurus (**Proven**).

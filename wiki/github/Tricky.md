@@ -24,7 +24,7 @@ Names in messages 0x3F7 to 0x3FC, with the shorter list in message 0x3AB:
 | 0x3FB | Decoy Move | Decoy |
 | 0x3FC | Tricky Stay! | Stay |
 
-He is fed [Blue GrubTub Fungus](GrubTub.md), 15 [scarabs](Scarab.md) each in the shop. His ball costs 25.
+He is fed [Blue GrubTub Fungus](GrubTub.md), 15 [scarabs](Scarab.md) each in the shop. With no food at all he stays where he is; with a full stomach (20 of 20) he runs after Fox. (Proven in an emulator, in ThornTail Hollow) His ball costs 25.
 
 ## In this build
 
@@ -47,7 +47,7 @@ He is fed [Blue GrubTub Fungus](GrubTub.md), 15 [scarabs](Scarab.md) each in the
 ## How he finds his way
 
 Error messages in both executables show that he moves inside numbered "walk groups" joined by "patches", for example "Tricky is neither in a walkgroup or in a patch" and "moveTricky: out of water". The debug executable adds "Tricky's target object has been
-unloaded while STATE_ONLY_MOVEMENT".
+unloaded while STATE_ONLY_MOVEMENT". Put down outside of any walk group, he does not move. (Proven in an emulator)
 
 ## Internal names
 

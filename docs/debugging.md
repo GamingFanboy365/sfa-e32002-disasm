@@ -66,6 +66,9 @@ python3 tools/emu.py n64 rom.z64 --out run3 --frames 2400 --every 300 --input sc
 | `log.txt` | Dolphin's whole log; with `--files`, also every disc file when the game first reads it |
 | `watch.txt` | With `--watch ADDRESS`: frame, address and new value each time a 32-bit word changes |
 
+To follow the state of the game over thousands of frames, pictures are not needed: with `--config Dolphin.Core.GFXBackend=Null` and `--speed 0` the game ran at 100 to 200
+frames a second instead of 3 to 40, and `--watch` still writes the values. The screenshots of such a run are empty.
+
 Every run starts with empty memory cards and default settings. On the GameCube a frame is one video field, 60 per second of game
 time, counted by the emulator, so a script behaves the same at any speed. mupen64plus gives no such count: there a frame is 1/60 second of real time.
 
