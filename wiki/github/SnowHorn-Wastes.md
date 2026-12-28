@@ -42,7 +42,7 @@ Two passages belong to the area: map 0x43 "LinkC - Wastes to Hollow" and map 0x3
 
 ### Six weeds or ten
 
-The trapped SnowHorn says "If you bring me **six** frost weeds". The code counts the tumbleweeds that are brought to it, and is not satisfied before the count is **ten**. (Proven from the code at 0x801C6A5C, not played) The text is probably older than the number in the code.
+The trapped SnowHorn says "If you bring me **six** frost weeds". The code counts the tumbleweeds that are brought to it, and is not satisfied before the count is **ten**. (Proven from the code at 0x801C6A5C, not played) The older program on the disc, the [debug executable](Debug-executable.md), is satisfied with **six** (0x8024D9F8), and the [2001 script](Text-files.md) asks for **twelve**. (Proven) So the number went from twelve to six and then to ten, and the text was not changed the last time. (Probable for the order)
 
 ### The challenge
 

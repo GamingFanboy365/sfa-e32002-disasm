@@ -31,7 +31,7 @@ The price table has a third number for each item, below the lowest price. A func
 
 ## The bet
 
-"How about playing a little game?" (0x2ED). The player chooses how many scarabs to bet, and the Shopkeeper throws them into the cave. The timer is 30 seconds. The code throws the chosen number of scarabs, and five of a second kind that count against the player. (Proven) What the player does not catch, he keeps (0x2F2).
+"How about playing a little game?" (0x2ED). The player chooses how many scarabs to bet, and the Shopkeeper throws them into the cave. The timer is 30 seconds. The code throws the chosen number of scarabs, and five of a second kind that count against the player. (Proven) In the older program on the disc, the [debug executable](Debug-executable.md), the second kind was three quarters of the bet. (Proven) What the player does not catch, he keeps (0x2F2).
 
 ## A shop for two heroes
 

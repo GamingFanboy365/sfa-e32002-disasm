@@ -8557,7 +8557,7 @@ address	name	description	evidence
 0x8024D340	NWmammoth_setupWalker	Kinds 1 and 3: finds the path; sequence list by bits 0x22B, 0x123, 0x9E. Probable name.	same calls, constants and order as NWmammothhelp_setupWalker in DLL 496 of the N64 game Dinosaur Planet (dplanet-disasm)
 0x8024D504	NWmammoth_updateWalker	Kinds 1 and 3: walks along the path, stops when the player is near, sleeps at night. Probable name.	same calls, constants and order as NWmammothhelp_updateWalker in DLL 496 of the N64 game Dinosaur Planet (dplanet-disasm)
 0x8024D77C	NWmammoth_setupWeedEater		Probable name; same calls, constants and order as NWmammothhelp_setupWeedEater in DLL 496 of the N64 game Dinosaur Planet (dplanet-disasm)
-0x8024D808	NWmammoth_updateWeedEater	Kind 4: collects 12 tumbleweeds (prints "noweeds=%d"), then sets bit 0x102. Probable name.	same calls, constants and order as NWmammothhelp_updateWeedEater in DLL 496 of the N64 game Dinosaur Planet (dplanet-disasm)
+0x8024D808	NWmammoth_updateWeedEater	Kind 4: collects 6 tumbleweeds (prints "noweeds=%d"), then sets bit 0x102. Probable name.	same calls, constants and order as NWmammothhelp_updateWeedEater in DLL 496 of the N64 game Dinosaur Planet (dplanet-disasm)
 0x8024DBE0	NWmammoth_func14_8024DBE0		in dll/1D8/NWmammoth.c
 0x8024DBF4	NWmammoth_func15_8024DBF4	Does nothing.	in dll/1D8/NWmammoth.c
 0x8024DBF8	NWtricky_init	Empty init function of NW_tricky (DLL 0x1D9).	DLL table entry 0x1D9, init slot
