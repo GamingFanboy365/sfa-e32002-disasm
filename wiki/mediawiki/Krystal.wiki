@@ -1,0 +1,62 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Krystal
+|-
+! scope="row" style="text-align: left;" | Role
+| Playable at the start of the story, later a prisoner
+|-
+! scope="row" style="text-align: left;" | Player object
+| <code>Krystal</code> (object 3), type 0x1F
+|-
+! scope="row" style="text-align: left;" | Model number
+| 1252
+|-
+! scope="row" style="text-align: left;" | Cutscene object
+| <code>AnimKrystal</code> (707)
+|-
+! scope="row" style="text-align: left;" | Source file
+| <code>krystal.c</code> (debug executable)
+|}
+
+'''Krystal''' is the first playable character of the story and the owner of the staff that [[Fox McCloud|Fox]] later finds. The press release for the finished game calls her a mysterious young woman whom Fox meets [1]. A visitor to the E3 2002 show wrote that the game opened with Krystal in control, bringing down an airship [2].
+
+== In this build ==
+
+* The text set <code>ShipBattle</code> has instructions for playing as her: message 0x297 begins "Your adventure begins!" and explains how "to move Krystal around the Galleon", message 7 is "Krystal!  Try shooting the cannon!". Map 0x00 is "Ship Battle". (Proven)
+* The task list has "Discovered Krystal's staff." (0x0FE) and "Found Krystal" (0x13B, "Make your way up through the palace.").
+* The item text calls the weapon "KRYSTAL'S STAFF", "Weapon of magical power." (0x2814).
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Placed
+|-
+| 3 || <code>Krystal</code> || 0x01F || none || no
+|-
+| 707 || <code>AnimKrystal</code> || 0x774 || 0x0C9 || no
+|-
+| 668 || <code>SH_krystalHead</code> || 0x16E || 0x0C9 || no
+|-
+| 172 || <code>CFPickKrystalSt</code> || 0x5E8 || 0x0F4 || one in map 0x10 "CloudRunner - Dungeon"
+|}
+
+Player and cutscene objects are made by code, so "not placed" says nothing about their use. <code>SH_krystalHead</code> has the prefix of [[ThornTail Hollow]]; what it was for is unknown.
+
+The definitions <code>Krystal</code> and [[Sabre|<code>Sabre</code>]] hold the same list of models: hers, Fox's and a third one, number 1253. (Proven)
+
+== Internal names ==
+
+* The [[Debug executable|debug executable]] has the source file name <code>krystal.c</code>, the messages "Krystal Has No Carry Object to Drop" and "Hit Krystal", and an assertion that calls <code>krystalIsClaw(objGetMain())</code>. The function name suggests a test for the SharpClaw disguise, on whoever is the player. (Probable)
+* "Hit Krystal" is in <code>main.dol</code> too.
+* <code>KRYSTALHELP.bin</code> on the disc is empty (0 bytes), and neither executable has its name.
+
+== Older story ==
+
+''Dinosaur Planet'' had two leads, Sabre and Krystal, and the player switched between them [3]. The debug executable keeps a conversation from that story, in which Krystal speaks with Randorn, a dying man who is Sabre's father. See [[Sabre]]. The strings are not in <code>main.dol</code>. (Proven)
+
+== Sources ==
+
+# Nintendo of America press release, 23 September 2002, [https://nintendoworldreport.com/pr/7793/star-fox-adventures-ships printed by Nintendo World Report]
+# E3 2002 impressions, 23 May 2002, [https://nintendoworldreport.com/hands-on-preview/2863 Nintendo World Report]
+# Interview with Phil Tossell of Rare, [https://www.timeextension.com/features/the-making-of-star-fox-adventures-nintendo-was-really-trusting-of-our-ability-to-make-a-great-game Time Extension]
+# Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>main.dol</code>, <code>default.dol</code>
+
+[[Category:Characters]]
+[[Category:Dinosaur Planet leftovers]]

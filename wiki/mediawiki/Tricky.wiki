@@ -1,0 +1,87 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Tricky
+|-
+! scope="row" style="text-align: left;" | Role
+| Sidekick of Fox
+|-
+! scope="row" style="text-align: left;" | Tribe
+| EarthWalker; the text calls him a prince
+|-
+! scope="row" style="text-align: left;" | Object
+| <code>Tricky</code> (4), type 0x24, DLL 0x0C7
+|-
+! scope="row" style="text-align: left;" | Model number
+| 3
+|-
+! scope="row" style="text-align: left;" | Source file
+| <code>tricky.c</code> (debug executable)
+|}
+
+'''Tricky''' is the young EarthWalker who follows [[Fox McCloud|Fox]]. The press release for the finished game describes him as a native triceratops, Prince Tricky [1]. In this build his mother is the Queen EarthWalker in [[ThornTail Hollow]]; his father, the king, is held in the Walled City (messages 0x10E, 0x0A6, 0x2AA).
+
+== Commands ==
+
+Names in messages 0x3F7 to 0x3FC, with the shorter list in message 0x3AB:
+
+{| class="wikitable"
+! Message !! Command !! Short name
+|-
+| 0x3F7 || Call Tricky || Heel
+|-
+| 0x3F8 || Throw Ball || Play
+|-
+| 0x3F9 || Find Secret || Find
+|-
+| 0x3FA || Use Flame || Flame
+|-
+| 0x3FB || Decoy Move || Decoy
+|-
+| 0x3FC || Tricky Stay! || Stay
+|}
+
+He is fed Blue GrubTub Fungus, 15 [[Scarab|scarabs]] each in the shop. His ball costs 25.
+
+== In this build ==
+
+{| class="wikitable"
+! Object !! Name !! DLL !! Placed
+|-
+| 4 || <code>Tricky</code> || 0x0C7 || no
+|-
+| 9 || <code>AnimTricky</code> || 0x0C9 || one in map 0x17 "Ice Mountain"
+|-
+| 636 || <code>NW_tricky</code> || 0x1CD || one in map 0x0A "SnowHorn Wastes"
+|-
+| 672 || <code>SH_tricky</code> || 0x1D1 || one in map 0x07 "ThornTail Hollow"
+|-
+| 396 || <code>DIM_tricky</code> || 0x1FC || one in map 0x13 "DarkIce Mines - Top"
+|-
+| 1236 || <code>TrickyWarp</code> || 0x107 || 2079, in 16 maps
+|-
+| 1238 || <code>TrickyGuardSpot</code> || 0x126 || four in map 0x07
+|-
+| 1237 || <code>TrickyGuard</code> || 0x108 || no
+|-
+| 5, 6 || <code>TrickyBadge</code>, <code>TrickyBadgeChea</code> || none || no
+|-
+| 11, 12, 13 || <code>TrickyExclamati</code>, <code>TrickyQuestion</code>, <code>TrickyFood</code> || none || no
+|}
+
+* <code>TrickyWarp</code> makes up more than a tenth of all 18,313 placements in the game. By its name and number it is a grid of points where he may reappear near the player. (Probable)
+* <code>TrickyGuard</code> has code of its own but is in no map, while <code>TrickyGuardSpot</code> is. (Proven; whether code creates <code>TrickyGuard</code> was not checked)
+
+== How he finds his way ==
+
+Error messages in both executables show that he moves inside numbered "walk groups" joined by "patches", for example "Tricky is neither in a walkgroup or in a patch" and "moveTricky: out of water". The debug executable adds "Tricky's target object has been unloaded while STATE_ONLY_MOVEMENT".
+
+== Internal names ==
+
+<code>Tricky</code>, <code>AnimTricky</code> and <code>TrickyWarp</code> are also object names in the ''Dinosaur Planet'' ROM of December 2000. There he went with [[Sabre]]; Krystal had a flying companion named Kyte [2]. Kyte's objects are still in this build: <code>AnimKyte</code> (10), <code>SB_CageKyte</code> (764) and <code>SB_KyteCage</code> (760), the last two in map 0x50 "galleonship", and <code>KytesMum</code> (143) in [[CloudRunner Fortress]].
+
+== Sources ==
+
+# Nintendo of America press release, 23 September 2002, [https://nintendoworldreport.com/pr/7793/star-fox-adventures-ships printed by Nintendo World Report]
+# Interview with Phil Tossell of Rare, [https://www.timeextension.com/features/the-making-of-star-fox-adventures-nintendo-was-really-trusting-of-our-ability-to-make-a-great-game Time Extension]
+# Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>main.dol</code>, <code>default.dol</code>
+
+[[Category:Characters]]

@@ -1,0 +1,62 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | ThornTail Hollow
+|-
+! scope="row" style="text-align: left;" | Role
+| Hub
+|-
+! scope="row" style="text-align: left;" | Maps
+| 0x07 "ThornTail Hollow", 0x08 "ThornTail Hollow - Undergro"
+|-
+! scope="row" style="text-align: left;" | Folders
+| <code>swaphol</code> (block file <code>mod13</code>), <code>swapholbot</code> (<code>mod20</code>)
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>SwapHol</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>SH_</code>
+|-
+! scope="row" style="text-align: left;" | Older name
+| SwapStone Hollow
+|}
+
+'''ThornTail Hollow''' is a valley that connects several areas. It is the home of the [[ThornTail]] and of the WarpStone, "a safe place to stock up on supplies" (message 0x3EE). It is one of the four missions offered by the menu text of the [[Debug executable|debug executable]], and "ThornTail Hollow" is an entry of the CHAPTER SELECT text (0x450 to 0x454) in the set <code>FrontEnd</code>.
+
+== In this build ==
+
+{| class="wikitable"
+! Map !! Placements !! Main contents
+|-
+| 0x07 || 1101 || 56 ThornTail, 16 fuel cells, 6 beacons, <code>SH_swapstone</code>, <code>SH_tricky</code>, a landed Arwing, 4 SharpClaw
+|-
+| 0x08 || 139 || <code>SH_queenearthwa</code> (the Queen EarthWalker), 6 white mushrooms, 12 killer mushrooms, <code>SH_NWkey</code>
+|}
+
+General Pepper's briefing (0x3DF) sets the goal: "Locate the Queen of the EarthWalker Tribe, she will help you further." The task texts continue with the well, the six White DocTub Fungus for the queen (0x111, 0x45F), and the six beacons (0x12A).
+
+Maps that lead here: 0x43 "LinkC - Wastes to Hollow", 0x45 "LinkE - hollow to moon pass" and 0x47 "LinkG - hollow to lightfoot".
+
+== Internal names ==
+
+* The files still say ''SwapStone'': <code>swaphol</code> is short for SwapStone Hollow. The unread list <code>LEVELNAMES.bin</code> has "SwapStone Hollow", "SwapStone Hollow 2" and "SwapStone Circle", and the ''Dinosaur Planet'' ROM says "Follow the path to SwapStone Hollow."
+* SwapStones were the characters at whom the player changed between [[Sabre]] and [[Krystal]]; they later became WarpStones [1]. The object is still <code>SH_swapstone</code> (681, DLL 0x1DC).
+* The debug executable names a source file <code>dswaphollow.c</code> and lists the area as "SwapStone-Hollow".
+
+== Leftovers ==
+
+{| class="wikitable"
+! Item !! What it is !! Confidence
+|-
+| <code>Copy of swaphol</code> || A second folder for this level, named as Windows names a copy. Its name is in neither executable || No reference found
+|-
+| <code>swapcircle</code> || Folder with block file <code>mod22</code>, for the former SwapStone Circle. Its name is in neither executable, and no entry of <code>MAPINFO.bin</code> has that name || No reference found
+|-
+| <code>shaphol</code> || File of one byte; a slip for <code>swaphol</code> || Probable
+|}
+
+== Sources ==
+
+# Interview with Phil Tossell of Rare, [https://www.timeextension.com/features/the-making-of-star-fox-adventures-nintendo-was-really-trusting-of-our-ability-to-make-a-great-game Time Extension]
+# Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>LEVELNAMES.bin</code>, <code>gametext</code>, both executables
+
+[[Category:Places]]

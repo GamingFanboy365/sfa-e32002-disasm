@@ -1,0 +1,76 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Fox McCloud
+|-
+! scope="row" style="text-align: left;" | Role
+| Player character
+|-
+! scope="row" style="text-align: left;" | Player object
+| <code>Sabre</code> (object 2) and <code>Krystal</code> (object 3) both list his model
+|-
+! scope="row" style="text-align: left;" | Model number
+| 1
+|-
+! scope="row" style="text-align: left;" | Cutscene objects
+| <code>AnimFox</code> (1146), <code>AnimFoxLink</code> (1147)
+|-
+! scope="row" style="text-align: left;" | Pilot model
+| 1169, object <code>ARWArwingFox</code> (1336)
+|}
+
+'''Fox McCloud''' is the hero of the game. He is a pilot on hire: messages from General Pepper talk about a bonus, and the crew of the Great Fox helps him by radio. In this build he reaches Dinosaur Planet by Arwing, finds the staff of [[Krystal]] and takes [[Tricky]] along. The press release for the finished game presents it as the first time Fox leaves the Arwing to explore a planet on foot [1].
+
+== In this build ==
+
+No object is called simply "Fox". His model, number 1, is used by seven definitions:
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Placed
+|-
+| 2 || <code>Sabre</code> || 0x000 || none || no
+|-
+| 3 || <code>Krystal</code> || 0x01F || none || no
+|-
+| 303 || <code>WCSabreChase</code> || 0x508 || 0x2D7 || no
+|-
+| 863 || <code>WM_dummyfox</code> || 0x7D6 || 0x132 || no
+|-
+| 1146 || <code>AnimFox</code> || 0x7B0 || 0x0C9 || no
+|-
+| 1147 || <code>AnimFoxLink</code> || 0x7E1 || 0x0C9 || no
+|-
+| 1151 || <code>AnimSabre</code> || 0x538 || 0x0C9 || no
+|}
+
+* That model 1 is Fox follows from <code>AnimFox</code> and <code>WM_dummyfox</code>, which have no other model. (Proven)
+* <code>Sabre</code> and <code>Krystal</code> hold the same three models: 1252 (Krystal, also the only model of <code>AnimKrystal</code>), 1 (Fox) and 1253, which no other object uses. (Proven)
+* They have no DLL, so the player is run by code outside the module system. (Probable)
+
+Other objects of his:
+
+{| class="wikitable"
+! Object !! Name !! Where
+|-
+| 1336 || <code>ARWArwingFox</code> || Not placed; model 1169
+|-
+| 967 || <code>FrontFox</code> || Map 0x3F "Game Front", the menu room, next to <code>FrontPeppy</code>, <code>FrontSlippy</code> and <code>FrontRob</code> (DLL 0x30D)
+|-
+| 16 || <code>fox_shield</code> || One in map 0x12 "Moon Mountain Pass" (DLL 0x0EC)
+|-
+| 1200 || <code>Landed_Arwing</code> || Seven, in six maps, among them [[ThornTail Hollow]], [[Dark Ice Mines]] and [[CloudRunner Fortress]]
+|}
+
+== Equipment in the text ==
+
+Messages 0x3AB and 0x3FD to 0x401 list what the player can use: Fire Blaster, Freeze Blast (also "Ice Blast"), SharpClaw Suit or Disguise, Ground Quake, Super Ground Quake, Rocket Boost and Portal Device. Message 0x24D calls the Fire Blaster a staff upgrade.
+
+== Internal names ==
+
+The engine began as ''Dinosaur Planet'', whose two heroes were [[Sabre]] and [[Krystal]] [2]. Fox stands where they stood: the player definitions kept the old names and got his model.
+
+== Sources ==
+
+# Nintendo of America press release, 23 September 2002, [https://nintendoworldreport.com/pr/7793/star-fox-adventures-ships printed by Nintendo World Report]
+# Interview with Phil Tossell of Rare, [https://www.timeextension.com/features/the-making-of-star-fox-adventures-nintendo-was-really-trusting-of-our-ability-to-make-a-great-game Time Extension]
+# Disc: <code>OBJECTS.bin</code>, <code>OBJINDEX.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>
+
+[[Category:Characters]]

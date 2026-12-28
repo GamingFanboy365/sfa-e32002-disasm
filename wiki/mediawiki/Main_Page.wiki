@@ -1,0 +1,73 @@
+Articles about what is inside the E3 2002 kiosk build of ''Star Fox Adventures'' (GameCube, disc title <code>08 2002.05.17 E3_2002_StarFox</code>, game ID <code>GSAJ01</code>). Every article is about '''this build''': its objects, maps, text and code. The released game can differ, and the articles do not describe it unless they say so.
+
+The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/LICENSE CC0 1.0]. It comes with a matching [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/README.md disassembly] of both executables on the disc.
+
+== Characters ==
+
+{| class="wikitable"
+! Article !! In one line
+|-
+| [[Fox McCloud]] || The player character, drawn by a model that objects named "Sabre" also use
+|-
+| [[Krystal]] || Playable on General Scales' galleon; still has her own player object
+|-
+| [[Sabre]] || A hero of ''Dinosaur Planet'' whose name is still on the player object
+|-
+| [[Tricky]] || Fox's EarthWalker sidekick
+|-
+| [[SharpClaw]] || The army of General Scales; five kinds are placed in maps
+|-
+| [[ThornTail]] || The tribe of ThornTail Hollow
+|}
+
+== Places ==
+
+{| class="wikitable"
+! Article !! In one line
+|-
+| [[ThornTail Hollow]] || The hub, called <code>swaphol</code> inside the files
+|-
+| [[Dark Ice Mines]] || Two mine maps and a boss arena
+|-
+| [[CloudRunner Fortress]] || Fortress, dungeon, race, and two parts marked as not used
+|}
+
+== Items ==
+
+{| class="wikitable"
+! Article !! In one line
+|-
+| [[Scarab]] || The currency, with values and bag sizes read from the code
+|}
+
+== The build ==
+
+{| class="wikitable"
+! Article !! In one line
+|-
+| [[Unused content]] || Short overview with links to the detailed documents
+|-
+| [[Debug executable]] || The older program left on the disc as <code>default.dol</code>
+|}
+
+== How to read the numbers ==
+
+{| class="wikitable"
+! Term !! Meaning
+|-
+| Object number || Position of an object definition in <code>OBJECTS.bin</code>, counted from 0. There are 1526
+|-
+| Type || The number that maps use for an object. <code>OBJINDEX.bin</code> turns it into an object number
+|-
+| DLL || Number of the code module that runs the object, from the definition. The numbers are those of <code>main.dol</code>; <code>default.dol</code> uses others
+|-
+| Map || Position of a map in <code>MAPINFO.bin</code>, 0x00 to 0x74
+|-
+| Text || Message number in the <code>gametext</code> files
+|}
+
+Object names are cut to 15 characters in the file, so <code>sharpclawGrunt</code> is complete but <code>sharpclawAssass</code> is not. "Placed" means that the object is in the object list of a map. An object that is not placed can still be created by code or by a cutscene.
+
+Claims are marked '''Proven''', '''No reference found''' or '''Probable''' where it matters.
+
+[[Category:Main]]

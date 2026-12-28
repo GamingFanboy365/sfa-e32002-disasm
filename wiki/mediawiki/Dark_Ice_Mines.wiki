@@ -1,0 +1,67 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Dark Ice Mines
+|-
+! scope="row" style="text-align: left;" | Role
+| Level with a boss
+|-
+! scope="row" style="text-align: left;" | Maps
+| 0x13, 0x1B, 0x1C; flight 0x3B "Arwing Darkice"
+|-
+! scope="row" style="text-align: left;" | Folders
+| <code>darkicemines</code> (<code>mod27</code>), <code>darkicemines2</code> (<code>mod35</code>), <code>bossgaldon</code> (<code>mod36</code>)
+|-
+! scope="row" style="text-align: left;" | Text sets
+| <code>DarkIceMines</code>, <code>DarkIceMines2</code>, <code>BossGaldon</code>
+|-
+! scope="row" style="text-align: left;" | Object prefixes
+| <code>DIM</code>, <code>DIM2</code>
+|-
+! scope="row" style="text-align: left;" | Boss
+| Galdon; object <code>DIM_Boss</code> (105, DLL 0x20C)
+|}
+
+The '''Dark Ice Mines''' (written "DarkIce Mines" in the game) float above the planet. General Scales makes the SnowHorn tribe work there, and one of the SpellStones is inside (messages 0x284, 0x2A8). [[Fox McCloud|Fox]] flies there by Arwing.
+
+== Maps ==
+
+{| class="wikitable"
+! Map !! Name !! Placements !! Notes
+|-
+| 0x13 || "DarkIce Mines - Top" || 1003 || Snow outside: 7 <code>DIMSnowHorn1</code>, 12 SnowClaws, the bridge with its cogs, a cannon
+|-
+| 0x1B || "DarkIce Mines - Bottom" || 927 || Inside: cells, trap doors, ice and lava, a barrel generator
+|-
+| 0x1C || "BOSS DarkIce" || 64 || Boss arena
+|-
+| 0x44 || "LinkD - Darkmines top 2 bot" || 36 || Passage between the two
+|-
+| 0x3B || "Arwing Darkice" || 358 || Flight to the level
+|-
+| 0x2E, 0x2F || "ZNot Used - DarkIce Mines -" || 3 and 1 || Marked as not used, and nearly empty
+|}
+
+== Tasks ==
+
+The task texts give the order of events: free a SnowHorn with a key (0x11B), feed it (0x11C), ride it through the gates (0x11D), capture a cannon (0x11E), find the missing cogs (0x11F), reach the base of the mine (0x123) and the boss (0x124).
+
+== The boss ==
+
+The name on screen is "Boss Galdon" (message 0x432). The arena holds <code>DIM_Boss</code>, <code>DIM_BossGut</code>, <code>DIM_BossTonsil</code>, three <code>DIM_BossGutSpik</code> and six <code>DIMbossfiregrat</code>: part of the fight takes place inside the monster (Probable, from the names). <code>dimbossgut</code> is also a small model map, 0x67.
+
+The [[Debug executable|debug executable]] offers "Dark Ice Mines Boss" as a mission of its own. In its briefing, Slippy tells Fox to try [[Tricky|Tricky's]] commands.
+
+== Internal names ==
+
+* <code>LEVELNAMES.bin</code>, which neither executable names, calls a level "Snowball Mines" and has an entry "snowmines". The disc has a one-byte file <code>snowmines3</code>. That this is an older name of the Dark Ice Mines is Probable.
+* Source files in the debug executable include <code>DIMlevcontrol.c</code>, <code>DIMboss.c</code>, <code>DIMcannon.c</code>, <code>DIM2conveyor.c</code> and <code>DIM2icicle.c</code>.
+* <code>main.dol</code> still prints "<DIMBoss.c> loading assets for DIMTop" when it leaves the arena. (The text is there; when it prints is Probable.)
+
+== Not in any map ==
+
+<code>DIM2SilverKey</code> (423) is not placed, although <code>DIM2GoldKey</code> (424) is. The same goes for <code>DIM2IceFloe1</code>, <code>2</code> and <code>5</code>, <code>DIM2LiftSwitch</code> and <code>DIMMagicLight</code>. (Proven not placed; code was not checked)
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>LEVELNAMES.bin</code>, <code>gametext</code>, both executables
+
+[[Category:Places]]

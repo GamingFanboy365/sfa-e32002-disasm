@@ -1,0 +1,55 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | ThornTail
+|-
+! scope="row" style="text-align: left;" | Role
+| Peaceful tribe
+|-
+! scope="row" style="text-align: left;" | Home
+| ThornTail Hollow
+|-
+! scope="row" style="text-align: left;" | Object
+| <code>SH_thorntail</code> (675), type 0x159, DLL 0x1D8
+|-
+! scope="row" style="text-align: left;" | Model number
+| 203
+|-
+! scope="row" style="text-align: left;" | Source file
+| <code>SHthorntail.c</code> (both executables)
+|}
+
+The '''ThornTail''' live in [[ThornTail Hollow]]. The item text describes them as "Friendly, grass eating Dinosaurs." (message 0x2768). They hand out tips, and one of them keeps uninvited guests away from the WarpStone (0x95).
+
+== In this build ==
+
+{| class="wikitable"
+! Object !! Name !! DLL !! Placed
+|-
+| 675 || <code>SH_thorntail</code> || 0x1D8 || 56 in map 0x07 "ThornTail Hollow", 1 in map 0x08 below it
+|-
+| 676 || <code>SH_thorntailani</code> || 0x0C9 || no (cutscene object)
+|-
+| 880, 881 || <code>WM_thorntailani</code> || 0x0C9 || no
+|}
+
+* Object 881 has model 12, which is a CloudRunner, not a ThornTail: <code>SB_Cloudrunner</code> uses the same number. (Proven)
+* The five <code>DB_egg</code> objects and <code>DBstealerworm</code> in map 0x07 belong to the task "Rescued the ThornTail's eggs" (message 0x166). The prefix DB otherwise belongs to the deleted Diamond Bay. (Probable)
+
+== Text ==
+
+* They introduce themselves with "Hello stranger, I am a THORNTAIL." (0x93).
+* Many lines come in pairs, before and after the Queen EarthWalker is healed, for example "Please help our queen." (0x225) and "The queen is now well thanks to you." (0xA1).
+
+== Messages in the code ==
+
+<code>SHthorntail.c</code> is one of the few source file names left in <code>main.dol</code>, with the message "Thorntail entered an invalid state". The [[Debug executable|debug executable]] has "THORNTAIL: cannot find a node" and "Thorntail %d, is on a network with a deadend": they walk along a network of points.
+
+== Internal names ==
+
+The ''Dinosaur Planet'' ROM of December 2000 has <code>SHthorntail</code> and <code>SHthorntailanim</code> as object names. SH stands for SwapStone Hollow, the older name of their home.
+
+== Sources ==
+
+* Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>main.dol</code>, <code>default.dol</code>
+* Object names in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Characters]]

@@ -1,0 +1,111 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Scarab
+|-
+! scope="row" style="text-align: left;" | Role
+| Currency
+|-
+! scope="row" style="text-align: left;" | Objects
+| <code>GreenScarab</code> (1282), <code>RedScarab</code> (1283), <code>GoldScarab</code> (1284), <code>RainScarab</code> (1285)
+|-
+! scope="row" style="text-align: left;" | Types
+| 0x3D3 to 0x3D6
+|-
+! scope="row" style="text-align: left;" | DLL
+| 0x10D
+|-
+! scope="row" style="text-align: left;" | Source file
+| <code>scarab.c</code> (debug executable)
+|}
+
+'''Scarabs''' are beetles that serve as money on Dinosaur Planet. The game says so itself: "They are the currency of Dinosaur Planet .." (message 0x24C). They sit under rocks and run away once the rock is lifted.
+
+== Values ==
+
+Read from <code>main.dol</code>. When the player touches a scarab, DLL 0x10D picks a byte from the table at 0x803CD498 by colour and passes it to the function at 0x80293D24, which adds it to the total. (Proven)
+
+{| class="wikitable"
+! Object !! Name !! Type !! Value
+|-
+| 1282 || <code>GreenScarab</code> || 0x3D3 || 1
+|-
+| 1283 || <code>RedScarab</code> || 0x3D4 || 5
+|-
+| 1284 || <code>GoldScarab</code> || 0x3D5 || 10
+|-
+| 1285 || <code>RainScarab</code> || 0x3D6 || 50
+|}
+
+All four use model 673. None is placed in a map; they are created by code.
+
+== Bags ==
+
+The same function limits the total. It checks three game bits, the largest bag first (Proven):
+
+{| class="wikitable"
+! Game bit !! Limit
+|-
+| none || 10
+|-
+| 0x919 || 50
+|-
+| 0x91A || 100
+|-
+| 0x91B || 200
+|}
+
+The text does not agree with itself. Message 0x46D gives the sizes "50, 100 and 200", which match the code. Message 0x24B, shown for a "SharpClaw scarab bag", says "This bag will hold 20 scarabs", a number that the code does not have. It is only in the text of SnowHorn Wastes, and probably older. (Probable)
+
+{| class="wikitable"
+! Object !! Name !! Placed
+|-
+| 613 || <code>NW_SmallScarabB</code> || one in map 0x0A "SnowHorn Wastes"
+|-
+| 660 || <code>SH_LargeScarabB</code> || one in map 0x07 [[ThornTail Hollow]]
+|-
+| 864 || <code>WM_MediumScarab</code> || in no map
+|}
+
+The medium bag uses the same model as the large one (214).
+
+== Spending them ==
+
+Prices in the shop texts (messages 0x271F and 0x274F to 0x2765):
+
+{| class="wikitable"
+! Item !! Scarabs !! Item !! Scarabs
+|-
+| DumbleDang Pod || 10 || FireFly Lantern || 20
+|-
+| DumbleDang Pods || 27 || SnowHorn Artifact || 130
+|-
+| PukPuk Egg || 15 || BafomDad Holder || 20
+|-
+| PukPuk Eggs || 37 || Hit Protector || 80
+|-
+| Bomb Spore || 20 || WarpStone Gift || 10
+|-
+| MoonSeed || 30 || Tricky's Ball || 25
+|-
+| Blue GrubTub Fungus || 15 || Fox Zoom Goggles || 50
+|-
+| Firefly || 15 || Maps || 10 to 35
+|-
+| White DocTub Fungus || 20 || &nbsp; || &nbsp;
+|}
+
+These are the prices in the text. What the shop code charges was not checked.
+
+* The shopkeeper also offers a bet: he throws the chosen number of scarabs into the cave, and the player has to collect them (messages 0x2ED to 0x2F2). The object is <code>SPScarab</code> (938, DLL 0x2CF).
+* The way into Cape Claw costs 60 (message 0x312).
+
+== Internal names ==
+
+* The ''Dinosaur Planet'' ROM of December 2000 has <code>Green_scarab</code>, <code>Red_scarab</code>, <code>Gold_scarab</code> and <code>Rain_scarab</code>. Here the underscore is gone.
+* DLL 0x10D also runs <code>Blue_bean</code> (object 1470, type 0x3DF). It is in no map. (Proven)
+
+== Sources ==
+
+* Disc: <code>OBJECTS.bin</code>, <code>OBJINDEX.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>; code of <code>main.dol</code> at 0x8017BB34, 0x8017C774 and 0x80293D24
+* Object names in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Items]]
