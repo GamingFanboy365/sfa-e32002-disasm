@@ -962,14 +962,45 @@ def markers(disc, out, paths):
 
 
 def damaged_copy(disc, out, path):
-    """Files of the root that were copied as text and lost bytes on the way. They end with 1A, the end mark of DOS."""
+    """All .tab files of an old level folder, joined by a text-mode copy: each one ends before its first byte 1A."""
     data = disc.read(path)
-    body = data[:-1] if data[-1:] == b"\x1A" else data
-    rows = {f"{p:05x}": body[p:p + 32].hex(" ", 4) for p in range(0, len(body), 32)}
-    guess = {"swaphollow": "offsets like those of a mod<n>.tab", "thefront": "offsets like those of a mod<n>.tab",
-             "dfpbot": "starts like OBJSEQ.tab", "cfrace": "holds a part of an old ANIMCURVES.tab"}.get(path, "contents unknown")
-    return Result(UNPACKED, [save(out, f"{KIND}/{path}.json", lines(rows, {"size": len(data), "ends_with_1A": len(body) != len(data)}))],
-                  f"binary table copied as text (Probable), {guess}")
+    marks, parts = [*JOINED_TABS[path], (len(data) - 1, "")], []
+    for (a, name), (b, _) in zip(marks, marks[1:]):
+        d = data[a:b]
+        fmt = "H" if name.startswith("OBJSEQ") else "I"
+        size = struct.calcsize(fmt)
+        rest = len(d) % size
+        parts.append({"table": name, "offset": a, "size": b - a, "cut_at_1A": bool((b - a) % 32),
+                      "values": [f"{v:0{2 * size}x}" for v in struct.unpack(f">{len(d) // size}{fmt}", d[:len(d) - rest])],
+                      **({"rest": d[-rest:].hex()} if rest else {})})
+    return Result(CONVERTED, [save(out, target(path), lines(parts))], "the .tab files of an old level folder, joined and cut at the first byte 1A")
+
+
+def ready_made_save(disc, out, path):
+    """SAVEGAME.bin: the save data that a new game starts from, in the layout of the Nintendo 64 game."""
+    d = disc.read(path)
+    heroes = {}
+    for k, name in enumerate(("krystal", "sabre")):
+        x, y, z, rotation, layer = struct.unpack_from(">3f2b", d, 0x16D4 + 16 * k)
+        heroes[name] = {"health": d[12 * k + 1], "highest_health": d[12 * k + 2], "raw": d[12 * k:12 * k + 12].hex(" ", 4),
+                        "settings": d[0x20 + 0xB4 * k:0xD4 + 0xB4 * k].hex(), "position": [f32(v) for v in (x, y, z)],
+                        "rotation": rotation, "layer": layer}
+    banks = {}
+    for bank, a, b in ((2, 0x12D4, 0x13D4), (1, 0x13D4, 0x15D4), (3, 0x15D4, 0x16D4), (0, 0x17AC, 0x17F0)):
+        banks[bank] = [8 * p + bit for p in range(b - a) for bit in range(8) if d[a + p] >> bit & 1]
+    result = {**heroes, "character": d[0x2F7], "raw_2f8": d[0x2F8:0x2FC].hex(), "time": f32(struct.unpack_from(">f", d, 0x2FC)[0]),
+              "name": text(d[0x300:0x310]), "bits_set_in_flag_bank": banks, "checksum": d[0x17F0:0x17F8].hex(),
+              "raw_16f4": d[0x16F4:0x17AC].hex(" ", 4)}
+    return Result(CONVERTED, [save(out, target(path), lines(result))],
+                  "the flags are those of an older BITTABLE.bin, which is not on the disc")
+
+
+def older_tables(disc, out):
+    """TABLES.bin2: the first bytes of TABLES.bin, cut in the middle of a number."""
+    d, now = disc.read("TABLES.bin2"), disc.read("TABLES.bin")
+    size = len(d) // 4 * 4
+    return Result(CONVERTED, [save(out, target("TABLES.bin2"), lines({
+        "same_as_the_start_of_TABLES.bin": now.startswith(d), "values": list(struct.unpack(f">{size // 4}i", d[:size])), "rest": d[size:].hex()}))])
 
 
 def nothing(disc, out, path, note):
@@ -1005,10 +1036,15 @@ LISTS = {       # file: format, end mark, note
 }
 TEXTS = {"changed.bat": "commands that rename the files to short names", "out": "directory listing of a developer",
          "NEWANIM.BIN": "text list of animation sections", "animtest.sqs": "names of sequences"}
-SCRAPS = {"SAVEGAME.bin": (32, "the save data that a new game starts from (Probable)"),
-          "CHAPBITS.bin": (32, "almost only zeros; rows of zeros are left out"),
-          "TABLES.bin2": (32, "older start of TABLES.bin")}
-ROOT_COPIES = ("swaphollow", "thefront", "dfpbot", "cfrace")
+SCRAPS = {"CHAPBITS.bin": (32, "almost only zeros; rows of zeros are left out")}
+# where each table begins; the first bytes, the byte 1A in the tables of cloudtreasure and frontend, and the sizes agree
+JOINED_TABS = {
+    "thefront": [(0, "ANIM"), (1262, "ANIMCURV and mod<N>"), (6692, "MODELS"), (11204, "OBJSEQ"), (12527, "OBJSEQ2C"), (13164, "TEX0"),
+                 (14378, "TEX1"), (20132, "VOXMAP")],
+    "swaphollow": [(0, "ANIM"), (1458, "ANIMCURV and mod<N>"), (3296, "MODELS"), (7840, "OBJSEQ"), (7911, "OBJSEQ2C"), (12039, "TEX0"),
+                   (16295, "TEX1"), (26933, "VOXMAP")],
+    "dfpbot": [(0, "OBJSEQ"), (1895, "VOXMAP")],
+    "cfrace": [(0, "ANIMCURV"), (1051, "OBJSEQ2C")]}
 
 
 def jobs(disc):
@@ -1070,7 +1106,9 @@ def jobs(disc):
         out += job(numbers, (first, "H", None, "model number of the objects -> model" + (f"; same file in: {same}" if same else "")), first, *others)
     for p, (width, note) in SCRAPS.items():
         out += job(hex_rows, (p, width, note), p)
-    out += job(hex_rows, ("SAVEGAMES.bin", 32, "the same as SAVEGAME.bin"), "SAVEGAMES.bin")
+    for p in ("SAVEGAME.bin", "SAVEGAMES.bin"):
+        out += job(ready_made_save, (p,), p)
+    out += job(older_tables, (), "TABLES.bin2", "TABLES.bin")
     # Nintendo 64
     for part in range(4):
         out += job(modules, (part, 4), "DLLS.bin")
@@ -1092,7 +1130,7 @@ def jobs(disc):
     changed = sorted(p for p in files if p.endswith(".changed"))
     if changed:
         out += job(markers, (changed,), *changed)
-    for p in ROOT_COPIES:
+    for p in JOINED_TABS:
         out += job(damaged_copy, (p,), p)
     for p in sorted(files):
         if "/" in p or p.endswith((".changed", ".tab")) and p not in ("SAVEGAME.tab", "SAVEGAMES.tab", "LEMMINGDLLS.tab", "PAL.tab", "OBJGROUPS.tab"):

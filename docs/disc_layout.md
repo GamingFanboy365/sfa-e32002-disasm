@@ -114,7 +114,7 @@ Neither executable has these names (**No reference found**), unless noted.
 | `animtest.sqs`, `SeqsCat.sqs` | List of sequence names; the second is empty |
 | `DB_*` (5) | Textures and sprites for a debug display (Probable, from the name) |
 | `cfort`, `shaphol`, `snowmines3`, `trexboss`, `worldmap46` | One byte each |
-| `cfrace`, `swaphollow`, `thefront`, `dfpbot` | Old block tables, without the file extension |
+| `cfrace`, `swaphollow`, `thefront`, `dfpbot` | The index files of old level folders, joined into one file each, see [formats.md](formats.md#other-tables) |
 
 `out` gives the last change of each file. Files of the current year have no year in such a listing; the newest is from 7 August, and others are from September
 1999, so the listing was made in 2000 (**Probable**). The old files in it:

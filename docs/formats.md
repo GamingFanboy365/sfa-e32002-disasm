@@ -17,15 +17,16 @@ Structures of the data files on the `GSAJ01_E3` disc. All numbers are big-endian
 | `TEX0`, `TEX1`, `TEXPRE`, `TEXTABLE.bin`, `SCREENS` | decoded | `sfa/textures.py` |
 | `gametext/` | decoded | `sfa/gametext.py` |
 | `audio/`, `streams/` | lists and songs decoded | `sfa/audio.py` |
-| `mod<N>.*` (terrain) | unpacked, contents mostly unknown | `sfa/blocks.py` |
+| `mod<N>.*` (terrain), `BLOCKS`, `HITS` | decoded, some fields unknown | `sfa/blocks.py`, `sfa/models.py` |
 | `OBJSEQ`, `OBJSEQ2C`, `OBJSEQ2CURVE`, `ANIMCURV`, `ANIMCURVES` | decoded | `sfa/gamedata.py` |
 | `VOXMAP` | decoded, old and new version | `sfa/gamedata.py` |
 | `OBJEVENT`, `OBJHITS`, `WEAPONDA`, `OBJFSAS`, `FONTS`, `GAMETEXT` (Nintendo 64), `INCLUDE`, `CAMANIMS` | decoded | `sfa/gamedata.py` |
 | `ENVFXACT`, `MUSICACT`, `CAMACTIO`, `LACTIONS`, `LEVELS`, `TABLES` | decoded in part | `sfa/gamedata.py` |
 | `TEX.bin`, `TRACKS`, `FRONTTEXT`, `PARTICLES`, `TRIGGERS`, `SPRITES`, `DB_*` | decoded | `sfa/gamedata.py` |
 | `DLLS.bin` | split into modules with their lists of functions | `sfa/gamedata.py` |
-| `SAVEGAME`, `CHAPBITS`, `TABLES.bin2`, `thefront`, `swaphollow`, `dfpbot`, `cfrace` | not decoded | hex by `sfa/gamedata.py` |
-| `MODELS`, `ANIM`, `HITS` | not decoded | |
+| `SAVEGAME`, `TABLES.bin2`, `thefront`, `swaphollow`, `dfpbot`, `cfrace` | decoded, some fields unknown | `sfa/gamedata.py` |
+| `CHAPBITS` | not decoded | hex by `sfa/gamedata.py` |
+| `MODELS`, `ANIM`, `AMAP`, `MODANIM`, `PREANIM` | decoded, some fields unknown | `sfa/models.py` |
 
 ## Compressed blocks
 
@@ -718,9 +719,14 @@ Offsets 0x20, 0x24 and 0x28 of an object definition point to lists of s16 triple
 | `TABLES` | Lists of 4-byte numbers; the table counts in words | Proven |
 | `*.changed` | u32 seconds since 1970 | Proven |
 | `cfort`, `shaphol`, `snowmines3`, `trexboss`, `worldmap46` | one byte 0x1A | Proven |
-| `swaphollow`, `thefront`, `dfpbot`, `cfrace` | binary tables copied as text, with 0x1A at the end | Probable |
+| `thefront`, `swaphollow`, `dfpbot`, `cfrace` | The `.tab` files of an old level folder, one after the other in alphabetical order. A text-mode copy joined them, so each one ends before its first byte 1A, and one 1A closes the file. In `thefront`, the tables `OBJSEQ`, `OBJSEQ2C` and `TEX0` are those of `cloudtreasure` up to exactly that byte (1,323, 637 and 1,214 bytes) | Proven |
+| `SAVEGAME.bin`, `SAVEGAMES.bin` | One ready-made save of 0x1800 bytes in the layout of the Nintendo 64 game: 12 bytes each for Krystal and Sabre (health at 1, highest health at 2), 0xB4 bytes of settings each from 0x20, character at 0x2F7, name at 0x300, game flags at 0x12D4 and 0x17AC, positions at 0x16D4, checksum twice at 0x17F0 | Probable. It differs from the save in the Nintendo 64 ROM of 1 December 2000 in 29 bytes of flags and the checksum |
+| `TABLES.bin2` | The first 126 bytes of `TABLES.bin` | Proven |
+| `CHAPBITS.bin` | 81,920 bytes, 18 of them not zero, near 0x1EDC and 0x5668 | Unknown |
 | `DLLS.bin` | 800 modules of MIPS code, each on 16 bytes: u32 header size (0x20 + 4 per function), data, constants (0xFFFFFFFF none), u16 number of functions, u16 0, then u32 offsets from the end of the header: constructor, destructor, 0, functions, 0 | Proven by structure |
 | `DLLSIMPORTTAB.bin` | 592 addresses in the Nintendo 64 program that modules import, padded with zeros | Probable |
+
+The flags of `SAVEGAME.bin` do not fit the `BITTABLE.bin` of this disc. Compared with the ROM, a long row of 4-bit values (17, 17, 17 ...) stands one bit further on (34, 34, 34 ...). So flags were added between December 2000 and the date of this file, and its own flag table is not on the disc (**Probable**).
 
 ## Diddy Kong Racing
 

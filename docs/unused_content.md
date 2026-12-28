@@ -87,7 +87,7 @@ them afterwards (No reference found). The kiosk build takes its text from the `g
 | `KRYSTALHELP.bin`, `TIMBERHELP.bin` | Both empty. The names point to help texts for Krystal and for Timber, the tiger of Diddy Kong Racing | Names Proven, purpose Probable |
 | `animtest.sqs` | List of 18 cutscene names, written twice, among them `$sabre_mindread`, `$krystal_playcloudcall` and `$krystal_deathbydrowning` | Proven |
 | `mod6.blk`, `mod6.tex` and `mod36.blk`, `mod36.tex` | Lists for the build tools: which map blocks to join, and the source names of the textures (`textures\DIMlavawallboss.rgb.bin`) | Proven |
-| `swaphollow`, `thefront`, `dfpbot`, `cfrace` | Binary files without an extension, named like maps. The first two are rows of block offset tables | Unknown |
+| `swaphollow`, `thefront`, `dfpbot`, `cfrace` | The index files (`.tab`) of old level folders, joined into one file each and damaged on the way, see [formats.md](formats.md#other-tables) | Proven |
 | `cfort`, `shaphol`, `snowmines3`, `trexboss`, `worldmap46` | One byte each, `1A`: the DOS end-of-file mark, left by a copy command that had nothing to join | Probable |
 | `out` | A Unix `ls -l` listing of 69 files. Its newest entry is from August, the others give dates for many files, back to 6 January 1999 | Proven |
 | `SAVEGAMES.bin` | Identical to `SAVEGAME.bin` | Proven |

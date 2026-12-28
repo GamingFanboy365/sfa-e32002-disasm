@@ -176,6 +176,25 @@ class Jobs(unittest.TestCase):
             self.assertEqual({k for k, r in results.items() if r.state == EMPTY}, {"BIN", "trexboss", "FRONT.bin"})
             self.assertEqual(json.loads((Path(out) / "data/changed.json").read_text())["AMAP.BIN.changed"][:10], "2001-01-03")
 
+    def test_joined_tables_and_ready_made_save(self):
+        joined = struct.pack(">947H", *range(947)) + b"\x05" + struct.pack(">1160I", *range(1160)) + b"\x1A"
+        game = bytearray(0x1800)
+        game[13:15], game[0x2F7] = bytes((12, 16)), 1
+        struct.pack_into(">3f2b", game, 0x16E4, 1.5, -2, 3, 4, -1)
+        game[0x13D4 + 2] = 0b100
+        with tempfile.TemporaryDirectory() as out:
+            disc = FakeDisc(dfpbot=joined, SAVEGAME__bin=bytes(game))
+            g.damaged_copy(disc, Path(out), "dfpbot")
+            g.ready_made_save(disc, Path(out), "SAVEGAME.bin")
+            sequences, grids = json.loads((Path(out) / "data/dfpbot.json").read_text())
+            self.assertEqual((sequences["size"], sequences["cut_at_1A"], sequences["values"][-1], sequences["rest"]), (1895, True, "03b2", "05"))
+            self.assertEqual((grids["table"], grids["cut_at_1A"], grids["values"][-1]), ("VOXMAP", False, "00000487"))
+            made = json.loads((Path(out) / "data/SAVEGAME.json").read_text())
+            self.assertEqual(made["sabre"]["health"], 12)
+            self.assertEqual(made["sabre"]["highest_health"], 16)
+            self.assertEqual((made["sabre"]["position"], made["sabre"]["layer"], made["character"]), ([1.5, -2.0, 3.0], -1, 1))
+            self.assertEqual(made["bits_set_in_flag_bank"]["1"], [18])
+
     def test_empty_means_empty(self):
         with self.assertRaises(ValueError):
             g.nothing(FakeDisc(BIN=b"text"), None, "BIN", "")
