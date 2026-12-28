@@ -124,7 +124,7 @@ has at least one type.
 | 17-22 | Block in that file | Proven |
 | 0-16 | Mostly 0x7F | Unknown |
 
-The number in the file name `mod<N>` is the same for 0 to 4 and one higher after that (**Proven**, `fn_80046A50`). `mod5.bin` in the
+The number in the file name `mod<N>` is the same for 0 to 4 and one higher after that (**Proven**, `mapLoadFile` (`0x80046A50`)). `mod5.bin` in the
 root and in `animtest` is therefore never loaded. Boss Drakor and Dragon Rock -
 Bottom have cells that look like memory that was never filled in.
 
@@ -173,7 +173,7 @@ The block of a map that contains a position is `floor(x / 640) - world x + origi
 
 ### BITTABLE.bin
 
-3376 progress variables, 4 bytes each (**Proven** from `fn_80021AD4`, except the last field).
+3376 progress variables, 4 bytes each (**Proven** from `mainGetBits` (`0x80021AD4`), except the last field).
 
 | Offset | Type | Meaning | Evidence |
 |---|---|---|---|

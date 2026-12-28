@@ -172,7 +172,7 @@ two heroes. The kiosk build cannot show either of them:
 
 | Step | Finding | Confidence |
 | --- | --- | --- |
-| Loading | `fn_800E87DC` (module `0x11`) loads a picture by number. The only call is in `fn_801F0F10`, the drawing function of the object `WM_Galleon`, and it always asks for picture 1 | Proven for calls through the module's own pointer |
+| Loading | `dll_011_func01` (`0x800E87DC`) (module `0x11`) loads a picture by number. The only call is in `WM_Galleon_draw` (`0x801F0F10`), the drawing function of the object `WM_Galleon`, and it always asks for picture 1 | Proven for calls through the module's own pointer |
 | Reaching it | `WM_Galleon` is placed in no map. Only `WM_ObjCreator` creates it, and that object is itself placed in no map and created by nothing | No reference found |
 | Drawing | The loader sets a "show" flag at `0x803C6FE8`, but no code reads it. The address of the picture (`0x803C6FE0`) is used only to load and free it | Proven |
 

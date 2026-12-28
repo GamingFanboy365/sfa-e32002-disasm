@@ -15,7 +15,7 @@ The disc holds two executables, and both are covered. Each links back to a byte-
 <!-- progress:begin -->
 | Version | Disassembly progress | DOL match | Code disassembled | Data typed | Code split into source files |
 |---|---|---|---|---|---|
-| E3 2002 kiosk (`sys/main.dol`) | `████████░░░░░░░░░░░░` **40.7%** | 100% | 99.9% | 22.2% | 0.0% |
+| E3 2002 kiosk (`sys/main.dol`) | `███████████████░░░░░` **78.2%** | 100% | 99.9% | 49.6% | 84.9% |
 | Debug leftover (`files/default.dol`) | `████████████████░░░░` **83.4%** | 100% | 99.9% | 64.6% | 85.6% |
 <!-- progress:end -->
 
@@ -58,6 +58,7 @@ python3 tools/assets.py all
 * [Disc layout](docs/disc_layout.md) and [file formats](docs/formats.md)
 * [Unused content](docs/unused_content.md), with separate pages for the leftovers of
   [Dinosaur Planet](docs/leftovers_dinosaur_planet.md) and [Diddy Kong Racing](docs/leftovers_diddy_kong_racing.md)
+* [Code map of the shipped executable](docs/code_map.md) and its [DLL modules](docs/data/dlls.md)
 * [The debug executable](docs/debug_build.md) and its [recovered source files](docs/source_files.md)
 * Tables: [objects](docs/data/objects.md), [maps](docs/data/maps.md), [text](docs/data/text.md), [audio](docs/data/audio.md)
 * [Wiki](wiki/github/Home.md): articles on characters, places and things in this build, also in [MediaWiki markup](wiki/mediawiki)

@@ -38,7 +38,7 @@ How sure a statement is:
 
 `main.dol` has a table of 88 file names at `802BBABC`. Code refers to a file by its place in the table (**Proven**).
 
-- `fn_8001EA50` loads a whole file, `fn_8004A7E4` reads part of one, `fn_8004A7AC` gives its size.
+- `loaderLoadFile` (`0x8001EA50`) loads a whole file, `fileReadPart` (`0x8004A7E4`) reads part of one, `fileGetSize` (`0x8004A7AC`) gives its size.
 - The model, terrain, animation, texture, voxel and curve files are in the table twice, so two levels can be in memory together (**Probable**).
 - `CACHEFON.bin`, in the table twice, is not on the disc.
 - `default.dol` has the same table at `802EF02C` with 80 names. `TEXPRE`, `PREANIM` and the second `VOXMAP` and `ANIMCURV` are missing there, so they are newer than it.
@@ -60,7 +60,7 @@ How sure a statement is:
 | `DLLS`, `DLLSIMPO.bin` | Code modules for the MIPS processor of the Nintendo 64. The GameCube cannot run them |
 
 `SCREENS.bin` has two full-screen pictures with the words "Sabre's Adventure..." and "Krystal's Adventure...", from the time when the game had two heroes. The function
-that shows a picture, `fn_800E87DC`, is still in `main.dol` and is reached through a table of functions. Only an object that is placed nowhere
+that shows a picture, `dll_011_func01` (`0x800E87DC`), is still in `main.dol` and is reached through a table of functions. Only an object that is placed nowhere
 calls it, and the picture is never drawn; see [Title cards for two heroes](unused_content.md#title-cards-for-two-heroes) (**Proven** that it is not drawn).
 
 Outside the table, `main.dol` names `starfox.thp` (the movie), and the paths of the level, `audio`, `gametext` and `streams` files.

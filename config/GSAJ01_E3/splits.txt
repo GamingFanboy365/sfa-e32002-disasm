@@ -12,3 +12,2330 @@ Sections:
 	.sbss       type:bss align:8
 	.sdata2     type:rodata align:8
 	.sbss2      type:bss align:4
+
+main/sound.c:
+	.text       start:0x8000B2E4 end:0x8000CA00
+
+main/camera.c:
+	.text       start:0x8000D8C8 end:0x8000F79C
+
+main/curve.c:
+	.text       start:0x8000F79C end:0x80010858
+
+main/voxmaps.c:
+	.text       start:0x800108E0 end:0x80012BDC
+
+main/sparsearray.c:
+	.text       start:0x800134B0 end:0x80013760
+
+main/front.c:
+	.text       start:0x80013984 end:0x80014418
+
+main/pad.c:
+	.text       start:0x80014418 end:0x80014F8C
+
+main/gametext.c:
+	.text       start:0x80015664 end:0x80019838
+
+main/light.c:
+	.text       start:0x8001C158 end:0x8001E65C
+
+main/main.c:
+	.text       start:0x80021A08 end:0x80022C0C
+
+main/maths.c:
+	.text       start:0x80022C38 end:0x80023DF0
+
+main/models_dolphin.c:
+	.text       start:0x80025AA4 end:0x8002A754
+
+main/objects.c:
+	.text       start:0x8002C5F0 end:0x8002FC10
+
+main/objanim.c:
+	.text       start:0x8003077C end:0x800322B8
+
+main/objhits.c:
+	.text       start:0x800322B8 end:0x80039F74
+
+main/objlib.c:
+	.text       start:0x8003AD3C end:0x8003BC1C
+
+main/expr.c:
+	.text       start:0x8003BC1C end:0x8003E620
+
+main/objprint_dolphin.c:
+	.text       start:0x8003EBAC end:0x80044B78
+
+main/video.c:
+	.text       start:0x8004B0E0 end:0x8004C008
+
+main/shader.c:
+	.text       start:0x8004D7C8 end:0x80052414
+
+main/lightmap.c:
+	.text       start:0x80053650 end:0x800541A0
+
+main/track.c:
+	.text       start:0x80055BD0 end:0x80060DD8
+
+main/newshadows.c:
+	.text       start:0x80061604 end:0x800631DC
+
+main/intersect.c:
+	.text       start:0x800631DC end:0x8006A220
+
+main/maketex.c:
+	.text       start:0x8006A4D0 end:0x800701EC
+
+main/tevmodes.c:
+	.text       start:0x80071774 end:0x8007CD50
+
+dlls/002/objseq.c:
+	.text       start:0x8007ED94 end:0x8008724C
+
+dlls/005/dll_005.c:
+	.text       start:0x80087274 end:0x8008C320
+
+dlls/006/dll_006.c:
+	.text       start:0x8008C320 end:0x8008E730
+
+dlls/007/newclouds.c:
+	.text       start:0x8008E730 end:0x80093F18
+
+dlls/009/dll_009.c:
+	.text       start:0x800947A4 end:0x800953F8
+
+dlls/013/waterfx.c:
+	.text       start:0x800953F8 end:0x80096E18
+
+dlls/00A/expgfx.c:
+	.text       start:0x80096E18 end:0x8009F9D8
+
+dlls/00B/modgfx.c:
+	.text       start:0x8009F9D8 end:0x800A3ED8
+
+dlls/00C/projgfx.c:
+	.text       start:0x800A3ED8 end:0x800A3FD8
+
+dlls/00D/dll_00D.c:
+	.text       start:0x800A3FD8 end:0x800A3FF0
+
+dlls/018/modelfx.c:
+	.text       start:0x800A3FF0 end:0x800A4ACC
+
+dlls/00E/dll_00E.c:
+	.text       start:0x800A4ACC end:0x800B0354
+
+dlls/01A/dll_01A.c:
+	.text       start:0x800B0354 end:0x800B3E50
+
+dlls/01B/dll_01B.c:
+	.text       start:0x800B3E50 end:0x800B7D0C
+
+dlls/01C/dim_partfx.c:
+	.text       start:0x800B7D0C end:0x800B9B88
+
+dlls/01D/dll_01D.c:
+	.text       start:0x800B9B88 end:0x800BCEB0
+
+dlls/01E/dll_01E.c:
+	.text       start:0x800BCEB0 end:0x800BE084
+
+dlls/01F/dll_01F.c:
+	.text       start:0x800BE084 end:0x800BEC78
+
+dlls/020/dll_020.c:
+	.text       start:0x800BEC78 end:0x800C05B8
+
+dlls/021/dll_021.c:
+	.text       start:0x800C05B8 end:0x800C1E08
+
+dlls/022/dll_022.c:
+	.text       start:0x800C1E08 end:0x800C3550
+
+dlls/023/dll_023.c:
+	.text       start:0x800C3550 end:0x800C545C
+
+dlls/024/dll_024.c:
+	.text       start:0x800C545C end:0x800C62CC
+
+dlls/025/dll_025.c:
+	.text       start:0x800C62CC end:0x800C719C
+
+dlls/027/dll_027.c:
+	.text       start:0x800C719C end:0x800C8A98
+
+dlls/029/dll_029.c:
+	.text       start:0x800C8A98 end:0x800C9BCC
+
+dlls/028/dll_028.c:
+	.text       start:0x800C9BCC end:0x800CAE48
+
+dlls/026/df_partfx.c:
+	.text       start:0x800CAE48 end:0x800CB3A8
+
+dlls/02A/dll_02A.c:
+	.text       start:0x800CB3A8 end:0x800CC0FC
+
+dlls/02B/dll_02B.c:
+	.text       start:0x800CC0FC end:0x800CDAB0
+
+dlls/02C/dll_02C.c:
+	.text       start:0x800CDAB0 end:0x800CDF80
+
+dlls/02D/dll_02D.c:
+	.text       start:0x800CDF80 end:0x800D41B0
+
+dlls/003/dll_003.c:
+	.text       start:0x800D41B0 end:0x800D61E8
+
+dlls/016/dll_016.c:
+	.text       start:0x800D61E8 end:0x800D6B84
+
+dlls/004/dll_004.c:
+	.text       start:0x800D6B84 end:0x800D6C48
+
+dlls/00F/objfsa.c:
+	.text       start:0x800D6C48 end:0x800D8A0C
+
+dlls/010/dll_010.c:
+	.text       start:0x800D8A0C end:0x800D8AF4
+
+dlls/012/dll_012.c:
+	.text       start:0x800D8AF4 end:0x800D8B28
+
+dlls/014/curves.c:
+	.text       start:0x800DC2D4 end:0x800E4088
+
+dlls/015/dll_015.c:
+	.text       start:0x800E4088 end:0x800E69C4
+
+dlls/017/gameplay.c:
+	.text       start:0x800E7374 end:0x800E8270
+
+dlls/011/dll_011.c:
+	.text       start:0x800E8758 end:0x800E8900
+
+dlls/02F/pickup.c:
+	.text       start:0x800E8900 end:0x800E8EC8
+
+dlls/05C/modanimeflash1.c:
+	.text       start:0x800E8EC8 end:0x800E9198
+
+dlls/05D/modgfx_05D.c:
+	.text       start:0x800E9198 end:0x800E971C
+
+dlls/05E/modgfx_05E.c:
+	.text       start:0x800E971C end:0x800EA8C4
+
+dlls/05F/modgfx_05F.c:
+	.text       start:0x800EA8C4 end:0x800EABEC
+
+dlls/060/modgfx_060.c:
+	.text       start:0x800EABEC end:0x800EAF14
+
+dlls/061/modgfx_061.c:
+	.text       start:0x800EAF14 end:0x800EB3A4
+
+dlls/062/modgfx_062.c:
+	.text       start:0x800EB3A4 end:0x800EB6F8
+
+dlls/063/modgfx_063.c:
+	.text       start:0x800EB6F8 end:0x800EBB40
+
+dlls/064/modgfx_064.c:
+	.text       start:0x800EBB40 end:0x800EBF90
+
+dlls/065/modgfx_065.c:
+	.text       start:0x800EBF90 end:0x800EC380
+
+dlls/066/modgfx_066.c:
+	.text       start:0x800EC380 end:0x800ECA28
+
+dlls/067/modgfx_067.c:
+	.text       start:0x800ECA28 end:0x800ECD68
+
+dlls/068/modgfx_068.c:
+	.text       start:0x800ECD68 end:0x800ED128
+
+dlls/0A6/modgfx_0A6.c:
+	.text       start:0x800ED128 end:0x800ED4E0
+
+dlls/069/modgfx_069.c:
+	.text       start:0x800ED4E0 end:0x800ED8F8
+
+dlls/06A/modgfx_06A.c:
+	.text       start:0x800ED8F8 end:0x800EDB78
+
+dlls/06B/modgfx_06B.c:
+	.text       start:0x800EDB78 end:0x800EDE80
+
+dlls/05B/dll_05B.c:
+	.text       start:0x800EDE80 end:0x800EDE90
+
+dlls/06C/modgfx_06C.c:
+	.text       start:0x800EDE90 end:0x800EE374
+
+dlls/06D/modgfx_06D.c:
+	.text       start:0x800EE374 end:0x800EE6E4
+
+dlls/06E/modgfx_06E.c:
+	.text       start:0x800EE6E4 end:0x800EE938
+
+dlls/06F/dll_06F.c:
+	.text       start:0x800EE938 end:0x800EE948
+
+dlls/070/modgfx_070.c:
+	.text       start:0x800EE948 end:0x800EEBAC
+
+dlls/071/modgfx_071.c:
+	.text       start:0x800EEBAC end:0x800EEE00
+
+dlls/072/modgfx_072.c:
+	.text       start:0x800EEE00 end:0x800EF34C
+
+dlls/073/modgfx_073.c:
+	.text       start:0x800EF34C end:0x800EF850
+
+dlls/074/modgfx_074.c:
+	.text       start:0x800EF850 end:0x800EFBC8
+
+dlls/075/modgfx_075.c:
+	.text       start:0x800EFBC8 end:0x800EFED8
+
+dlls/076/modgfx_076.c:
+	.text       start:0x800EFED8 end:0x800F0384
+
+dlls/077/modgfx_077.c:
+	.text       start:0x800F0384 end:0x800F0810
+
+dlls/078/modgfx_078.c:
+	.text       start:0x800F0810 end:0x800F0C08
+
+dlls/079/modgfx_079.c:
+	.text       start:0x800F0C08 end:0x800F0E68
+
+dlls/07A/modgfx_07A.c:
+	.text       start:0x800F0E68 end:0x800F10C8
+
+dlls/07B/modgfx_07B.c:
+	.text       start:0x800F10C8 end:0x800F1580
+
+dlls/07C/modgfx_07C.c:
+	.text       start:0x800F1580 end:0x800F1E5C
+
+dlls/07D/modcloudrunner2.c:
+	.text       start:0x800F1E5C end:0x800F2304
+
+dlls/07E/modgfx_07E.c:
+	.text       start:0x800F2304 end:0x800F28C8
+
+dlls/07F/modgfx_07F.c:
+	.text       start:0x800F28C8 end:0x800F2E10
+
+dlls/080/modgfx_080.c:
+	.text       start:0x800F2E10 end:0x800F3148
+
+dlls/081/modgfx_081.c:
+	.text       start:0x800F3148 end:0x800F3488
+
+dlls/082/modgfx_082.c:
+	.text       start:0x800F3488 end:0x800F3984
+
+dlls/083/modgfx_083.c:
+	.text       start:0x800F3984 end:0x800F3C3C
+
+dlls/084/modgfx_084.c:
+	.text       start:0x800F3C3C end:0x800F430C
+
+dlls/085/modgfx_085.c:
+	.text       start:0x800F430C end:0x800F46FC
+
+dlls/086/modgfx_086.c:
+	.text       start:0x800F46FC end:0x800F4B54
+
+dlls/087/modgfx_087.c:
+	.text       start:0x800F4B54 end:0x800F4FAC
+
+dlls/088/modgfx_088.c:
+	.text       start:0x800F4FAC end:0x800F5608
+
+dlls/089/modgfx_089.c:
+	.text       start:0x800F5608 end:0x800F5990
+
+dlls/08A/modgfx_08A.c:
+	.text       start:0x800F5990 end:0x800F5C98
+
+dlls/08B/modgfx_08B.c:
+	.text       start:0x800F5C98 end:0x800F5F6C
+
+dlls/08C/modgfx_08C.c:
+	.text       start:0x800F5F6C end:0x800F6274
+
+dlls/08D/modgfx_08D.c:
+	.text       start:0x800F6274 end:0x800F6434
+
+dlls/08E/modgfx_08E.c:
+	.text       start:0x800F6434 end:0x800F69D0
+
+dlls/08F/modgfx_08F.c:
+	.text       start:0x800F69D0 end:0x800F6F54
+
+dlls/090/modgfx_090.c:
+	.text       start:0x800F6F54 end:0x800F7974
+
+dlls/091/modgfx_091.c:
+	.text       start:0x800F7974 end:0x800F8070
+
+dlls/092/modgfx_092.c:
+	.text       start:0x800F8070 end:0x800F8368
+
+dlls/093/modgfx_093.c:
+	.text       start:0x800F8368 end:0x800F87D8
+
+dlls/094/modgfx_094.c:
+	.text       start:0x800F87D8 end:0x800F8BFC
+
+dlls/095/modgfx_095.c:
+	.text       start:0x800F8BFC end:0x800F8FB0
+
+dlls/096/modgfx_096.c:
+	.text       start:0x800F8FB0 end:0x800F9284
+
+dlls/097/modgfx_097.c:
+	.text       start:0x800F9284 end:0x800F9638
+
+dlls/098/modgfx_098.c:
+	.text       start:0x800F9638 end:0x800F9938
+
+dlls/099/modgfx_099.c:
+	.text       start:0x800F9938 end:0x800F9C5C
+
+dlls/09A/modgfx_09A.c:
+	.text       start:0x800F9C5C end:0x800FA010
+
+dlls/09B/modgfx_09B.c:
+	.text       start:0x800FA010 end:0x800FA42C
+
+dlls/09C/modgfx_09C.c:
+	.text       start:0x800FA42C end:0x800FA7E0
+
+dlls/09D/modgfx_09D.c:
+	.text       start:0x800FA7E0 end:0x800FB164
+
+dlls/09E/modgfx_09E.c:
+	.text       start:0x800FB164 end:0x800FB4E0
+
+dlls/09F/modgfx_09F.c:
+	.text       start:0x800FB4E0 end:0x800FB958
+
+dlls/0A0/modgfx_0A0.c:
+	.text       start:0x800FB958 end:0x800FBCB0
+
+dlls/0A1/modgfx_0A1.c:
+	.text       start:0x800FBCB0 end:0x800FC034
+
+dlls/0A2/modgfx_0A2.c:
+	.text       start:0x800FC034 end:0x800FC460
+
+dlls/0A3/modgfx_0A3.c:
+	.text       start:0x800FC460 end:0x800FC7CC
+
+dlls/0A4/modgfx_0A4.c:
+	.text       start:0x800FC7CC end:0x800FCB50
+
+dlls/0A5/modgfx_0A5.c:
+	.text       start:0x800FCB50 end:0x800FCEA0
+
+dlls/0A7/dll_0A7.c:
+	.text       start:0x800FCEA0 end:0x800FCEB0
+
+dlls/0A8/modgfx_0A8.c:
+	.text       start:0x800FCEB0 end:0x800FD234
+
+dlls/0A9/modgfx_0A9.c:
+	.text       start:0x800FD234 end:0x800FD8D0
+
+dlls/0AA/modgfx_0AA.c:
+	.text       start:0x800FD8D0 end:0x800FDD78
+
+dlls/0AB/modgfx_0AB.c:
+	.text       start:0x800FDD78 end:0x800FE13C
+
+dlls/0AC/modgfx_0AC.c:
+	.text       start:0x800FE13C end:0x800FE4FC
+
+dlls/0AD/modgfx_0AD.c:
+	.text       start:0x800FE4FC end:0x800FE78C
+
+dlls/0AE/projdummy.c:
+	.text       start:0x800FE78C end:0x800FE7C4
+
+dlls/0AF/projmagicstream.c:
+	.text       start:0x800FE7C4 end:0x800FE7FC
+
+dlls/0B0/projmagicemmit1.c:
+	.text       start:0x800FE7FC end:0x800FE834
+
+dlls/0B1/projroombeam.c:
+	.text       start:0x800FE834 end:0x800FE86C
+
+dlls/0B2/projlightning1.c:
+	.text       start:0x800FE86C end:0x800FE8A4
+
+dlls/0B3/projlightning2.c:
+	.text       start:0x800FE8A4 end:0x800FE8DC
+
+dlls/0B4/projlightning3.c:
+	.text       start:0x800FE8DC end:0x800FE914
+
+dlls/0B6/projlightning4.c:
+	.text       start:0x800FE914 end:0x800FE94C
+
+dlls/0BB/projlightning5.c:
+	.text       start:0x800FE94C end:0x800FE984
+
+dlls/0BC/projlightning7.c:
+	.text       start:0x800FE984 end:0x800FE9BC
+
+dlls/0BD/projlightning6.c:
+	.text       start:0x800FE9BC end:0x800FE9F4
+
+dlls/0B7/projenergise1.c:
+	.text       start:0x800FE9F4 end:0x800FEA2C
+
+dlls/0B8/projenergise2.c:
+	.text       start:0x800FEA2C end:0x800FEA64
+
+dlls/0B5/projrobotfire.c:
+	.text       start:0x800FEA64 end:0x800FEA9C
+
+dlls/0B9/projsquirt1.c:
+	.text       start:0x800FEA9C end:0x800FEAD4
+
+dlls/0BA/projship1.c:
+	.text       start:0x800FEAD4 end:0x800FEB0C
+
+dlls/0BE/projwallpower.c:
+	.text       start:0x800FEB0C end:0x800FEB40
+
+dlls/0BF/projquakeshock.c:
+	.text       start:0x800FEB40 end:0x800FEB78
+
+dlls/0C0/projsunshock.c:
+	.text       start:0x800FEB78 end:0x800FEBB0
+
+dlls/0C1/projtesla.c:
+	.text       start:0x800FEBB0 end:0x800FEBE4
+
+dlls/0C2/projcore1.c:
+	.text       start:0x800FEBE4 end:0x800FEC1C
+
+dlls/0C3/projcore2.c:
+	.text       start:0x800FEC1C end:0x800FEC54
+
+dlls/0C4/projcore3.c:
+	.text       start:0x800FEC54 end:0x800FEC8C
+
+dlls/0C5/projdfp1r.c:
+	.text       start:0x800FEC8C end:0x800FECC4
+
+dlls/001/camcontrol.c:
+	.text       start:0x800FECD0 end:0x801011CC
+
+dlls/045/dll_045.c:
+	.text       start:0x801011CC end:0x80103E9C
+
+dlls/046/attention.c:
+	.text       start:0x80103E9C end:0x80105154
+
+dlls/048/dll_048.c:
+	.text       start:0x80105154 end:0x80105660
+
+dlls/047/firstperson.c:
+	.text       start:0x80105660 end:0x80106D10
+
+dlls/049/dll_049.c:
+	.text       start:0x80106D10 end:0x80107094
+
+dlls/04B/dll_04B.c:
+	.text       start:0x80107094 end:0x80107BA8
+
+dlls/04A/pathcam.c:
+	.text       start:0x80107BA8 end:0x80109964
+
+dlls/04C/dll_04C.c:
+	.text       start:0x80109964 end:0x8010A668
+
+dlls/04D/dll_04D.c:
+	.text       start:0x8010A668 end:0x8010AAAC
+
+dlls/04E/dll_04E.c:
+	.text       start:0x8010AAAC end:0x8010B150
+
+dlls/04F/dll_04F.c:
+	.text       start:0x8010B150 end:0x8010B1A8
+
+dlls/050/dll_050.c:
+	.text       start:0x8010B1A8 end:0x8010B9B4
+
+dlls/051/dll_051.c:
+	.text       start:0x8010B9B4 end:0x8010C758
+
+dlls/052/dll_052.c:
+	.text       start:0x8010C758 end:0x8010C988
+
+dlls/053/dll_053.c:
+	.text       start:0x8010C988 end:0x8010CB34
+
+dlls/054/dll_054.c:
+	.text       start:0x8010CB34 end:0x8010CD18
+
+dlls/055/dll_055.c:
+	.text       start:0x8010CD18 end:0x8010D1F0
+
+dlls/056/dll_056.c:
+	.text       start:0x8010D1F0 end:0x8010D618
+
+dlls/057/dll_057.c:
+	.text       start:0x8010D618 end:0x8010DBAC
+
+dlls/058/dll_058.c:
+	.text       start:0x8010DBAC end:0x8010DD44
+
+dlls/059/dll_059.c:
+	.text       start:0x8010DD44 end:0x8010E4D4
+
+dlls/05A/dll_05A.c:
+	.text       start:0x8010E4DC end:0x8010EC04
+
+dlls/019/baddieControl.c:
+	.text       start:0x8010ED38 end:0x80110E08
+
+dlls/02E/dll_02E.c:
+	.text       start:0x80110E08 end:0x80112848
+
+dlls/032/dll_032.c:
+	.text       start:0x80112AEC end:0x80112BB0
+
+dlls/033/n_rareware.c:
+	.text       start:0x80112BB0 end:0x80112DAC
+
+dlls/034/dll_034.c:
+	.text       start:0x80112EAC end:0x80113CD8
+
+dlls/035/dll_035.c:
+	.text       start:0x80114648 end:0x80117FF0
+
+dlls/036/dll_036.c:
+	.text       start:0x80117FF0 end:0x801189FC
+
+dlls/037/dll_037.c:
+	.text       start:0x801189FC end:0x80119D60
+
+dlls/038/dll_038.c:
+	.text       start:0x80119D60 end:0x8011A098
+
+dlls/039/dll_039.c:
+	.text       start:0x8011A098 end:0x8011A144
+
+dlls/03A/dll_03A.c:
+	.text       start:0x8011A144 end:0x8011A15C
+
+dlls/000/dll_000.c:
+	.text       start:0x8011A15C end:0x8012B590
+
+dlls/03B/dll_03B.c:
+	.text       start:0x8012B590 end:0x8012B7E8
+
+dlls/03C/picmenu.c:
+	.text       start:0x8012B808 end:0x8012CC0C
+
+dlls/03D/control.c:
+	.text       start:0x8012CC0C end:0x8012D560
+
+dlls/03E/dll_03E.c:
+	.text       start:0x8012D560 end:0x8012D57C
+
+dlls/031/dll_031.c:
+	.text       start:0x8012D57C end:0x8012F250
+
+dlls/03F/dll_03F.c:
+	.text       start:0x8012F250 end:0x8012F378
+
+dlls/040/dll_040.c:
+	.text       start:0x8012F378 end:0x8012F6AC
+
+dlls/041/dll_041.c:
+	.text       start:0x8012F6AC end:0x8012FAE8
+
+dlls/30D/FrontFox.c:
+	.text       start:0x8012FAE8 end:0x801319E8
+
+dlls/042/dll_042.c:
+	.text       start:0x80131D8C end:0x80131D94
+
+dlls/044/dll_044.c:
+	.text       start:0x80131E2C end:0x80131E34
+
+dlls/043/dll_043.c:
+	.text       start:0x80131E38 end:0x80131E40
+
+dlls/0C7/tricky.c:
+	.text       start:0x80132E00 end:0x80142428
+
+dlls/0CC/enemy.c:
+	.text       start:0x801424C8 end:0x8014706C
+
+dlls/0E1/Hagabon.c:
+	.text       start:0x8014706C end:0x80147D1C
+
+dlls/0E2/swarm_baddie.c:
+	.text       start:0x80147D1C end:0x801484B0
+
+dlls/0E3/wisp_baddie.c:
+	.text       start:0x801484B0 end:0x80148D88
+
+dlls/0CD/core_snowworm.c:
+	.text       start:0x80152360 end:0x80154F18
+
+dlls/0D1/baby_snowworm.c:
+	.text       start:0x80155034 end:0x801569D0
+
+dlls/0CF/chuka.c:
+	.text       start:0x801569D0 end:0x80156FB4
+
+dlls/0D0/chukachuck.c:
+	.text       start:0x80156FB4 end:0x8015758C
+
+dlls/0CE/wall_crawler.c:
+	.text       start:0x8015758C end:0x801584F8
+
+dlls/0D3/rope_baddie.c:
+	.text       start:0x8015862C end:0x8015A388
+
+dlls/0D2/CannonClaw.c:
+	.text       start:0x8015A45C end:0x8015A614
+
+dlls/0D4/tumbleweedbush.c:
+	.text       start:0x8015A614 end:0x8015ACC8
+
+dlls/0D5/Tumbleweed.c:
+	.text       start:0x8015AD9C end:0x8015C440
+
+dlls/0D6/skeetla.c:
+	.text       start:0x8015C440 end:0x8015E950
+
+dlls/0D7/SkeetlaWall.c:
+	.text       start:0x8015E950 end:0x8015EAD4
+
+dlls/0D8/MMP_cratercritter.c:
+	.text       start:0x8015EAD4 end:0x8016070C
+
+dlls/0D9/MMP_critterspit.c:
+	.text       start:0x8016070C end:0x80160DFC
+
+dlls/0DA/PinPonSpike.c:
+	.text       start:0x80160F60 end:0x801612D0
+
+dlls/0DB/Pollen.c:
+	.text       start:0x801612D0 end:0x801617D4
+
+dlls/0DC/PollenFragment.c:
+	.text       start:0x801617D4 end:0x8016213C
+
+dlls/0DD/MikaBomb.c:
+	.text       start:0x8016213C end:0x80162600
+
+dlls/0DE/MikaBombShadow.c:
+	.text       start:0x80162600 end:0x80162784
+
+dlls/2A2/StaticCamera.c:
+	.text       start:0x80162784 end:0x80162888
+
+dlls/0DF/GCbaddieShield.c:
+	.text       start:0x80162888 end:0x801629FC
+
+dlls/0E0/baddieInterestP.c:
+	.text       start:0x801629FC end:0x80162D5C
+
+dlls/0C9/animobj.c:
+	.text       start:0x80162D5C end:0x801632A8
+
+dlls/0CA/AnimGreatfox.c:
+	.text       start:0x801632A8 end:0x80163A54
+
+dlls/0CB/DepthOfFieldPoi.c:
+	.text       start:0x80163A54 end:0x80163BF4
+
+dlls/0E4/staff.c:
+	.text       start:0x80163BF4 end:0x80165D94
+
+dlls/0E5/cannon.c:
+	.text       start:0x80165D94 end:0x80166448
+
+dlls/0E6/cannonball.c:
+	.text       start:0x80166448 end:0x80166648
+
+dlls/0E7/projball.c:
+	.text       start:0x80166654 end:0x80167248
+
+dlls/0EB/grenade.c:
+	.text       start:0x80167248 end:0x80167ACC
+
+dlls/0E8/FlameThrowerSpe.c:
+	.text       start:0x80167ACC end:0x80167D58
+
+dlls/0E9/tesla.c:
+	.text       start:0x80167D58 end:0x8016888C
+
+dlls/0EA/icebeam.c:
+	.text       start:0x8016888C end:0x80168EC8
+
+dlls/0EC/fox_shield.c:
+	.text       start:0x80168EC8 end:0x80169B18
+
+dlls/12B/curve.c:
+	.text       start:0x80169B18 end:0x80169BF0
+
+dlls/0ED/ReStartMarker.c:
+	.text       start:0x80169BF0 end:0x80169C14
+
+dlls/0FE/crate.c:
+	.text       start:0x80169C14 end:0x8016A1E8
+
+dlls/0EF/checkpoint4.c:
+	.text       start:0x8016A1E8 end:0x8016A3B4
+
+dlls/0F1/sideload.c:
+	.text       start:0x8016A3B4 end:0x8016A470
+
+dlls/0F2/siderepel.c:
+	.text       start:0x8016A470 end:0x8016A508
+
+dlls/0F0/setuppoint.c:
+	.text       start:0x8016A508 end:0x8016A50C
+
+dlls/0F4/collectable.c:
+	.text       start:0x8016A50C end:0x8016B884
+
+dlls/106/magicDust.c:
+	.text       start:0x8016B884 end:0x8016C568
+
+dlls/0F5/EffectBox.c:
+	.text       start:0x8016C568 end:0x8016CA20
+
+dlls/0F6/pushpull.c:
+	.text       start:0x8016CA20 end:0x8016EFB0
+
+dlls/0F7/warpPoint.c:
+	.text       start:0x8016EFB0 end:0x8016F6AC
+
+dlls/0F8/InvHit.c:
+	.text       start:0x8016F6AC end:0x8016FE70
+
+dlls/0F9/iceblast.c:
+	.text       start:0x8016FE70 end:0x801700A0
+
+dlls/0FA/flameblast.c:
+	.text       start:0x801700B0 end:0x8017032C
+
+dlls/0FB/door.c:
+	.text       start:0x8017032C end:0x801712AC
+
+dlls/0FC/sidekicktoy.c:
+	.text       start:0x801712C0 end:0x80171C90
+
+dlls/0FD/Area.c:
+	.text       start:0x80171C90 end:0x80171CCC
+
+dlls/0FF/LevelName.c:
+	.text       start:0x80171CCC end:0x80171FD4
+
+dlls/100/projswitch.c:
+	.text       start:0x80171FD4 end:0x80172490
+
+dlls/101/InvisibleHitSwi.c:
+	.text       start:0x80172490 end:0x80172718
+
+dlls/102/pressureSwitch.c:
+	.text       start:0x80172718 end:0x80172F98
+
+dlls/116/seqDoor.c:
+	.text       start:0x80172F98 end:0x801734FC
+
+dlls/115/MMP_Bridge.c:
+	.text       start:0x801734FC end:0x8017366C
+
+dlls/117/useObject.c:
+	.text       start:0x8017366C end:0x80173BF8
+
+dlls/118/seqobj.c:
+	.text       start:0x80173BF8 end:0x801740A4
+
+dlls/119/newseqobj.c:
+	.text       start:0x801740A4 end:0x801744DC
+
+dlls/11A/IMMultiSeq.c:
+	.text       start:0x801744DC end:0x80174890
+
+dlls/11B/dll_11B.c:
+	.text       start:0x80174890 end:0x80174C7C
+
+dlls/11C/WM_Column.c:
+	.text       start:0x80174C7C end:0x80174E50
+
+dlls/11D/fruit.c:
+	.text       start:0x80174E50 end:0x80176208
+
+dlls/103/dll_103.c:
+	.text       start:0x80176208 end:0x80176564
+
+dlls/104/dll_104.c:
+	.text       start:0x80176564 end:0x8017692C
+
+dlls/105/magicplant.c:
+	.text       start:0x8017692C end:0x80177444
+
+dlls/107/TrickyWarp.c:
+	.text       start:0x80177444 end:0x80177774
+
+dlls/108/TrickyGuard.c:
+	.text       start:0x80177774 end:0x80177870
+
+dlls/109/StayPoint.c:
+	.text       start:0x80177870 end:0x801779D0
+
+dlls/11E/duster.c:
+	.text       start:0x801779D0 end:0x801781E4
+
+dlls/10A/CurveFish.c:
+	.text       start:0x801781E4 end:0x801788EC
+
+dlls/10B/smallbasket.c:
+	.text       start:0x801788EC end:0x8017A4A8
+
+dlls/10C/mediumbasket.c:
+	.text       start:0x8017A4A8 end:0x8017B5A8
+
+dlls/10D/scarab.c:
+	.text       start:0x8017B5A8 end:0x8017C924
+
+dlls/10E/zbomb.c:
+	.text       start:0x8017C924 end:0x8017D520
+
+dlls/10F/EndObject.c:
+	.text       start:0x8017D520 end:0x8017D54C
+
+dlls/114/PortalSpellDoor.c:
+	.text       start:0x8017D54C end:0x8017D884
+
+dlls/113/lanternfirefly.c:
+	.text       start:0x8017D884 end:0x8017E3EC
+
+dlls/112/FireFlyLantern.c:
+	.text       start:0x8017E3EC end:0x8017E754
+
+dlls/0EE/CCeyeVines.c:
+	.text       start:0x8017E754 end:0x8017EC64
+
+dlls/110/barrel.c:
+	.text       start:0x8017EC64 end:0x8017EFE4
+
+dlls/111/ladders.c:
+	.text       start:0x8017EFE4 end:0x8017F2D8
+
+dlls/11F/coldWaterContro.c:
+	.text       start:0x8017F2D8 end:0x8017F460
+
+dlls/0F3/InfoPoint.c:
+	.text       start:0x8017F460 end:0x8017F64C
+
+dlls/120/DRDebrisGirder.c:
+	.text       start:0x8017F64C end:0x8017F734
+
+dlls/121/landedArwing.c:
+	.text       start:0x8017F734 end:0x80180120
+
+dlls/122/staffaction.c:
+	.text       start:0x80180120 end:0x8018135C
+
+dlls/123/treasurechest.c:
+	.text       start:0x8018135C end:0x801816EC
+
+dlls/124/MagicCaveBottom.c:
+	.text       start:0x801816EC end:0x801818AC
+
+dlls/125/MagicCaveTop.c:
+	.text       start:0x801818AC end:0x80181EDC
+
+dlls/126/TrickyGuardSpot.c:
+	.text       start:0x80181EDC end:0x8018211C
+
+dlls/127/infoText.c:
+	.text       start:0x8018211C end:0x8018222C
+
+dlls/128/CCTestInfotext.c:
+	.text       start:0x8018222C end:0x80182374
+
+dlls/12A/deathGas.c:
+	.text       start:0x80182374 end:0x801826B0
+
+dlls/129/fuelCell.c:
+	.text       start:0x801826B0 end:0x80182DE4
+
+dlls/12D/dll_12D.c:
+	.text       start:0x80182DE4 end:0x80182F64
+
+dlls/130/dll_130.c:
+	.text       start:0x80182F64 end:0x801830A4
+
+dlls/131/campfire.c:
+	.text       start:0x801830A4 end:0x801833C4
+
+dlls/137/dll_137.c:
+	.text       start:0x801833C4 end:0x8018355C
+
+dlls/138/Beacon.c:
+	.text       start:0x8018355C end:0x80183A38
+
+dlls/12E/KT_Torch.c:
+	.text       start:0x80183A38 end:0x80183C74
+
+dlls/12F/fire.c:
+	.text       start:0x80183C74 end:0x80184298
+
+dlls/132/genprops.c:
+	.text       start:0x80184298 end:0x801863A8
+
+dlls/133/gfxemit.c:
+	.text       start:0x801863A8 end:0x80186E2C
+
+dlls/13B/AreaFXEmit.c:
+	.text       start:0x80186E2C end:0x80187C0C
+
+dlls/13D/LaserEmitter.c:
+	.text       start:0x80187C0C end:0x80188170
+
+dlls/139/LFXEmitter.c:
+	.text       start:0x80188170 end:0x80188674
+
+dlls/134/EnvEmitter.c:
+	.text       start:0x80188674 end:0x801888F8
+
+dlls/135/transporter.c:
+	.text       start:0x801888F8 end:0x80189438
+
+dlls/136/autotransporter.c:
+	.text       start:0x80189438 end:0x80189D28
+
+dlls/13A/LaserTurretShie.c:
+	.text       start:0x80189D28 end:0x80189E18
+
+dlls/13C/DoorOpen.c:
+	.text       start:0x80189E18 end:0x8018A054
+
+dlls/13E/CF_DoorLight.c:
+	.text       start:0x8018A054 end:0x8018A280
+
+dlls/13F/screenoverlay.c:
+	.text       start:0x8018A280 end:0x8018A64C
+
+dlls/140/Sea.c:
+	.text       start:0x8018A64C end:0x8018AF74
+
+dlls/144/animator.c:
+	.text       start:0x8018AF74 end:0x8018AFCC
+
+dlls/145/texscroll2.c:
+	.text       start:0x8018AFCC end:0x8018B384
+
+dlls/146/texscroll.c:
+	.text       start:0x8018B384 end:0x8018B434
+
+dlls/147/WaveAnimator.c:
+	.text       start:0x8018B434 end:0x8018BB08
+
+dlls/148/alphaanim.c:
+	.text       start:0x8018BB08 end:0x8018C1A0
+
+dlls/149/groundanim.c:
+	.text       start:0x8018C1A0 end:0x8018CDCC
+
+dlls/14A/CrackAnimator.c:
+	.text       start:0x8018CDCC end:0x8018D048
+
+dlls/14B/HitAnimator.c:
+	.text       start:0x8018D048 end:0x8018D4BC
+
+dlls/14C/VisAnimator.c:
+	.text       start:0x8018D4BC end:0x8018D688
+
+dlls/14D/WallAnimator.c:
+	.text       start:0x8018D688 end:0x8018D974
+
+dlls/14E/XYZAnimator.c:
+	.text       start:0x8018D974 end:0x8018F29C
+
+dlls/14F/ExplodeAnimator.c:
+	.text       start:0x8018F29C end:0x8018F4F4
+
+dlls/150/DIMBossIceSmash.c:
+	.text       start:0x8018F4F4 end:0x80190160
+
+dlls/151/dll_151.c:
+	.text       start:0x80190160 end:0x80190684
+
+dlls/152/TDtextureCreato.c:
+	.text       start:0x80190684 end:0x80190BD0
+
+dlls/153/TexFrameAnimato.c:
+	.text       start:0x80190BD0 end:0x80190E70
+
+dlls/154/PortalTexAnimat.c:
+	.text       start:0x80190E70 end:0x80191154
+
+dlls/155/fogControl.c:
+	.text       start:0x80191154 end:0x801913F4
+
+dlls/142/WaterFallSpray.c:
+	.text       start:0x801913F4 end:0x8019177C
+
+dlls/143/sfxplayer.c:
+	.text       start:0x8019177C end:0x80191F98
+
+dlls/12C/trigger.c:
+	.text       start:0x80191F98 end:0x801940F0
+
+dlls/159/CloudPrisonCont.c:
+	.text       start:0x801940F0 end:0x801944B0
+
+dlls/15C/cfguardian.c:
+	.text       start:0x801944B0 end:0x80196080
+
+dlls/15D/windlift.c:
+	.text       start:0x80196080 end:0x80196CFC
+
+dlls/15E/CFPowerBase.c:
+	.text       start:0x80196CFC end:0x80197140
+
+dlls/15F/cfcrystal.c:
+	.text       start:0x80197140 end:0x80197D0C
+
+dlls/160/cfbaby.c:
+	.text       start:0x80197D0C end:0x80198AF4
+
+dlls/162/cfprisonguard.c:
+	.text       start:0x80198AF4 end:0x8019923C
+
+dlls/163/CFPrisonUncle.c:
+	.text       start:0x8019923C end:0x8019972C
+
+dlls/164/GCRobotLightBea.c:
+	.text       start:0x8019973C end:0x801999E4
+
+dlls/16A/CFPerch.c:
+	.text       start:0x801999E4 end:0x80199B04
+
+dlls/16B/CFPrisonCage.c:
+	.text       start:0x80199B04 end:0x80199E30
+
+dlls/16E/SpiritDoorSpiri.c:
+	.text       start:0x80199E30 end:0x80199FB0
+
+dlls/16F/CFbarrel.c:
+	.text       start:0x80199FC0 end:0x8019B7EC
+
+dlls/170/CFBlastedRoof.c:
+	.text       start:0x8019B7EC end:0x8019BC10
+
+dlls/171/CFexploder.c:
+	.text       start:0x8019BC10 end:0x8019C9CC
+
+dlls/172/CFForceField.c:
+	.text       start:0x8019C9CC end:0x8019CE28
+
+dlls/174/CFSlideDoor1.c:
+	.text       start:0x8019CE28 end:0x8019D164
+
+dlls/176/CFAttractor.c:
+	.text       start:0x8019D164 end:0x8019D30C
+
+dlls/179/CFMagicWall.c:
+	.text       start:0x8019D30C end:0x8019D4B0
+
+dlls/17B/CFLevelControl.c:
+	.text       start:0x8019D4B0 end:0x8019D7E0
+
+dlls/17F/CFbrokenGratepi.c:
+	.text       start:0x8019D7E0 end:0x8019E210
+
+dlls/180/SpiritDoorLock.c:
+	.text       start:0x8019E210 end:0x8019E794
+
+dlls/1A5/MMP_barrel.c:
+	.text       start:0x8019E794 end:0x8019F02C
+
+dlls/1A6/MMP_levelcontrol.c:
+	.text       start:0x8019F02C end:0x8019F440
+
+dlls/1A7/MoonSeed.c:
+	.text       start:0x8019F440 end:0x8019F764
+
+dlls/1A8/MMP_asteroid.c:
+	.text       start:0x8019F764 end:0x801A0178
+
+dlls/1AA/MMP_moonrock.c:
+	.text       start:0x801A0178 end:0x801A10E8
+
+dlls/1A9/MMP_trenchFX.c:
+	.text       start:0x801A10E8 end:0x801A14CC
+
+dlls/1AB/MMP_gyservent.c:
+	.text       start:0x801A14CC end:0x801A1620
+
+dlls/1AC/DIMAnimSharpcla.c:
+	.text       start:0x801A1620 end:0x801A1B00
+
+dlls/2A3/MoonSeedPlantin.c:
+	.text       start:0x801A1B00 end:0x801A26C4
+
+dlls/1AD/CCgasvent.c:
+	.text       start:0x801A26C4 end:0x801A27F8
+
+dlls/1AE/gasventControl.c:
+	.text       start:0x801A27F8 end:0x801A2D4C
+
+dlls/1AF/CCqueen.c:
+	.text       start:0x801A2D4C end:0x801A2E50
+
+dlls/1B0/CClightfoot.c:
+	.text       start:0x801A2E50 end:0x801A36AC
+
+dlls/1B1/CCSharpclawPad.c:
+	.text       start:0x801A36AC end:0x801A384C
+
+dlls/1B2/CCpedstal.c:
+	.text       start:0x801A384C end:0x801A3BF4
+
+dlls/1B3/CClevcontrol.c:
+	.text       start:0x801A3BF4 end:0x801A40C0
+
+dlls/183/IMIceMountain.c:
+	.text       start:0x801A40C0 end:0x801A4BD4
+
+dlls/184/IMicicle.c:
+	.text       start:0x801A4BD4 end:0x801A52E8
+
+dlls/185/DIMMagicLight.c:
+	.text       start:0x801A52E8 end:0x801A568C
+
+dlls/186/dll_186.c:
+	.text       start:0x801A568C end:0x801A5F58
+
+dlls/187/IMIcePillar.c:
+	.text       start:0x801A5F58 end:0x801A5FB0
+
+dlls/188/IMspacecraft.c:
+	.text       start:0x801A5FB0 end:0x801A6374
+
+dlls/189/IMSpaceThruster.c:
+	.text       start:0x801A6374 end:0x801A67F0
+
+dlls/18A/IMSpaceRing.c:
+	.text       start:0x801A67F0 end:0x801A6950
+
+dlls/18B/IMSpaceRingGen.c:
+	.text       start:0x801A6950 end:0x801A6C88
+
+dlls/18C/LINKB_levcontro.c:
+	.text       start:0x801A6C88 end:0x801A796C
+
+dlls/18D/LINK_levcontrol.c:
+	.text       start:0x801A796C end:0x801A7AD0
+
+dlls/1EA/DIMlavaball.c:
+	.text       start:0x801A7AD0 end:0x801A83F0
+
+dlls/1EB/DIMLavaBallGene.c:
+	.text       start:0x801A83F0 end:0x801A8828
+
+dlls/1EC/DIMlogfire.c:
+	.text       start:0x801A8828 end:0x801A8D28
+
+dlls/1ED/DIMsnowball.c:
+	.text       start:0x801A8D28 end:0x801A933C
+
+dlls/1EE/DIMSnowBallGene.c:
+	.text       start:0x801A933C end:0x801A951C
+
+dlls/1EF/DIMGate.c:
+	.text       start:0x801A951C end:0x801A9738
+
+dlls/1F0/DIMIceWall.c:
+	.text       start:0x801A9764 end:0x801A98A4
+
+dlls/1F1/DIMBarrier.c:
+	.text       start:0x801A98A4 end:0x801A9A9C
+
+dlls/1F2/DIMcannon.c:
+	.text       start:0x801A9A9C end:0x801AAE5C
+
+dlls/1F3/DIMlavasmash.c:
+	.text       start:0x801AAE5C end:0x801AB274
+
+dlls/1F4/DIMBridgeCogMai.c:
+	.text       start:0x801AB274 end:0x801AB574
+
+dlls/1F5/DIMDismountPoin.c:
+	.text       start:0x801AB574 end:0x801AB7D4
+
+dlls/1F6/DIMexplosion.c:
+	.text       start:0x801AB7D4 end:0x801AD0B8
+
+dlls/1F7/DIMwooddoor.c:
+	.text       start:0x801AD0B8 end:0x801AD324
+
+dlls/1FA/dll_1FA.c:
+	.text       start:0x801AD324 end:0x801AD634
+
+dlls/1F8/DIMMagicBridge.c:
+	.text       start:0x801AD634 end:0x801ADD0C
+
+dlls/1F9/DIMlevcontrol.c:
+	.text       start:0x801ADD0C end:0x801AE068
+
+dlls/1FB/dll_1FB.c:
+	.text       start:0x801AE068 end:0x801AE150
+
+dlls/1FC/DIM_tricky.c:
+	.text       start:0x801AE150 end:0x801AE264
+
+dlls/1FD/DIMTruthHornIce.c:
+	.text       start:0x801AE290 end:0x801AE43C
+
+dlls/201/DIM2conveyor.c:
+	.text       start:0x801AE43C end:0x801AE858
+
+dlls/202/DIM2flameburst.c:
+	.text       start:0x801AE858 end:0x801AEFE8
+
+dlls/203/DIM2snowball.c:
+	.text       start:0x801AEFE8 end:0x801AF63C
+
+dlls/204/DIM2PathGenerat.c:
+	.text       start:0x801AF63C end:0x801AFA48
+
+dlls/205/DIM2PrisonMammo.c:
+	.text       start:0x801AFA48 end:0x801B004C
+
+dlls/206/DIM2projrock.c:
+	.text       start:0x801B004C end:0x801B0424
+
+dlls/207/DIM2lift.c:
+	.text       start:0x801B0424 end:0x801B0830
+
+dlls/208/DIM2IceFloe.c:
+	.text       start:0x801B0830 end:0x801B0C7C
+
+dlls/209/DIM2icicle.c:
+	.text       start:0x801B0C7C end:0x801B1090
+
+dlls/20A/DIM2LavaControl.c:
+	.text       start:0x801B1090 end:0x801B1324
+
+dlls/20B/dll_20B.c:
+	.text       start:0x801B1324 end:0x801B153C
+
+dlls/20C/DIMBoss.c:
+	.text       start:0x801B1D20 end:0x801B4D20
+
+dlls/20D/DIM_BossGut.c:
+	.text       start:0x801B4E0C end:0x801B4F24
+
+dlls/20E/DIMbosstonsil.c:
+	.text       start:0x801B4F24 end:0x801B5E84
+
+dlls/20F/DIM_BossGutSpik.c:
+	.text       start:0x801B5E84 end:0x801B67E8
+
+dlls/211/DIMbossspit.c:
+	.text       start:0x801B67E8 end:0x801B6E14
+
+dlls/210/MAGICMaker.c:
+	.text       start:0x801B6E14 end:0x801B7058
+
+dlls/212/DIMbosscrackpar.c:
+	.text       start:0x801B7058 end:0x801B7258
+
+dlls/213/DIMbossfiregrat.c:
+	.text       start:0x801B7258 end:0x801B77F4
+
+dlls/18F/CCriverflow.c:
+	.text       start:0x801B77F4 end:0x801B798C
+
+dlls/191/DFropenode.c:
+	.text       start:0x801B798C end:0x801B9414
+
+dlls/19B/DFSH_Door.c:
+	.text       start:0x801B9414 end:0x801B9648
+
+dlls/19E/DFSH_Shrine.c:
+	.text       start:0x801B9648 end:0x801BA70C
+
+dlls/1A0/SpiritPrize.c:
+	.text       start:0x801BA70C end:0x801BAB20
+
+dlls/19F/creator.c:
+	.text       start:0x801BAB20 end:0x801BADE4
+
+dlls/1A1/laser.c:
+	.text       start:0x801BADE4 end:0x801BB60C
+
+dlls/1B4/mmshrineshrine.c:
+	.text       start:0x801BB60C end:0x801BC188
+
+dlls/1B5/animobj.c:
+	.text       start:0x801BC188 end:0x801BC564
+
+dlls/1B6/MMSH_WaterSpike.c:
+	.text       start:0x801BC564 end:0x801BC75C
+
+dlls/1B7/shrine.c:
+	.text       start:0x801BC75C end:0x801BDC0C
+
+dlls/1B9/creator.c:
+	.text       start:0x801BDC0C end:0x801BDEE0
+
+dlls/1BA/GPSH_Shrine.c:
+	.text       start:0x801BDEE0 end:0x801BE8B8
+
+dlls/1BB/creator.c:
+	.text       start:0x801BE8B8 end:0x801BECA4
+
+dlls/1BC/scene.c:
+	.text       start:0x801BECA4 end:0x801BEF5C
+
+dlls/1BD/flybaddie.c:
+	.text       start:0x801BEF5C end:0x801BF748
+
+dlls/1BE/colrise.c:
+	.text       start:0x801BF748 end:0x801BF95C
+
+dlls/1B8/cup.c:
+	.text       start:0x801BF95C end:0x801C0168
+
+dlls/1BF/DBSH_Shrine.c:
+	.text       start:0x801C0168 end:0x801C109C
+
+dlls/1C0/symbol.c:
+	.text       start:0x801C109C end:0x801C199C
+
+dlls/1C1/torch.c:
+	.text       start:0x801C199C end:0x801C2260
+
+dlls/1C2/SC_levelcontrol_1C2.c:
+	.text       start:0x801C2260 end:0x801C2564
+
+dlls/1C3/CCSH_Shrine.c:
+	.text       start:0x801C2564 end:0x801C334C
+
+dlls/1C4/creator.c:
+	.text       start:0x801C334C end:0x801C362C
+
+dlls/1C5/WGSH_Shrine.c:
+	.text       start:0x801C362C end:0x801C42C0
+
+dlls/1C6/creator.c:
+	.text       start:0x801C42C0 end:0x801C451C
+
+dlls/1C7/flybaddie.c:
+	.text       start:0x801C451C end:0x801C4D64
+
+dlls/1C8/projball.c:
+	.text       start:0x801C4D64 end:0x801C5370
+
+dlls/1C9/torch.c:
+	.text       start:0x801C5370 end:0x801C5BA8
+
+dlls/1CA/NW_tree.c:
+	.text       start:0x801C5BA8 end:0x801C6064
+
+dlls/1CB/NW_geyser.c:
+	.text       start:0x801C6064 end:0x801C625C
+
+dlls/1CC/NW_mammoth.c:
+	.text       start:0x801C6268 end:0x801C7814
+
+dlls/1CD/NWtricky.c:
+	.text       start:0x801C7814 end:0x801C7BAC
+
+dlls/1CE/NW_animice.c:
+	.text       start:0x801C7BAC end:0x801C7C3C
+
+dlls/1CF/NW_ice1.c:
+	.text       start:0x801C7C3C end:0x801C7E18
+
+dlls/1D0/NW_levcontrol.c:
+	.text       start:0x801C7E18 end:0x801C8608
+
+dlls/1D1/SH_tricky.c:
+	.text       start:0x801C8608 end:0x801C878C
+
+dlls/1D2/SHmushroom.c:
+	.text       start:0x801C87E4 end:0x801C9A60
+
+dlls/1D3/SHkillermushroom.c:
+	.text       start:0x801C9A60 end:0x801CA51C
+
+dlls/1D4/SHrocketmushroom.c:
+	.text       start:0x801CA51C end:0x801CAF8C
+
+dlls/1D5/SHspore.c:
+	.text       start:0x801CAF8C end:0x801CBB2C
+
+dlls/1D6/BombPlantingSpo.c:
+	.text       start:0x801CBB2C end:0x801CBCBC
+
+dlls/1D9/SH_waterlily.c:
+	.text       start:0x801CBCBC end:0x801CBF38
+
+dlls/1D7/SH_queenearthwa.c:
+	.text       start:0x801CBF38 end:0x801CCA20
+
+dlls/1D8/SHthorntail.c:
+	.text       start:0x801CCA20 end:0x801CE498
+
+dlls/1DC/SH_swapstone.c:
+	.text       start:0x801CE498 end:0x801CF388
+
+dlls/1DA/SH_LevelControl.c:
+	.text       start:0x801CF388 end:0x801D0684
+
+dlls/1DB/SH_swaplift.c:
+	.text       start:0x801D0684 end:0x801D0930
+
+dlls/1DD/SH_staff.c:
+	.text       start:0x801D0930 end:0x801D15B4
+
+dlls/1DE/SH_staffHaze.c:
+	.text       start:0x801D15B4 end:0x801D1600
+
+dlls/1DF/SH_Beacon.c:
+	.text       start:0x801D1600 end:0x801D1C2C
+
+dlls/1E0/SH_EmptyTumbleW.c:
+	.text       start:0x801D1C2C end:0x801D1D20
+
+dlls/1E2/SClevelcontrol.c:
+	.text       start:0x801D1D20 end:0x801D2704
+
+dlls/1E3/SCbirchtree.c:
+	.text       start:0x801D2704 end:0x801D3028
+
+dlls/1E4/SCtotempole.c:
+	.text       start:0x801D3028 end:0x801D33FC
+
+dlls/1E5/SC_CloudrunnerA.c:
+	.text       start:0x801D33FC end:0x801D38C8
+
+dlls/1E6/SCtotemlogpuz.c:
+	.text       start:0x801D38C8 end:0x801D3FF0
+
+dlls/1E7/SC_totembond.c:
+	.text       start:0x801D3FF0 end:0x801D48C8
+
+dlls/1E8/SCtotemstrength.c:
+	.text       start:0x801D48C8 end:0x801D5580
+
+dlls/1E9/SC_paypoint.c:
+	.text       start:0x801D5580 end:0x801D58B8
+
+dlls/157/FEseqobject.c:
+	.text       start:0x801D58B8 end:0x801D5D40
+
+dlls/156/FElevControl.c:
+	.text       start:0x801D5D40 end:0x801D5DB8
+
+dlls/158/dll_158.c:
+	.text       start:0x801D5DB8 end:0x801D5E34
+
+dlls/214/ship.c:
+	.text       start:0x801D5E34 end:0x801D887C
+
+dlls/215/SB_Propeller.c:
+	.text       start:0x801D8884 end:0x801D8DB0
+
+dlls/216/shiphead.c:
+	.text       start:0x801D8DB0 end:0x801D94FC
+
+dlls/217/SB_ShipMast.c:
+	.text       start:0x801D94FC end:0x801D965C
+
+dlls/218/shipgun.c:
+	.text       start:0x801D965C end:0x801D9F0C
+
+dlls/21A/SB_CannonBall.c:
+	.text       start:0x801D9F0C end:0x801DA45C
+
+dlls/219/SB_FireBall.c:
+	.text       start:0x801DA45C end:0x801DA780
+
+dlls/21B/SB_CloudBall.c:
+	.text       start:0x801DA780 end:0x801DAC8C
+
+dlls/21C/SB_KyteCage.c:
+	.text       start:0x801DAC8C end:0x801DB0E0
+
+dlls/21E/cagekyte.c:
+	.text       start:0x801DB0E0 end:0x801DB238
+
+dlls/21D/SB_SeqDoor.c:
+	.text       start:0x801DB238 end:0x801DB374
+
+dlls/21F/SB_MiniFire.c:
+	.text       start:0x801DB374 end:0x801DB790
+
+dlls/221/scalesanim.c:
+	.text       start:0x801DB790 end:0x801DBB7C
+
+dlls/220/SB_Lamp.c:
+	.text       start:0x801DBB7C end:0x801DBF4C
+
+dlls/222/DIMFlag.c:
+	.text       start:0x801DBF4C end:0x801DC0FC
+
+dlls/223/brokecannon.c:
+	.text       start:0x801DC0FC end:0x801DC1D8
+
+dlls/2CD/SPshop.c:
+	.text       start:0x801DC1D8 end:0x801DC80C
+
+dlls/2CE/SPshopkeeper.c:
+	.text       start:0x801DC80C end:0x801DE404
+
+dlls/2CC/SPItem.c:
+	.text       start:0x801DE404 end:0x801DEA1C
+
+dlls/2CF/SPscarab.c:
+	.text       start:0x801DEA1C end:0x801DEEA8
+
+dlls/2D0/SPdrape.c:
+	.text       start:0x801DEEA8 end:0x801DF35C
+
+dlls/2D1/SPitembeam.c:
+	.text       start:0x801DF35C end:0x801DF49C
+
+dlls/29D/CRsnowbike.c:
+	.text       start:0x801DF49C end:0x801E3950
+
+dlls/29E/DIMSnowHorn1.c:
+	.text       start:0x801E3950 end:0x801E6300
+
+dlls/18E/DFlog.c:
+	.text       start:0x801E6300 end:0x801E78CC
+
+dlls/29F/DR_EarthWarrior.c:
+	.text       start:0x801E78CC end:0x801EA928
+
+dlls/2E6/dll_2E6.c:
+	.text       start:0x801EA928 end:0x801EC4B0
+
+dlls/2A0/DRcloudrunner.c:
+	.text       start:0x801EC4B0 end:0x801EEDE8
+
+dlls/2A1/SB_Cloudrunner.c:
+	.text       start:0x801EEDE8 end:0x801F0054
+
+dlls/225/WM_ObjCreator.c:
+	.text       start:0x801F0054 end:0x801F0C60
+
+dlls/224/WM_Galleon.c:
+	.text       start:0x801F0C60 end:0x801F13BC
+
+dlls/226/WM_seqobject.c:
+	.text       start:0x801F13BC end:0x801F15E4
+
+dlls/227/dll_227.c:
+	.text       start:0x801F15E4 end:0x801F17C8
+
+dlls/228/laser.c:
+	.text       start:0x801F17C8 end:0x801F22F0
+
+dlls/22A/pswitch.c:
+	.text       start:0x801F22F0 end:0x801F27A0
+
+dlls/22B/dll_22B.c:
+	.text       start:0x801F27A0 end:0x801F2AF0
+
+dlls/229/WM_LaserTarget.c:
+	.text       start:0x801F2AF0 end:0x801F2CA8
+
+dlls/22C/dll_22C.c:
+	.text       start:0x801F2CA8 end:0x801F3A54
+
+dlls/22D/colrise.c:
+	.text       start:0x801F3A54 end:0x801F3CB0
+
+dlls/22E/WM_podiumgem.c:
+	.text       start:0x801F3CB0 end:0x801F3F2C
+
+dlls/22F/WM_podium.c:
+	.text       start:0x801F3F2C end:0x801F423C
+
+dlls/230/torch.c:
+	.text       start:0x801F423C end:0x801F4514
+
+dlls/231/WM_Vein.c:
+	.text       start:0x801F4514 end:0x801F47A4
+
+dlls/232/walltorch.c:
+	.text       start:0x801F47A4 end:0x801F4F58
+
+dlls/233/WM_Worm.c:
+	.text       start:0x801F4F58 end:0x801F5244
+
+dlls/234/WM_Wallpower.c:
+	.text       start:0x801F5244 end:0x801F5604
+
+dlls/235/WM_LevelControl.c:
+	.text       start:0x801F5604 end:0x801F6568
+
+dlls/236/WMgeneralscales.c:
+	.text       start:0x801F6568 end:0x801F6890
+
+dlls/237/FireFly.c:
+	.text       start:0x801F6890 end:0x801F7344
+
+dlls/238/WM_spiritplace.c:
+	.text       start:0x801F7344 end:0x801F7E58
+
+dlls/239/WM_seqpoint.c:
+	.text       start:0x801F7E58 end:0x801F83A0
+
+dlls/23A/wmcrystal.c:
+	.text       start:0x801F83A0 end:0x801F9168
+
+dlls/23B/WM_SpiritSet.c:
+	.text       start:0x801F9168 end:0x801F924C
+
+dlls/23C/WM_Planets.c:
+	.text       start:0x801F924C end:0x801F950C
+
+dlls/23D/crawler.c:
+	.text       start:0x801F950C end:0x801FA954
+
+dlls/23E/dll_23E.c:
+	.text       start:0x801FA954 end:0x801FAF30
+
+dlls/23F/WM_VConsole.c:
+	.text       start:0x801FAF30 end:0x801FAF9C
+
+dlls/240/WM_TransTop.c:
+	.text       start:0x801FAF9C end:0x801FB0B4
+
+dlls/241/WM_newcrystal.c:
+	.text       start:0x801FB0B4 end:0x801FB720
+
+dlls/242/VFP_LevelContro.c:
+	.text       start:0x801FB720 end:0x801FBE08
+
+dlls/243/VFP_ObjCreator.c:
+	.text       start:0x801FBE08 end:0x801FC430
+
+dlls/244/minifire.c:
+	.text       start:0x801FC430 end:0x801FC904
+
+dlls/245/dll_245.c:
+	.text       start:0x801FC904 end:0x801FCA78
+
+dlls/246/statueball.c:
+	.text       start:0x801FCA78 end:0x801FCE74
+
+dlls/247/VFP_Doorlock.c:
+	.text       start:0x801FCE74 end:0x801FD1F4
+
+dlls/248/ladders.c:
+	.text       start:0x801FD1F4 end:0x801FD428
+
+dlls/249/lift1.c:
+	.text       start:0x801FD428 end:0x801FE858
+
+dlls/24A/fireblock.c:
+	.text       start:0x801FE858 end:0x801FEA70
+
+dlls/24B/platform1.c:
+	.text       start:0x801FEA70 end:0x801FF320
+
+dlls/24C/doorswitch.c:
+	.text       start:0x801FF320 end:0x801FF5F0
+
+dlls/24D/VFP_seqpoint.c:
+	.text       start:0x801FF5F0 end:0x801FFB70
+
+dlls/24E/draghead.c:
+	.text       start:0x801FFB70 end:0x801FFFC4
+
+dlls/24F/VFP_coreplat.c:
+	.text       start:0x801FFFC4 end:0x802000F8
+
+dlls/250/VFP_PodiumPoint.c:
+	.text       start:0x802000F8 end:0x80200330
+
+dlls/251/VFP_flamepoint.c:
+	.text       start:0x8020036C end:0x80200504
+
+dlls/252/lavaflow.c:
+	.text       start:0x80200504 end:0x802009CC
+
+dlls/253/VFP_lavastar.c:
+	.text       start:0x802009CC end:0x80200CB4
+
+dlls/254/spellplace.c:
+	.text       start:0x80200CB4 end:0x80200FE0
+
+dlls/26C/dll_26C.c:
+	.text       start:0x80200FE0 end:0x802013C0
+
+dlls/26D/DB_egg.c:
+	.text       start:0x802013C0 end:0x80202BD4
+
+dlls/27F/GCRobotBlast.c:
+	.text       start:0x80202BD4 end:0x80202D5C
+
+dlls/284/DBbonedust.c:
+	.text       start:0x80202D5C end:0x802031FC
+
+dlls/285/DBkillboulder.c:
+	.text       start:0x802031FC end:0x80203ABC
+
+dlls/287/DBstealerworm.c:
+	.text       start:0x80203ABC end:0x80207824
+
+dlls/28B/DBHoleControl1.c:
+	.text       start:0x8020794C end:0x80207C34
+
+dlls/255/DFP_LevelContro.c:
+	.text       start:0x80207C34 end:0x8020885C
+
+dlls/256/DFP_ObjCreator.c:
+	.text       start:0x8020885C end:0x80208B40
+
+dlls/258/dll_258.c:
+	.text       start:0x80208B40 end:0x802090B0
+
+dlls/25A/DFP_DoorSwitch2.c:
+	.text       start:0x802090B0 end:0x80209154
+
+dlls/259/DFP_seqpoint.c:
+	.text       start:0x80209154 end:0x80209764
+
+dlls/257/DFP_Torch.c:
+	.text       start:0x80209764 end:0x80209ED8
+
+dlls/25C/DFP_wallbar.c:
+	.text       start:0x80209ED8 end:0x8020A40C
+
+dlls/25B/DFP_floorbar.c:
+	.text       start:0x8020A40C end:0x8020A91C
+
+dlls/25D/DFP_ForceAway.c:
+	.text       start:0x8020A91C end:0x8020B610
+
+dlls/25E/DFP_RotatePuzzl.c:
+	.text       start:0x8020B610 end:0x8020BD9C
+
+dlls/25F/DBspike.c:
+	.text       start:0x8020BD9C end:0x8020C184
+
+dlls/260/DFP_PerchSwitch.c:
+	.text       start:0x8020C184 end:0x8020C200
+
+dlls/261/DFP_TargetBlock.c:
+	.text       start:0x8020C200 end:0x8020CCD0
+
+dlls/262/laser.c:
+	.text       start:0x8020CCD0 end:0x8020CD9C
+
+dlls/263/DFP_SpellPlace.c:
+	.text       start:0x8020CD9C end:0x8020D10C
+
+dlls/264/LINKA_levcontro.c:
+	.text       start:0x8020D10C end:0x8020D580
+
+dlls/265/textblock.c:
+	.text       start:0x8020D580 end:0x8020D624
+
+dlls/266/DFP_Platform1.c:
+	.text       start:0x8020D624 end:0x8020D6C8
+
+dlls/295/BossDrakor.c:
+	.text       start:0x8020D6C8 end:0x8020EB74
+
+dlls/296/BossDrakorDeath.c:
+	.text       start:0x8020EB74 end:0x8020F338
+
+dlls/200/WORLDAsteroids.c:
+	.text       start:0x8020F338 end:0x8020F6AC
+
+dlls/1FE/WORLDplanet.c:
+	.text       start:0x8020F6AC end:0x802109EC
+
+dlls/1FF/WORLDprops.c:
+	.text       start:0x802109EC end:0x80212168
+
+dlls/2A4/CRsnowclaw.c:
+	.text       start:0x80212168 end:0x802133FC
+
+dlls/2A5/CRCloudRace.c:
+	.text       start:0x802133FC end:0x802137C0
+
+dlls/2A6/DrakorSpellston.c:
+	.text       start:0x802137C0 end:0x80213A18
+
+dlls/2A7/CRfueltank.c:
+	.text       start:0x80213A18 end:0x80213D14
+
+dlls/2A8/CRDropBomb.c:
+	.text       start:0x80213D14 end:0x802147FC
+
+dlls/297/TREX_levelcontrol.c:
+	.text       start:0x802147FC end:0x80214A74
+
+dlls/298/TREX_trex.c:
+	.text       start:0x80214BEC end:0x80217D80
+
+dlls/299/KT_RexFloorSwit.c:
+	.text       start:0x80217E90 end:0x80218924
+
+dlls/29A/TREX_Lazerwall.c:
+	.text       start:0x80218924 end:0x80218F98
+
+dlls/29B/KT_Lazerlight.c:
+	.text       start:0x80218F98 end:0x80219144
+
+dlls/29C/KT_Fallingrocks.c:
+	.text       start:0x80219144 end:0x802192D8
+
+dlls/2A9/DR_LaserCannon.c:
+	.text       start:0x802192D8 end:0x8021A2BC
+
+dlls/2AA/DRbullet.c:
+	.text       start:0x8021A2BC end:0x8021ADCC
+
+dlls/2AE/KytesMum.c:
+	.text       start:0x8021ADCC end:0x8021BA0C
+
+dlls/2AD/DRcreator.c:
+	.text       start:0x8021BA0C end:0x8021C8A0
+
+dlls/2B1/DRexplodeDoor.c:
+	.text       start:0x8021C8A0 end:0x8021C9D4
+
+dlls/2B0/DRcagecontrol.c:
+	.text       start:0x8021C9D4 end:0x8021CC28
+
+dlls/2B3/DR_Chimmey.c:
+	.text       start:0x8021CC54 end:0x8021CECC
+
+dlls/2B4/DRcloudcage.c:
+	.text       start:0x8021CECC end:0x8021DAF4
+
+dlls/2B6/DRshackle.c:
+	.text       start:0x8021DAF4 end:0x8021E164
+
+dlls/2B9/DRpushcart.c:
+	.text       start:0x8021E164 end:0x8021FD6C
+
+dlls/2BA/DRhightop.c:
+	.text       start:0x8021FD6C end:0x80221F88
+
+dlls/2B7/DR_Generator.c:
+	.text       start:0x80221F88 end:0x802224A0
+
+dlls/2BB/BossDrakorFireH.c:
+	.text       start:0x802224D8 end:0x8022304C
+
+dlls/2C1/DR_EnergyDisc.c:
+	.text       start:0x8022304C end:0x8022324C
+
+dlls/2C4/DR_LightBeam.c:
+	.text       start:0x8022324C end:0x802234CC
+
+dlls/2C8/DR_CloudPerch.c:
+	.text       start:0x802234CC end:0x80223784
+
+dlls/2C9/DR_EarthCallPad.c:
+	.text       start:0x802237A4 end:0x80223A50
+
+dlls/2CA/BarrelGenerator.c:
+	.text       start:0x80223AB8 end:0x80223D78
+
+dlls/2CB/DR_BarrelGrabbe.c:
+	.text       start:0x802250A4 end:0x802258BC
+
+dlls/2D2/WCQueenEarthWal.c:
+	.text       start:0x802258BC end:0x80225BFC
+
+dlls/2D3/WCKingEarthWalk.c:
+	.text       start:0x80225BFC end:0x80226204
+
+dlls/2D4/dll_2D4.c:
+	.text       start:0x80226204 end:0x802268EC
+
+dlls/2D5/WCBouncyCrate.c:
+	.text       start:0x802268EC end:0x80226B08
+
+dlls/2DB/WCpushblock.c:
+	.text       start:0x80226B08 end:0x80227814
+
+dlls/2D6/dll_2D6.c:
+	.text       start:0x80227814 end:0x8022786C
+
+dlls/2D7/WCSabreChase.c:
+	.text       start:0x8022786C end:0x802278C4
+
+dlls/2D8/WClevcontrol.c:
+	.text       start:0x802278C4 end:0x802294F8
+
+dlls/2D9/WCbeacon.c:
+	.text       start:0x8022950C end:0x802298A4
+
+dlls/2DC/WCTile.c:
+	.text       start:0x802298A4 end:0x80229DA4
+
+dlls/2DA/WCpressureswitch.c:
+	.text       start:0x80229DA4 end:0x8022A3B8
+
+dlls/2DD/WCTrexStatue.c:
+	.text       start:0x8022A3B8 end:0x8022A664
+
+dlls/2DE/WCInvUseObj.c:
+	.text       start:0x8022A664 end:0x8022ACF8
+
+dlls/2DF/WCMoonTempleLif.c:
+	.text       start:0x8022ACF8 end:0x8022AE28
+
+dlls/2E5/dll_2E5.c:
+	.text       start:0x8022AE28 end:0x8022B09C
+
+dlls/2E0/WCApertureSymbo.c:
+	.text       start:0x8022B09C end:0x8022B3BC
+
+dlls/2E2/WCdial.c:
+	.text       start:0x8022B3BC end:0x8022B924
+
+dlls/2E1/WClaser.c:
+	.text       start:0x8022B924 end:0x8022C184
+
+dlls/2E3/WCTempleBridge.c:
+	.text       start:0x8022C184 end:0x8022CA8C
+
+dlls/2E4/WCfloortile.c:
+	.text       start:0x8022CA8C end:0x8022CE64
+
+dlls/2EA/ARWArwing_2EA.c:
+	.text       start:0x8022CE64 end:0x80230718
+
+dlls/2EB/rapidFireLaser.c:
+	.text       start:0x80230718 end:0x80230F18
+
+dlls/2EC/ARWArwingBomb.c:
+	.text       start:0x80230F18 end:0x80231348
+
+dlls/2ED/ARWarwingattachment.c:
+	.text       start:0x8023147C end:0x802316A8
+
+dlls/2EE/dll_2EE.c:
+	.text       start:0x802316A8 end:0x802316D4
+
+dlls/2EF/ARWCollectable.c:
+	.text       start:0x802316D4 end:0x80231B7C
+
+dlls/2F0/ARWRing.c:
+	.text       start:0x80231B7C end:0x802329F4
+
+dlls/2F1/ARWLevelControl.c:
+	.text       start:0x802329F4 end:0x80232EEC
+
+dlls/2F2/ARWSpeedStreak.c:
+	.text       start:0x80232EEC end:0x802330E8
+
+dlls/2F3/dll_2F3.c:
+	.text       start:0x802330E8 end:0x8023340C
+
+dlls/2F4/dll_2F4.c:
+	.text       start:0x8023340C end:0x802336AC
+
+dlls/2F5/ARWGenerator.c:
+	.text       start:0x802336AC end:0x80233B30
+
+dlls/2F6/ARWSquadron.c:
+	.text       start:0x80233B30 end:0x802352A0
+
+dlls/2F7/ARWProximityMin.c:
+	.text       start:0x802352A0 end:0x802359E0
+
+dlls/2F8/ARWBlocker.c:
+	.text       start:0x802359E0 end:0x80235BFC
+
+dlls/2F9/LGTpointlight.c:
+	.text       start:0x80235BFC end:0x80235FD8
+
+dlls/2FA/LGTdirectionallight.c:
+	.text       start:0x80235FD8 end:0x8023658C
+
+dlls/2FB/LGTprojectedlight.c:
+	.text       start:0x8023658C end:0x80236A54
+
+dlls/2FC/LGTcontrollight.c:
+	.text       start:0x80236A54 end:0x80236C0C
+
+dlls/2FD/LINKSnowGrass.c:
+	.text       start:0x80236C0C end:0x80236E14
+
+dlls/2FE/SH_FernTree.c:
+	.text       start:0x80236E14 end:0x80237868
+
+dlls/2FF/BrokenPipe.c:
+	.text       start:0x80237868 end:0x802379AC
+
+dlls/300/CombustionSourc.c:
+	.text       start:0x80237A0C end:0x80238610
+
+dlls/301/DustMoteSource.c:
+	.text       start:0x80238610 end:0x80238898
+
+dlls/302/CNTcounter.c:
+	.text       start:0x80238898 end:0x802389E4
+
+dlls/303/Timer.c:
+	.text       start:0x802389E4 end:0x80238F1C
+
+dlls/304/CNThitObject.c:
+	.text       start:0x80238F1C end:0x802392B0
+
+dlls/305/MCUpgrade.c:
+	.text       start:0x802392B0 end:0x802393B4
+
+dlls/306/MCUpgradeMagic.c:
+	.text       start:0x802393B4 end:0x802394C0
+
+dlls/307/MCStaffEffect.c:
+	.text       start:0x802394C0 end:0x80239688
+
+dlls/308/MCLightning.c:
+	.text       start:0x80239688 end:0x80239A40
+
+dlls/309/GF_LevelControl.c:
+	.text       start:0x80239A40 end:0x80239E98
+
+dlls/30A/Andross_30A.c:
+	.text       start:0x80239E98 end:0x8023DEC8
+
+dlls/30B/Andross_30B.c:
+	.text       start:0x8023DEC8 end:0x8023E724
+
+dlls/30C/AndrossBrain.c:
+	.text       start:0x8023E794 end:0x8023E980
+
+dolphin/os/PPCArch.c:
+	.text       start:0x8023E980 end:0x8023E9D4
+
+dolphin/os/OS.c:
+	.text       start:0x8023E9D4 end:0x8023F258
+
+dolphin/os/OSAlarm.c:
+	.text       start:0x8023F26C end:0x8023F914
+
+dolphin/os/OSAlloc.c:
+	.text       start:0x8023F914 end:0x8023FC24
+
+dolphin/os/OSArena.c:
+	.text       start:0x8023FC24 end:0x8023FC44
+
+dolphin/os/OSAudioSystem.c:
+	.text       start:0x8023FC44 end:0x8023FED8
+
+dolphin/os/OSCache.c:
+	.text       start:0x8023FED8 end:0x80240594
+
+dolphin/os/OSContext.c:
+	.text       start:0x80240594 end:0x80240DFC
+
+dolphin/os/OSError.c:
+	.text       start:0x80240DFC end:0x80241144
+
+dolphin/os/OSFont.c:
+	.text       start:0x80241144 end:0x80241AF4
+
+dolphin/os/OSInterrupt.c:
+	.text       start:0x80241AF4 end:0x8024235C
+
+dolphin/os/OSRtc.c:
+	.text       start:0x80243240 end:0x80243DFC
+
+dolphin/os/OSThread.c:
+	.text       start:0x80244020 end:0x80245020
+
+dolphin/os/OSTime.c:
+	.text       start:0x80245020 end:0x802450A4
+
+dolphin/os/__ppc_eabi_init.c:
+	.text       start:0x802450A4 end:0x80245138
+
+dolphin/db/db.c:
+	.text       start:0x80245138 end:0x80245224
+
+dolphin/mtx/mtx.c:
+	.text       start:0x80245224 end:0x80245864
+
+dolphin/mtx/mtxvec.c:
+	.text       start:0x80245864 end:0x8024590C
+
+dolphin/mtx/mtx44.c:
+	.text       start:0x8024590C end:0x80245A74
+
+dolphin/mtx/vec.c:
+	.text       start:0x80245A74 end:0x80245CFC
+
+dolphin/dvd/dvdlow.c:
+	.text       start:0x80245D48 end:0x80246B9C
+
+dolphin/dvd/dvdfs.c:
+	.text       start:0x80246B9C end:0x80247520
+
+dolphin/dvd/dvd.c:
+	.text       start:0x80247520 end:0x80249D50
+
+dolphin/dvd/dvdqueue.c:
+	.text       start:0x80249D50 end:0x8024A054
+
+dolphin/dvd/fstload.c:
+	.text       start:0x8024A1EC end:0x8024A42C
+
+dolphin/vi/vi.c:
+	.text       start:0x8024A42C end:0x8024BEA4
+
+dolphin/pad/Padclamp.c:
+	.text       start:0x8024BEA4 end:0x8024C0DC
+
+dolphin/pad/Pad.c:
+	.text       start:0x8024C0DC end:0x8024DBA4
+
+dolphin/ai/ai.c:
+	.text       start:0x8024DBA4 end:0x8024E48C
+
+dolphin/ar/ar.c:
+	.text       start:0x8024E48C end:0x8024F018
+
+dolphin/ar/arq.c:
+	.text       start:0x8024F018 end:0x8024F3AC
+
+dolphin/dsp/dsp.c:
+	.text       start:0x8024F3AC end:0x8024F608
+
+dolphin/dsp/dsp_task.c:
+	.text       start:0x8024F608 end:0x8024FE8C
+
+dolphin/os/OSSerial.c:
+	.text       start:0x8024FE8C end:0x80250FD4
+
+dolphin/os/OSExi.c:
+	.text       start:0x80251674 end:0x80252F10
+
+dolphin/gx/GXInit.c:
+	.text       start:0x80253180 end:0x8025426C
+
+dolphin/gx/GXFifo.c:
+	.text       start:0x8025426C end:0x80254CD0
+
+dolphin/gx/GXAttr.c:
+	.text       start:0x80254CD0 end:0x802566C8
+
+dolphin/gx/GXMisc.c:
+	.text       start:0x802566C8 end:0x80256C9C
+
+dolphin/gx/GXGeometry.c:
+	.text       start:0x80256C9C end:0x80257054
+
+dolphin/gx/GXFrameBuf.c:
+	.text       start:0x80257054 end:0x80257AE8
+
+dolphin/gx/GXLight.c:
+	.text       start:0x80257AE8 end:0x80258380
+
+dolphin/gx/GXTexture.c:
+	.text       start:0x80258380 end:0x80259564
+
+dolphin/gx/GXBump.c:
+	.text       start:0x80259564 end:0x80259C18
+
+dolphin/gx/GXTev.c:
+	.text       start:0x80259C18 end:0x8025A650
+
+dolphin/gx/GXPixel.c:
+	.text       start:0x8025A650 end:0x8025AD98
+
+dolphin/gx/GXDraw.c:
+	.text       start:0x8025AD98 end:0x8025B0B4
+
+dolphin/gx/GXDisplayList.c:
+	.text       start:0x8025B0B8 end:0x8025B2C4
+
+dolphin/gx/GXTransform.c:
+	.text       start:0x8025B2C4 end:0x8025B890
+
+dolphin/gx/GXPerf.c:
+	.text       start:0x8025B890 end:0x8025C18C
+
+dolphin/card/CARDBios.c:
+	.text       start:0x8025C18C end:0x8025D2D8
+
+dolphin/card/CARDUnlock.c:
+	.text       start:0x8025D2D8 end:0x8025E4EC
+
+dolphin/card/CARDRdwr.c:
+	.text       start:0x8025E4EC end:0x8025E76C
+
+dolphin/card/CARDBlock.c:
+	.text       start:0x8025E76C end:0x8025EB70
+
+dolphin/card/CARDDir.c:
+	.text       start:0x8025EB70 end:0x8025EDD4
+
+dolphin/card/CARDCheck.c:
+	.text       start:0x8025EDD4 end:0x8025FD3C
+
+dolphin/card/CARDMount.c:
+	.text       start:0x8025FD3C end:0x802607B4
+
+dolphin/card/CARDOpen.c:
+	.text       start:0x802607B4 end:0x80260C08
+
+dolphin/card/CARDCreate.c:
+	.text       start:0x80260C08 end:0x80260FA0
+
+dolphin/card/CARDRead.c:
+	.text       start:0x80260FA0 end:0x80261418
+
+dolphin/card/CARDWrite.c:
+	.text       start:0x80261418 end:0x80261794
+
+dolphin/card/CARDDelete.c:
+	.text       start:0x80261794 end:0x80261990
+
+dolphin/card/CARDStat.c:
+	.text       start:0x80261990 end:0x80261E70
+
+musyx/synth.c:
+	extab       start:0x80005690 end:0x80005710
+	extabindex  start:0x80005D78 end:0x80005E38
+	.text       start:0x8026E270 end:0x80270098
+
+main/fox.c:
+	.text       start:0x80292A1C end:0x802B0DE0
+
+dlls/1E1/SC_lightfoot.c:
+	.text       start:0x802B1160 end:0x802B2F58
