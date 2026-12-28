@@ -1,0 +1,8 @@
+# A leftover debug executable on the same disc (files/default.dol). Older code, with asserts and source file names.
+name: main
+object_base: orig/GSAJ01_E3
+object: files/default.dol
+hash: 77d1a4fad2a420bfcc5e6217266bc698542df20e
+symbols: config/GSAJ01_E3_DBG/symbols.txt
+splits: config/GSAJ01_E3_DBG/splits.txt
+mw_comment_version: 8

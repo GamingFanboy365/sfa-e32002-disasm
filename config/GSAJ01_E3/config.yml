@@ -1,0 +1,12 @@
+# The shipped executable of the kiosk disc (sys/main.dol).
+name: main
+object_base: orig/GSAJ01_E3
+object: sys/main.dol
+hash: 03ad768abf1dfb6cb207f70b4b4cbe8b70fa16b5
+symbols: config/GSAJ01_E3/symbols.txt
+splits: config/GSAJ01_E3/splits.txt
+mw_comment_version: 8
+
+block_relocations:
+# Two u16 values (0x8000, 0xF000) that happen to look like a .text pointer.
+- source: .sdata:0x803C5F78
