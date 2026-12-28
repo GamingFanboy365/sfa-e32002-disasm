@@ -71,8 +71,12 @@ identical; clips that do not belong reach 0.2 at most.
 | 746 | `SSS/ss01a_sk` | 0.62 | | 329 | `DR/dr03g_sa` | 0.94 |
 | 757 | `SSS/ss01l_sk` | 0.63 | | 147 | `CRF/cf07g_cr` | 0.94 |
 | 779 | `SSS/ss02f_sk` | 0.97 | | 204 | `IM/winrace`, mixed with music | 0.80 |
+| 207 | `DIM/dm10j_sh` | 0.82 | | 208 | `DIM/dm10k_sh` | 0.87 |
 
-Proven for these ten. A comparison of all files in the `dplanet-disasm` project lists 51 clips in 60 streams; the rest of that list was not checked here.
+Clips 423, 424 and 425 are in `IM/iamfox`, at 1.9, 6.3 and 20.2 seconds. Music covers them, so the agreement is low (0.16 to 0.47), but all parts of 423 and 424 that were tried
+fall on the same place, and those of other clips do not.
+
+Proven for the twelve in the table, Probable for the three in `iamfox`. A comparison of all files in the `dplanet-disasm` project lists 51 clips in 60 streams; the rest of that list was not checked here.
 
 ### Program modules
 
