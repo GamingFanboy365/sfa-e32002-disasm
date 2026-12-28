@@ -11,3 +11,2663 @@ Sections:
 	.sdata      type:data align:32
 	.sbss       type:bss align:32
 	.sdata2     type:rodata align:8
+
+dolphin/PPCArch.c:
+	.text       start:0x80006CC0 end:0x80006D74
+
+dolphin/OS.c:
+	.text       start:0x80006D74 end:0x800075AC
+
+dolphin/OSAddress.c:
+	.text       start:0x800075AC end:0x80007714
+
+dolphin/OSAlarm.c:
+	.text       start:0x80007714 end:0x800080B8
+
+dolphin/OSAlloc.c:
+	.text       start:0x800080B8 end:0x800087C4
+
+dolphin/OSArena.c:
+	.text       start:0x800087C4 end:0x800088C4
+
+dolphin/OSAudioSystem.c:
+	.text       start:0x800088C4 end:0x80008B54
+
+dolphin/OSCache.c:
+	.text       start:0x80008B54 end:0x80009130
+
+dolphin/OSContext.c:
+	.text       start:0x80009130 end:0x80009968
+
+dolphin/OSError.c:
+	.text       start:0x80009968 end:0x80009D38
+
+dolphin/OSExi.c:
+	.text       start:0x80009D38 end:0x8000B27C
+
+dolphin/OSFont.c:
+	.text       start:0x8000B27C end:0x8000B2F8
+
+dolphin/OSInterrupt.c:
+	.text       start:0x8000B2F8 end:0x8000BDA0
+
+dolphin/OSLink.c:
+	.text       start:0x8000BDA0 end:0x8000BDC4
+
+dolphin/OSMutex.c:
+	.text       start:0x8000BDC4 end:0x8000BE68
+
+dolphin/OSReset.c:
+	.text       start:0x8000BE68 end:0x8000BFA0
+
+dolphin/OSRtc.c:
+	.text       start:0x8000BFA0 end:0x8000C538
+
+dolphin/OSSerial.c:
+	.text       start:0x8000C538 end:0x8000CFBC
+
+dolphin/OSStopwatch.c:
+	.text       start:0x8000CFBC end:0x8000D198
+
+dolphin/OSSync.c:
+	.text       start:0x8000D198 end:0x8000D228
+
+dolphin/OSThread.c:
+	.text       start:0x8000D228 end:0x8000E4A0
+
+dolphin/OSTime.c:
+	.text       start:0x8000E4A0 end:0x8000E518
+
+dolphin/uart_console_io.c:
+	.text       start:0x8000E518 end:0x8000E78C
+
+dolphin/__ppc_eabi_init.c:
+	.text       start:0x8000E78C end:0x8000E818
+
+dolphin/db.c:
+	.text       start:0x8000E818 end:0x8000E938
+
+dolphin/mtx.c:
+	.text       start:0x8000E938 end:0x8000FA60
+
+dolphin/mtx44.c:
+	.text       start:0x8000FA60 end:0x8000FD58
+
+dolphin/vec.c:
+	.text       start:0x8000FD58 end:0x80010458
+
+dolphin/mtxvec.c:
+	.text       start:0x80010458 end:0x800108C0
+
+dolphin/dvdlow.c:
+	.text       start:0x800108C0 end:0x80010FF8
+
+dolphin/dvdfs.c:
+	.text       start:0x80010FF8 end:0x80011D40
+
+dolphin/dvd.c:
+	.text       start:0x80011D40 end:0x80013F4C
+
+dolphin/dvdqueue.c:
+	.text       start:0x80013F4C end:0x80014258
+
+dolphin/fstload.c:
+	.text       start:0x80014258 end:0x800144C4
+
+dolphin/vi.c:
+	.text       start:0x800144C4 end:0x80016230
+
+dolphin/Pad.c:
+	.text       start:0x80016E8C end:0x8001885C
+
+dolphin/ai.c:
+	.text       start:0x8001885C end:0x80019448
+
+dolphin/ar.c:
+	.text       start:0x80019448 end:0x80019F20
+
+dolphin/arq.c:
+	.text       start:0x80019F20 end:0x8001A3D0
+
+dolphin/dsp.c:
+	.text       start:0x8001A3D0 end:0x8001A5C8
+
+dolphin/dsp_task.c:
+	.text       start:0x8001A5C8 end:0x8001AFFC
+
+dolphin/GXInit.c:
+	.text       start:0x8001AFFC end:0x8001C334
+
+dolphin/GXFifo.c:
+	.text       start:0x8001C334 end:0x8001D29C
+
+dolphin/GXAttr.c:
+	.text       start:0x8001D29C end:0x8001F930
+
+dolphin/GXMisc.c:
+	.text       start:0x8001F930 end:0x800204CC
+
+dolphin/GXGeometry.c:
+	.text       start:0x800204CC end:0x80020C18
+
+dolphin/GXFrameBuf.c:
+	.text       start:0x80020C18 end:0x80022BE4
+
+dolphin/GXLight.c:
+	.text       start:0x80022BE4 end:0x800258AC
+
+dolphin/GXTexture.c:
+	.text       start:0x800258AC end:0x80027EEC
+
+dolphin/GXBump.c:
+	.text       start:0x80027EEC end:0x80028FAC
+
+dolphin/GXTev.c:
+	.text       start:0x80028FAC end:0x8002A9E0
+
+dolphin/GXPixel.c:
+	.text       start:0x8002A9E0 end:0x8002BC90
+
+dolphin/GXDraw.c:
+	.text       start:0x8002BC90 end:0x8002C490
+
+dolphin/GXDisplayList.c:
+	.text       start:0x8002C494 end:0x8002C7F0
+
+dolphin/GXTransform.c:
+	.text       start:0x8002C8C4 end:0x80030114
+
+dolphin/GXPerf.c:
+	.text       start:0x800379DC end:0x80037B18
+
+perf.c:
+	.text       start:0x80037E58 end:0x80038D34
+
+dolphin/CARDBios.c:
+	.text       start:0x8003B08C end:0x8003C6B4
+
+dolphin/CARDUnlock.c:
+	.text       start:0x8003C6B4 end:0x8003D088
+
+dolphin/CARDRdwr.c:
+	.text       start:0x8003D088 end:0x8003D3E8
+
+dolphin/CARDBlock.c:
+	.text       start:0x8003D3E8 end:0x8003D960
+
+dolphin/CARDDir.c:
+	.text       start:0x8003D960 end:0x8003DC7C
+
+dolphin/CARDCheck.c:
+	.text       start:0x8003DC7C end:0x8003E854
+
+dolphin/CARDMount.c:
+	.text       start:0x8003E854 end:0x8003EFF8
+
+dolphin/CARDFormat.c:
+	.text       start:0x8003EFF8 end:0x8003F4DC
+
+dolphin/CARDOpen.c:
+	.text       start:0x8003F4DC end:0x8003F9D4
+
+dolphin/CARDCreate.c:
+	.text       start:0x8003F9D4 end:0x8003FE74
+
+dolphin/CARDRead.c:
+	.text       start:0x8003FE74 end:0x80040560
+
+dolphin/CARDWrite.c:
+	.text       start:0x80040560 end:0x80040A30
+
+dolphin/CARDDelete.c:
+	.text       start:0x80040A30 end:0x80040C98
+
+dolphin/CARDStat.c:
+	.text       start:0x80040C98 end:0x80040F48
+
+dolphin/CARDRename.c:
+	.text       start:0x80040F48 end:0x8004124C
+
+seq.c:
+	extab       start:0x80005528 end:0x80005550
+	extabindex  start:0x80005ECC end:0x80005F08
+	.text       start:0x80042434 end:0x80042BF4
+
+synth.c:
+	extab       start:0x800055D0 end:0x80005660
+	extabindex  start:0x80005FC8 end:0x800060A0
+	.text       start:0x80045094 end:0x80046CE4
+
+seq_api.c:
+	extab       start:0x80005660 end:0x80005690
+	extabindex  start:0x800060A0 end:0x800060E8
+	.text       start:0x80046CE4 end:0x80046F5C
+
+snd_synthapi.c:
+	extab       start:0x80005690 end:0x800056F8
+	extabindex  start:0x800060E8 end:0x80006184
+	.text       start:0x80046F7C end:0x800477E0
+
+synthdata.c:
+	extab       start:0x80005740 end:0x80005748
+	extabindex  start:0x800061F0 end:0x800061FC
+	.text       start:0x80048A5C end:0x80048B60
+
+musyx/synthmacros.c:
+	extab       start:0x80005A00 end:0x80005A30
+	extabindex  start:0x80006610 end:0x80006658
+	.text       start:0x8004D6FC end:0x8004DCA8
+
+musyx/synthvoice.c:
+	extab       start:0x80005A58 end:0x80005A60
+	extabindex  start:0x80006694 end:0x800066A0
+	.text       start:0x8004ECE4 end:0x8004EE08
+
+musyx/s_data.c:
+	extab       start:0x80005B18 end:0x80005B28
+	extabindex  start:0x800067B4 end:0x800067CC
+	.text       start:0x8004FF80 end:0x800502F4
+
+musyx/hw_dspctrl.c:
+	extab       start:0x80005B30 end:0x80005B60
+	extabindex  start:0x800067D8 end:0x80006820
+	.text       start:0x80050340 end:0x80053108
+
+musyx/snd_init.c:
+	extab       start:0x80005BE0 end:0x80005BF8
+	extabindex  start:0x800068E0 end:0x80006904
+	.text       start:0x800553D4 end:0x80055604
+
+musyx/snd_midictrl.c:
+	extab       start:0x80005C00 end:0x80005C10
+	extabindex  start:0x80006910 end:0x80006928
+	.text       start:0x800557A0 end:0x800558D8
+
+musyx/hardware.c:
+	extab       start:0x80005D58 end:0x80005D60
+	extabindex  start:0x80006B14 end:0x80006B20
+	.text       start:0x80058774 end:0x800587C8
+
+musyx/hw_aramdma.c:
+	extab       start:0x80005D88 end:0x80005DA8
+	extabindex  start:0x80006B5C end:0x80006B8C
+	.text       start:0x80058B18 end:0x80058E64
+
+musyx/hw_dolphin.c:
+	extab       start:0x80005DD8 end:0x80005DE0
+	extabindex  start:0x80006BD4 end:0x80006BE0
+	.text       start:0x80059180 end:0x80059204
+
+musyx/reverb_fx.c:
+	extab       start:0x80005E28 end:0x80005E30
+	extabindex  start:0x80006C4C end:0x80006C58
+	.text       start:0x800593C4 end:0x80059450
+
+musyx/chorus_fx.c:
+	extab       start:0x80005E50 end:0x80005E58
+	extabindex  start:0x80006C88 end:0x80006C94
+	.text       start:0x8005A41C end:0x8005A66C
+
+AmcExi.c:
+	.text       start:0x8005A8E4 end:0x8005ACBC
+
+audio.c:
+	.text       start:0x80067770 end:0x80068D3C
+
+sparsearray.c:
+	.text       start:0x800706E8 end:0x80070B18
+
+front.c:
+	.text       start:0x80073928 end:0x8007410C
+
+light.c:
+	.text       start:0x800750AC end:0x800777D8
+
+main.c:
+	.text       start:0x800781D4 end:0x80079C40
+
+mm_dolphin.c:
+	.text       start:0x8007B3A4 end:0x8007B580
+
+models_dolphin.c:
+	.text       start:0x8007C5B4 end:0x800816B4
+
+SKNControl.c:
+	.text       start:0x800816B4 end:0x80081994
+
+objects.c:
+	.text       start:0x80082854 end:0x8008607C
+
+objanim.c:
+	.text       start:0x800860E0 end:0x8008820C
+
+objhits.c:
+	.text       start:0x80088230 end:0x8009063C
+
+objlib.c:
+	.text       start:0x80091264 end:0x800927D4
+
+expr.c:
+	.text       start:0x800927D4 end:0x800946C4
+
+objprint.c:
+	.text       start:0x8009471C end:0x80096AFC
+
+objprint_dolphin.c:
+	.text       start:0x80096B30 end:0x800993E0
+
+pi_dolphin.c:
+	.text       start:0x80099548 end:0x8009E088
+
+rcp_dolphin.c:
+	.text       start:0x8009FC44 end:0x8009FE30
+
+shader.c:
+	.text       start:0x800A138C end:0x800A3270
+
+lightmap.c:
+	.text       start:0x800A32DC end:0x800A427C
+
+tex_dolphin.c:
+	.text       start:0x800A47FC end:0x800A48EC
+
+track.c:
+	.text       start:0x800A7B44 end:0x800B2394
+
+newshadows.c:
+	.text       start:0x800B2394 end:0x800B4BEC
+
+intersect.c:
+	.text       start:0x800B4BF0 end:0x800BD2C4
+
+maketex.c:
+	.text       start:0x800BD2C4 end:0x800BEF64
+
+timer.c:
+	.text       start:0x800C8510 end:0x800C8760
+
+anim.c:
+	.text       start:0x800C87BC end:0x800D138C
+
+dll/001/newday.c:
+	.text       start:0x800D17D0 end:0x800D5BB0
+
+dll/002/dll_002.c:
+	.text       start:0x800D5BB0 end:0x800D8180
+
+dll/003/dll_003.c:
+	.text       start:0x800D8180 end:0x800D8370
+
+dll/004/dll_004.c:
+	.text       start:0x800D8370 end:0x800D9638
+
+dll/005/dll_005.c:
+	.text       start:0x800D9638 end:0x800D99A8
+
+dll/011/dll_011.c:
+	.text       start:0x800D99A8 end:0x800DB40C
+
+dll/006/expgfx.c:
+	.text       start:0x800DB40C end:0x800E0870
+
+dll/007/modgfx.c:
+	.text       start:0x800E0870 end:0x800E5F70
+
+dll/008/dll_008.c:
+	.text       start:0x800E5F70 end:0x800E9FB4
+
+dll/009/dll_009.c:
+	.text       start:0x800E9FB4 end:0x800E9FCC
+
+dll/018/modelfx.c:
+	.text       start:0x800E9FCC end:0x800EAD44
+
+dll/00A/dll_00A.c:
+	.text       start:0x800EAD44 end:0x800F7ED0
+
+dll/01A/dll_01A.c:
+	.text       start:0x800F7ED0 end:0x800FBB28
+
+dll/01B/dll_01B.c:
+	.text       start:0x800FBB28 end:0x800FFED0
+
+dll/01C/dim_partfx.c:
+	.text       start:0x800FFED0 end:0x801022A0
+
+dll/01D/dll_01D.c:
+	.text       start:0x801022A0 end:0x801057C0
+
+dll/01E/dll_01E.c:
+	.text       start:0x801057C0 end:0x80106B30
+
+dll/01F/dll_01F.c:
+	.text       start:0x80106B30 end:0x80107DBC
+
+dll/020/dll_020.c:
+	.text       start:0x80107DBC end:0x8010A14C
+
+dll/021/dll_021.c:
+	.text       start:0x8010A14C end:0x8010BB64
+
+dll/022/dll_022.c:
+	.text       start:0x8010BB64 end:0x8010D490
+
+dll/023/dll_023.c:
+	.text       start:0x8010D490 end:0x8010F768
+
+dll/024/dll_024.c:
+	.text       start:0x8010F768 end:0x8011071C
+
+dll/025/dll_025.c:
+	.text       start:0x8011071C end:0x801116C0
+
+dll/027/dll_027.c:
+	.text       start:0x801116C0 end:0x80112F90
+
+dll/029/dll_029.c:
+	.text       start:0x80112F90 end:0x80114288
+
+dll/028/dll_028.c:
+	.text       start:0x80114288 end:0x801154FC
+
+dll/026/df_partfx.c:
+	.text       start:0x801154FC end:0x80115B60
+
+dll/02A/dll_02A.c:
+	.text       start:0x80115B60 end:0x801169B4
+
+dll/02B/dll_02B.c:
+	.text       start:0x801169B4 end:0x801184FC
+
+dll/02C/dll_02C.c:
+	.text       start:0x801184FC end:0x8011AF34
+
+dll/015/dll_015.c:
+	.text       start:0x8011AF34 end:0x8011BD20
+
+dll/00B/objfsa.c:
+	.text       start:0x8011BD20 end:0x8011DBFC
+
+dll/00C/dll_00C.c:
+	.text       start:0x8011DBFC end:0x8011DCC8
+
+dll/00E/dll_00E.c:
+	.text       start:0x8011DCC8 end:0x8011E200
+
+dll/00F/dll_00F.c:
+	.text       start:0x8011E200 end:0x8011FD74
+
+dll/010/dll_010.c:
+	.text       start:0x8011FD74 end:0x8011FDA8
+
+dll/012/dll_012.c:
+	.text       start:0x8011FDA8 end:0x8012436C
+
+dll/013/curves.c:
+	.text       start:0x8012436C end:0x8012AB08
+
+dll/014/dll_014.c:
+	.text       start:0x8012AB08 end:0x8012CF08
+
+dll/016/gameplay.c:
+	.text       start:0x8012CF08 end:0x8012E6F8
+
+dll/030/dll_030.c:
+	.text       start:0x8012E6F8 end:0x8012F00C
+
+dll/017/dll_017.c:
+	.text       start:0x8012F00C end:0x8012F3A4
+
+dll/00D/dll_00D.c:
+	.text       start:0x8012F3A4 end:0x8012F578
+
+dll/02E/pickup.c:
+	.text       start:0x8012F578 end:0x8012FB7C
+
+dll/060/modanimeflash1.c:
+	.text       start:0x8012FB7C end:0x8012FF9C
+
+dll/061/dll_061.c:
+	.text       start:0x8012FF9C end:0x80130564
+
+dll/062/dll_062.c:
+	.text       start:0x80130564 end:0x801317B0
+
+dll/063/dll_063.c:
+	.text       start:0x801317B0 end:0x80131C38
+
+dll/064/dll_064.c:
+	.text       start:0x80131C38 end:0x801320C0
+
+dll/065/dll_065.c:
+	.text       start:0x801320C0 end:0x80132554
+
+dll/066/dll_066.c:
+	.text       start:0x80132554 end:0x80132A48
+
+dll/067/dll_067.c:
+	.text       start:0x80132A48 end:0x80132FF8
+
+dll/068/dll_068.c:
+	.text       start:0x80132FF8 end:0x801335D4
+
+dll/069/dll_069.c:
+	.text       start:0x801335D4 end:0x80133B5C
+
+dll/06A/dll_06A.c:
+	.text       start:0x80133B5C end:0x80134474
+
+dll/06B/dll_06B.c:
+	.text       start:0x80134474 end:0x801348B4
+
+dll/06C/dll_06C.c:
+	.text       start:0x801348B4 end:0x80134DEC
+
+dll/0AA/dll_0AA.c:
+	.text       start:0x80134DEC end:0x8013534C
+
+dll/06D/dll_06D.c:
+	.text       start:0x8013534C end:0x801359D8
+
+dll/06E/dll_06E.c:
+	.text       start:0x801359D8 end:0x80135D5C
+
+dll/06F/dll_06F.c:
+	.text       start:0x80135D5C end:0x801361D0
+
+dll/05F/dll_05F.c:
+	.text       start:0x801361D0 end:0x801361F4
+
+dll/070/dll_070.c:
+	.text       start:0x801361F4 end:0x8013678C
+
+dll/071/dll_071.c:
+	.text       start:0x8013678C end:0x80136C34
+
+dll/072/dll_072.c:
+	.text       start:0x80136C34 end:0x80136F7C
+
+dll/073/dll_073.c:
+	.text       start:0x80136F7C end:0x80136FA0
+
+dll/074/dll_074.c:
+	.text       start:0x80136FA0 end:0x801372E8
+
+dll/075/dll_075.c:
+	.text       start:0x801372E8 end:0x80137630
+
+dll/076/dll_076.c:
+	.text       start:0x80137630 end:0x80137F20
+
+dll/077/dll_077.c:
+	.text       start:0x80137F20 end:0x80138758
+
+dll/078/dll_078.c:
+	.text       start:0x80138758 end:0x80138C94
+
+dll/079/dll_079.c:
+	.text       start:0x80138C94 end:0x801390E0
+
+dll/07A/dll_07A.c:
+	.text       start:0x801390E0 end:0x80139718
+
+dll/07B/dll_07B.c:
+	.text       start:0x80139718 end:0x80139CC4
+
+dll/07C/dll_07C.c:
+	.text       start:0x80139CC4 end:0x8013A194
+
+dll/07D/dll_07D.c:
+	.text       start:0x8013A194 end:0x8013A4F0
+
+dll/07E/dll_07E.c:
+	.text       start:0x8013A4F0 end:0x8013A84C
+
+dll/07F/dll_07F.c:
+	.text       start:0x8013A84C end:0x8013AE2C
+
+dll/080/dll_080.c:
+	.text       start:0x8013AE2C end:0x8013B838
+
+dll/081/modcloudrunner2.c:
+	.text       start:0x8013B838 end:0x8013BD50
+
+dll/082/dll_082.c:
+	.text       start:0x8013BD50 end:0x8013C3F4
+
+dll/083/dll_083.c:
+	.text       start:0x8013C3F4 end:0x8013CAEC
+
+dll/084/dll_084.c:
+	.text       start:0x8013CAEC end:0x8013CF84
+
+dll/085/dll_085.c:
+	.text       start:0x8013CF84 end:0x8013D394
+
+dll/086/dll_086.c:
+	.text       start:0x8013D394 end:0x8013D954
+
+dll/087/dll_087.c:
+	.text       start:0x8013D954 end:0x8013DCB8
+
+dll/088/dll_088.c:
+	.text       start:0x8013DCB8 end:0x8013E388
+
+dll/089/dll_089.c:
+	.text       start:0x8013E388 end:0x8013E934
+
+dll/08A/dll_08A.c:
+	.text       start:0x8013E934 end:0x8013EFDC
+
+dll/08B/dll_08B.c:
+	.text       start:0x8013EFDC end:0x8013F680
+
+dll/08C/dll_08C.c:
+	.text       start:0x8013F680 end:0x8013FDDC
+
+dll/08D/dll_08D.c:
+	.text       start:0x8013FDDC end:0x801401DC
+
+dll/08E/dll_08E.c:
+	.text       start:0x801401DC end:0x80140628
+
+dll/08F/dll_08F.c:
+	.text       start:0x80140628 end:0x80140A38
+
+dll/090/dll_090.c:
+	.text       start:0x80140A38 end:0x80140E84
+
+dll/091/dll_091.c:
+	.text       start:0x80140E84 end:0x801410B4
+
+dll/092/dll_092.c:
+	.text       start:0x801410B4 end:0x80141734
+
+dll/093/dll_093.c:
+	.text       start:0x80141734 end:0x80141E3C
+
+dll/094/dll_094.c:
+	.text       start:0x80141E3C end:0x8014298C
+
+dll/095/dll_095.c:
+	.text       start:0x8014298C end:0x8014312C
+
+dll/096/dll_096.c:
+	.text       start:0x8014312C end:0x80143574
+
+dll/097/dll_097.c:
+	.text       start:0x80143574 end:0x80143C54
+
+dll/098/dll_098.c:
+	.text       start:0x80143C54 end:0x801442BC
+
+dll/099/dll_099.c:
+	.text       start:0x801442BC end:0x801447B4
+
+dll/09A/dll_09A.c:
+	.text       start:0x801447B4 end:0x80144B40
+
+dll/09B/dll_09B.c:
+	.text       start:0x80144B40 end:0x80145038
+
+dll/09C/dll_09C.c:
+	.text       start:0x80145038 end:0x8014543C
+
+dll/09D/dll_09D.c:
+	.text       start:0x8014543C end:0x80145834
+
+dll/09E/dll_09E.c:
+	.text       start:0x80145834 end:0x80145D2C
+
+dll/09F/dll_09F.c:
+	.text       start:0x80145D2C end:0x801461F4
+
+dll/0A0/dll_0A0.c:
+	.text       start:0x801461F4 end:0x801466EC
+
+dll/0A1/dll_0A1.c:
+	.text       start:0x801466EC end:0x80147124
+
+dll/0A2/dll_0A2.c:
+	.text       start:0x80147124 end:0x80147660
+
+dll/0A3/dll_0A3.c:
+	.text       start:0x80147660 end:0x80147BAC
+
+dll/0A4/dll_0A4.c:
+	.text       start:0x80147BAC end:0x801480AC
+
+dll/0A5/dll_0A5.c:
+	.text       start:0x801480AC end:0x801485E8
+
+dll/0A6/dll_0A6.c:
+	.text       start:0x801485E8 end:0x80148BFC
+
+dll/0A7/dll_0A7.c:
+	.text       start:0x80148BFC end:0x8014908C
+
+dll/0A8/dll_0A8.c:
+	.text       start:0x8014908C end:0x801495C8
+
+dll/0A9/dll_0A9.c:
+	.text       start:0x801495C8 end:0x80149A8C
+
+dll/0AB/dll_0AB.c:
+	.text       start:0x80149A8C end:0x80149A98
+
+dll/0AC/dll_0AC.c:
+	.text       start:0x80149A98 end:0x8014A0FC
+
+dll/0AD/dll_0AD.c:
+	.text       start:0x8014A0FC end:0x8014A858
+
+dll/0AE/dll_0AE.c:
+	.text       start:0x8014A858 end:0x8014ADE0
+
+dll/0AF/dll_0AF.c:
+	.text       start:0x8014ADE0 end:0x8014B300
+
+dll/0B0/dll_0B0.c:
+	.text       start:0x8014B300 end:0x8014B820
+
+dll/0B1/dll_0B1.c:
+	.text       start:0x8014B820 end:0x8014BAA8
+
+dll/0B2/dll_0B2.c:
+	.text       start:0x8014BAA8 end:0x8014BAB8
+
+dll/0B3/dll_0B3.c:
+	.text       start:0x8014BAB8 end:0x8014C038
+
+dll/0B4/dll_0B4.c:
+	.text       start:0x8014C038 end:0x8014C484
+
+dll/0B5/dll_0B5.c:
+	.text       start:0x8014C484 end:0x8014CDBC
+
+dll/0B6/dll_0B6.c:
+	.text       start:0x8014CDBC end:0x8014D2EC
+
+dll/0B7/dll_0B7.c:
+	.text       start:0x8014D2EC end:0x8014D7B8
+
+dll/0B8/dll_0B8.c:
+	.text       start:0x8014D7B8 end:0x8014DF38
+
+dll/0BA/dll_0BA.c:
+	.text       start:0x8014DF38 end:0x8014E438
+
+dll/0BF/dll_0BF.c:
+	.text       start:0x8014E438 end:0x8014E9F0
+
+dll/0C0/dll_0C0.c:
+	.text       start:0x8014E9F0 end:0x8014EF48
+
+dll/0C1/dll_0C1.c:
+	.text       start:0x8014EF48 end:0x8014F47C
+
+dll/0BB/dll_0BB.c:
+	.text       start:0x8014F47C end:0x8014F7CC
+
+dll/0BC/dll_0BC.c:
+	.text       start:0x8014F7CC end:0x8014FB90
+
+dll/0B9/dll_0B9.c:
+	.text       start:0x8014FB90 end:0x8014FFFC
+
+dll/0BD/dll_0BD.c:
+	.text       start:0x8014FFFC end:0x80150434
+
+dll/0BE/dll_0BE.c:
+	.text       start:0x80150434 end:0x80150748
+
+dll/0C2/dll_0C2.c:
+	.text       start:0x80150748 end:0x80150CE8
+
+dll/0C3/dll_0C3.c:
+	.text       start:0x80150CE8 end:0x801511CC
+
+dll/0C4/dll_0C4.c:
+	.text       start:0x801511CC end:0x80151BDC
+
+dll/0C5/dll_0C5.c:
+	.text       start:0x80151BDC end:0x8015257C
+
+dll/0C6/dll_0C6.c:
+	.text       start:0x8015257C end:0x801528B4
+
+dll/0C7/dll_0C7.c:
+	.text       start:0x801528B4 end:0x80152BFC
+
+dll/0C8/dll_0C8.c:
+	.text       start:0x80152BFC end:0x80152FF4
+
+dll/0C9/camcontrol.c:
+	.text       start:0x80152FF4 end:0x801553BC
+
+dll/04A/dll_04A.c:
+	.text       start:0x801553C4 end:0x80157AA4
+
+dll/04B/attention.c:
+	.text       start:0x80157AA4 end:0x80158B68
+
+dll/04D/dll_04D.c:
+	.text       start:0x80158B68 end:0x8015912C
+
+dll/04C/firstperson.c:
+	.text       start:0x8015912C end:0x8015A6AC
+
+dll/04E/dll_04E.c:
+	.text       start:0x8015A6AC end:0x8015AA2C
+
+dll/050/dll_050.c:
+	.text       start:0x8015AA2C end:0x8015B5CC
+
+dll/04F/dll_04F.c:
+	.text       start:0x8015B5CC end:0x8015D7C8
+
+dll/051/dll_051.c:
+	.text       start:0x8015D7C8 end:0x8015E4C4
+
+dll/052/dll_052.c:
+	.text       start:0x8015E4C4 end:0x8015E9A0
+
+dll/053/dll_053.c:
+	.text       start:0x8015E9A0 end:0x8015F0B8
+
+dll/054/dll_054.c:
+	.text       start:0x8015F0B8 end:0x8015F124
+
+dll/055/dll_055.c:
+	.text       start:0x8015F124 end:0x8015F648
+
+dll/056/dll_056.c:
+	.text       start:0x8015F648 end:0x801603F0
+
+dll/057/dll_057.c:
+	.text       start:0x801603F0 end:0x80160630
+
+dll/058/dll_058.c:
+	.text       start:0x80160630 end:0x801607F8
+
+dll/059/dll_059.c:
+	.text       start:0x801607F8 end:0x801609EC
+
+dll/05A/dll_05A.c:
+	.text       start:0x801609EC end:0x80160E88
+
+dll/05B/dll_05B.c:
+	.text       start:0x80160E88 end:0x80161158
+
+dll/05C/dll_05C.c:
+	.text       start:0x80161158 end:0x8016171C
+
+dll/05D/dll_05D.c:
+	.text       start:0x8016171C end:0x801618BC
+
+dll/05E/dll_05E.c:
+	.text       start:0x801618BC end:0x80161DA8
+
+dll/019/baddieControl.c:
+	.text       start:0x80161DA8 end:0x80163F04
+
+dll/02D/dll_02D.c:
+	.text       start:0x80163F04 end:0x80165A40
+
+dll/02F/dll_02F.c:
+	.text       start:0x80165A40 end:0x801660E4
+
+dll/032/n_POST.c:
+	.text       start:0x801660E4 end:0x80166634
+
+dll/033/dll_033.c:
+	.text       start:0x80166634 end:0x80166AB8
+
+dll/034/dll_034.c:
+	.text       start:0x80166AB8 end:0x801670D4
+
+dll/035/dll_035.c:
+	.text       start:0x801670D4 end:0x80168B3C
+
+dll/036/dll_036.c:
+	.text       start:0x80168B3C end:0x80169150
+
+dll/037/n_options.c:
+	.text       start:0x80169150 end:0x8016B948
+
+dll/038/n_pausemenu.c:
+	.text       start:0x8016B948 end:0x8016C2B4
+
+dll/039/dll_039.c:
+	.text       start:0x8016C2B4 end:0x8016CDB0
+
+dll/03B/commandmenu.c:
+	.text       start:0x8016CDB0 end:0x80173438
+
+dll/03F/dll_03F.c:
+	.text       start:0x80173484 end:0x80173A5C
+
+dll/040/picmenu.c:
+	.text       start:0x80173A5C end:0x80174D74
+
+dll/041/control.c:
+	.text       start:0x80174D74 end:0x801758CC
+
+dll/03E/dll_03E.c:
+	.text       start:0x801758CC end:0x801759EC
+
+dll/042/dll_042.c:
+	.text       start:0x801759EC end:0x80177AF4
+
+dll/031/dll_031.c:
+	.text       start:0x80177AF4 end:0x80178558
+
+dll/043/dll_043.c:
+	.text       start:0x80178558 end:0x80178740
+
+dll/044/dll_044.c:
+	.text       start:0x80178740 end:0x80178D10
+
+dll/045/dll_045.c:
+	.text       start:0x80178D10 end:0x80179650
+
+dll/046/dll_046.c:
+	.text       start:0x80179650 end:0x80179668
+
+dll/047/swaphollow.c:
+	.text       start:0x80179668 end:0x80179A48
+
+dll/049/dll_049.c:
+	.text       start:0x80179A48 end:0x80179B08
+
+dll/048/dll_048.c:
+	.text       start:0x80179B08 end:0x80179B10
+
+listcode.c:
+	.text       start:0x8017BFFC end:0x8017C278
+
+perform_viewer.c:
+	.text       start:0x8018F42C end:0x8018F494
+
+fox.c:
+	.text       start:0x80191E5C end:0x801A8904
+
+dll/0CB/tricky.c:
+	.text       start:0x801A9128 end:0x801B110C
+
+dll/0CF/dll_0CF.c:
+	.text       start:0x801B110C end:0x801B4054
+
+dll/0DE/balloon_baddie.c:
+	.text       start:0x801B4054 end:0x801B4E5C
+
+dll/0DF/swarm_baddie.c:
+	.text       start:0x801B4E5C end:0x801B5720
+
+dll/0E0/wisp_baddie.c:
+	.text       start:0x801B5720 end:0x801B61A4
+
+template.c:
+	.text       start:0x801B61A4 end:0x801B6294
+
+sharpClaw.c:
+	.text       start:0x801B6294 end:0x801B6B1C
+
+robotPatrol.c:
+	.text       start:0x801B6FA4 end:0x801B7550
+
+mikadalon.c:
+	.text       start:0x801B7550 end:0x801B7EF8
+
+mutatedeba.c:
+	.text       start:0x801B84C4 end:0x801B87D4
+
+dll/0D0/core_snowworm.c:
+	.text       start:0x801B87D4 end:0x801BBB50
+
+dll/0D4/baby_snowworm.c:
+	.text       start:0x801BBB50 end:0x801BDA94
+
+dll/0D2/chuka.c:
+	.text       start:0x801BDA94 end:0x801BE43C
+
+dll/0D3/chukachuck.c:
+	.text       start:0x801BE43C end:0x801BEA4C
+
+dll/0D1/wall_crawler.c:
+	.text       start:0x801BEA4C end:0x801BFA8C
+
+dll/0D6/rope_baddie.c:
+	.text       start:0x801BFA8C end:0x801C1754
+
+dll/0D5/dll_0D5.c:
+	.text       start:0x801C1754 end:0x801C194C
+
+dll/0D7/tumbleweedbush.c:
+	.text       start:0x801C194C end:0x801C2174
+
+dll/0D8/tumbleweed.c:
+	.text       start:0x801C2174 end:0x801C3C98
+
+dll/0D9/skeetla.c:
+	.text       start:0x801C3C98 end:0x801C637C
+
+dll/0DA/dll_0DA.c:
+	.text       start:0x801C637C end:0x801C687C
+
+dll/0DB/MMP_cratercritter.c:
+	.text       start:0x801C687C end:0x801C84DC
+
+dll/0DC/MMP_critterspit.c:
+	.text       start:0x801C84DC end:0x801C88D4
+
+dll/0DD/dll_0DD.c:
+	.text       start:0x801C88D4 end:0x801C8A8C
+
+dll/0CC/dll_0CC.c:
+	.text       start:0x801C8A8C end:0x801C8AC4
+
+dll/0CD/animobj.c:
+	.text       start:0x801C8AC4 end:0x801C8E88
+
+dll/0CE/dll_0CE.c:
+	.text       start:0x801C8E88 end:0x801C8FD8
+
+dll/0E1/weapons.c:
+	.text       start:0x801C8FD8 end:0x801CB100
+
+dll/0E2/cannon.c:
+	.text       start:0x801CB100 end:0x801CB904
+
+dll/0E3/cannonball.c:
+	.text       start:0x801CB904 end:0x801CBBC0
+
+dll/0E4/projball.c:
+	.text       start:0x801CBBC0 end:0x801CC6A4
+
+dll/0E8/grenade.c:
+	.text       start:0x801CC6A4 end:0x801CD018
+
+dll/0E5/flamethrower.c:
+	.text       start:0x801CD018 end:0x801CDB90
+
+dll/0E6/tesla.c:
+	.text       start:0x801CDB90 end:0x801CE9AC
+
+dll/0E7/dll_0E7.c:
+	.text       start:0x801CE9AC end:0x801CF0FC
+
+dll/12A/dll_12A.c:
+	.text       start:0x801CF0FC end:0x801D0F88
+
+dll/0EA/sfxplayer.c:
+	.text       start:0x801D0F88 end:0x801D13C8
+
+dll/0FB/crate.c:
+	.text       start:0x801D13C8 end:0x801D19CC
+
+dll/121/crate2.c:
+	.text       start:0x801D19CC end:0x801D1DA8
+
+dll/0EB/dll_0EB.c:
+	.text       start:0x801D1DA8 end:0x801D20AC
+
+dll/0FC/dll_0FC.c:
+	.text       start:0x801D20AC end:0x801D246C
+
+dll/0ED/dll_0ED.c:
+	.text       start:0x801D25A8 end:0x801D26B4
+
+dll/0EE/dll_0EE.c:
+	.text       start:0x801D26B4 end:0x801D2840
+
+dll/0EC/dll_0EC.c:
+	.text       start:0x801D2840 end:0x801D296C
+
+dll/0EF/dll_0EF.c:
+	.text       start:0x801D296C end:0x801D2998
+
+dll/0F1/collectable.c:
+	.text       start:0x801D2998 end:0x801D3CF0
+
+dll/104/magicdust.c:
+	.text       start:0x801D3CF0 end:0x801D4ACC
+
+dll/0F2/dll_0F2.c:
+	.text       start:0x801D4ACC end:0x801D4F3C
+
+dll/0F3/pushpull.c:
+	.text       start:0x801D4F3C end:0x801D6964
+
+dll/0F4/dll_0F4.c:
+	.text       start:0x801D6964 end:0x801D7110
+
+dll/0F5/dll_0F5.c:
+	.text       start:0x801D7110 end:0x801D79C0
+
+dll/0F6/dll_0F6.c:
+	.text       start:0x801D79C0 end:0x801D7C40
+
+dll/0F7/flameblast.c:
+	.text       start:0x801D7C40 end:0x801D7E68
+
+dll/0F8/dll_0F8.c:
+	.text       start:0x801D7E68 end:0x801D8D34
+
+dll/0F9/sidekicktoy.c:
+	.text       start:0x801D8D34 end:0x801D9550
+
+dll/0FA/dll_0FA.c:
+	.text       start:0x801D9550 end:0x801D9948
+
+dll/0FD/dll_0FD.c:
+	.text       start:0x801D9948 end:0x801D9E34
+
+dll/0FE/projswitch.c:
+	.text       start:0x801D9E34 end:0x801DA250
+
+dll/0FF/dll_0FF.c:
+	.text       start:0x801DA250 end:0x801DA4C4
+
+dll/100/pressureswitch.c:
+	.text       start:0x801DA4C4 end:0x801DABDC
+
+dll/114/door.c:
+	.text       start:0x801DABDC end:0x801DB2E4
+
+dll/113/dll_113.c:
+	.text       start:0x801DB2E4 end:0x801DB8C0
+
+dll/115/dll_115.c:
+	.text       start:0x801DBA08 end:0x801DBEB8
+
+dll/116/dll_116.c:
+	.text       start:0x801DBEB8 end:0x801DC334
+
+dll/117/dll_117.c:
+	.text       start:0x801DC334 end:0x801DC738
+
+dll/118/dll_118.c:
+	.text       start:0x801DC738 end:0x801DCB28
+
+dll/119/dll_119.c:
+	.text       start:0x801DCB28 end:0x801DCF84
+
+dll/11A/dll_11A.c:
+	.text       start:0x801DCF84 end:0x801DD200
+
+dll/11B/foodbag.c:
+	.text       start:0x801DD200 end:0x801DDB38
+
+dll/11C/dll_11C.c:
+	.text       start:0x801DDB38 end:0x801DE030
+
+dll/11D/fruit.c:
+	.text       start:0x801DE030 end:0x801DF71C
+
+dll/11E/dll_11E.c:
+	.text       start:0x801DF71C end:0x801E01A8
+
+dll/11F/dll_11F.c:
+	.text       start:0x801E01A8 end:0x801E222C
+
+dll/120/dll_120.c:
+	.text       start:0x801E222C end:0x801E2684
+
+dll/101/dll_101.c:
+	.text       start:0x801E2684 end:0x801E2A20
+
+dll/102/dll_102.c:
+	.text       start:0x801E2A20 end:0x801E2E00
+
+dll/103/magicplant.c:
+	.text       start:0x801E2E1C end:0x801E3AF0
+
+dll/105/dll_105.c:
+	.text       start:0x801E3AF0 end:0x801E3D20
+
+dll/106/dll_106.c:
+	.text       start:0x801E3D20 end:0x801E3F6C
+
+dll/122/duster.c:
+	.text       start:0x801E3F6C end:0x801E4670
+
+dll/107/dll_107.c:
+	.text       start:0x801E4670 end:0x801E4E1C
+
+dll/108/smallbasket.c:
+	.text       start:0x801E4E1C end:0x801E69B0
+
+dll/109/mediumbasket.c:
+	.text       start:0x801E69B0 end:0x801E79DC
+
+dll/10A/scarab.c:
+	.text       start:0x801E79DC end:0x801E8CC4
+
+dll/10B/zbomb.c:
+	.text       start:0x801E8CC4 end:0x801E9A04
+
+dll/10C/dll_10C.c:
+	.text       start:0x801E9A04 end:0x801E9A30
+
+dll/10D/dll_10D.c:
+	.text       start:0x801E9A30 end:0x801EA074
+
+dll/112/dll_112.c:
+	.text       start:0x801EA074 end:0x801EA574
+
+dll/111/lanternfirefly.c:
+	.text       start:0x801EA574 end:0x801EB250
+
+dll/110/dll_110.c:
+	.text       start:0x801EB250 end:0x801EB560
+
+dll/0E9/dll_0E9.c:
+	.text       start:0x801EB560 end:0x801EB8FC
+
+dll/10E/barrel.c:
+	.text       start:0x801EB8FC end:0x801EBC9C
+
+dll/10F/ladders.c:
+	.text       start:0x801EBC9C end:0x801EBFE4
+
+dll/123/dll_123.c:
+	.text       start:0x801EBFE4 end:0x801EC194
+
+dll/124/waterfallcontrol.c:
+	.text       start:0x801EC194 end:0x801EC290
+
+dll/125/backpack.c:
+	.text       start:0x801EC290 end:0x801ECA80
+
+dll/0F0/dll_0F0.c:
+	.text       start:0x801ECA80 end:0x801ECED4
+
+dll/126/dll_126.c:
+	.text       start:0x801ED034 end:0x801ED174
+
+dll/127/landedArwing.c:
+	.text       start:0x801ED174 end:0x801ED218
+
+dll/128/staffaction.c:
+	.text       start:0x801ED218 end:0x801EE420
+
+dll/129/treasurechest.c:
+	.text       start:0x801EE420 end:0x801EE7AC
+
+dll/12C/dll_12C.c:
+	.text       start:0x801EE7AC end:0x801EE960
+
+dll/12F/dll_12F.c:
+	.text       start:0x801EE960 end:0x801EEB3C
+
+dll/130/campfire.c:
+	.text       start:0x801EEB3C end:0x801EF10C
+
+dll/136/dll_136.c:
+	.text       start:0x801EF10C end:0x801EF2E8
+
+dll/137/dll_137.c:
+	.text       start:0x801EF2E8 end:0x801EF92C
+
+dll/12D/dll_12D.c:
+	.text       start:0x801EF92C end:0x801EFB8C
+
+dll/12E/fire.c:
+	.text       start:0x801EFB8C end:0x801F0290
+
+dll/131/genprops.c:
+	.text       start:0x801F0290 end:0x801F1E60
+
+dll/132/gfxemit.c:
+	.text       start:0x801F1E60 end:0x801F2BE0
+
+dll/13A/dll_13A.c:
+	.text       start:0x801F2BE0 end:0x801F3AC4
+
+dll/13C/dll_13C.c:
+	.text       start:0x801F3AC4 end:0x801F40D8
+
+dll/138/dll_138.c:
+	.text       start:0x801F40D8 end:0x801F4738
+
+dll/133/dll_133.c:
+	.text       start:0x801F4738 end:0x801F4A44
+
+dll/134/transporter.c:
+	.text       start:0x801F4A44 end:0x801F561C
+
+dll/135/autotransporter.c:
+	.text       start:0x801F561C end:0x801F607C
+
+dll/139/dll_139.c:
+	.text       start:0x801F607C end:0x801F619C
+
+dll/13B/dll_13B.c:
+	.text       start:0x801F619C end:0x801F643C
+
+dll/13D/dll_13D.c:
+	.text       start:0x801F643C end:0x801F6670
+
+dll/13E/screenoverlay.c:
+	.text       start:0x801F6670 end:0x801F6B80
+
+dll/140/dll_140.c:
+	.text       start:0x801F6B80 end:0x801F6C04
+
+dll/141/dll_141.c:
+	.text       start:0x801F6C04 end:0x801F6F70
+
+dll/142/dll_142.c:
+	.text       start:0x801F6F70 end:0x801F7098
+
+dll/143/dll_143.c:
+	.text       start:0x801F7098 end:0x801F781C
+
+dll/144/alphaanim.c:
+	.text       start:0x801F781C end:0x801F7FE0
+
+dll/145/groundanim.c:
+	.text       start:0x801F7FE0 end:0x801F8B80
+
+dll/146/dll_146.c:
+	.text       start:0x801F8B80 end:0x801F8EB4
+
+dll/147/dll_147.c:
+	.text       start:0x801F8EB4 end:0x801F91CC
+
+dll/148/dll_148.c:
+	.text       start:0x801F91CC end:0x801F9390
+
+dll/149/dll_149.c:
+	.text       start:0x801F9390 end:0x801F981C
+
+dll/14A/dll_14A.c:
+	.text       start:0x801F981C end:0x801FAFC4
+
+dll/14B/dll_14B.c:
+	.text       start:0x801FAFC4 end:0x801FB290
+
+dll/14C/dll_14C.c:
+	.text       start:0x801FB290 end:0x801FBFC4
+
+dll/14D/dll_14D.c:
+	.text       start:0x801FBFC4 end:0x801FC4EC
+
+dll/14E/dll_14E.c:
+	.text       start:0x801FC4EC end:0x801FD0FC
+
+dll/14F/dll_14F.c:
+	.text       start:0x801FD0FC end:0x801FD3D8
+
+dll/150/dll_150.c:
+	.text       start:0x801FD3D8 end:0x801FD824
+
+dll/13F/dll_13F.c:
+	.text       start:0x801FD824 end:0x801FDD40
+
+dll/12B/newtrigger.c:
+	.text       start:0x801FDD40 end:0x80200EA8
+
+dll/167/dll_167.c:
+	.text       start:0x80200EA8 end:0x80200F80
+
+dll/154/dll_154.c:
+	.text       start:0x80200F80 end:0x8020133C
+
+dll/155/dll_155.c:
+	.text       start:0x8020133C end:0x802020B0
+
+dll/156/dll_156.c:
+	.text       start:0x802020B0 end:0x802025D0
+
+dll/157/cfguardian.c:
+	.text       start:0x802025D0 end:0x80204860
+
+dll/158/windlift.c:
+	.text       start:0x80204860 end:0x802053B0
+
+dll/159/dll_159.c:
+	.text       start:0x802053B0 end:0x802057FC
+
+dll/15A/cfcrystal.c:
+	.text       start:0x802057FC end:0x80206668
+
+dll/15B/cfbaby.c:
+	.text       start:0x80206668 end:0x80207048
+
+dll/15C/laser.c:
+	.text       start:0x80207048 end:0x80207984
+
+dll/15D/cfprisonguard.c:
+	.text       start:0x80207984 end:0x80208168
+
+dll/15E/dll_15E.c:
+	.text       start:0x80208168 end:0x80208744
+
+dll/15F/dll_15F.c:
+	.text       start:0x80208744 end:0x802087A4
+
+dll/160/dll_160.c:
+	.text       start:0x802087A4 end:0x80208820
+
+dll/161/dll_161.c:
+	.text       start:0x80208820 end:0x802088B8
+
+dll/162/robotpatrol.c:
+	.text       start:0x802088B8 end:0x8020AD24
+
+dll/163/dll_163.c:
+	.text       start:0x8020AD24 end:0x8020AEA8
+
+dll/164/dll_164.c:
+	.text       start:0x8020AEA8 end:0x8020AF78
+
+dll/165/dll_165.c:
+	.text       start:0x8020AF78 end:0x8020B098
+
+dll/166/dll_166.c:
+	.text       start:0x8020B098 end:0x8020B3C8
+
+dll/168/CFtoggleswitch.c:
+	.text       start:0x8020B3C8 end:0x8020B72C
+
+dll/169/dll_169.c:
+	.text       start:0x8020B72C end:0x8020B96C
+
+dll/16A/CFbarrel.c:
+	.text       start:0x8020B96C end:0x8020D238
+
+dll/16B/dll_16B.c:
+	.text       start:0x8020D238 end:0x8020D6AC
+
+dll/16C/CFexploder.c:
+	.text       start:0x8020D6AC end:0x8020E424
+
+dll/16D/dll_16D.c:
+	.text       start:0x8020E424 end:0x8020E4E0
+
+dll/16E/CFforcecontrol.c:
+	.text       start:0x8020E4E0 end:0x8020F0D0
+
+dll/16F/dll_16F.c:
+	.text       start:0x8020F0D0 end:0x8020F464
+
+dll/170/dll_170.c:
+	.text       start:0x8020F464 end:0x8020F824
+
+dll/171/dll_171.c:
+	.text       start:0x8020F824 end:0x8020FA50
+
+dll/173/CFtreasRobo.c:
+	.text       start:0x8020FA50 end:0x80211370
+
+dll/172/dll_172.c:
+	.text       start:0x80211370 end:0x80211D84
+
+dll/174/dll_174.c:
+	.text       start:0x80211D84 end:0x80211F30
+
+dll/175/dll_175.c:
+	.text       start:0x80211F30 end:0x80212368
+
+dll/176/dll_176.c:
+	.text       start:0x80212368 end:0x80212D48
+
+dll/177/CFTreasSharpy.c:
+	.text       start:0x80212D48 end:0x80214060
+
+dll/178/CFchuckobj.c:
+	.text       start:0x80214060 end:0x802149B4
+
+dll/179/CFwalltorch.c:
+	.text       start:0x802149B4 end:0x80214D34
+
+dll/17A/dll_17A.c:
+	.text       start:0x80214D34 end:0x8021593C
+
+dll/17B/dll_17B.c:
+	.text       start:0x8021593C end:0x80215EA0
+
+dll/17C/dll_17C.c:
+	.text       start:0x80215EA0 end:0x80216064
+
+dll/17D/dll_17D.c:
+	.text       start:0x80216064 end:0x80216418
+
+dll/19B/robotpatrol.c:
+	.text       start:0x80216418 end:0x80219D38
+
+dll/19C/dll_19C.c:
+	.text       start:0x80219D38 end:0x80219D64
+
+dll/19D/dll_19D.c:
+	.text       start:0x80219D64 end:0x80219E20
+
+dll/19E/MMP_barrel.c:
+	.text       start:0x80219E20 end:0x8021A63C
+
+dll/19F/MMP_levelcontrol.c:
+	.text       start:0x8021A63C end:0x8021A924
+
+dll/1A0/dll_1A0.c:
+	.text       start:0x8021A924 end:0x8021AC88
+
+dll/1A1/MMP_asteroid.c:
+	.text       start:0x8021AC88 end:0x8021B650
+
+dll/1A3/MMP_moonrock.c:
+	.text       start:0x8021B650 end:0x8021BF40
+
+dll/1A2/dll_1A2.c:
+	.text       start:0x8021BF40 end:0x8021C424
+
+dll/1A4/MMP_gyservent.c:
+	.text       start:0x8021C424 end:0x8021C5A4
+
+dll/1A5/dll_1A5.c:
+	.text       start:0x8021C5A4 end:0x8021CB7C
+
+dll/1A6/cage.c:
+	.text       start:0x8021CB7C end:0x8021D6D4
+
+dll/1A7/dll_1A7.c:
+	.text       start:0x8021D6D4 end:0x8021D98C
+
+dll/1A8/dll_1A8.c:
+	.text       start:0x8021D98C end:0x8021DB50
+
+dll/1A9/dll_1A9.c:
+	.text       start:0x8021DB50 end:0x8021DE24
+
+dll/1AB/dll_1AB.c:
+	.text       start:0x8021DE24 end:0x8021E03C
+
+dll/1AA/dll_1AA.c:
+	.text       start:0x8021E03C end:0x8021E594
+
+dll/1AC/dll_1AC.c:
+	.text       start:0x8021E594 end:0x8021E9F4
+
+dll/1AD/hightop.c:
+	.text       start:0x8021E9F4 end:0x8021EF7C
+
+dll/1AE/dll_1AE.c:
+	.text       start:0x8021EF7C end:0x8021F134
+
+dll/1AF/dll_1AF.c:
+	.text       start:0x8021F134 end:0x8021FF60
+
+dll/1B0/dll_1B0.c:
+	.text       start:0x8021FF60 end:0x80220134
+
+dll/1B1/dll_1B1.c:
+	.text       start:0x80220134 end:0x80220508
+
+dll/1B2/dll_1B2.c:
+	.text       start:0x80220508 end:0x8022077C
+
+dll/1B3/sandwormBoss.c:
+	.text       start:0x8022077C end:0x80221B1C
+
+dll/1B4/dll_1B4.c:
+	.text       start:0x80221B1C end:0x80221DB8
+
+dll/1B5/gasvent.c:
+	.text       start:0x80221DB8 end:0x80221F70
+
+dll/1B7/dll_1B7.c:
+	.text       start:0x80221F70 end:0x80222020
+
+dll/1B8/dll_1B8.c:
+	.text       start:0x80222020 end:0x80222214
+
+dll/1B9/cannontargetControl.c:
+	.text       start:0x80222214 end:0x80222670
+
+dll/1B6/gasventControl.c:
+	.text       start:0x80222670 end:0x8022297C
+
+dll/17E/dll_17E.c:
+	.text       start:0x8022297C end:0x80223288
+
+dll/17F/IMicicle.c:
+	.text       start:0x80223288 end:0x80223A44
+
+dll/180/dll_180.c:
+	.text       start:0x80223A44 end:0x80223FDC
+
+dll/181/dll_181.c:
+	.text       start:0x80223FDC end:0x8022492C
+
+dll/182/dll_182.c:
+	.text       start:0x8022492C end:0x802249B0
+
+dll/183/IMspacecraft.c:
+	.text       start:0x802249B0 end:0x80224E58
+
+dll/184/dll_184.c:
+	.text       start:0x80224E58 end:0x80225320
+
+dll/185/dll_185.c:
+	.text       start:0x80225320 end:0x802254E0
+
+dll/186/dll_186.c:
+	.text       start:0x802254E0 end:0x8022585C
+
+dll/1FB/DIMlavaball.c:
+	.text       start:0x8022585C end:0x80226240
+
+dll/1FC/dll_1FC.c:
+	.text       start:0x80226240 end:0x802266B8
+
+dll/1FD/DIMlogfire.c:
+	.text       start:0x802266B8 end:0x80226C8C
+
+dll/1FE/DIMsnowball.c:
+	.text       start:0x80226C8C end:0x80227278
+
+dll/1FF/dll_1FF.c:
+	.text       start:0x80227278 end:0x80227464
+
+dll/200/dll_200.c:
+	.text       start:0x80227464 end:0x8022765C
+
+dll/201/dll_201.c:
+	.text       start:0x8022765C end:0x80227958
+
+dll/202/DIMboulder.c:
+	.text       start:0x80227958 end:0x80227F00
+
+dll/203/DIMcannon.c:
+	.text       start:0x80227F00 end:0x80229428
+
+dll/204/DIMlavasmash.c:
+	.text       start:0x80229428 end:0x80229714
+
+dll/205/dll_205.c:
+	.text       start:0x80229714 end:0x80229A08
+
+dll/206/dll_206.c:
+	.text       start:0x80229A08 end:0x80229CA4
+
+dll/207/DIMexplosion.c:
+	.text       start:0x80229CA4 end:0x8022A080
+
+dll/208/DIMwooddoor.c:
+	.text       start:0x8022A080 end:0x8022A2F0
+
+dll/20B/dll_20B.c:
+	.text       start:0x8022A2F0 end:0x8022AB34
+
+dll/209/dll_209.c:
+	.text       start:0x8022AB34 end:0x8022B100
+
+dll/20A/DIMlevcontrol.c:
+	.text       start:0x8022B100 end:0x8022B310
+
+dll/20C/dll_20C.c:
+	.text       start:0x8022B310 end:0x8022B408
+
+dll/210/DIM2conveyor.c:
+	.text       start:0x8022B408 end:0x8022B628
+
+dll/211/DIM2flameburst.c:
+	.text       start:0x8022B628 end:0x8022BE50
+
+dll/212/DIM2snowball.c:
+	.text       start:0x8022BE50 end:0x8022C564
+
+dll/213/dll_213.c:
+	.text       start:0x8022C564 end:0x8022CA1C
+
+dll/214/dll_214.c:
+	.text       start:0x8022CA1C end:0x8022D080
+
+dll/215/DIM2projrock.c:
+	.text       start:0x8022D080 end:0x8022D588
+
+dll/216/DIM2lift.c:
+	.text       start:0x8022D588 end:0x8022DA0C
+
+dll/217/dll_217.c:
+	.text       start:0x8022DA0C end:0x8022DE48
+
+dll/218/DIM2icicle.c:
+	.text       start:0x8022DE48 end:0x8022E2DC
+
+dll/219/dll_219.c:
+	.text       start:0x8022E2DC end:0x8022E60C
+
+dll/21A/dll_21A.c:
+	.text       start:0x8022E60C end:0x8022EB78
+
+dll/21B/DIMboss.c:
+	.text       start:0x8022EB78 end:0x8023241C
+
+dll/21C/dll_21C.c:
+	.text       start:0x8023241C end:0x80232538
+
+dll/21D/DIMbosstonsil.c:
+	.text       start:0x80232538 end:0x8023366C
+
+dll/21E/dll_21E.c:
+	.text       start:0x8023366C end:0x8023403C
+
+dll/220/DIMbossspit.c:
+	.text       start:0x8023403C end:0x80234730
+
+dll/21F/dll_21F.c:
+	.text       start:0x80234730 end:0x80234948
+
+dll/221/dll_221.c:
+	.text       start:0x80234948 end:0x80234B9C
+
+dll/222/dll_222.c:
+	.text       start:0x80234B9C end:0x80234F50
+
+dll/188/dll_188.c:
+	.text       start:0x80234F50 end:0x802351CC
+
+dll/189/dll_189.c:
+	.text       start:0x802351CC end:0x802353EC
+
+dll/18A/dll_18A.c:
+	.text       start:0x802353EC end:0x80237154
+
+dll/18B/DFcradle.c:
+	.text       start:0x80237154 end:0x80237A68
+
+dll/18C/DFpulley.c:
+	.text       start:0x80237A68 end:0x80237E0C
+
+dll/18D/DFbarrel.c:
+	.text       start:0x80237E0C end:0x8023862C
+
+dll/18E/DFbarrelanim.c:
+	.text       start:0x8023862C end:0x80238AC8
+
+dll/18F/dll_18F.c:
+	.text       start:0x80238AC8 end:0x80238CA8
+
+dll/190/dll_190.c:
+	.text       start:0x80238CA8 end:0x80238DA8
+
+dll/191/dll_191.c:
+	.text       start:0x80238DA8 end:0x80239100
+
+dll/192/DFmole.c:
+	.text       start:0x80239100 end:0x8023A624
+
+dll/195/DFwhirlpool.c:
+	.text       start:0x8023A624 end:0x8023A89C
+
+dll/193/dll_193.c:
+	.text       start:0x8023A89C end:0x8023AD6C
+
+dll/194/dll_194.c:
+	.text       start:0x8023AD6C end:0x8023AFD0
+
+dll/196/DFlantern.c:
+	.text       start:0x8023AFD0 end:0x8023B704
+
+dll/197/dll_197.c:
+	.text       start:0x8023B704 end:0x8023C688
+
+dll/199/dll_199.c:
+	.text       start:0x8023C688 end:0x8023CEA8
+
+dll/198/creator.c:
+	.text       start:0x8023CEA8 end:0x8023D28C
+
+dll/19A/laser.c:
+	.text       start:0x8023D28C end:0x8023DDF8
+
+dll/1BA/shrine.c:
+	.text       start:0x8023DDF8 end:0x8023E79C
+
+dll/1BB/animobj.c:
+	.text       start:0x8023E79C end:0x8023EBB4
+
+dll/1BC/torch.c:
+	.text       start:0x8023EBB4 end:0x8023F438
+
+dll/1BD/shrine.c:
+	.text       start:0x8023F438 end:0x80240938
+
+dll/1BF/creator.c:
+	.text       start:0x80240938 end:0x80240C7C
+
+dll/1C0/dll_1C0.c:
+	.text       start:0x80240C7C end:0x80241BB8
+
+dll/1C1/creator.c:
+	.text       start:0x80241BB8 end:0x80242050
+
+dll/1C2/scene.c:
+	.text       start:0x80242050 end:0x802422DC
+
+dll/1C3/flybaddie.c:
+	.text       start:0x802422DC end:0x80242C00
+
+dll/1C4/colrise.c:
+	.text       start:0x80242C00 end:0x80242E90
+
+dll/1BE/cup.c:
+	.text       start:0x80242E90 end:0x802436A0
+
+dll/1C5/dll_1C5.c:
+	.text       start:0x802436A0 end:0x802444FC
+
+dll/1C6/symbol.c:
+	.text       start:0x802444FC end:0x8024503C
+
+dll/1C7/dll_1C7.c:
+	.text       start:0x8024503C end:0x802453D4
+
+dll/1C8/torch.c:
+	.text       start:0x802453D4 end:0x80245D80
+
+dll/1C9/shrine.c:
+	.text       start:0x80245D80 end:0x80246B9C
+
+dll/1CA/creator.c:
+	.text       start:0x80246B9C end:0x80247000
+
+dll/1CB/dll_1CB.c:
+	.text       start:0x80247000 end:0x8024744C
+
+dll/1CC/dll_1CC.c:
+	.text       start:0x8024744C end:0x802476B4
+
+dll/1CD/ped.c:
+	.text       start:0x802476B4 end:0x80247C74
+
+dll/1CE/dll_1CE.c:
+	.text       start:0x80247C74 end:0x80248B64
+
+dll/1CF/creator.c:
+	.text       start:0x80248B64 end:0x80248E94
+
+dll/1D0/dll_1D0.c:
+	.text       start:0x80248E94 end:0x80249C28
+
+dll/1D1/creator.c:
+	.text       start:0x80249C28 end:0x80249ED8
+
+dll/1D2/flybaddie.c:
+	.text       start:0x80249ED8 end:0x8024A858
+
+dll/1D3/projball.c:
+	.text       start:0x8024A858 end:0x8024AEBC
+
+dll/1D4/torch.c:
+	.text       start:0x8024AEBC end:0x8024B7B0
+
+dll/1D5/NWsfx.c:
+	.text       start:0x8024B7B0 end:0x8024B940
+
+dll/1D6/dll_1D6.c:
+	.text       start:0x8024B940 end:0x8024BB74
+
+dll/1D7/dll_1D7.c:
+	.text       start:0x8024BE34 end:0x8024BFD4
+
+dll/1D8/NWmammoth.c:
+	.text       start:0x8024BFD4 end:0x8024DBF8
+
+dll/1D9/NWtricky.c:
+	.text       start:0x8024DBF8 end:0x8024E234
+
+dll/1DA/dll_1DA.c:
+	.text       start:0x8024E234 end:0x8024E2D8
+
+dll/1DB/dll_1DB.c:
+	.text       start:0x8024E2D8 end:0x8024E4BC
+
+dll/1DC/dll_1DC.c:
+	.text       start:0x8024E4BC end:0x8024E7A4
+
+dll/1DD/dll_1DD.c:
+	.text       start:0x8024E7A4 end:0x8024E94C
+
+dll/1DE/SHmushroom.c:
+	.text       start:0x8024E94C end:0x8024FBD0
+
+dll/1DF/SHkillermushroom.c:
+	.text       start:0x8024FBD0 end:0x80250798
+
+dll/1E0/SHrocketmushroom.c:
+	.text       start:0x80250798 end:0x80251258
+
+dll/1E1/SHspore.c:
+	.text       start:0x80251258 end:0x80251CA0
+
+dll/1E2/dll_1E2.c:
+	.text       start:0x80251CA0 end:0x80251DF4
+
+dll/1E5/dll_1E5.c:
+	.text       start:0x80251DF4 end:0x802520AC
+
+dll/1E3/dll_1E3.c:
+	.text       start:0x802520AC end:0x80252548
+
+dll/1E4/SHthorntail.c:
+	.text       start:0x80252548 end:0x80253E6C
+
+dll/1E6/SHroot.c:
+	.text       start:0x80253E6C end:0x802543D0
+
+dll/1E7/dll_1E7.c:
+	.text       start:0x802543D0 end:0x802544DC
+
+dll/1EB/dll_1EB.c:
+	.text       start:0x802544DC end:0x80254EE0
+
+dll/1E9/dll_1E9.c:
+	.text       start:0x80254EE0 end:0x80255010
+
+dll/1E8/dll_1E8.c:
+	.text       start:0x80255010 end:0x802551C8
+
+dll/1EA/dll_1EA.c:
+	.text       start:0x802551C8 end:0x80255384
+
+dll/1EC/dll_1EC.c:
+	.text       start:0x80255384 end:0x80255934
+
+dll/1F0/SClevelcontrol.c:
+	.text       start:0x80255934 end:0x80256814
+
+dll/1ED/SClightfoot.c:
+	.text       start:0x80256814 end:0x80257F2C
+
+dll/1EE/dll_1EE.c:
+	.text       start:0x80257F2C end:0x8025875C
+
+dll/1EF/SCchieflightfoot.c:
+	.text       start:0x8025875C end:0x8025977C
+
+dll/1F1/SCbirchtree.c:
+	.text       start:0x8025977C end:0x8025A534
+
+dll/1F2/SCtotempole.c:
+	.text       start:0x8025A534 end:0x8025A9B4
+
+dll/1F3/SClantern.c:
+	.text       start:0x8025A9B4 end:0x8025B0CC
+
+dll/1F4/SCcollectables.c:
+	.text       start:0x8025B0CC end:0x8025B9A0
+
+dll/1F5/SCanimobj.c:
+	.text       start:0x8025B9A0 end:0x8025C11C
+
+dll/1F6/SCtotemlogpuz.c:
+	.text       start:0x8025C11C end:0x8025C77C
+
+dll/1F7/SCtumbleweedmeter.c:
+	.text       start:0x8025C77C end:0x8025C9D8
+
+dll/1F8/SCtotembondpuz.c:
+	.text       start:0x8025C9D8 end:0x8025D34C
+
+dll/1F9/SCtotemstrength.c:
+	.text       start:0x8025D34C end:0x8025DFF0
+
+dll/1FA/dll_1FA.c:
+	.text       start:0x8025DFF0 end:0x8025E31C
+
+dll/152/dll_152.c:
+	.text       start:0x8025E31C end:0x8025E7D8
+
+dll/151/dll_151.c:
+	.text       start:0x8025E7D8 end:0x8025E884
+
+dll/153/dll_153.c:
+	.text       start:0x8025E884 end:0x8025E92C
+
+dll/223/ship.c:
+	.text       start:0x8025E92C end:0x80260B40
+
+dll/224/cloudrunner.c:
+	.text       start:0x80260B40 end:0x80261E44
+
+dll/225/propeller.c:
+	.text       start:0x80261E44 end:0x802623C4
+
+dll/226/shiphead.c:
+	.text       start:0x802623C4 end:0x80262E54
+
+dll/227/dll_227.c:
+	.text       start:0x80262E54 end:0x80262FE8
+
+dll/228/shipgun.c:
+	.text       start:0x80262FE8 end:0x80263A94
+
+dll/22A/cannonball.c:
+	.text       start:0x80263A94 end:0x80264310
+
+dll/229/dll_229.c:
+	.text       start:0x80264310 end:0x80264774
+
+dll/22B/cloudball.c:
+	.text       start:0x80264774 end:0x80264DB4
+
+dll/22C/dll_22C.c:
+	.text       start:0x80264DB4 end:0x8026555C
+
+dll/22E/cagekyte.c:
+	.text       start:0x8026555C end:0x802657A0
+
+dll/22D/dll_22D.c:
+	.text       start:0x802657A0 end:0x8026588C
+
+dll/22F/dll_22F.c:
+	.text       start:0x8026588C end:0x80265D18
+
+dll/230/dll_230.c:
+	.text       start:0x80265D18 end:0x8026616C
+
+dll/232/scalesanim.c:
+	.text       start:0x8026616C end:0x80266B98
+
+dll/231/dll_231.c:
+	.text       start:0x80266B98 end:0x80267134
+
+dll/233/dll_233.c:
+	.text       start:0x80267134 end:0x80267254
+
+dll/234/brokecannon.c:
+	.text       start:0x80267254 end:0x80267348
+
+dll/2C7/SPshop.c:
+	.text       start:0x80267348 end:0x80267AD0
+
+dll/2C8/SPshopkeeper.c:
+	.text       start:0x80267AD0 end:0x80269330
+
+dll/2C6/dll_2C6.c:
+	.text       start:0x80269330 end:0x80269784
+
+dll/2C9/SPscarab.c:
+	.text       start:0x80269784 end:0x80269B28
+
+dll/2CA/SPdrape.c:
+	.text       start:0x80269B28 end:0x8026A0D0
+
+dll/2CB/dll_2CB.c:
+	.text       start:0x8026A0D0 end:0x8026A218
+
+dll/299/IMsnowbike.c:
+	.text       start:0x8026A218 end:0x8026DE1C
+
+dll/29A/dll_29A.c:
+	.text       start:0x8026DE1C end:0x80270724
+
+dll/187/DFlog.c:
+	.text       start:0x80270724 end:0x802725A8
+
+dll/29B/DRearthwalk.c:
+	.text       start:0x802725A8 end:0x80274ECC
+
+dll/2E0/BWlog.c:
+	.text       start:0x80274ECC end:0x80276EDC
+
+dll/2A3/CRsnowbike.c:
+	.text       start:0x80276F88 end:0x8027AB4C
+
+dll/29C/DRcloudrunner.c:
+	.text       start:0x8027AB4C end:0x8027D968
+
+dll/29D/dll_29D.c:
+	.text       start:0x8027D968 end:0x8027DAB0
+
+dll/236/dll_236.c:
+	.text       start:0x8027DAB0 end:0x8027E6D0
+
+dll/235/dll_235.c:
+	.text       start:0x8027E6D0 end:0x8027EE40
+
+dll/237/dll_237.c:
+	.text       start:0x8027EE40 end:0x8027F0F0
+
+dll/238/deaddino.c:
+	.text       start:0x8027F0F0 end:0x8027F844
+
+dll/239/laser.c:
+	.text       start:0x8027F844 end:0x802805E4
+
+dll/23B/pswitch.c:
+	.text       start:0x802805E4 end:0x80280AA8
+
+dll/23C/dll_23C.c:
+	.text       start:0x80280AA8 end:0x80280E78
+
+dll/23A/dll_23A.c:
+	.text       start:0x80280E78 end:0x80281048
+
+dll/23D/dll_23D.c:
+	.text       start:0x80281048 end:0x80281EE8
+
+dll/23E/colrise.c:
+	.text       start:0x80281EE8 end:0x80282248
+
+dll/23F/dll_23F.c:
+	.text       start:0x80282248 end:0x802824F4
+
+dll/240/dll_240.c:
+	.text       start:0x802824F4 end:0x80282870
+
+dll/241/torch.c:
+	.text       start:0x80282870 end:0x80282DAC
+
+dll/242/dll_242.c:
+	.text       start:0x80282DAC end:0x802830D4
+
+dll/243/walltorch.c:
+	.text       start:0x802830D4 end:0x802836EC
+
+dll/244/dll_244.c:
+	.text       start:0x802836EC end:0x80283AE0
+
+dll/245/dll_245.c:
+	.text       start:0x80283AE0 end:0x80283F78
+
+dll/246/WMlevcontrol.c:
+	.text       start:0x80283F78 end:0x802850D0
+
+dll/247/WMgeneralscales.c:
+	.text       start:0x802850D0 end:0x802858E8
+
+dll/248/dll_248.c:
+	.text       start:0x802858E8 end:0x8028612C
+
+dll/249/dll_249.c:
+	.text       start:0x8028612C end:0x802865D4
+
+dll/24A/dll_24A.c:
+	.text       start:0x802865D4 end:0x802873D8
+
+dll/24B/wmcrystal.c:
+	.text       start:0x802873D8 end:0x80288BDC
+
+dll/24C/dll_24C.c:
+	.text       start:0x80288BDC end:0x80288CD8
+
+dll/24D/dll_24D.c:
+	.text       start:0x80288CD8 end:0x80288FC8
+
+dll/24E/crawler.c:
+	.text       start:0x80288FC8 end:0x8028A484
+
+dll/24F/dll_24F.c:
+	.text       start:0x8028A484 end:0x8028AB04
+
+dll/250/dll_250.c:
+	.text       start:0x8028AB04 end:0x8028AB9C
+
+dll/251/dll_251.c:
+	.text       start:0x8028AB9C end:0x8028AF98
+
+dll/252/VFlevcontrol.c:
+	.text       start:0x8028AF98 end:0x8028B780
+
+dll/253/dll_253.c:
+	.text       start:0x8028B780 end:0x8028B898
+
+dll/254/minifire.c:
+	.text       start:0x8028B898 end:0x8028BE38
+
+dll/255/dll_255.c:
+	.text       start:0x8028BE38 end:0x8028BFC8
+
+dll/256/statueball.c:
+	.text       start:0x8028BFC8 end:0x8028C5A4
+
+dll/257/dll_257.c:
+	.text       start:0x8028C5A4 end:0x8028C954
+
+dll/258/ladders.c:
+	.text       start:0x8028C954 end:0x8028CC88
+
+dll/259/lift1.c:
+	.text       start:0x8028CC88 end:0x8028DDEC
+
+dll/25A/fireblock.c:
+	.text       start:0x8028DDEC end:0x8028E04C
+
+dll/25B/platform1.c:
+	.text       start:0x8028E04C end:0x8028E9DC
+
+dll/25C/doorswitch.c:
+	.text       start:0x8028E9DC end:0x8028ED58
+
+dll/25D/dll_25D.c:
+	.text       start:0x8028ED58 end:0x8028F1B4
+
+dll/25E/draghead.c:
+	.text       start:0x8028F1B4 end:0x8028FAA0
+
+dll/25F/dll_25F.c:
+	.text       start:0x8028FAA0 end:0x8028FC04
+
+dll/260/dll_260.c:
+	.text       start:0x8028FC04 end:0x8028FFA0
+
+dll/261/dll_261.c:
+	.text       start:0x8028FFA0 end:0x8029027C
+
+dll/262/lavaflow.c:
+	.text       start:0x8029027C end:0x80290750
+
+dll/263/dll_263.c:
+	.text       start:0x80290750 end:0x80290A18
+
+dll/264/spellplace.c:
+	.text       start:0x80290A18 end:0x80290CEC
+
+dll/265/DBrockfall.c:
+	.text       start:0x80290CEC end:0x802915FC
+
+dll/266/dll_266.c:
+	.text       start:0x802915FC end:0x802918A4
+
+dll/267/DBpointmum.c:
+	.text       start:0x802918A4 end:0x80293554
+
+dll/268/dll_268.c:
+	.text       start:0x80293554 end:0x80293B20
+
+dll/269/DBspike.c:
+	.text       start:0x80293B20 end:0x80293E6C
+
+dll/26A/dll_26A.c:
+	.text       start:0x80293E6C end:0x80294238
+
+dll/26B/dll_26B.c:
+	.text       start:0x80294238 end:0x80295B78
+
+dll/26C/dll_26C.c:
+	.text       start:0x80295B78 end:0x80295DF4
+
+dll/26D/dll_26D.c:
+	.text       start:0x80295DF4 end:0x802962E0
+
+dll/26E/dll_26E.c:
+	.text       start:0x802962E0 end:0x80297004
+
+dll/26F/dll_26F.c:
+	.text       start:0x80297004 end:0x80297D3C
+
+dll/270/dll_270.c:
+	.text       start:0x80297D3C end:0x802982EC
+
+dll/271/dll_271.c:
+	.text       start:0x802982EC end:0x8029850C
+
+dll/272/dll_272.c:
+	.text       start:0x8029850C end:0x80299BA4
+
+dll/273/dll_273.c:
+	.text       start:0x80299BA4 end:0x80299CFC
+
+dll/274/dll_274.c:
+	.text       start:0x80299CFC end:0x8029A678
+
+dll/275/DBwaterflow.c:
+	.text       start:0x8029A678 end:0x8029AE0C
+
+dll/276/dll_276.c:
+	.text       start:0x8029AE0C end:0x8029B398
+
+dll/277/dll_277.c:
+	.text       start:0x8029B398 end:0x8029B730
+
+dll/278/dll_278.c:
+	.text       start:0x8029B730 end:0x8029BEC8
+
+dll/279/dll_279.c:
+	.text       start:0x8029BEC8 end:0x8029C2E0
+
+dll/27A/DBlightgo.c:
+	.text       start:0x8029C2E0 end:0x8029CFB0
+
+dll/27B/dll_27B.c:
+	.text       start:0x8029CFB0 end:0x8029D358
+
+dll/27C/DBshooter.c:
+	.text       start:0x8029D358 end:0x8029DEC8
+
+dll/27D/DBbullet.c:
+	.text       start:0x8029DEC8 end:0x8029E810
+
+dll/27E/DBprotection.c:
+	.text       start:0x8029E810 end:0x8029EB4C
+
+dll/27F/DBKillbot.c:
+	.text       start:0x8029EB4C end:0x8029F634
+
+dll/280/dll_280.c:
+	.text       start:0x8029F634 end:0x8029F78C
+
+dll/281/DBdustgeezer.c:
+	.text       start:0x8029F78C end:0x8029FEAC
+
+dll/282/DBbonedust.c:
+	.text       start:0x8029FEAC end:0x802A0394
+
+dll/283/DBkillboulder.c:
+	.text       start:0x802A0394 end:0x802A0D74
+
+dll/284/dll_284.c:
+	.text       start:0x802A0D74 end:0x802A0F64
+
+dll/285/DBstealerworm.c:
+	.text       start:0x802A0F64 end:0x802A521C
+
+dll/286/dll_286.c:
+	.text       start:0x802A521C end:0x802A57D0
+
+dll/287/dll_287.c:
+	.text       start:0x802A57D0 end:0x802A5FCC
+
+dll/288/dll_288.c:
+	.text       start:0x802A5FCC end:0x802A6150
+
+dll/289/dll_289.c:
+	.text       start:0x802A6150 end:0x802A6750
+
+dll/28B/dll_28B.c:
+	.text       start:0x802A6750 end:0x802A6948
+
+dll/28C/dll_28C.c:
+	.text       start:0x802A6948 end:0x802A6A34
+
+dll/28A/dll_28A.c:
+	.text       start:0x802A6A34 end:0x802A6B64
+
+dll/28D/dll_28D.c:
+	.text       start:0x802A6B64 end:0x802A6BC4
+
+dll/28E/dll_28E.c:
+	.text       start:0x802A6BC4 end:0x802A6D50
+
+dll/28F/dll_28F.c:
+	.text       start:0x802A6D50 end:0x802A742C
+
+dll/290/BOSSdrakor_laser.c:
+	.text       start:0x802A742C end:0x802A7A7C
+
+dll/291/dll_291.c:
+	.text       start:0x802A7A7C end:0x802A7AC8
+
+dll/292/dll_292.c:
+	.text       start:0x802A7AC8 end:0x802A7EF0
+
+dll/20D/WORLDMAP_planet.c:
+	.text       start:0x802A7EF0 end:0x802A8F24
+
+dll/20E/dll_20E.c:
+	.text       start:0x802A8F24 end:0x802A99AC
+
+dll/29E/CRsnowclaw.c:
+	.text       start:0x802A99AC end:0x802AA818
+
+dll/29F/dll_29F.c:
+	.text       start:0x802AA818 end:0x802AABAC
+
+dll/2A0/dll_2A0.c:
+	.text       start:0x802AABAC end:0x802AAE70
+
+dll/2A1/CRfueltank.c:
+	.text       start:0x802AAE70 end:0x802AB0CC
+
+dll/2A2/CRdropbombs.c:
+	.text       start:0x802AB0CC end:0x802AB914
+
+dll/293/TREX_levelcontrol.c:
+	.text       start:0x802AB914 end:0x802ABCB4
+
+dll/294/TREX_trex.c:
+	.text       start:0x802ABCB4 end:0x802AF044
+
+dll/295/dll_295.c:
+	.text       start:0x802AF044 end:0x802AF85C
+
+dll/296/TREX_Lazerwall.c:
+	.text       start:0x802AF85C end:0x802AFDF4
+
+dll/297/dll_297.c:
+	.text       start:0x802AFDF4 end:0x802AFF20
+
+dll/298/dll_298.c:
+	.text       start:0x802AFF20 end:0x802B0104
+
+dll/2A4/DRlaserturret.c:
+	.text       start:0x802B0104 end:0x802B0E2C
+
+dll/2A5/DRpushcart.c:
+	.text       start:0x802B0E2C end:0x802B3094
+
+dll/2A6/DRbullet.c:
+	.text       start:0x802B3094 end:0x802B39A4
+
+dll/2A7/DRCloudball.c:
+	.text       start:0x802B39A4 end:0x802B3E04
+
+dll/2A8/DRlavacontrol.c:
+	.text       start:0x802B3E04 end:0x802B4538
+
+dll/2AA/DRsimplehuman.c:
+	.text       start:0x802B4538 end:0x802B53E4
+
+dll/2A9/DRcreator.c:
+	.text       start:0x802B53E4 end:0x802B5A10
+
+dll/2AB/DRyoutube.c:
+	.text       start:0x802B5A10 end:0x802B5E34
+
+dll/2AD/DRexplodeDoor.c:
+	.text       start:0x802B5E34 end:0x802B618C
+
+dll/2AE/DRgeezer.c:
+	.text       start:0x802B618C end:0x802B65EC
+
+dll/2AC/DRcagecontrol.c:
+	.text       start:0x802B65EC end:0x802B68B0
+
+dll/2AF/dll_2AF.c:
+	.text       start:0x802B68B0 end:0x802B6DAC
+
+dll/2B0/DRcloudcage.c:
+	.text       start:0x802B6DAC end:0x802B7984
+
+dll/2B1/DRvines.c:
+	.text       start:0x802B7984 end:0x802B7E4C
+
+dll/2B2/DRshackle.c:
+	.text       start:0x802B7E4C end:0x802B8528
+
+dll/2B5/DRhightop.c:
+	.text       start:0x802B8528 end:0x802BA094
+
+dll/2B3/DRbells.c:
+	.text       start:0x802BA094 end:0x802BA504
+
+dll/2B4/DRpickup.c:
+	.text       start:0x802BA504 end:0x802BADF8
+
+dll/2B6/DRicefire.c:
+	.text       start:0x802BADF8 end:0x802BB668
+
+dll/2B8/DRcradle.c:
+	.text       start:0x802BB668 end:0x802BBDA4
+
+dll/2B7/DRpulley.c:
+	.text       start:0x802BBDA4 end:0x802BC128
+
+dll/2B9/dll_2B9.c:
+	.text       start:0x802BC128 end:0x802BC4D4
+
+dll/2BA/DRprojswitch.c:
+	.text       start:0x802BC4D4 end:0x802BC854
+
+dll/2BB/DRcollpieace.c:
+	.text       start:0x802BC854 end:0x802BD064
+
+dll/2BC/dll_2BC.c:
+	.text       start:0x802BD064 end:0x802BD38C
+
+dll/2BD/dll_2BD.c:
+	.text       start:0x802BD38C end:0x802BD69C
+
+dll/2BE/DRcavein.c:
+	.text       start:0x802BD69C end:0x802BDED8
+
+dll/2BF/dll_2BF.c:
+	.text       start:0x802BDED8 end:0x802BE160
+
+dll/2C0/dll_2C0.c:
+	.text       start:0x802BE160 end:0x802BE6B4
+
+dll/2C1/dll_2C1.c:
+	.text       start:0x802BE6B4 end:0x802BE814
+
+dll/2C2/DRhalolight.c:
+	.text       start:0x802BE814 end:0x802BECEC
+
+dll/2C3/dll_2C3.c:
+	.text       start:0x802BECEC end:0x802BEFA0
+
+dll/2C4/dll_2C4.c:
+	.text       start:0x802BEFA0 end:0x802BF1C8
+
+dll/2C5/DRbarrelplace.c:
+	.text       start:0x802BF1C8 end:0x802BF4DC
+
+dll/2E1/dll_2E1.c:
+	.text       start:0x802BF4DC end:0x802BF6D8
+
+dll/2E2/dll_2E2.c:
+	.text       start:0x802BF6D8 end:0x802BF7AC
+
+dll/2CC/dll_2CC.c:
+	.text       start:0x802BF7AC end:0x802BFC24
+
+dll/2CD/dll_2CD.c:
+	.text       start:0x802BFC24 end:0x802BFF40
+
+dll/2CE/dll_2CE.c:
+	.text       start:0x802BFF40 end:0x802C07D8
+
+dll/2CF/dll_2CF.c:
+	.text       start:0x802C07D8 end:0x802C0A70
+
+dll/2D5/WCpushblock.c:
+	.text       start:0x802C0A70 end:0x802C187C
+
+dll/2D0/dll_2D0.c:
+	.text       start:0x802C187C end:0x802C1900
+
+dll/2D1/dll_2D1.c:
+	.text       start:0x802C1900 end:0x802C1984
+
+dll/2D2/WClevcontrol.c:
+	.text       start:0x802C1984 end:0x802C3054
+
+dll/2D3/WCbeacon.c:
+	.text       start:0x802C3054 end:0x802C34B4
+
+dll/2D6/dll_2D6.c:
+	.text       start:0x802C34B4 end:0x802C399C
+
+dll/2D4/WCpressureswitch.c:
+	.text       start:0x802C399C end:0x802C40BC
+
+dll/2D7/dll_2D7.c:
+	.text       start:0x802C40BC end:0x802C4368
+
+dll/2D8/dll_2D8.c:
+	.text       start:0x802C4368 end:0x802C49F8
+
+dll/2D9/dll_2D9.c:
+	.text       start:0x802C49F8 end:0x802C4C40
+
+dll/2DF/dll_2DF.c:
+	.text       start:0x802C4C40 end:0x802C4F10
+
+dll/2DA/dll_2DA.c:
+	.text       start:0x802C4F10 end:0x802C5578
+
+dll/2DC/WCdial.c:
+	.text       start:0x802C5578 end:0x802C5A28
+
+dll/2DB/WClaser.c:
+	.text       start:0x802C5A28 end:0x802C62C8
+
+dll/2DD/dll_2DD.c:
+	.text       start:0x802C62C8 end:0x802C68F0
+
+dll/2DE/WCfloortile.c:
+	.text       start:0x802C68F0 end:0x802C6D38
+
+dll/2E3/dll_2E3.c:
+	.text       start:0x802C6D38 end:0x802C6ECC
+
+dll/2E4/dll_2E4.c:
+	.text       start:0x802C6ECC end:0x802C9B64
+
+dll/2E5/dll_2E5.c:
+	.text       start:0x802C9B64 end:0x802C9DF4
+
+dll/2E6/dll_2E6.c:
+	.text       start:0x802C9DF4 end:0x802CA274
+
+dll/2E7/ARWarwingattachment.c:
+	.text       start:0x802CA274 end:0x802CA654
+
+dll/2E8/dll_2E8.c:
+	.text       start:0x802CA654 end:0x802CA680
+
+dll/2E9/dll_2E9.c:
+	.text       start:0x802CA680 end:0x802CA6F4
+
+dll/2EA/dll_2EA.c:
+	.text       start:0x802CA6F4 end:0x802CA768
+
+dll/2EB/dll_2EB.c:
+	.text       start:0x802CA768 end:0x802CA990
+
+dll/2EC/dll_2EC.c:
+	.text       start:0x802CA990 end:0x802CAC38
+
+dll/2ED/dll_2ED.c:
+	.text       start:0x802CAC54 end:0x802CAFF4
+
+dll/2EE/dll_2EE.c:
+	.text       start:0x802CAFF4 end:0x802CB308
+
+dll/2EF/dll_2EF.c:
+	.text       start:0x802CB308 end:0x802CB828
+
+dll/2F0/LGTpointlight.c:
+	.text       start:0x802CB828 end:0x802CC360
+
+dll/2F1/LGTdirectionallight.c:
+	.text       start:0x802CC360 end:0x802CC938
+
+dll/2F2/LGTprojectedlight.c:
+	.text       start:0x802CC938 end:0x802CD3F8
+
+dll/2F3/LGTcontrollight.c:
+	.text       start:0x802CD3F8 end:0x802CD620
+
+dll/2F4/dll_2F4.c:
+	.text       start:0x802CD620 end:0x802CD7C8
+
+dll/2F5/tree.c:
+	.text       start:0x802CD7C8 end:0x802CE6D0
+
+dll/2F6/boulder.c:
+	.text       start:0x802CE6D0 end:0x802CE9E8

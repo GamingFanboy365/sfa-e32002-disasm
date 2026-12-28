@@ -1,0 +1,288 @@
+# Unused and leftover content
+
+What is on the disc of the E3 2002 kiosk build (`GSAJ01`, disc name `StarFox051702_e3`) but is not read, cannot be reached, or was left behind by earlier
+stages of the project. Content that comes from the Nintendo 64 game *Dinosaur Planet* is compared with that game's ROM in
+[leftovers_dinosaur_planet.md](leftovers_dinosaur_planet.md); the few files that go back to Diddy Kong Racing have
+[their own page](leftovers_diddy_kong_racing.md). [disc_layout.md](disc_layout.md) describes the disc as a whole, [formats.md](formats.md) the file formats.
+
+Confidence:
+
+- **Proven**: the data or code itself shows it, or every way the game selects the item was checked.
+- **No reference found**: nothing in the data points at it and no constant in the code matches, but some values are computed at run
+  time, so a rare path could have been missed.
+- **Probable**: the evidence is indirect.
+- **Unknown**: seen, not explained.
+
+## Highlights
+
+| Find | Where | Confidence |
+| --- | --- | --- |
+| 92 hand-drawn storyboard pictures for the CloudRunner Fortress story, with Krystal, Kyte and General Scales, from March 1999 | `STORYBOARD.bin` | Proven |
+| A second, older game program with its own level menu, a different kiosk introduction and the names of 247 source files | `default.dol` | Proven |
+| About 34 MB of sound, speech and program code for the Nintendo 64, listed in the file table but never asked for | `MUSIC`, `MPEG`, `SFX`, `DLLS` and others | Proven |
+| 20 maps that the developers themselves named "ZNot Used"; for seven areas without a loadable landscape, an older one is still there, uncompressed | `MAPINFO.bin`, `mod*.bin` | Proven |
+| 443 of 1526 object definitions that nothing places or creates, among them `BattleDroid`, `ShadowHunter`, `N64logo` and `Rarelogo` | `OBJECTS.bin` | No reference found |
+| A 27-second film titled "Rebirth" and a film file called `crap starfox.h4m` | root folder | No reference found |
+| A title picture with the subtitle "Dinosaur Planet" | `splashScreen.bin` | No reference found |
+
+## How this was checked
+
+Everything here can be repeated with your own disc image. The tool only reads it:
+
+```bash
+python3 tools/unused.py files
+python3 tools/unused.py maps
+python3 tools/unused.py objects
+python3 tools/unused.py text
+python3 tools/unused.py default-dol --names
+python3 tools/unused.py storyboard OUT_FOLDER
+```
+
+- **Files**: the game opens most root files by number, from a table of 88 names at `0x802BBABC`. Numbers were collected from the loader's
+  switch at `0x802BC52C` and from the constants passed to the loading functions. All other file names were searched in
+  `main.dol` and `default.dol`.
+- **Maps**: names and types in `MAPINFO.bin`, positions in the world layout `globalma.bin`, block grids in `MAPS.bin`, and the table that gives each map a folder.
+- **Objects**: every placement in all maps, every constant passed to the function that sets up a new object (`0x8002DC0C`), and the
+  object numbers in the sequence files. 27 of 190 creation calls compute the number.
+- **Warp points**: constants passed to the warp function (`0x800558EC`) and the placement data of the two objects that warp.
+- **Text**: the English text files were read for placeholders; the languages were counted text by text.
+- **Pictures and films**: described only after decoding and viewing them, unless the text says otherwise.
+
+## Files that the game does not read
+
+The root folder holds four kinds of files:
+
+| Group | Files | Size | Confidence |
+| --- | --- | --- | --- |
+| Read when the game starts | 41 | 3.1 MB | Proven |
+| In the table, not read at the start. The map files among them are read from the level folders instead | 31 | 46.3 MB | Proven |
+| No name in either program | 96 | 48.4 MB | No reference found |
+| `mod*` map files, copies of those in the level folders | 189 | 37.4 MB | Proven |
+
+Another 69 files end in `.changed` and hold 4 bytes each. They are markers of the build script `changed.bat`, which is on the disc too: it copies files with long names
+to the 8.3 names that the program uses (`OBJSEQ2CURVE.tab` becomes `OBJSEQ2C.tab`) and deletes the marker afterwards.
+
+### Nintendo 64 data in the table, never requested
+
+No loading call asks for these numbers, so the files take up space only: `AUDIO`, `SFX`, `AMBIENT`, `MUSIC`, `MPEG` (each `.bin` and `.tab`),
+`MUSICACT.bin`, `DLLS.bin`, `DLLS.tab` and `DLLSIMPO.bin`. The game plays sound from the `audio` and `streams` folders. `DLLS.bin` contains 800
+Nintendo 64 program modules, see [leftovers_dinosaur_planet.md](leftovers_dinosaur_planet.md).
+
+`FONTS.bin`, `GAMETEXT.bin` and the save game templates are still loaded at the start, but no code was found that uses
+them afterwards (No reference found). The kiosk build takes its text from the `gametext` folder.
+
+### Files without a name in the program
+
+| File | What it is | Confidence |
+| --- | --- | --- |
+| `STORYBOARD.bin`, `.tab`, `.ind` | 92 drawings, see [below](#storyboard) | Proven |
+| `default.dol` | An older game program, see [below](#the-older-program) | Proven |
+| `splashScreen.bin` | 640 x 480 picture (YUV, 2 bytes per pixel): the silver fox emblem with "STARFOX ADVENTURES" and, below it, "DINOSAUR PLANET" | Proven |
+| `rebirth.thp` | Film, 640 x 480, 27 seconds, with sound: a dark forest, a glowing blue cocoon with a figure inside, then the title "Rebirth" in root-like letters. Nothing in it shows Star Fox | Proven; origin Unknown |
+| `crap starfox.h4m` | Film in the HVQM4 format, 320 x 240, 7 MB. Not decoded yet | Unknown |
+| `dnt-02.tpl` | Two 256 x 256 textures. The second is a pattern of green and orange hexagons | Proven; purpose Unknown |
+| `LEVELNAMES.bin`, `LEVELS.bin` | An early level list with names that no later map has: "Yeti Mountain", "Force Point 1", "Snowball Mines", "Test Room", "Intro Sequence", "Krazoa Hall" | Proven |
+| `KRYSTALHELP.bin`, `TIMBERHELP.bin` | Both empty. The names point to help texts for Krystal and for Timber, the tiger of Diddy Kong Racing | Names Proven, purpose Probable |
+| `animtest.sqs` | List of 18 cutscene names, written twice, among them `$sabre_mindread`, `$krystal_playcloudcall` and `$krystal_deathbydrowning` | Proven |
+| `mod6.blk`, `mod6.tex` and `mod36.blk`, `mod36.tex` | Lists for the build tools: which map blocks to join, and the source names of the textures (`textures\DIMlavawallboss.rgb.bin`) | Proven |
+| `swaphollow`, `thefront`, `dfpbot`, `cfrace` | Binary files without an extension, named like maps. The first two are rows of block offset tables | Unknown |
+| `cfort`, `shaphol`, `snowmines3`, `trexboss`, `worldmap46` | One byte each, `1A`: the DOS end-of-file mark, left by a copy command that had nothing to join | Probable |
+| `out` | A Unix `ls -l` listing of 69 files. Its newest entry is from August, the others give dates for many files, back to 6 January 1999 | Proven |
+| `SAVEGAMES.bin` | Identical to `SAVEGAME.bin` | Proven |
+| `TEX.bin`, `FRONTTEXT.bin`, `TRACKS.bin`, `PARTICLES.bin`, `TRIGGERS.bin`, `WEATHERTEX.bin` | See [leftovers_diddy_kong_racing.md](leftovers_diddy_kong_racing.md) | Proven |
+
+Only one film is named in the program: `starfox.thp`, 60 seconds long.
+
+### Folders
+
+| Folder | Finding |
+| --- | --- |
+| `Copy of swaphol` | 18 files of an older ThornTail Hollow. Every one differs from the file in `swaphol`; the landscape file is 407168 bytes instead of 426560 |
+| `swapcircle` | An older LightFoot Village: it has landscape 22, the number of that map, and the map's name on the Nintendo 64 was "SwapStone Circle". The file has 181440 bytes, against 765248 in `lightfoot` |
+| `frontend` | Landscape 30, which only the map `krazchamber` uses |
+| `dbay`, `dfalls` | In the program's folder table; on the disc, but empty. They fit the unused maps Diamond Bay and Discovery Falls |
+| `cloudjoin` | In the program's folder table, but not on the disc |
+
+None of the first three is in the folder table (Proven).
+
+### Test module
+
+`modules/testmod.rel` is a complete relocatable module of 569 bytes. The string table `dino.str` gives its name as `baddies/testmod.plf`. Its three functions print
+"_prolog() called.  Zero=%d  One=%d", "epilogue called" and "Main called". To print, it calls address `0x802D73EC` of the main program, which is not
+inside the code of `main.dol` or `default.dol`: it was built for a third version of the program (Proven). It looks like a test of loading
+objects as separate modules (Probable).
+
+## Storyboard
+
+`STORYBOARD.bin` holds 92 scanned drawings of 320 x 240 pixels with 8 grey levels. In the listing `out` the file is dated
+22 March 1999, 20 months before the Nintendo 64 ROM that [leftovers_dinosaur_planet.md](leftovers_dinosaur_planet.md) uses. Each sheet has a scene number and fields for action, dialogue and camera, filled in by hand.
+The drawings stand in groups, and the groups are not in story order:
+
+| Scene | What happens |
+| --- | --- |
+| 1 | A CloudRunner flies towards Krystal and Kyte in a canyon. A spaceship shoots it down. Dying or wounded, it tells them about General Scales and his army and sends them to Kyte's mother |
+| 3 | Krystal in a passage: "Something strange is going on Kyte. General Scales doesn't have technology like this!" |
+| 4 | Hidden behind a fallen arch, they watch Scales question the CloudRunner Queen about the SpellStone. She refuses; Kyte flies to her; the Queen tells Krystal to revive the Krazoa and dies. A robot stuns Krystal: "Take them away!" |
+| 5 | Krystal wakes up in a cell |
+| 8 | She talks to a caged, horned and spiked dinosaur, the Guardian, who has tested whether she can be trusted |
+| 11 | Krystal finds Kyte in the royal chamber. The other CloudRunner is Kyte's uncle, cast out by the tribe, who now helps Scales |
+| 12 | Seen through a grate: Scales and a SharpClaw talk about the treasure rooms, and about killing the uncle afterwards. A bundle of dynamite is left behind |
+| 13 | Scales and the "evil uncle" meet Krystal and Kyte. Scales turns on the uncle |
+| 14 | The uncle regrets, takes the dynamite and flies after Scales into a tunnel, which explodes |
+| 15, 16 | Kyte: "We've collected everything, let's return to the Guardian." The Guardian sends them to the trap rooms for the SpellStone |
+| 18 | Scales has survived and leads the Guardian away |
+
+Krystal wears a short-sleeved dress here. Parts of this dialogue
+are in the Nintendo 64 text of *Dinosaur Planet* ("You coward Scales.", "You're just a fool."), so the scenes were carried on into that game (Proven for the
+lines, Probable for the scenes). Format: a table of offsets; every picture is a little-endian size, the byte 09 and a deflate stream, then width, height
+and 3 bits per pixel, lowest bits first.
+
+## The older program
+
+`default.dol` is a complete earlier version of the game's program. `main.dol` never mentions it.
+
+| | `default.dol` | `main.dol` |
+| --- | --- | --- |
+| Date and time stamp of the game code | 03/01/01 16:09, user `ptossell` | 28/03/02 12:19 |
+| Date of the linked Dolphin system library | 22 May 2001 | 17 December 2001 |
+| Source file names in its messages | 247 | 3 |
+
+The stamp dates one source file, not the whole program: with a library of 22 May 2001 inside, `default.dol` cannot be from January (Proven). The stamp itself fits the build tool: the newest `.changed` marker
+is from the same day, 16:05 UTC.
+
+What it shows (all Proven, from its own text and tables):
+
+- **A kiosk menu with four levels**: ThornTail Hollow, CloudRunner Fortress, Test of Fear and Dark Ice Mines Boss, with "Press 'A' To Play Level" and
+  "Press 'PAUSE' To Return".
+- **An introduction to each level** by General Pepper, Peppy, ROB and Slippy. Pepper's begins "The head honchos at Nintendo have set up an exclusive E3 mission for you."
+  None of these lines is in `main.dol`. The program was put together
+  between May 2001 and March 2002, so the menu was either kept from the E3 of 2001 or made early for that of 2002 (Unknown).
+- **A developer menu**: "Select Map to Play", "Select savepoint", "romdef view", and a line for the code version.
+- **Dialogue from the earlier story**, stored in the program itself: Krystal talks with a dying Randorn about Sabre, a wormhole and
+  how they came to Dinosaur Planet.
+- **Source file names** such as `TREX_Lazerwall.c`, `SHthorntail.c`, `BWlog.c` and `cfguardian.c`. They tell how the game's code was divided, which is
+  useful for naming parts of `main.dol`.
+
+## Unused maps
+
+`MAPINFO.bin` names 117 maps, and the first 75 can be played areas. A map needs a place in the world layout to be entered on foot, a folder to load from, and its landscape files
+(`mod<n>.zlb.bin`). Maps with a missing part:
+
+| Map | Name in the file | In the world layout | Landscape | Objects placed |
+| --- | --- | --- | --- | --- |
+| 1 | ZNot Used - Front End2 | no | another map's, wrong folder | 1 |
+| 3 | ZNot Used - Krazoa Palace | yes | missing | 51 |
+| 5 | Rolling Demo - Just In Case | yes | other maps', wrong folder | 48 |
+| 6 | ZNot Used - Discovery Falls | yes | old: `mod12.bin` | 1 |
+| 15 | ZNot Used - CloudRunner - T(reasure) | no | old: `cloudtreasure/mod23.bin` | 63 |
+| 17 | ZNot Used - CloudRunner - T(rapRooms) | no | missing | 1 |
+| 20 | ZNot Used - Krazoa Shrine | no | old: `dfptop/mod28.bin` | 46 |
+| 22 | krazchamber | no | old: `frontend/mod30.bin` | 1 |
+| 24 | ZNot Used - Ice Mountain 2 | no | old: `mod32.bin` | 49 |
+| 25 | ZNot Used - Ice Mountain 3 | no | partly missing | 73 |
+| 30 | ZNot Used - Inside Galleon | no | old: `insidegal/mod38.bin` | 45 |
+| 35 | ZNot Used - Diamond Bay | yes | old: `mod49.bin`, 402656 bytes, only in the root folder | 1 |
+| 36 | ZNot Used - EarthWalker Tem(ple) | no | missing | 1 |
+| 37 | ZNot Used - Willow Grove | yes | missing | 1 |
+| 42 | ZNot Used - WGShrine | yes | missing | 58 |
+| 45 | ZNot Used - WMinsert | no | another map's, wrong folder | 4 |
+| 46, 47 | ZNot Used - DarkIce Mines - | no | another map's, wrong folder | 3, 1 |
+| 49 | ZNot Used - MikesLava | no | another map's, wrong folder | 1 |
+| 53 | ZNot Used - BOSS Kamerian D(ragon) | yes | missing | 1 |
+| 55 | ZNot Used - Duster Cave | yes | folder `cloudjoin` missing | 1 |
+| 57 | ZNot Used - CloudRunner2Rac(e) | yes | partly missing | 5 |
+| 64 | LinkK - Nik Test | yes | old: `linklevel/mod63.bin` | 4 |
+
+Names are cut off in the file; the parts in brackets come from the ROM's map list, except "Race". "Old" means that only the uncompressed `mod<n>.bin` is left. The kiosk
+program asks for `mod<n>.zlb.bin` and cannot load it; `default.dol` still asks for `mod<n>.bin`. `mod12.bin` holds the same landscape as
+`mod5.bin`: 163 bytes differ, mostly the names of the blocks ("12.0" for "5.0"), and no map uses either. The other old files hold their own data (Proven). Whether they still show
+a complete area has not been looked at yet (Unknown).
+
+The folder of an unused map is mostly `animtest`, which seems to be the default. Two maps with ordinary names are test areas by name: 9 "MazeTest" and 26 "Animtest". Both are complete.
+Map 56 "LinkB - Ice2Wastes" is in use by its data, but the table sends it to `animtest` and map 57 to `linkb`: either an error or corrected elsewhere (Unknown).
+
+### Older copies of the landscape files
+
+| Files in the root folder | Compared with the level folders |
+| --- | --- |
+| 52 `mod<n>.zlb.bin` | All identical, block by block |
+| 28 `mod<n>.lzo.bin`, packed with another method | Not one block is identical after unpacking, and most blocks are slightly larger: an earlier export of the same maps. `mod67` has 5 blocks instead of 11 |
+| `mod<n>.bin`, not packed; 59 more in the level folders (20.7 MB) | Not read by the kiosk program |
+
+### Warp points
+
+`WARPTAB.bin` has 128 entries. For 49 of those with a position, no constant in the code and no warp object was found (No reference found; cutscenes can warp too). The odd ones:
+
+| Entry | Leads to | Used by |
+| --- | --- | --- |
+| `0x33` | MazeTest | A constant at `0x801CEBB0` |
+| `0x27` | ZNot Used - WGShrine | nothing found |
+| `0x5D`, `0x5E` | ZNot Used - Krazoa Palace | nothing found |
+| `0x53` | Dragon Rock - Bottom | nothing found |
+| `0x3C` | CloudRunner Fortress | A warp object in the unused Inside Galleon |
+| `0x3D` | a point outside every map | A warp object in CloudRunner Fortress |
+
+## Unused objects
+
+`OBJECTS.bin` has 1526 definitions. 443 of them are placed in no map, have no number in the creation calls or tables of the code and appear in no cutscene
+(No reference found). For 210 of these, the same number occurs somewhere in the settings of a placed object. Most of that will be chance,
+but a chest, for example, names its contents this way; 233 do not even have that. Another 18 are placed only in maps called "Not Used". `tools/unused.py objects` prints the full list. A selection:
+
+| Group | Definitions |
+| --- | --- |
+| Enemies | `BattleDroid`, `ShadowHunter`, `SwampStrider`, `Hagabon`, `Mikaladon`, `Rachnop`, `Weevil`, `Kooshy`, `Grimble`, `SwarmBaddie`, `WispBaddie`, `GCRobotPatrolLi`, `Mammoth`, `Trex1` |
+| Characters | `AnimSabre`, `Bronto`, `WCQueenEarthWal`, `AnimKingEarthWa`, `WM_dummyfox`, `DR_Geezer` |
+| Logos and tests | `N64logo`, `Rarelogo`, `SphereTest`, `CFBrickTest`, `CFBrickTest2`, `nw_testobj`, `DR_TestWallCrac`, `FireFlyNotUsed` |
+| Discovery Falls (`DF`) | 22 objects: cradle, pulley, turbine, moon door, cave hatches, podium, barrels, debris |
+| Krazoa shrines | Doors, columns and prizes of the DF, GP, EC, CC and DB shrines |
+| Warlock Mountain (`WM`) | 41 objects: planets, sun, crystal, spell book, laser beam, podiums, worm |
+| Arwing levels | Collectable mushroom, spore, dinosaur egg and Moon Seed, twin ship, timed mine, ground gun, star field |
+| Spells and items | `FireSpell`, `IllusionSpell`, `ProjectileSpell`, `WeaponUp`, `foodbagLarge`, five energy gems, magic dust as cutscene props |
+
+290 of the 443 names are also in the *Dinosaur Planet* ROM.
+
+103 code modules (DLLs) are used only by definitions of this list, for example `0xD3` (`Grimble`), `0xE1` (`Hagabon`) and `0x178` (`CFTreasRobo`). They are compiled into
+the game, but no object that needs them was found.
+
+### Code that was switched off
+
+`main.dol` has 36 different messages of the form `<name Do>No Longer supported`, each printed by a function that does nothing else. They stand where 24 projectile and magic effects used to be (`projlightning1` to `7`,
+`projenergise1` and `2`, `projtesla`, `projrobotfire`, `projquakeshock`, `projcore1` to `3` and more), and in objects such as `doorswitch`, `dfperchwitch`, `platform1`,
+`laser.c` and `textblock.c` (Proven). `default.dol` does not contain this message once: the clean-up took place between the two programs.
+
+## Text
+
+Ids are those of the text files.
+
+| Id | File | Text |
+| --- | --- | --- |
+| `0xF2` | FrontEnd | "Licensing Details Here." / "If required." |
+| `0x2B8` | Warlock | "NOT USED ..." |
+| `0x2BB` | Warlock | "Re-Write This Scene" |
+| `0x3C0` | Communicator | "Zoom goggles. Work it out for yourself." |
+| `0x3C1` | Communicator | "I have absolutely no idea." |
+| `0x3C3` | Communicator | "(Or maybe not, I don't know. I'm just making this up as I go along.)" |
+| `0x343`, `0x344`, `0x3E5` | MagicCave | "Portal Upgrade", "Ice Blast upgrade", "Ground Quake upgrade" |
+
+The lines are Proven to be there. Whether the build can show them has not been traced (Unknown).
+
+Languages:
+
+| Language | Text sets | Texts | State |
+| --- | --- | --- | --- |
+| English | 111 | 6443 | complete |
+| Japanese | 104 | 5979 | translated; 113 texts are the same as in English |
+| French | 101 | 5655 | translated; 54 are the same as in English |
+| German, Italian, Spanish | 63 each | 140 each | almost empty: the alphabet, single letters and a few menu words |
+
+The counts include texts that are repeated in several files; the English files have 928 different ids.
+
+## Streamed speech and music
+
+`audio/data/Streams.bin` lists 594 streams, and 749 files are in the `streams` folder. The game opens streams through this list, so a file without an entry cannot be
+played (Probable).
+
+- **177 files (61 MB) have no entry**, see [data/audio.md](data/audio.md). 118 of them are the scenes `TTH/th01a_gp` to `th10w_tl` in ThornTail Hollow.
+- 48 files in `streams/COMM` exist twice, as `01b_pe` and as `cm01b_pe`, with identical contents. Only the `cm` names are in the list.
+- **3 entries have no file**: `CRF/cf09f_sa`, `IM/arrive` and `LF/mommyhelp3`. For the last one, the file is there in the folder `LV`; the entry has the wrong folder name.
+- `audio/data/Empty0.bin` to `Empty7.bin` are identical: 256 KB of the same random-looking characters, fillers by name (purpose Probable).

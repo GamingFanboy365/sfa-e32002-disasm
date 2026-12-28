@@ -33,3 +33,6 @@ compile_commands.json
 # Miscellaneous
 /*.txt
 *.exe
+
+# Decoded game data (tools/assets.py)
+/assets/

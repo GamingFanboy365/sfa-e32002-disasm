@@ -16,7 +16,7 @@ The disc holds two executables, and both are covered. Each links back to a byte-
 | Version | Disassembly progress | DOL match | Code disassembled | Data typed | Code split into source files |
 |---|---|---|---|---|---|
 | E3 2002 kiosk (`sys/main.dol`) | `████████░░░░░░░░░░░░` **40.7%** | 100% | 99.9% | 22.2% | 0.0% |
-| Debug leftover (`files/default.dol`) | `█████████░░░░░░░░░░░` **45.8%** | 100% | 99.9% | 37.4% | 0.0% |
+| Debug leftover (`files/default.dol`) | `████████████████░░░░` **83.4%** | 100% | 99.9% | 64.6% | 85.6% |
 <!-- progress:end -->
 
 How these are counted: [docs/progress.md](docs/progress.md).
@@ -40,6 +40,27 @@ ninja
 
 `ninja` disassembles the executable, links it again and compares the SHA-1. The assembly appears in `build/GSAJ01_E3/asm/`.
 For the debug executable, run `python3 configure.py --version GSAJ01_E3_DBG` and `ninja` again.
+
+## Extracting the files
+
+```bash
+python3 tools/disc.py --help
+```
+
+```bash
+python3 tools/assets.py all
+```
+
+`disc.py` lists and extracts the files of your disc image. `assets.py` decodes objects, maps, text, textures, terrain blocks and sound lists to `assets/`, which git ignores.
+
+## Documentation
+
+* [Disc layout](docs/disc_layout.md) and [file formats](docs/formats.md)
+* [Unused content](docs/unused_content.md), with separate pages for the leftovers of
+  [Dinosaur Planet](docs/leftovers_dinosaur_planet.md) and [Diddy Kong Racing](docs/leftovers_diddy_kong_racing.md)
+* [The debug executable](docs/debug_build.md) and its [recovered source files](docs/source_files.md)
+* Tables: [objects](docs/data/objects.md), [maps](docs/data/maps.md), [text](docs/data/text.md), [audio](docs/data/audio.md)
+* [Wiki](wiki/github/Home.md): articles on characters, places and things in this build, also in [MediaWiki markup](wiki/mediawiki)
 
 ## License
 

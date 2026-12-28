@@ -1,0 +1,1166 @@
+# Hand-made tables for name_debug.py. Library: "@ file start end [ours]" (ours: the file name is not in the executable), then "address name|description".
+[library]
+80003378 memset|Fills memory with a byte value.
+800033A8 __fill_mem|Does the work of memset.
+@ PPCArch.c 80006CC0 80006D74 ours
+80006CC0 PPCMfmsr|Returns the machine state register.
+80006CC8 PPCMtmsr|Sets the machine state register.
+80006CE0 PPCMtl2cr|Sets the L2 cache control register (L2CR).
+80006CE8 PPCMtdec|Sets the decrementer.
+80006CF0 PPCSync|Runs the system call instruction, which the SDK uses as a full memory synchronise.
+80006D6C PPCMtwpar|Sets the write gather pipe address register.
+@ OS.c 80006D74 800075AC
+80006D74 OSGetConsoleType|Returns the console type from the boot information, or 0x10000002 when none is set.
+80006DA8 OSInit|Initialises the operating system library and prints the boot banner.
+800070CC OSExceptionInit|Copies the exception vector code to low memory and installs the default handlers.
+80007384 __OSSetExceptionHandler|Installs a handler for one exception and returns the previous one.
+80007410 __OSGetExceptionHandler|Returns the handler installed for an exception.
+8000751C OSDefaultExceptionHandler|Default exception entry; passes on to the unhandled exception reporter.
+@ OSAddress.c 800075AC 80007714
+@ OSAlarm.c 80007714 800080B8
+80007714 OSCheckAlarmQueue|Checks the alarm queue for broken links and reports the line of the first failure.
+800078A8 SetTimer|Loads the decrementer for the next alarm that is due.
+80007954 OSInitAlarm|Installs the decrementer exception handler that drives alarms.
+800079A8 OSCreateAlarm|Clears the handler of an alarm so that it can be used.
+800079B4 InsertAlarm|Inserts an alarm in the queue in order of its fire time.
+80007BA0 OSSetAlarm|Sets an alarm that fires after a number of ticks.
+80007C88 OSSetAbsAlarm|Sets an alarm that fires at an absolute time.
+80007D34 OSSetPeriodicAlarm|Sets an alarm that fires repeatedly.
+80007E28 OSCancelAlarm|Removes an alarm from the queue.
+80007EF8 DecrementerExceptionCallback|Runs the handler of the alarm that is due and restarts the timer.
+8000806C DecrementerExceptionHandler|Exception entry for the decrementer; saves registers and calls the alarm callback.
+@ OSAlloc.c 800080B8 800087C4
+800080B8 DLAddFront|Adds a cell to the front of a doubly linked heap list.
+800080D8 DLExtract|Removes a cell from a doubly linked heap list.
+80008118 DLOverlap|Returns whether any cell of a list overlaps an address range.
+8000817C OSAllocFromHeap|Allocates a block from a heap.
+800083CC OSSetCurrentHeap|Selects the current heap and returns the previous one.
+80008478 OSInitAlloc|Sets up the array of heap descriptors at the start of the arena.
+800085B4 OSCreateHeap|Creates a heap in a range of the arena.
+@ OSArena.c 800087C4 800088C4
+800088B4 OSSetArenaHi|Sets the upper end of the free memory arena.
+800088BC OSSetArenaLo|Sets the lower end of the free memory arena.
+@ OSAudioSystem.c 800088C4 80008B54
+800088C4 __OSInitAudioSystem|Resets the DSP and clears audio RAM at start-up.
+@ OSCache.c 80008B54 80009130
+80008B68 DCInvalidateRange|Invalidates a range of the data cache.
+80008B98 DCFlushRange|Writes back and invalidates a range of the data cache.
+80008BCC DCStoreRange|Writes back a range of the data cache.
+80008C00 DCFlushRangeNoSync|Flushes a range of the data cache without a final synchronise.
+80008C30 DCZeroRange|Zeroes a range of the data cache.
+80008C60 ICInvalidateRange|Invalidates a range of the instruction cache.
+80008C98 ICFlashInvalidate|Invalidates the whole instruction cache.
+80008CBC __LCEnable|Turns on the locked cache and allocates its lines.
+80008D88 LCEnable|Turns on the locked cache with interrupts disabled.
+80008DC0 LCLoadBlocks|Starts a DMA from main memory to the locked cache.
+80008DE4 LCStoreBlocks|Starts a DMA from the locked cache to main memory.
+80008E08 LCQueueWait|Waits until the locked cache DMA queue is no longer than the given length.
+80008E98 L2Disable|Turns off the L2 cache.
+80008EC8 L2GlobalInvalidate|Invalidates the whole L2 cache.
+@ OSContext.c 80009130 80009968 ours
+80009130 __OSLoadFPUContext|Restores the floating point registers of a context.
+80009254 __OSSaveFPUContext|Saves the floating point registers to a context.
+8000937C OSSetCurrentContext|Makes a context the current one.
+800093D8 OSGetCurrentContext|Returns the current context.
+800093E4 OSSaveContext|Saves the processor registers to a context.
+80009464 OSLoadContext|Restores the processor registers from a context and resumes it.
+8000953C OSGetStackPointer|Returns the stack pointer.
+80009544 OSClearContext|Clears the state flags of a context.
+80009574 OSInitContext|Sets up a context with an entry point and a stack.
+80009630 OSDumpContext|Prints the registers and the stack trace of a context.
+8000989C OSSwitchFPUContext|Handler for the floating point unavailable exception; swaps the FPU context.
+80009920 __OSContextInit|Installs the FPU-unavailable handler.
+@ OSError.c 80009968 80009D38
+80009968 OSReport|Prints formatted text to the debug output.
+800099F8 OSPanic|Prints a message, the file and line and a stack trace, then halts.
+80009B0C OSSetErrorHandler|Installs a handler for one kind of error and returns the previous one.
+80009B90 __OSUnhandledException|Calls the error handler for an exception, or prints the state and halts.
+@ OSExi.c 80009D38 8000B27C
+80009D38 SetExiInterruptMask|Updates the EXI interrupt mask of a channel from its state.
+80009E34 CompleteTransfer_OSExi|Finishes an immediate read by copying the EXI data register to the buffer.
+80009F08 EXIImm|Starts an immediate transfer of up to four bytes on an EXI channel.
+8000A0F0 EXIImmEx|Transfers a buffer in blocks of up to four bytes on an EXI channel.
+8000A190 EXIDma|Starts a DMA transfer on an EXI channel.
+8000A354 EXISync|Waits until the transfer on an EXI channel has finished.
+8000A43C EXIClearInterrupts|Clears the selected interrupt flags of an EXI channel.
+8000A4FC EXISetExiCallback|Installs the EXI interrupt callback of a channel.
+8000A5A8 EXIProbeReset|Clears the card probe state and probes both card slots again.
+8000A5E8 EXIProbe|Returns whether a device is present on an EXI channel.
+8000A798 EXIAttach|Attaches a removable device to an EXI channel.
+8000A884 EXIDetach|Detaches the device from an EXI channel.
+8000A958 EXISelect|Selects a device on an EXI channel.
+8000AB28 EXIDeselect|Deselects the device on an EXI channel.
+8000AC58 EXIIntrruptHandler|Handler for the EXI interrupt.
+8000AD00 TCIntrruptHandler|Handler for the EXI transfer complete interrupt.
+8000ADC8 EXTIntrruptHandler|Handler for the EXI device removal interrupt.
+8000AE98 EXIInit|Initialises the EXI channels and their interrupt handlers.
+8000AF80 EXILock|Locks an EXI channel for one device.
+8000B128 EXIUnlock|Releases an EXI channel.
+8000B218 EXIGetState|Returns the state of an EXI channel.
+@ OSFont.c 8000B27C 8000B2F8 ours
+8000B27C OSGetFontEncode|Returns the encoding of the ROM font.
+@ OSInterrupt.c 8000B2F8 8000BDA0
+8000B2F8 OSDisableInterrupts|Disables external interrupts and returns the previous state.
+8000B30C OSEnableInterrupts|Enables external interrupts and returns the previous state.
+8000B320 OSRestoreInterrupts|Restores the interrupt state returned by OSDisableInterrupts.
+8000B344 __OSSetInterruptHandler|Installs the handler for one interrupt source.
+8000B408 __OSGetInterruptHandler|Returns the handler of one interrupt source.
+8000B4B0 __OSInterruptInit|Clears the interrupt handler table and masks all interrupts.
+8000B54C SetInterruptMask|Writes the mask of one group of interrupts to the hardware.
+8000B818 __OSMaskInterrupts|Masks a set of interrupt sources.
+8000B8A0 __OSUnmaskInterrupts|Unmasks a set of interrupt sources.
+8000B928 __OSDispatchInterrupt|Finds the pending interrupt with the highest priority and calls its handler.
+8000BD54 ExternalInterruptHandler|Exception entry for external interrupts.
+@ OSLink.c 8000BDA0 8000BDC4 ours
+8000BDA0 __OSModuleInit|Clears the list of loaded relocatable modules.
+@ OSMutex.c 8000BDC4 8000BE68
+8000BDC4 __OSUnlockAllMutex|Releases every mutex held by a thread.
+@ OSReset.c 8000BE68 8000BFA0
+8000BE68 OSRegisterResetFunction|Adds a function to the list that is called before a reset.
+@ OSRtc.c 8000BFA0 8000C538
+8000BFA0 ReadSram|Reads the settings memory (SRAM) over EXI.
+8000C0C0 WriteSramCallback|Retries the SRAM write when the EXI channel becomes free.
+8000C164 WriteSram|Writes the settings memory (SRAM) over EXI.
+8000C270 __OSInitSram|Reads SRAM into the shared copy at start-up.
+8000C2E0 LockSram|Locks the shared copy of SRAM and returns the requested part.
+8000C36C __OSLockSram|Locks the main part of SRAM.
+8000C390 __OSLockSramEx|Locks the extended part of SRAM.
+8000C3B4 UnlockSram|Unlocks the shared copy of SRAM and writes it back when asked to.
+8000C4C0 __OSUnlockSram|Unlocks the main part of SRAM.
+8000C4EC __OSUnlockSramEx|Unlocks the extended part of SRAM.
+8000C518 __OSSyncSram|Returns whether the last SRAM write has finished.
+@ OSSerial.c 8000C538 8000CFBC
+8000C538 CompleteTransfer_OSSerial|Copies the result of the finished serial transfer and returns its status.
+8000C61C SITransferNext|Starts the next queued serial transfer that is due.
+8000C6F8 SIInterruptHandler|Handler for the serial interface transfer interrupt.
+8000C788 SIInit|Initialises the serial interface.
+8000C808 __SITransfer|Starts a serial transfer on a channel at once.
+8000CA10 SIGetStatus|Returns the serial interface status register.
+8000CA20 SISetCommand|Sets the polling command of a serial channel.
+8000CA90 SITransferCommands|Sends the polling commands to all serial channels.
+8000CAA0 SISetXY|Sets the polling interval of the serial interface.
+8000CB64 SIEnablePolling|Turns on polling of the given serial channels.
+8000CC4C SIDisablePolling|Turns off polling of the given serial channels.
+8000CCF4 SIGetResponse|Reads the polling response of a serial channel.
+8000CD84 AlarmHandler|Starts a delayed serial transfer when its alarm fires.
+8000CE74 SITransfer|Queues or starts a serial transfer, optionally at a given time.
+@ OSStopwatch.c 8000CFBC 8000D198 ours
+8000CFBC OSInitStopwatch|Clears a stopwatch and sets its name.
+8000CFFC OSStartStopwatch|Starts a stopwatch.
+8000D038 OSStopStopwatch|Stops a stopwatch and updates its totals.
+8000D104 OSCheckStopwatch|Returns the total time of a stopwatch.
+8000D164 OSResetStopwatch|Resets a stopwatch.
+@ OSSync.c 8000D198 8000D228 ours
+8000D1B8 __OSInitSystemCall|Installs the system call exception vector.
+@ OSThread.c 8000D228 8000E4A0
+8000D228 __OSThreadInit|Sets up the default thread and the thread queues.
+8000D390 OSInitMutexQueue|Clears a mutex queue.
+8000D3A0 OSInitThreadQueue|Clears a thread queue.
+8000D3B0 OSGetCurrentThread|Returns the current thread.
+8000D3BC __OSSwitchThread|Makes a thread current and loads its context.
+8000D3FC __OSIsThreadActive|Returns whether a thread is in the list of active threads.
+8000D450 OSDisableScheduler|Suspends thread scheduling and returns the previous count.
+8000D4D8 SetRun|Adds a thread to the run queue of its priority.
+8000D5E8 UnsetRun|Removes a thread from its run queue.
+8000D704 __OSGetEffectivePriority|Returns the priority of a thread after inheritance through its mutexes.
+8000D750 SetEffectivePriority|Moves a thread to a new effective priority.
+8000D914 UpdatePriority|Recalculates the effective priority of a thread and of the threads it depends on.
+8000D978 SelectThread|Picks the next thread to run and switches to it.
+8000DB64 __OSReschedule|Runs the scheduler when a reschedule is wanted.
+8000DB94 OSCreateThread|Creates a suspended thread.
+8000DD30 OSExitThread|Ends the current thread with a return value.
+8000DE64 OSResumeThread|Resumes a suspended thread.
+8000E07C OSSuspendThread|Suspends a thread.
+8000E22C OSSleepThread|Puts the current thread to sleep on a queue.
+8000E3A0 OSWakeupThread|Wakes all threads that sleep on a queue.
+@ OSTime.c 8000E4A0 8000E518 ours
+8000E4A0 OSGetTime|Returns the 64-bit time base.
+8000E4B8 OSGetTick|Returns the low 32 bits of the time base.
+8000E4C0 __OSGetSystemTime|Returns the time base plus the system time offset.
+@ uart_console_io.c 8000E518 8000E78C ours
+@ __ppc_eabi_init.c 8000E78C 8000E818 ours
+@ db.c 8000E818 8000E938 ours
+8000E8AC __DBExceptionDestination|Exception entry that passes on to the debugger exception handler.
+8000E8BC __DBIsExceptionMarked|Returns whether the debugger has claimed an exception.
+@ mtx.c 8000E938 8000FA60
+8000E938 MTXIdentity|Sets a matrix to the identity matrix.
+8000EE08 MTXInverse|Inverts a matrix.
+8000F20C MTXRotTrig|Builds a rotation about one axis from a sine and a cosine.
+@ mtx44.c 8000FA60 8000FD58
+@ vec.c 8000FD58 80010458
+80010100 VECSquareMag|Returns the squared length of a vector (its assert text says VECMag).
+80010194 VECMag|Returns the length of a vector.
+@ mtxvec.c 80010458 800108C0
+@ dvdlow.c 800108C0 80010FF8
+8001090C __DVDInterruptHandler|Handler for the disc drive interrupt.
+80010AF8 DVDLowRead|Starts a disc read.
+80010BEC DVDLowSeek|Starts a disc seek.
+80010C6C DVDLowWaitCoverClose|Waits for the cover to close and then calls the callback.
+80010C8C DVDLowReadDiskID|Starts a read of the disc ID.
+80010D30 DVDLowStopMotor|Stops the disc motor.
+80010D54 DVDLowRequestError|Asks the drive for its error status.
+80010D78 DVDLowInquiry|Asks the drive for its identification.
+80010DBC DVDLowAudioStream|Sends an audio streaming command to the drive.
+80010DF4 DVDLowRequestAudioStatus|Asks the drive for the audio stream status.
+80010E18 DVDLowAudioBufferConfig|Configures the audio streaming buffer of the drive.
+80010ED0 DVDLowReset|Resets the disc drive.
+80010F94 DVDLowBreak|Sends a break to the current drive command.
+80010FC8 DVDLowClearCallback|Clears the drive callback and the cover interrupt mask.
+@ dvdfs.c 80010FF8 80011D40
+80010FF8 __DVDFSInit|Reads the location of the file system table from the boot information.
+80011058 isSame|Compares a path element with a name, ignoring case.
+800113D0 DVDOpen|Opens a file on the disc by name.
+80011524 DVDClose|Closes a file on the disc.
+80011578 myStrncpy|Copies a string of limited length and returns the number of characters.
+800115C0 entryToPath|Builds the path of a file system entry.
+8001166C DVDConvertEntrynumToPath|Converts an entry number to a path.
+800117B8 DVDGetCurrentDir|Gets the path of the current directory.
+80011818 DVDReadAsyncPrio|Starts an asynchronous read of an open file (its messages say DVDReadAsync).
+80011970 cbForReadAsync|Passes the result of an asynchronous file read to the callback of the user.
+800119E0 DVDReadPrio|Reads from an open file and waits for the result (its messages say DVDRead).
+80011B94 cbForReadSync|Wakes the thread that waits for a file read.
+80011BC0 DVDPrepareStreamAsync|Prepares a file for audio streaming.
+80011CD0 cbForPrepareStreamAsync|Passes the result of a stream preparation to the callback of the user.
+@ dvd.c 80011D40 80013F4C
+80011D40 DVDInit|Initialises the disc library.
+80011E40 stateReadingFST|Starts the read of the file system table.
+80011EC4 cbForStateReadingFST|Handles the end of the file system table read.
+80011FF0 stateGettingError|Asks the drive for the error that stopped the current command.
+80012018 CategorizeError|Sorts a drive error code into a kind of error.
+800120AC cbForStateGettingError|Decides how to go on after a drive error.
+800124C4 stateGoToRetry|Stops the motor so that the command can be tried again.
+800124EC cbForStateGoToRetry|Handles the end of the motor stop before a retry.
+8001262C stateCheckID|Compares the ID of the disc in the drive with the expected one.
+800129BC stateCoverClosed|Starts the disc check after the cover has closed.
+80012A74 stateCoverClosed_CMD|Reads the disc ID after the cover has closed.
+80012AA4 cbForStateCoverClosed|Handles the end of the disc ID read after the cover has closed.
+80012B7C stateMotorStopped|Waits for the cover to be closed.
+80012BA4 cbForStateMotorStopped|Goes on once the cover has closed.
+80012C04 stateReady|Takes the next command from the waiting queue.
+80012D48 stateBusy|Sends the current command to the drive.
+80013020 cbForStateBusy|Handles the end of a drive command.
+80013530 issueCommand|Puts a command block in the waiting queue.
+80013630 DVDReadAbsAsyncPrio|Starts a read from an absolute disc offset (its messages say DVDReadAbsAsync).
+80013AD0 DVDReset|Resets the drive.
+80013B98 DVDCancelAsync|Cancels a command.
+80013E74 DVDCancel|Cancels a command and waits until it has ended.
+80013F28 cbForCancelSync|Wakes the thread that waits for a cancel.
+@ dvdqueue.c 80013F4C 80014258
+80013F4C __DVDClearWaitingQueue|Empties the queues of waiting disc commands.
+80013F8C __DVDPushWaitingQueue|Adds a command to the queue of its priority.
+80013FF8 PopWaitingQueuePrio|Takes the first command of one priority.
+80014094 __DVDPopWaitingQueue|Takes the waiting command with the highest priority.
+80014108 __DVDCheckWaitingQueue|Returns whether any disc command is waiting.
+80014178 __DVDDequeueWaitingQueue|Removes a command from the waiting queue.
+800141EC __DVDIsBlockInWaitingQueue|Returns whether a command block is in a waiting queue.
+@ fstload.c 80014258 800144C4 ours
+8001433C __fstLoad|Reads the disc ID and the file system table and prints the game name, company and disc number.
+@ vi.c 800144C4 80016230
+800144CC cntlzd|Counts the leading zero bits of a 64-bit value.
+80014530 VISetRegs|Copies the changed shadow registers to the video hardware.
+80014608 __VIRetraceHandler|Handler for the vertical retrace interrupt.
+800147E8 VISetPreRetraceCallback|Installs the callback that runs before the video registers are updated.
+80014830 VISetPostRetraceCallback|Installs the callback that runs after the video registers are updated.
+80014878 getTiming|Returns the timing table of a TV mode.
+800148F0 __VIInit|Sets the video registers for a TV mode.
+80014B6C AdjustPosition|Applies the screen position adjustment to the picture position.
+80014D88 ImportAdjustingValues|Reads the horizontal screen adjustment from SRAM.
+80014DF0 VIInit|Initialises the video interface library.
+80015130 VIWaitForRetrace|Waits for the next vertical retrace.
+8001517C setInterruptRegs|Sets the shadow registers for the retrace interrupt position.
+80015234 setPicConfig|Sets the shadow registers for the picture width.
+800152E4 setBBIntervalRegs|Sets the shadow registers for the burst blanking interval.
+800153D0 setScalingRegs|Sets the shadow registers for horizontal scaling.
+800154A8 calcFbbs|Calculates the frame buffer addresses of both fields.
+8001553C setFbbRegs|Sets the shadow registers for the frame buffer addresses.
+800157D8 setHorizontalRegs|Sets the shadow registers for horizontal timing.
+800158DC setVerticalRegs|Sets the shadow registers for vertical timing.
+80015AAC VIConfigure|Sets the video mode from a render mode structure.
+80015EA8 VIFlush|Marks the changed video settings to be applied at the next retrace.
+80015F90 VISetNextFrameBuffer|Sets the frame buffer to show from the next flush.
+80016018 VISetBlack|Turns the black screen on or off.
+80016090 getCurrentHalfLine|Returns the current half line of the video beam.
+800160F8 getCurrentFieldEvenOdd|Returns the field that is being shown.
+8001617C VIGetNextField|Returns the field that is shown next.
+800161CC VIGetTvFormat|Returns the TV format from low memory.
+@ Pad.c 80016E8C 8001885C
+80016E8C PADEnable|Enables a controller port.
+80016F24 PADDisable|Disables a controller port.
+800178D4 PADReset|Resets the given controllers.
+800179A4 PADRecalibrate|Recalibrates the given controllers (its message says PADReset).
+80017A5C PADInit|Initialises the controller library.
+80017C5C PADRead|Reads the state of all controllers.
+80017EF0 PADSetSamplingRate|Sets the controller polling rate.
+80017FB4 PADControlMotor|Controls the rumble motor of a controller.
+80018080 PADSetSpec|Selects the controller specification that decides how data is unpacked.
+80018128 PADGetSpec|Returns the selected controller specification.
+80018130 SPEC0_MakeStatus|Unpacks controller data of specification 0.
+800182B0 SPEC1_MakeStatus|Unpacks controller data of specification 1.
+80018430 ClampS8|Removes the origin from a signed axis value and limits the result.
+8001848C ClampU8|Removes the origin from an unsigned axis value and limits the result.
+800184A8 SPEC2_MakeStatus|Unpacks controller data of specification 2.
+@ ai.c 8001885C 80019448
+8001885C AIRegisterDMACallback|Installs the callback for the audio DMA interrupt.
+800188A4 AIInitDMA|Sets the address and length of the audio DMA.
+80018954 AIStartDMA|Starts the audio DMA.
+8001896C AIResetStreamSampleCount|Resets the stream sample counter.
+80018988 AISetStreamTrigger|Sets the sample count that triggers the stream interrupt.
+80018994 AISetStreamPlayState|Starts or stops the disc audio stream.
+80018A8C AIGetStreamPlayState|Returns whether the disc audio stream is playing.
+80018A9C AISetDSPSampleRate|Sets the DSP sample rate.
+80018BE0 AIGetDSPSampleRate|Returns the DSP sample rate.
+80018BF4 AISetStreamSampleRate|Sets the stream sample rate; this version only warns that rates other than 48 kHz are obsolete.
+80018C40 __AI_set_stream_sample_rate|Sets the stream sample rate in the hardware.
+80018D50 AIGetStreamSampleRate|Returns the stream sample rate.
+80018D60 AISetStreamVolLeft|Sets the left stream volume.
+80018DC8 AIGetStreamVolLeft|Returns the left stream volume.
+80018DD8 AISetStreamVolRight|Sets the right stream volume.
+80018E3C AIGetStreamVolRight|Returns the right stream volume.
+80018E50 AIInit|Initialises the audio interface.
+8001903C __AISHandler|Handler for the audio stream interrupt.
+800190B4 __AIDHandler|Handler for the audio DMA interrupt.
+80019148 __AICallbackStackSwitch|Calls the audio DMA callback on a separate stack.
+800191A0 __AI_SRC_INIT|Measures and aligns the sample rate converter at start-up.
+@ ar.c 80019448 80019F20
+80019448 ARRegisterDMACallback|Installs the callback for the audio RAM DMA interrupt.
+80019490 ARStartDMA|Starts a DMA between main memory and audio RAM.
+80019600 ARInit|Initialises audio RAM and its block allocator.
+8001976C ARGetBaseAddress|Returns 0x4000, the start of the user part of audio RAM.
+80019774 ARGetSize|Returns the size of audio RAM.
+8001977C __ARHandler|Handler for the audio RAM DMA interrupt.
+800197F8 __ARWaitForDMA|Waits until the audio RAM DMA has finished.
+8001980C __ARWriteDMA|Copies main memory to audio RAM and waits.
+800198FC __ARReadDMA|Copies audio RAM to main memory and waits.
+800199EC __ARChecksize|Finds the size of audio RAM and of its expansion by test writes.
+@ arq.c 80019F20 8001A3D0
+80019F20 __ARQPopTaskQueueHi|Starts the next high priority audio RAM request.
+80019FC4 __ARQServiceQueueLo|Starts the next piece of a low priority audio RAM request.
+8001A128 __ARQCallbackHack|Does nothing; stands in for a missing request callback.
+8001A12C __ARQInterruptServiceRoutine|Finishes an audio RAM request and starts the next one.
+8001A1B8 ARQInit|Initialises the audio RAM request queue.
+8001A228 ARQPostRequest|Queues an audio RAM request.
+@ dsp.c 8001A3D0 8001A5C8
+8001A3D0 DSPCheckMailToDSP|Returns whether the mailbox to the DSP is still full.
+8001A3E0 DSPCheckMailFromDSP|Returns whether mail from the DSP is waiting.
+8001A3F4 DSPReadMailFromDSP|Reads mail from the DSP.
+8001A410 DSPSendMailToDSP|Sends mail to the DSP.
+8001A428 DSPInit|Initialises the DSP library.
+8001A4EC DSPAddTask|Adds a DSP task.
+8001A578 __DSP_debug_printf|Takes a debug message and prints nothing.
+@ dsp_task.c 8001A5C8 8001AFFC
+8001A5C8 __DSPHandler|Handler for the DSP interrupt; runs the task state machine.
+8001AAD4 __DSP_exec_task|Switches the DSP from one task to another.
+8001AC94 __DSP_boot_task|Boots the DSP with the code of a task.
+8001AE5C __DSP_insert_task|Inserts a task in the task list by priority.
+8001AF10 __DSP_remove_task|Removes a task from the task list.
+@ GXInit.c 8001AFFC 8001C334
+8001AFFC EnableWriteGatherPipe|Points the write gather pipe at the graphics FIFO and turns it on.
+8001B144 GXInit|Initialises the graphics library.
+@ GXFifo.c 8001C334 8001D29C
+8001C334 GXOverflowHandler|Suspends the graphics thread when the FIFO is nearly full.
+8001C3EC GXUnderflowHandler|Resumes the graphics thread when the FIFO has drained.
+8001C47C GXBreakPointHandler|Calls the break point callback of the FIFO.
+8001C4F8 GXCPInterruptHandler|Handler for the command processor interrupt.
+8001C90C GXSetCPUFifo|Sets the FIFO that the CPU writes to.
+8001CA8C GXSetGPFifo|Sets the FIFO that the graphics processor reads from.
+8001CC00 GXSaveCPUFifo|Saves the state of the CPU FIFO.
+8001CC5C __GXSaveCPUFifoAux|Flushes the write pipe and stores the CPU FIFO pointers.
+8001CE64 GXGetGPStatus|Reads the status flags of the command processor.
+8001CF80 GXDisableBreakPt|Turns off the FIFO break point.
+8001CFF4 __GXFifoInit|Installs the command processor interrupt handler.
+8001D08C __GXFifoLink|Links or unlinks the CPU and graphics processor FIFOs.
+8001D12C __GXWriteFifoIntEnable|Enables or disables the FIFO overflow and underflow interrupts.
+8001D1E0 __GXWriteFifoIntReset|Clears the FIFO overflow and underflow interrupts.
+8001D294 GXGetCPUFifo|Returns the CPU FIFO.
+@ GXAttr.c 8001D29C 8001F930
+8001D29C __GXXfVtxSpecs|Sends the number of colours, normals and texture coordinates per vertex to the transform unit.
+8001DC98 __GXSetVCD|Sends the changed vertex descriptor registers.
+8001EB84 __GXSetVAT|Sends the changed vertex attribute format registers.
+@ GXMisc.c 8001F930 800204CC
+8001FAA4 GXReadDrawSync|Returns the last draw synchronisation token.
+80020334 GXTokenInterruptHandler|Handler for the draw token interrupt.
+800203B8 GXFinishInterruptHandler|Handler for the draw finish interrupt.
+80020440 __GXPEInit|Installs the pixel engine interrupt handlers.
+@ GXGeometry.c 800204CC 80020C18
+800204CC __GXSetDirtyState|Sends all state that has changed since the last draw.
+80020558 GXBegin|Starts a primitive.
+80020630 __GXSendFlushPrim|Draws an empty primitive that flushes the state.
+80020BCC __GXSetGenMode|Sends the general mode register.
+@ GXFrameBuf.c 80020C18 80022BE4
+8002213C __GXVerifCopy|Checks the settings of a frame buffer copy (its messages say GXCopy).
+@ GXLight.c 80022BE4 800258AC
+@ GXTexture.c 800258AC 80027EEC
+80025968 GXGetTexBufferSize|Returns the memory a texture needs.
+80026640 GXLoadTexObjPreLoaded|Loads a texture object into a texture map with a given cache region.
+80026A9C GXLoadTexObj|Loads a texture object into a texture map.
+800273A0 GXSetTexRegionCallback|Installs the callback that chooses a texture cache region.
+800273C8 GXSetTlutRegionCallback|Installs the callback that chooses a palette region.
+80027AE0 __SetSURegs|Sets the texture size registers of one texture coordinate.
+80027D50 __GXSetSUTexRegs|Sets the texture size registers of all used texture coordinates.
+@ GXBump.c 80027EEC 80028FAC
+80028F60 __GXFlushTextureState|Sends the texture state flush register.
+@ GXTev.c 80028FAC 8002A9E0
+@ GXPixel.c 8002A9E0 8002BC90
+@ GXDraw.c 8002BC90 8002C490
+8002BC90 GetVertState|Saves the vertex descriptor and format before a shape is drawn.
+8002BD14 RestoreVertState|Restores the vertex descriptor and format after a shape was drawn.
+8002BD4C GXDrawTorus|Draws a torus.
+8002C444 GXEnd_GXDraw|Checks that GXBegin was called (local copy of the inline GXEnd).
+@ GXDisplayList.c 8002C494 8002C7F0
+@ GXTransform.c 8002C8C4 80030114
+8002F604 GXSetViewportJitter|Sets the viewport with a half line offset for one field.
+8002F908 GXSetViewport|Sets the viewport.
+8002FFC0 __GXSetMatrixIndex|Sends the matrix index registers.
+@ GXPerf.c 800379DC 80037B18
+@ CARDBios.c 8003B08C 8003C6B4
+8003B08C __CARDDefaultApiCallback|Does nothing; default memory card callback.
+8003B090 __CARDSyncCallback|Wakes the thread that waits for a memory card operation.
+8003B0D4 __CARDExtHandler|Handles the removal of a memory card.
+8003B1DC __CARDExiHandler|Handles the interrupt of a memory card.
+8003B310 __CARDTxHandler|Handles the end of a memory card DMA.
+8003B3C4 __CARDUnlockedHandler|Runs when the EXI channel of a memory card becomes free.
+8003B468 __CARDReadNintendoID|Reads the ID of a memory card.
+8003B5A4 __CARDEnableInterrupt|Turns the interrupt of a memory card on or off.
+8003B69C __CARDReadStatus|Reads the status of a memory card.
+8003B7B8 __CARDClearStatus|Clears the status of a memory card.
+8003B898 TimeoutHandler|Ends a memory card operation that took too long.
+8003B954 SetupTimeoutAlarm|Sets the time limit of a memory card operation.
+8003BA10 Retry|Sends the current memory card command again.
+8003BB98 UnlockedCallback|Goes on with a memory card operation when the channel is free.
+8003BCDC __CARDStart|Selects the memory card and starts a command.
+8003BDE0 __CARDReadSegment|Reads one segment of a memory card.
+8003BF98 __CARDWritePage|Writes one page of a memory card.
+8003C130 __CARDEraseSector|Erases one sector of a memory card.
+8003C28C CARDInit|Initialises the memory card library.
+8003C318 __CARDSetDiskID|Sets the disc ID that new files belong to.
+8003C334 __CARDGetControlBlock|Gets the control block of a mounted card and marks it busy.
+8003C3EC __CARDPutControlBlock|Releases a card control block with a result.
+8003C484 CARDGetResultCode|Returns the result of the last operation on a memory card.
+8003C504 CARDFreeBlocks|Returns the free blocks and files of a memory card.
+8003C5F0 __CARDSync|Waits for a memory card operation to end.
+8003C65C OnReset_CARDBios|Unmounts both memory cards before a reset.
+@ CARDUnlock.c 8003C6B4 8003D088
+8003C6B4 exnor_1st|Advances the first shift register of the card unlock code.
+8003C708 exnor|Advances the shift register of the card unlock code.
+8003C75C bitrev|Reverses the bits of a word.
+8003C7EC ReadArrayUnlock|Sends an unlock read to a memory card.
+8003C96C GetInitVal|Returns a random start value for the unlock code.
+8003C9B8 DummyLen|Returns a random length for a dummy read.
+8003CA60 __CARDUnlock|Unlocks a memory card.
+8003CDF0 InitCallback|Starts the DSP part of the card unlock.
+8003CEA4 DoneCallback|Finishes the card unlock with the DSP result.
+@ CARDRdwr.c 8003D088 8003D3E8
+8003D088 BlockReadCallback|Reads the next segment or ends the read.
+8003D15C __CARDRead|Reads a range of a memory card.
+8003D238 BlockWriteCallback|Writes the next page or ends the write.
+8003D30C __CARDWrite|Writes a range of a memory card.
+@ CARDBlock.c 8003D3E8 8003D960
+8003D3E8 __CARDGetFatBlock|Returns the current block allocation table.
+8003D43C WriteCallback_CARDBlock|Finishes the write of the block allocation table.
+8003D554 EraseCallback_CARDBlock|Writes the block allocation table after its sector was erased.
+8003D620 __CARDAllocBlock|Allocates blocks for a file.
+8003D7A4 __CARDFreeBlock|Frees the blocks of a file.
+8003D898 __CARDUpdateFatBlock|Updates the checksum of the block allocation table and writes it.
+@ CARDDir.c 8003D960 8003DC7C
+8003D960 __CARDGetDirBlock|Returns the current directory block.
+8003D9B4 WriteCallback_CARDDir|Finishes the write of the directory.
+8003DAC8 EraseCallback_CARDDir|Writes the directory after its sector was erased.
+8003DB94 __CARDUpdateDir|Updates the checksum of the directory and writes it.
+@ CARDCheck.c 8003DC7C 8003E854
+8003DC7C __CARDCheckSum|Calculates the two checksums of a block.
+8003DD50 VerifyID|Checks the header block of a memory card.
+8003DEFC VerifyDir|Checks both copies of the directory.
+8003E07C VerifyFAT|Checks both copies of the block allocation table.
+8003E218 __CARDVerify|Checks the system blocks of a memory card.
+8003E2F0 CARDCheckAsync|Checks and repairs the file system of a memory card.
+8003E800 CARDCheck|Checks a memory card and waits for the result.
+@ CARDMount.c 8003E854 8003EFF8
+8003E854 CARDProbe|Returns whether a memory card is inserted.
+8003E87C DoMount|Runs one step of the mount.
+8003EB4C __CARDMountCallback|Goes on with the mount after each step.
+8003EC88 CARDMountAsync|Starts to mount a memory card.
+8003EE68 CARDMount|Mounts a memory card and waits for the result.
+8003EECC DoUnmount|Detaches a memory card with a result.
+8003EF78 CARDUnmount|Unmounts a memory card.
+@ CARDFormat.c 8003EFF8 8003F4DC
+8003EFF8 FormatCallback|Goes on with the format after each step.
+8003F160 CARDFormatAsync|Starts to format a memory card.
+8003F488 CARDFormat|Formats a memory card and waits for the result.
+@ CARDOpen.c 8003F4DC 8003F9D4
+8003F4DC __CARDCompareFileName|Compares a file name with a directory entry.
+8003F558 __CARDAccess|Checks that a file belongs to the current game.
+8003F5E8 __CARDIsPublic|Checks that a file may be read by other games.
+8003F618 __CARDGetFileNo|Finds a file in the directory by name.
+8003F6C0 CARDFastOpen|Opens a file by number.
+8003F808 CARDOpen|Opens a file by name.
+8003F910 CARDClose|Closes a file.
+8003F9CC __CARDIsOpened|Always returns 0 (not open).
+@ CARDCreate.c 8003F9D4 8003FE74
+8003F9D4 CreateCallbackFat|Writes the directory entry of a new file after its blocks were allocated.
+8003FB54 CARDCreateAsync|Starts to create a file.
+8003FE08 CARDCreate|Creates a file and waits for the result.
+@ CARDRead.c 8003FE74 80040560
+8003FE74 __CARDSeek|Finds the block of a file that holds an offset.
+80040148 ReadCallback|Reads the next block or ends the read.
+80040318 CARDReadAsync|Starts to read from a file.
+800404F4 CARDRead|Reads from a file and waits for the result.
+@ CARDWrite.c 80040560 80040A30
+80040560 WriteCallback_CARDWrite|Erases the next sector or ends the write.
+800406FC EraseCallback_CARDWrite|Writes a sector after it was erased.
+800407EC CARDWriteAsync|Starts to write to a file.
+800409C4 CARDWrite|Writes to a file and waits for the result.
+@ CARDDelete.c 80040A30 80040C98
+80040A30 DeleteCallback|Frees the blocks of a file after its directory entry was removed.
+80040AC4 CARDFastDeleteAsync|Starts to delete a file by number.
+80040C3C CARDFastDelete|Deletes a file by number and waits for the result.
+@ CARDStat.c 80040C98 80040F48
+80040C98 UpdateIconOffsets|Calculates the offsets of the banner and icons of a file.
+80040DC8 CARDGetStatus|Returns the status of a file.
+@ CARDRename.c 80040F48 8004124C
+80040F48 CARDRenameAsync|Starts to rename a file.
+800411E8 CARDRename|Renames a file and waits for the result.
+
+# Game functions whose own messages give their name.
+[game]
+80068124 audioPlaySong|Plays a song, optionally stopping the others.
+80067A30 audioInit|Initialises the sound system and loads the sound bank files.
+800684B8 audioStopSong|Stops a song.
+80068810 audioStopSfx|Stops a sound effect; the caller passes its file name and line.
+80068C20 audioPlayStream|Plays a music stream from the disc.
+8006BF68 curvesMove|Moves a position along a curve of control points.
+8006C160 curvesSetupMoveNetworkCurve|Prepares a move along a curve of a curve network.
+80074ED8 dvdLoadFile|Loads a whole file from the disc into memory.
+80079068 mainChangeMap|Changes to another map.
+80079544 mainSetBits|Sets a game bit value.
+8007C5B4 createModelInstance|Creates an instance of a model.
+8007CC94 makeModelAnimation|Builds the animation data of a model instance.
+80082B88 objSetupObjectActual|Creates an object from its placement data.
+80083C34 objFreeObject|Frees an object.
+8008486C objFreeObjdef|Releases an object definition.
+80084A44 objGetControlNo|Returns the control number of an object type.
+80084B0C objTypeGetFlags|Returns the flags of an object type.
+80084B98 objTypeGetClass|Returns the class of an object type.
+80085714 objAddEffectBox|Adds an object to the list of effect boxes.
+80085778 objFreeEffectBox|Removes an object from the list of effect boxes.
+80090670 objAddObjectType|Adds an object to the list of one object type.
+80091264 objDistObj2Obj|Returns the distance between two objects.
+80091314 objDistSqObj2Obj|Returns the squared distance between two objects.
+800913C0 objDistObj2ObjXZ|Returns the horizontal distance between two objects.
+80091460 objDistSqObj2ObjXZ|Returns the squared horizontal distance between two objects.
+800914FC objDistSqObj2DefXZ|Returns the squared horizontal distance between an object and a placement.
+800915F0 objDistSqObj2Def|Returns the squared distance between an object and a placement.
+8009169C objDistObj2DefXZ|Returns the horizontal distance between an object and a placement.
+80099CEC piRomLoadSection|Loads a section of a data file.
+8009D140 piRomFreeLevel|Frees the data files of a level.
+8009D914 piDVDCallbackTex2tab36|Handles the end of the load of TEX2.tab in table slot 36; checks its checksum.
+8009DAC4 piDVDCallbackTex2tab78|Handles the end of the load of TEX2.tab in table slot 78; checks its checksum.
+8009DC74 piDVDCallbackTexbin|Handles the end of a texture file load.
+8009DD28 piDVDCallbackTextab33|Handles the end of the load of a texture table in slot 33; checks its checksum.
+8009DED8 piDVDCallbackTextab76|Handles the end of the load of a texture table in slot 76; checks its checksum.
+8009E088 piDVDCallbackBlockbin|Handles the end of a map block file load.
+8009E13C piDVDCallbackBlockstab|Handles the end of a map block table load.
+8009E1F0 piDVDCallbackAnimCurveb|Handles the end of an animation curve file load.
+8009E288 piDVDCallbackAnimCurveTab|Handles the end of an animation curve table load.
+8009F214 rcpScreenWrite|Draws a texture to the screen.
+800A4DD4 texFreeTexture|Releases a texture.
+800A81CC depthSortObjects|Sorts the visible objects by depth.
+800AA758 trackFreeMap|Frees a map.
+800AA7F4 checkMap|Checks the object list of a map for size errors.
+800ABE80 getdim|Finds the dimensions of a map.
+800ADEA4 trackLoadBlockEnd|Finishes the load of a map block.
+800AE560 trackObjectControl|Loads and frees objects as the player moves through the map.
+800AF490 trackCheckObjectLoad|Decides whether a placed object should be loaded now.
+800AF6F8 trackSetLoaded|Sets the loaded bit of a placed object.
+800AF79C trackGetLoaded|Returns the loaded bit of a placed object.
+800AFBEC romdefMove_Set|Saves the placement of an object that has moved.
+800B72BC trackGetIntersect2|Finds where lines hit the polygons of the map.
+800BACD8 trackIntersect|Collects the map lines for collision tests.
+800BBDA0 insertPoint|Adds a point to the intersection point array.
+800D022C startObjSequence|Starts an object animation sequence.
+800D0958 endObjSequence|Ends an object animation sequence.
+800D0A70 preemptSequenceTime|Sets the time at which a sequence starts when it is cut short.
+800D17D8 doDayAction|Runs the time of day.
+800DD530 addToTable|Adds a texture to the effect texture table.
+80118C60 calcPosition|Calculates the race position.
+8011935C racePostion|Returns the race position of an object (spelled this way in the game).
+8011B41C clrscrWhiteCrossDraw|Draws the white cross screen clear effect.
+8011BDB4 fsaTick|Runs one step of an object state machine.
+8011DDF0 gametextLoadLanguage|Loads the game text of a language.
+8011DFF4 gamtextLoadTextGroupString|Loads one string of a text group (spelled this way in the game).
+801223B8 isPointWithinPatchGroup|Returns whether a point lies in a patch between walk groups.
+80122BC0 getPatchEndPoint|Returns the end point of a patch between walk groups.
+80124380 addCurveDef|Adds a curve node to the list of curves.
+8012AC30 findBounds|Finds the bounds of the area to collect polygons from.
+8012B0E4 generatePolyList|Collects the polygons near an object.
+8012B170 generalHits|Tests an object against the collected polygons.
+8012D424 gplayLoadOptions|Loads the saved options.
+8012DA70 gplayGetCurrentPlayerLactions|Returns the light action state of the current player.
+8012DAD0 gplayGetCurrentPlayerEnvactions|Returns the environment action state of the current player.
+8012DB54 gplayAddTime|Adds a saved time.
+8012DECC gplaySetAct|Sets the act number of a map.
+8012E068 gplayGetObjGroupStatus|Returns whether an object group of a map is switched on.
+8012E228 gplaySetObjGroupStatus|Switches an object group of a map on or off.
+8012F2A8 tasktextGetTaskName|Returns the name of a task.
+80179B60 diProfReset|Resets the on-screen profiler.
+80179BC8 diProfStart|Starts a named profiler section.
+80179C50 diProfEnd|Ends a profiler section.
+80179D60 diProfPrint|Prints the profiler results.
+8017A8D0 diMenu|Draws and runs one debug menu.
+8017AFFC diMenuStringInit|Prepares the string of a debug menu line.
+8018FC90 diPrintf|Prints formatted text on the screen through the debug text buffer.
+801B0420 yawOfVector|Returns the yaw angle of a vector.
+8023329C DIMbosstonsil_hangMode|State function "hangMode" (movement state) of DIMbosstonsil.c.
+80233320 DIMbosstonsil_hitFightMain|State function "hitFightMain" (movement state) of DIMbosstonsil.c.
+80233514 DIMbosstonsil_aiHangMode|State function "aiHangMode" (AI state) of DIMbosstonsil.c.
+8023359C DIMbosstonsil_aiIveBeenHit|State function "aiIveBeenHit" (AI state) of DIMbosstonsil.c.
+802A2854 DBstealerworm_popOutOfGround|State function "popOutOfGround" (movement state) of DBstealerworm.c.
+802A2A38 DBstealerworm_burstIntoGround|State function "burstIntoGround" (movement state) of DBstealerworm.c.
+802A2C08 DBstealerworm_biteAttack|State function "biteAttack" (movement state) of DBstealerworm.c.
+802A2DD0 DBstealerworm_standStill|State function "standStill" (movement state) of DBstealerworm.c.
+802A2E8C DBstealerworm_standAndSpit|State function "standAndSpit" (movement state) of DBstealerworm.c.
+802A2FBC DBstealerworm_hitFightMain|State function "hitFightMain" (movement state) of DBstealerworm.c.
+802A479C DBstealerworm_aiIveBeenHit|State function "aiIveBeenHit" (AI state) of DBstealerworm.c.
+802A4838 DBstealerworm_aiIamDying|State function "aiIamDying" (AI state) of DBstealerworm.c.
+802A4908 DBstealerworm_aiIamDead|State function "aiIamDead" (AI state) of DBstealerworm.c.
+802A4990 DBstealerworm_aiDormant|State function "aiDormant" (AI state) of DBstealerworm.c.
+802A4A28 DBstealerworm_aiL2_MainEngageControl|State function "aiL2_MainEngageControl" (AI state) of DBstealerworm.c.
+802A4C48 DBstealerworm_aiL2_MainEngageStackControl|State function "aiL2_MainEngageStackControl" (AI state) of DBstealerworm.c.
+802AD908 TREX_trex_standMode|State function "standMode" (movement state) of TREX_trex.c.
+802AD984 TREX_trex_moveMode|State function "moveMode" (movement state) of TREX_trex.c.
+802ADB08 TREX_trex_turnCornerMode|State function "turnCornerMode" (movement state) of TREX_trex.c.
+802ADD3C TREX_trex_turnAroundMode|State function "turnAroundMode" (movement state) of TREX_trex.c.
+802ADE6C TREX_trex_roarMode|State function "roarMode" (movement state) of TREX_trex.c.
+802ADF4C TREX_trex_exhaleMode|State function "exhaleMode" (movement state) of TREX_trex.c.
+802ADFF4 TREX_trex_electrocuteMode|State function "electrocuteMode" (movement state) of TREX_trex.c.
+802AE098 TREX_trex_dazedMode|State function "dazedMode" (movement state) of TREX_trex.c.
+802AE12C TREX_trex_getupMode|State function "getupMode" (movement state) of TREX_trex.c.
+802AE1E4 TREX_trex_aiIamDying|State function "aiIamDying" (AI state) of TREX_trex.c.
+802AE294 TREX_trex_aiInactiveWalk|State function "aiInactiveWalk" (AI state) of TREX_trex.c.
+802AE514 TREX_trex_aiTurnCorner|State function "aiTurnCorner" (AI state) of TREX_trex.c.
+802AE5C4 TREX_trex_aiMediumRoarAtPlayer|State function "aiMediumRoarAtPlayer" (AI state) of TREX_trex.c.
+802AE6DC TREX_trex_aiMediumChargeAtPlayer|State function "aiMediumChargeAtPlayer" (AI state) of TREX_trex.c.
+802AE7F0 TREX_trex_aiExhale|State function "aiExhale" (AI state) of TREX_trex.c.
+802AE88C TREX_trex_aiElectrocuted|State function "aiElectrocuted" (AI state) of TREX_trex.c.
+802AE930 TREX_trex_aiDazed|State function "aiDazed" (AI state) of TREX_trex.c.
+802AEA98 TREX_trex_aiGetUp|State function "aiGetUp" (AI state) of TREX_trex.c.
+802AEB9C TREX_trex_aiChargeCircuit|State function "aiChargeCircuit" (AI state) of TREX_trex.c.
+802AED9C TREX_trex_aiTurnAround|State function "aiTurnAround" (AI state) of TREX_trex.c.
+
+# Baddies that share DLL 0xCF: each file starts with the function that the init switch at 0x801B33C0 calls.
+[ranges]
+template.c 801B61A4 801B6294 original
+sharpClaw.c 801B6294 801B6B1C original
+robotPatrol.c 801B6FA4 801B7550 original
+mikadalon.c 801B7550 801B7EF8 original
+mutatedeba.c 801B84C4 801B87D4 original
+
+# Library variables that the first analysis cut in halves: address, size, name, kind.
+[objects]
+803982B8 8 LastResetEnd 8byte
+
+# Debug DLL, shipped DLL, first object that uses it, how sure (matched: the code is alike; name: the file and object names agree; position: only its neighbours are alike).
+[dlls]
+002	006		matched
+003	007		position
+004	008		position
+005	009		position
+006	00A		matched
+007	00B		matched
+008	00C		position
+009	00D		matched
+00A	00E		matched
+00B	00F		matched
+013	014		matched
+014	015		matched
+015	016		matched
+018	018		matched
+019	019		matched
+01A	01A		matched
+01B	01B		matched
+01C	01C		matched
+01D	01D		matched
+01E	01E		matched
+01F	01F		matched
+020	020		matched
+021	021		matched
+022	022		matched
+023	023		matched
+024	024		matched
+025	025		matched
+026	026		matched
+027	027		matched
+028	028		matched
+029	029		matched
+02A	02A		matched
+02B	02B		matched
+02C	02C		matched
+02E	02F		matched
+04A	045		matched
+04B	046		matched
+04C	047		matched
+04D	048		position
+04E	049		matched
+04F	04A		matched
+050	04B		matched
+051	04C		matched
+052	04D		matched
+053	04E		matched
+054	04F		matched
+055	050		matched
+056	051		matched
+057	052		matched
+058	053		matched
+059	054		matched
+05A	055		matched
+05B	056		matched
+05C	057		matched
+05D	058		matched
+060	05C		matched
+061	05D		matched
+062	05E		matched
+063	05F		matched
+064	060		matched
+065	061		matched
+066	062		matched
+067	063		matched
+068	064		matched
+069	065		matched
+06A	066		matched
+06B	067		matched
+06C	068		matched
+06D	069		matched
+06E	06A		matched
+06F	06B		matched
+070	06C		matched
+071	06D		matched
+072	06E		matched
+073	06F		matched
+074	070		matched
+075	071		matched
+076	072		matched
+077	073		matched
+078	074		matched
+079	075		matched
+07A	076		matched
+07B	077		matched
+07C	078		matched
+07D	079		matched
+07E	07A		matched
+07F	07B		matched
+080	07C		matched
+081	07D		matched
+082	07E		matched
+083	07F		matched
+084	080		matched
+085	081		matched
+086	082		matched
+087	083		matched
+088	084		matched
+089	085		matched
+08A	086		matched
+08B	087		matched
+08C	088		matched
+08D	089		matched
+08E	08A		matched
+08F	08B		matched
+090	08C		matched
+091	08D		matched
+092	08E		matched
+093	08F		matched
+094	090		matched
+095	091		matched
+096	092		matched
+097	093		matched
+098	094		matched
+099	095		matched
+09A	096		matched
+09B	097		matched
+09C	098		matched
+09D	099		matched
+09E	09A		matched
+09F	09B		matched
+0A0	09C		matched
+0A1	09D		matched
+0A2	09E		matched
+0A3	09F		matched
+0A4	0A0		matched
+0A5	0A1		matched
+0A6	0A2		matched
+0A7	0A3		matched
+0A8	0A4		matched
+0A9	0A5		matched
+0AA	0A6		matched
+0AB	0A7		matched
+0AC	0A8		matched
+0AD	0A9		matched
+0AE	0AA		matched
+0AF	0AB		matched
+0B0	0AC		matched
+0B1	0AD		matched
+0CB	0C7	Tricky	name
+0D3	0D0	IceBall	matched
+0D4	0D1	Snipluck	matched
+0D5	0D2	CannonClaw	matched
+0D6	0D3	Grimble	matched
+0D7	0D4	TumbleWeedBush1	matched
+0D8	0D5	Tumbleweed1	name
+0DD	0DF	GCbaddieShield	matched
+0DF	0E2	SwarmBaddie	matched
+0E0	0E3	WispBaddie	matched
+0E1	0E4	sword	matched
+0E2	0E5	Cannon	matched
+0E3	0E6	CannonBall	matched
+0E4	0E7	projball	matched
+0E5	0E8	FlameThrowerSpe	position
+0E6	0E9		matched
+0E7	0EA	icebeam	matched
+0E8	0EB	grenade	matched
+0EA	143	sfxPlayer	name
+0EB	0EF	checkpoint4	matched
+0F0	0F3	InfoPoint	matched
+0F1	0F4	CFCloudCalPicku	matched
+0F2	0F5	EffectBox	matched
+0F3	0F6	WCPushBlockInsi	matched
+0F4	0F7	MMP_WarpPoint	matched
+0F5	0F8	InvHit	matched
+0F6	0F9	iceblast	matched
+0F7	0FA	flameblast	name
+0F8	0FB	CFCageDoor	matched
+0F9	0FC	SidekickBall	matched
+0FA	0FD	Area	position
+0FB	0FE		matched
+0FD	0FF	LevelName	matched
+0FE	100	DRProjectileSwi	matched
+0FF	101	InvisibleHitSwi	matched
+100	102	WCTemplePressur	position
+101	103		matched
+102	104		matched
+103	105	MagicPlant	matched
+107	10A	CurveFish	matched
+108	10B	SmallBasket	matched
+109	10C	DrakorCrate	matched
+10A	10D	GreenScarab	matched
+10B	10E		matched
+10E	110		matched
+10F	111	Fall_Ladders	matched
+110	112	FireFlyLantern	matched
+111	113	LanternFireFly	matched
+112	114	PortalSpellDoor	matched
+113	115	MMP_Bridge	position
+114	116	KT_RexDoorPlaye	position
+115	117	CFPowerLock	matched
+116	118	BossDrakor_sequ	matched
+117	119	CAMERAnewseqobj	matched
+118	11A	IMMultiSeq	matched
+119	11B		matched
+11A	11C	WM_Column	matched
+11D	11D	AppleOnTree	matched
+122	11E	Duster	name
+123	11F	coldWaterContro	matched
+126	120	DRDebrisGirder	matched
+127	121	Landed_Arwing	name
+128	122	LINKStaffLeverO	matched
+129	123	TreasureChest	matched
+12C	12D		matched
+12D	12E	KT_Torch	matched
+12E	12F	fire	matched
+12F	130		matched
+130	131	CampFire	matched
+131	132	CFTreasureChest	matched
+132	133	FXEmit	matched
+133	134	EnvEmitter	matched
+134	135	Transporter	name
+135	136		matched
+136	137		matched
+137	138	Beacon	matched
+138	139	LFXEmitter	matched
+139	13A	LaserTurretShie	matched
+13A	13B	AreaFXEmit	matched
+13B	13C	DoorOpen	matched
+13C	13D	LaserEmitter	matched
+13D	13E	CF_DoorLight	matched
+13E	13F	SpellOverlay	matched
+140	144	animator	matched
+141	145	texscroll2	matched
+142	146	texscroll	matched
+143	147	WaveAnimator	matched
+144	148	AlphaAnimator	matched
+145	149	GroundAnimator	matched
+146	14A	CrackAnimator	matched
+147	14B	HitAnimator	matched
+148	14C	VisAnimator	matched
+149	14D	WallAnimator	matched
+14A	14E	XYZAnimator	matched
+14B	14F	ExplodeAnimator	matched
+14C	150	DIMBossIceSmash	matched
+14D	151		matched
+14E	152	TDtextureCreato	matched
+14F	153	TexFrameAnimato	matched
+150	154	PortalTexAnimat	matched
+151	156	FElevControl	matched
+152	157	FEseqobject	matched
+153	158		matched
+154	159	CloudPrisonCont	matched
+157	15C	CFGuardian	matched
+158	15D	CFWindLift	matched
+159	15E	CFPowerBase	matched
+15A	15F	CFMainCrystal	matched
+15B	160	CFCloudBaby	matched
+15D	162	CFPrisonGuard	matched
+15E	163	CFPrisonUncle	matched
+165	16A	CFPerch	matched
+166	16B	CFPrisonCage	matched
+169	16E	SpiritDoorSpiri	matched
+16A	16F	GunPowderBarrel	matched
+16B	170	CFBlastedRoof	matched
+16C	171	CFbrokenGrate	matched
+16F	174	CFSlideDoor1	matched
+171	176	CFAttractor	matched
+173	178	CFTreasRobo	name
+174	179	CFMagicWall	matched
+176	17B	CFLevelControl	matched
+178	17D	CFChuckObj1	name
+17A	17F	CFbrokenGratepi	matched
+17E	183	IMIceMountain	matched
+17F	184	CRrockfall	matched
+180	185	DIMMagicLight	matched
+181	186		matched
+182	187	IMIcePillar	matched
+183	188	IMAnimSpaceCraf	matched
+184	189	IMSpaceThruster	matched
+185	18A	IMSpaceRing	matched
+186	18B	IMSpaceRingGen	matched
+187	18E	DFlog	matched
+188	18F	CCriverflow	matched
+18A	191	DFropenode	matched
+18B	192	DFcradle	name
+18C	193	DFpulley	name
+18D	194	DFbarrel	name
+18E	195	DFbarrelanim	name
+194	19B	DFSH_Door2Speci	matched
+196	19D	DF_Lantern	name
+197	19E	DFSH_Shrine	matched
+198	19F	DFSH_ObjCreator	matched
+199	1A0	DFSH_Spirit	position
+19A	1A1	DFSH_LaserBeam	matched
+19E	1A5	DIM2_barrel	matched
+19F	1A6	MMP_levelcontro	matched
+1A0	1A7	MoonSeedBush	matched
+1A1	1A8	MMP_asteroid_re	matched
+1A2	1A9	MMP_trenchFX	matched
+1A3	1AA	MMP_moonrock	matched
+1A4	1AB	MMP_gyservent	matched
+1BB	1B5	MMSH_Scales	matched
+1BC	1B6	MMSH_WaterSpike	position
+1BD	1B7	ECSH_Shrine	matched
+1BE	1B8	ECSH_Cup	matched
+1BF	1B9	ECSH_Creator	matched
+1C0	1BA	GPSH_Shrine	matched
+1C1	1BB	GPSH_ObjCreator	matched
+1C2	1BC	GPSH_Scene	matched
+1C3	1BD	GPSH_flybaddie	matched
+1C4	1BE	GPSH_Colrise	matched
+1C5	1BF	DBSH_Shrine	matched
+1C6	1C0	DBSH_Symbol	matched
+1C8	1C1		matched
+1CE	1C3	CCSH_Shrine	matched
+1CF	1C4	CCSH_ObjCreator	matched
+1D0	1C5	WGSH_Shrine	matched
+1D1	1C6	WGSH_ObjCreator	matched
+1D2	1C7	WGSH_flybaddie	matched
+1D3	1C8	WGSH_projball	matched
+1D4	1C9	WGSH_Torch	matched
+1D6	1CA	NW_tree	matched
+1D7	1CB	NW_geyser	matched
+1D8	1CC	NW_mammothhelp	position
+1D9	1CD	NW_tricky	matched
+1DA	1CE	NW_animice1	position
+1DB	1CF	NW_ice1	matched
+1DC	1D0	NW_levcontrol	position
+1DD	1D1	SH_tricky	matched
+1DE	1D2	LINK_BlueMushro	matched
+1DF	1D3	SH_killermushro	matched
+1E0	1D4	BombPlant	matched
+1E1	1D5	BombPlantSpore	matched
+1E2	1D6	BombPlantingSpo	matched
+1E3	1D7	SH_queenearthwa	position
+1E4	1D8	SH_thorntail	name
+1E5	1D9	SH_waterlily	matched
+1ED	1E1	SC_lightfoot	name
+1EF	1E1	SC_chieflightfo	name
+1F1	1E3	SC_BirchTree	name
+1F2	1E4	SC_totempole	matched
+1F6	1E6	SC_totempuzzle	matched
+1F9	1E8	SC_totemstrengt	matched
+1FA	1E9	SC_paypoint	matched
+1FB	1EA	DIMLavaBall	matched
+1FC	1EB	DIMLavaBallGene	matched
+1FD	1EC	DIMLogFire	name
+1FE	1ED	DIMSnowBall	matched
+1FF	1EE	DIMSnowBallGene	matched
+200	1EF	DIMGate	matched
+202	1F1	DIMBarrier	position
+203	1F2	DIMCannon	matched
+204	1F3	DIMLavaSmash	matched
+205	1F4	DIMBridgeCogMai	matched
+206	1F5	DIMDismountPoin	matched
+207	1F6	DIMExplosion	name
+208	1F7	DIMWoodDoor2	matched
+209	1F8	DIMMagicBridge	matched
+20A	1F9	DIM_LevelContro	matched
+20B	1FA		matched
+20C	1FB		matched
+20F	200	WORLDAsteroids	matched
+210	201	DIM2Conveyor	matched
+211	202		matched
+212	203	DIM2SnowBall	matched
+213	204	DIM2PathGenerat	matched
+214	205	DIM2PrisonMammo	matched
+215	206		matched
+216	207	DIM2PuzzleLift	matched
+217	208	DIM2IceFloe1	matched
+218	209	DIM2Icicle	matched
+219	20A	DIM2LavaControl	matched
+21A	20B		matched
+21B	20C	DIM_Boss	matched
+21C	20D	DIM_BossGut	matched
+21D	20E	DIM_BossTonsil	matched
+21E	20F	DIM_BossGutSpik	matched
+21F	210	MAGICMaker	matched
+220	211	DIM_BossSpit	matched
+221	212	DIMbosscrackpar	matched
+222	213	DIMbossfiregrat	matched
+227	217	SB_ShipMast	matched
+228	218	SB_ShipGun	matched
+229	219	SB_FireBall	matched
+22A	21A	SB_CannonBall	position
+22B	21B	SB_CloudBall	position
+22C	21C	SB_KyteCage	matched
+22D	21D	SB_SeqDoor	matched
+22E	21E	SB_CageKyte	matched
+230	21F	SB_MiniFire	matched
+231	220	SB_Lamp	matched
+232	221	generalscales	matched
+233	222	DIMFlag	matched
+234	223	SB_ShipGunBroke	matched
+235	224	WM_Galleon	matched
+236	225	WM_ObjCreator	matched
+237	226	WM_seqobject	matched
+238	227		position
+239	228	WM_LaserBeam	matched
+23A	229	WM_LaserTarget	matched
+23B	22A	DFP_PuzzlePad	matched
+23C	22B		matched
+23D	22C		matched
+23E	22D	WM_colrise	matched
+23F	22E	WM_podiumgem	matched
+240	22F	WM_podium	matched
+241	230	WM_Torch	matched
+242	231	WM_Vein	matched
+243	232	WallTorch	name
+244	233	WM_Worm	matched
+245	234	WM_Wallpower	matched
+246	235	WM_LevelControl	position
+247	236	WM_GeneralScale	matched
+248	237	FireFly	position
+249	238	WM_spiritplace	matched
+24A	239	WM_seqpoint	matched
+24B	23A	WM_sun	matched
+24C	23B	WM_SpiritSet	matched
+24D	23C	WM_PlanetsSun	matched
+24E	23D	WM_WallCrawler	matched
+24F	23E		matched
+250	23F	WM_VConsole	matched
+251	240	WM_TransTop	matched
+254	244	VFP_MiniFire	matched
+255	245		matched
+256	246	VFP_statueball	matched
+257	247	VFP_Doorlock	matched
+258	248	VFP_Ladders2	matched
+259	249	VFP_stepstone	matched
+25A	24A	VFP_Block1	matched
+25B	24B	VFPLavaBlock	matched
+25C	24C	VFP_DoorSwitch	matched
+25D	24D	VFP_seqpoint	matched
+25E	24E	VFPDragHead	matched
+25F	24F	VFP_coreplathol	matched
+260	250	VFP_PodiumPoint	matched
+262	252	VFP_lavapool	matched
+263	253	VFP_lavastar	matched
+264	254	VFP_SpellPlace	matched
+267	269	DBPointMum	name
+268	256	DFP_ObjCreator	matched
+270	259	DFP_seqpoint	matched
+271	25B	DFP_floorbar	matched
+282	284	DrakorEnergy	matched
+283	285		matched
+285	287	DBstealerworm	matched
+289	28B	DBHoleControl1	matched
+293	297	KT_RexLevel	matched
+294	298	KT_Rex	matched
+295	299	KT_RexFloorSwit	matched
+296	29A	KT_Lazerwall	matched
+297	29B	KT_Lazerlight	matched
+298	29C	KT_Fallingrocks	matched
+299	29D	IMSnowBike	name
+29C	2A0	DR_CloudRunner	name
+29D	2A2	StaticCamera	matched
+29E	2A4	CRSnowClaw	matched
+29F	2A5	CRCloudRace	matched
+2A0	2A6	DrakorSpellston	matched
+2A1	2A7	CRFuelTank	matched
+2A3	29D	CRSnowBike	name
+2A5	2B9	DR_PushCart	name
+2A6	2AA	DRbullet	name
+2A9	2AD	DR_Creator	name
+2AC	2B0	DR_CageControl	matched
+2AD	2B1	CCFoundGoldbar	matched
+2AE	2B2	DR_Geezer	name
+2B0	2B4	DR_Cage	matched
+2B1	2B5	DR_Vines	name
+2B2	2B6	DR_Shackle	matched
+2B5	2BA	DR_HighTop	name
+2B7	2BC	DR_pulley	name
+2B8	2BD	DR_cradle	name
+2BE	2C3	DR_CaveIn	name
+2C3	2C8	DR_CloudPerch	matched
+2C7	2CD	SPShop	matched
+2C8	2CE	SPShopKeeper	matched
+2C9	2CF	SPScarab	matched
+2CA	2D0	SPDrape	matched
+2CB	2D1	SPitembeam	matched
+2CC	2D2	WCQueenEarthWal	matched
+2CD	2D3	WCKingEarthWalk	position
+2CE	2D4		matched
+2CF	2D5	WCBouncyCrate	matched
+2D0	2D6		matched
+2D1	2D7	WCSabreChase	matched
+2D2	2D8	WCLevelControl	matched
+2D3	2D9	WCBeacon	matched
+2D4	2DA	WCPressureSwitc	matched
+2D5	2DB	WCPushBlock	matched
+2D6	2DC	WCTile	matched
+2D7	2DD	WCTrexStatue	matched
+2D8	2DE	WCInvUseObj	matched
+2D9	2DF	WCMoonTempleLif	matched
+2DA	2E0	WCApertureSymbo	matched
+2DB	2E1	WCSunTempleLase	matched
+2DC	2E2	WCTempleDial	matched
+2DD	2E3	WCTempleBridge	matched
+2DE	2E4	WCFloorTile	matched
+2DF	2E5		matched
+2E5	2EC	ARWArwingBomb	matched
+2E7	2ED	ARWArwingBooste	matched
+2E8	2EE		matched
+2E9	2EF	ARWBombCollect	position
+2EA	2F0	WCSunRing	position
+2EB	2F1	ARWLevelControl	matched
+2EC	2F2	ARWSpeedStreak	matched
+2ED	2F3		matched
+2EE	2F4		matched
+2EF	2F5	ARWGenerator	matched
+2F0	2F9	CF_WallTorch	matched
+2F1	2FA	LGTDirectionalL	matched
+2F2	2FB	LGTProjectedLig	matched
+2F3	2FC	LGTControlLight	matched
+2F4	2FD	LINKSnowGrass	matched
