@@ -17,7 +17,7 @@
 | Mission menu, script, title picture, voices of one scene
 |}
 
-The '''E3 2001 version''' of the game was shown a year before the kiosk build on this disc. It still had the second title ''Dinosaur Planet'' and its own display, menu and dialogue. The program itself is not on the disc, but a surprising part of its contents is.
+The '''E3 2001 version''' of the game was shown a year before the kiosk build on this disc. It still had the second title ''Dinosaur Planet'' and its own display, menu and dialogue. The very program of the show is not on the disc, but a slightly younger relative of it is, and a surprising part of its contents.
 
 == The show ==
 
@@ -56,7 +56,9 @@ The target was held with the Y button [3]. ROB's message in the [[Debug executab
 |-
 | Voices of the queen's scene || <code>streams/CRF/cf03a_gn</code> to <code>cf03i_gn</code> || Proven: heard in a recording from the show
 |-
-| Older landscapes of ThornTail Hollow || <code>Copy of swaphol</code>, <code>swaphol/mod13.bin</code> || Unknown whether one of them is that of the show
+| Older landscapes of ThornTail Hollow || <code>Copy of swaphol/mod13.bin</code> is the closest || Probable: near to that of the show, not the same
+|-
+| Pictures of the mission menu, slanted letters || An unused bank, <code>cloudtreasure/TEX0</code> || Proven: the same as in the trailer
 |}
 
 The script still calls the first area SwapHollow: a [[ThornTail]] is one of the "Inhabitants Of SwapHollow". The kiosk build says [[ThornTail Hollow]].
@@ -69,7 +71,9 @@ The silent trailer <code>crap starfox.h4m</code> on the disc has the same title 
 
 == More ==
 
-* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/e3_2001.md The E3 2001 version, in detail], with the evidence and the plan for a reconstruction from your own disc
+* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/e3_2001.md The E3 2001 version, in detail], with the evidence
+* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/reconstruction.md Rebuilding it] from your own disc, with the game of 2002
+* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/program_2001.md Running the program of 2001] that is still on the disc
 
 == Sources ==
 

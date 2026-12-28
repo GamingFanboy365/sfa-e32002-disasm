@@ -9,7 +9,7 @@
 
 The **development menu** is a list of tools inside the older program that was left on the disc. It still calls the game "Dino Planet". Its text shows how the game was built: maps, objects and cutscenes were edited inside the running game.
 
-It cannot be opened from this disc. The console never starts `default.dol`, and when it is started by force, it stops on a failed check before the first picture. So only its words are known, not what it looks like.
+The console never starts `default.dol`, and with the data of the disc as it is the program stops before the first picture. With converted data it runs in an emulator ([how](https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/program_2001.md)). Then the menu is the first thing it shows, with the line "Code Version 1.3705 03/01/01 16:09 ptossell". (Proven) What the entries do was not tried yet.
 
 ## Entries
 

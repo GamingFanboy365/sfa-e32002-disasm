@@ -1,0 +1,791 @@
+#!/usr/bin/env python3
+"""Rebuild the Star Fox Adventures demos of 2001 from your own disc of the May 2002 demo (StarFox051702).
+
+    python3 tools/rebuild_2001.py kiosk.iso build/e32001.iso
+    python3 tools/rebuild_2001.py kiosk.iso build/test.iso --tier e32001 --without hud --with letterbox,testoffear
+
+The game of 2002 still holds a good part of the build that was shown a year earlier: the level names
+and briefings of its mission list (`default.dol`), its pictures and its slanted font (texture banks of
+unused folders), its texts (`GAMETEXT.bin`) and the speech of a cutscene (`streams/CRF/cf03*`). This
+script takes them from the disc image you give it, puts them back into the shipped game and writes a
+new image. It contains no game data. What the disc does not have is drawn by the code below: see docs/reconstruction.md.
+
+Only the disc with the SHA-1 below is accepted. Python 3.8 or later, standard library, the package
+`sfa` and `emu.py` of this repository. The small program that is added to main.dol is
+`rebuild/payload_2001.c`; its compiled form `payload_2001.bin` lies beside it, so no compiler is needed.
+
+TIERS lists for every version of 2001 the features it switches on. A feature is one function
+`feature_NAME(work)`; to add one, write the function and put its name into the tables.
+Other parts plug in with --plugin FILE.py: a module with `files(disc)` that returns
+{path on the disc: new bytes}, and optionally `patches(disc)` that returns {address in main.dol: bytes}.
+"""
+import argparse
+import hashlib
+import importlib.util
+import os
+import re
+import struct
+import sys
+from pathlib import Path
+
+import emu
+from sfa import gamedata, textures
+from sfa.disc import Disc
+
+PARTS = Path(__file__).resolve().parent / "rebuild"
+
+SHA1 = "f315f7e80e5bc6d37acfaa3442c4762d3b73719b"
+SIZE = 842206057
+LIMIT = 1459978240  # bytes on a GameCube disc
+EXTRAS = {
+    "testoffear": "fourth mission, Test of Fear: its name and briefing are on the disc, but whether it was open in "
+                  "2001 is not known",
+    "letterbox": "black bars above and below the picture during a fight, as in the film Nintendo handed out",
+    "ytarget": "lock on with Y held, as people who played in 2001 describe it; Y and the L trigger change places",
+    "debug": "numbers of the camera and of the message on the screen",
+}
+
+# ---------------------------------------------------------------------------------- main.dol
+
+LOAD, ASSETS = 0x803E4000, 0x803EA000  # the program and its data stand behind the game, at the start of the heap
+MAGIC = 0x45323031
+
+
+class Dol:
+    def __init__(self, data):
+        self.data = bytearray(data)
+        self.words = list(struct.unpack_from(">54I", data))
+
+    def at(self, address):
+        for offset, start, size in zip(self.words[:18], self.words[18:36], self.words[36:54]):
+            if size and start <= address < start + size:
+                return offset + address - start
+        raise ValueError(f"0x{address:08X} is not in main.dol")
+
+    def word(self, address):
+        return struct.unpack_from(">I", self.data, self.at(address))[0]
+
+    def patch(self, address, new, old):
+        """Replace one instruction; `old` must be what stands there."""
+        if self.word(address) != old:
+            raise ValueError(f"main.dol: 0x{address:08X} holds {self.word(address):08X}, not {old:08X}")
+        struct.pack_into(">I", self.data, self.at(address), new)
+
+    def call(self, address, old, new):
+        """Send a call of function `old` to function `new`."""
+        self.patch(address, branch(address, new), branch(address, old))
+
+    def write(self, address, data):
+        at = self.at(address)
+        self.at(address + len(data) - 1)
+        self.data[at:at + len(data)] = data
+
+    def add(self, address, data):
+        slot = next(i for i in range(7, 18) if not self.words[36 + i])
+        self.data += bytes(-len(self.data) & 31)
+        data += bytes(-len(data) & 31)
+        self.words[slot], self.words[18 + slot], self.words[36 + slot] = len(self.data), address, len(data)
+        self.data += data
+        struct.pack_into(">54I", self.data, 0, *self.words)
+
+
+def branch(source, target, link=1):
+    return 0x48000000 | (target - source) & 0x3FFFFFC | link
+
+
+def raise_heap(dol, end):
+    """Let the heap start behind the added data."""
+    end = (end + 0x1F) & ~0x1F
+    high, low = (end + 0x8000) >> 16, end & 0xFFFF
+    for address, old in ((0x8023EBD4, 0x3E80), (0x8023EC0C, 0x1E78)):
+        dol.patch(address, 0x3C600000 | high, 0x3C60803E)
+        dol.patch(address + 4, 0x38630000 | low, 0x38630000 | old)
+
+
+# ---------------------------------------------------------------------------------- pictures
+
+def image(fmt, width, height, pixels):
+    """The game's texture: a header of 96 bytes, then the pixels."""
+    head = bytearray(0x60)
+    struct.pack_into(">2H", head, 0x0A, width, height)
+    head[0x16], head[0x19], head[0x1A] = fmt, 1, 1
+    pixels += bytes(-len(pixels) & 31)
+    return bytes(head) + pixels
+
+
+def encode(width, height, rgba, fmt=5):
+    """Pixels (r, g, b, a) row by row to RGB5A3 (5) or, for text, IA4 (2)."""
+    out = bytearray()
+    tw, th = (4, 4) if fmt == 5 else (8, 4)
+    for y in range(0, height, th):
+        for x in range(0, width, tw):
+            for v in range(y, y + th):
+                for u in range(x, x + tw):
+                    r, g, b, a = rgba[v * width + u] if u < width and v < height else (0, 0, 0, 0)
+                    if fmt == 2:
+                        out.append((a + 8) // 17 << 4 | (r + 8) // 17)
+                    elif a > 240:
+                        out += struct.pack(">H", 0x8000 | r >> 3 << 10 | g >> 3 << 5 | b >> 3)
+                    else:
+                        out += struct.pack(">H", (a + 18) // 36 << 12 | r >> 4 << 8 | g >> 4 << 4 | b >> 4)
+    return image(fmt, width, height, bytes(out))
+
+
+class Bank:
+    """A texture bank of a folder, read when it is needed."""
+
+    def __init__(self, disc):
+        self.disc, self.banks = disc, {}
+
+    def raw(self, folder, number, bank="TEX0"):
+        path = f"{folder}/{bank}" if folder else bank
+        if path not in self.banks:
+            frames = textures.read_bank(self.disc.read(path + ".tab"), self.disc.read(path + ".bin"))
+            self.banks[path] = {i: f[0][0] for i, f in frames}
+        return textures.split(self.banks[path][number])
+
+    def get(self, *where):
+        head, pixels = self.raw(*where)
+        size = textures.image_size(head["format"], head["width"], head["height"])
+        return image(head["format"], head["width"], head["height"], pixels[:size])
+
+    def pixels(self, *where):
+        head, pixels = self.raw(*where)
+        data = textures.decode(head["format"], head["width"], head["height"], pixels)
+        return head["width"], head["height"], [tuple(data[i:i + 4]) for i in range(0, len(data), 4)]
+
+
+# ---- OWN: simple pictures drawn here, after the films, because the disc does not have them
+
+WHITE, PALE, BLUE, DEEP = (240, 248, 255), (150, 200, 240), (24, 84, 160), (16, 52, 104)
+
+
+def paint(width, height, colour, samples=3):
+    """Average colour(x, y) -> (r, g, b, a) over a few points in every pixel."""
+    out = []
+    for y in range(height):
+        for x in range(width):
+            total = [0, 0, 0, 0]
+            for i in range(samples * samples):
+                r, g, b, a = colour(x + (i % samples + .5) / samples, y + (i // samples + .5) / samples)
+                total = [total[0] + r * a, total[1] + g * a, total[2] + b * a, total[3] + a]
+            a = total[3]
+            out.append(tuple(int(c / a) if a else 0 for c in total[:3]) + (int(a / samples ** 2),))
+    return encode(width, height, out)
+
+
+def edge(points, x, y):
+    """Distance to the outline of a polygon, negative inside."""
+    best, inside = 1e9, False
+    for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
+        dx, dy = bx - ax, by - ay
+        t = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+        best = min(best, ((x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2) ** .5)
+        if (ay > y) != (by > y) and x < ax + (y - ay) * dx / dy:
+            inside = not inside
+    return -best if inside else best
+
+
+def framed(points, rounded=3, line=2.4, fill=(20, 74, 136, 190), glow=1.4):
+    """Colour function: a filled shape with a white line and a blue rim."""
+    def colour(x, y):
+        d = edge(points, x, y) - rounded
+        if d > glow:
+            return 0, 0, 0, 0
+        if d > 0:
+            return (*BLUE, 210)
+        if d > -line:
+            return (*(WHITE if d > -line + .7 else PALE), 255)
+        return (*BLUE, 235) if d > -line - 1.4 else fill
+    return colour
+
+
+def rectangle(x, y, w, h):
+    return [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+
+
+def own_pictures():
+    tee = [(5, 6), (107, 6), (110, 40), (79, 42), (77, 74), (38, 74), (35, 42), (2, 40)]
+    tee = [(x * .94 + 3, y * .94 + 1) for x, y in tee]
+    lean = [(20, 5), (81, 5), (68, 56), (6, 56)]
+    posts = [(20, 5), (81, 5), (68, 56), (6, 56)]
+
+    def portrait(x, y):
+        near = min(((x - px) ** 2 + (y - py) ** 2) ** .5 for px, py in posts)
+        if near < 5.2:
+            return (*(WHITE if near < 3.8 else BLUE), 255)
+        return framed(lean, 1, 3, (18, 70, 110, 200))(x, y)
+
+    def pip(x, y):
+        d = ((x - 10) ** 2 + (y - 10) ** 2) ** .5
+        if d > 9.6:
+            return 0, 0, 0, 0
+        light = max(0, 1 - ((x - 7) ** 2 + (y - 6) ** 2) ** .5 / 14)
+        return int(30 + 60 * light), int(70 + 90 * light), int(190 + 60 * light), 255 if d < 9 else 200
+
+    def cell(x, y):
+        light = 1 - abs(y - 3.5) / 8
+        gap = x % 5 < 1
+        part = x / 64
+        return int((90 * part + 40) * light), int((150 + 70 * part) * light), int(245 * light), 110 if gap else 255
+
+    def ribbon(x, y):
+        if edge([(7, 1), (79, 1), (77, 15), (1, 15)], x, y) > 0:
+            return 0, 0, 0, 0
+        if y > 12.6 or y < 2:
+            return (*WHITE, 255)
+        return 40 + int(x), 110 + int(x), 190 + int(x * .6), int(235 - x)
+
+    def arrow(points):
+        return lambda x, y: (*WHITE, 255) if edge(points, x, y) < 0 else (*DEEP, 0)
+
+    def knob(x, y):
+        d = ((x - 8) ** 2 + (y - 8) ** 2) ** .5
+        return (*(WHITE if d < 4.6 else BLUE), 255 if d < 6 else 0)
+
+    bar = [(3, 3), (68, 3), (73, 8), (73, 11), (68, 16), (3, 16)]
+    return {
+        "tframe": paint(112, 80, framed(tee, 3)), "pframe": paint(88, 62, portrait), "pip": paint(20, 20, pip),
+        "bar": paint(78, 20, framed(bar, 1.2, 1.8, (20, 70, 130, 170), 1)), "ribbon": paint(80, 16, ribbon),
+        "active": paint(76, 60, framed(rectangle(6, 6, 64, 48), 3)), "cell": paint(64, 8, cell),
+        "arrowh": paint(9, 11, arrow([(0, 5.5), (5, 0), (5, 3), (9, 3), (9, 8), (5, 8), (5, 11)])),
+        "arrowv": paint(11, 9, arrow([(5.5, 9), (0, 4), (3, 4), (3, 0), (8, 0), (8, 4), (11, 4)])),
+        "knob": paint(16, 16, knob),
+    }
+
+
+# ---- pictures of 2001 (and, for the icons, 2002) on the disc: name -> (folder, number, bank)
+
+OLD = "cloudtreasure"  # its bank TEX0 is an older one: the folder's level was made for the build of 2001
+TEXTURES = [
+    ("choose", OLD, 458), ("rotate", OLD, 459), ("confirm", OLD, 460), ("logo", OLD, 457), ("holo", OLD, 438),
+    ("noise", OLD, 440), ("wingl", OLD, 445), ("platel", OLD, 446), ("plater", OLD, 447), ("wingr", OLD, 448),
+    ("platem", OLD, 434), ("bigtl", OLD, 441), ("bigtr", OLD, 442), ("bigbl", OLD, 443), ("bigbr", OLD, 444),
+    ("face0", OLD, 461), ("face1", OLD, 462), ("face2", OLD, 463), ("a", OLD, 464), ("b", OLD, 465),
+    ("scarab", "", 22, "TEXPRE"), ("badge", "Copy of swaphol", 901), ("mask", OLD, 524),
+    ("fox", "frontend", 527), ("snow", "frontend", 544), ("tricky", "", 33, "TEXPRE"), ("pack", "", 37, "TEXPRE"),
+    ("staff", "", 38, "TEXPRE"), ("cstick", "", 62, "TEXPRE"),
+    "tframe", "pframe", "pip", "bar", "ribbon", "active", "arrowh", "arrowv", "knob", "cell",
+    ("map", "Copy of swaphol", 802),
+]
+FONT = [  # number in the same bank, its characters from left to right
+    (914, "abcdefghijklm"), (915, "nopqrstuvwxyz"), (916, "ABCDEFGHIJKLM"), (917, "NOPQRSTUVWXYZ"),
+    (918, "1234567890"), (919, "()!?&$-+:;',.\x01/\\@%<>"),
+]
+COPYRIGHT_SIGN = "\x01"
+
+
+def font(bank):
+    """Cut the strips of the slanted font into letters: {character: (width, rows of 16 levels)}."""
+    letters = {}
+    for number, characters in FONT:
+        width, height, pixels = bank.pixels(OLD, number)
+        rows = [[pixels[y * width + x][0] // 17 for x in range(width)] for y in range(height)]
+        rows = [[v if v > 2 else 0 for v in row] for row in rows]
+        runs, start = [], None
+        for x in range(width + 1):
+            full = x < width and any(row[x] for row in rows)
+            if full and start is None:
+                start = x
+            elif not full and start is not None:
+                runs.append((start, x))
+                start = None
+        if len(runs) != len(characters):
+            raise ValueError(f"font strip {number}: {len(runs)} letters, not {len(characters)}")
+        for character, (a, b) in zip(characters, runs):
+            letters[character] = [row[a:b] for row in rows]
+    return letters
+
+
+def font_pictures(letters):
+    """One picture with a soft shadow for each strip, and the place of every letter in it."""
+    pictures, places = [], {}
+    for number, (_, characters) in enumerate(FONT):
+        width = sum(len(letters[c][0]) + 3 for c in characters)
+        level = [[0] * width for _ in range(18)]
+        left = 1
+        for c in characters:
+            size = len(letters[c][0])
+            for y, row in enumerate(letters[c]):
+                level[y][left:left + size] = row
+            places[c] = (number, left, size + 1, size + (0 if size > 6 else 1))
+            left += size + 3
+        out = []
+        for y in range(18):
+            for x in range(width):
+                light = level[y][x]
+                dark = level[y - 1][x - 1] if x and y else 0
+                alpha = max(light, dark * 3 // 4)
+                out.append((light * 15 // alpha * 17 if alpha else 0,) * 3 + (alpha * 17,))
+        pictures.append(encode(width, 18, out, 2))
+    return pictures, places
+
+
+# ---------------------------------------------------------------------------------- missions
+
+def mission_texts(disc):
+    """Names, prompts and briefings of the mission list in default.dol, the executable with the leftovers of 2001."""
+    data = disc.read("default.dol")
+    start = data.index(b"ThornTail Hollow\0CloudRunner Fortress") if b"ThornTail Hollow\0CloudRunner" in data \
+        else data.index(b"ThornTail Hollow\0")
+    strings = [s.decode("latin1") for s in data[start:start + 0x1000].split(b"\0") if s]
+    names = strings[:4]
+    prompts = {key: next(s for s in strings if s.startswith(head)) for key, head in
+               (("return", "Press 'PAUSE'"), ("quit", "'A' Quit"), ("play", "Press 'A'"))}
+    briefings = {}
+    for speaker, first in (("Pepper", "General Pepper"), ("Peppy", "CloudRunner Fortress is"),
+                           ("Slippy", "Hi Fox."), ("Rob", "Greetings, Fox")):
+        begin = data.index(first.encode(), start)
+        lines = []
+        for line in data[begin:begin + 0x400].split(b"\0"):
+            if line:
+                lines.append(line.decode("latin1"))
+                if line.endswith(b" out."):
+                    break
+        briefings[speaker] = "\n".join(lines)
+    begin = data.index(b"TM & ^ 2001")
+    # ^ and # stand for signs of the font: the copyright sign and the bar between the names
+    line = " ".join(data[begin:data.index(b"\0", begin)].decode("latin1").split())
+    prompts["copyright"] = line.replace("^", COPYRIGHT_SIGN).replace("#", "/")
+    return names, prompts, briefings
+
+
+GROUP = 0x8000  # with this, the number of a group of objects of the map instead of a game bit
+EFFECT = 0x2000  # with this, the number of a sky or fog of ENVFXACT.bin
+POWERS = [(0x2D, 1), (0x40, 1)]  # two staff powers, or the C-stick opens nothing; which ones Fox had is not known
+# map, number of the setuppoint, speaker of the briefing, game bits to set
+START = {
+    # 4E4 and 4E5: Tricky is there and follows; sky and fog as the level control of the map starts them
+    "ThornTail Hollow": (7, 2, "Pepper", [*POWERS, (0x4E4, 1), (0x4E5, 1), (EFFECT | 0x1BB, 1), (EFFECT | 0x1BC, 1),
+                                          (EFFECT | 0x1BD, 1)]),
+    # group 2: the queen's scene behind the gap in the wall; sky and fog of the arrival by Arwing
+    "CloudRunner Fortress": (12, 1, "Peppy", [*POWERS, (GROUP | 2, 1), (EFFECT | 0x1FB, 1), (EFFECT | 0x1FD, 1)]),
+    "Dark Ice Mines Boss": (28, 0, "Slippy", [*POWERS, (0x4E4, 1), (0x4E5, 1)]),
+    "Test of Fear": (32, 0, "Rob", []),
+}
+ORDER = ["ThornTail Hollow", "CloudRunner Fortress", "Dark Ice Mines Boss", "Test of Fear"]
+
+
+class Assets:
+    """The data block of the added program."""
+
+    def __init__(self):
+        self.data = bytearray(16 + 16 * 4 + 128 * 8 + 5 * 28 + 96 * 4)
+
+    def put(self, data, align=4):
+        self.data += bytes(-len(self.data) % align)
+        address = ASSETS + len(self.data)
+        self.data += data
+        return address
+
+    def string(self, text):
+        return self.put(text.encode("latin1") + b"\0")
+
+    def set(self, offset, fmt, *values):
+        struct.pack_into(">" + fmt, self.data, offset, *values)
+
+
+def make_assets(disc, parts):
+    bank, block = Bank(disc), Assets()
+    names, prompts, briefings = mission_texts(disc)
+    own = own_pictures()
+    listed = [own[t] if isinstance(t, str) else bank.get(*t[1:]) for t in TEXTURES]
+    strips, places = font_pictures(font(bank))
+    order = [n for n in ORDER if n in names and (n != "Test of Fear" or "testoffear" in parts)]
+    options = sum(bit for bit, name in ((1, "hud"), (2, "letterbox"), (8, "window"), (16, "menu"),
+                                          (32, "debug")) if name in parts)
+    block.set(0, "4I", MAGIC, options, len(order), 0)
+    words = [prompts["copyright"], prompts["play"], prompts["return"], prompts["quit"], "status", "scarabs", "PRESS",
+             "active", "Paused"]
+    for i, text in enumerate(words):
+        block.set(16 + 4 * i, "I", block.string(text))
+    for c, (strip, left, width, step) in places.items():
+        block.set(80 + 8 * ord(c), "4h", len(TEXTURES) + strip, left, width, step)
+    block.set(80 + 8 * ord(" "), "4h", 0, 0, 0, 7)
+    for i, name in enumerate(order):
+        number, point, speaker, bits = START[name]
+        face = [t if isinstance(t, str) else t[0] for t in TEXTURES].index("face0") if speaker == "Slippy" else -1
+        flags = block.put(struct.pack(f">{2 * len(bits) + 1}H", *(v for b in bits for v in b), 0xFFFF))
+        block.set(1104 + 28 * i, "3i2I2hI", number, point, 1, block.string(name), block.string(briefings[speaker]),
+                  face, 3 if face >= 0 else 0, flags)
+    for i, picture in enumerate(listed + strips):
+        block.set(1244 + 4 * i, "I", block.put(picture, 32))
+    return bytes(block.data), order
+
+
+# ---------------------------------------------------------------------------------- texts
+
+FONT_ID = 5  # the font of messages in gametext
+
+
+class Messages:
+    """gametext/<folder>/English.bin, read and written again. Layout: docs/formats.md, Gametext."""
+
+    def __init__(self, data):
+        count = struct.unpack_from(">I", data)[0]
+        self.letters = [list(struct.unpack_from(">I2H4b4B", data, 4 + 16 * i)) for i in range(count)]
+        at = 4 + 16 * count
+        n_texts, n_bytes = struct.unpack_from(">2H", data, at)
+        heads = [struct.unpack_from(">2H4BI", data, at + 4 + 12 * i) for i in range(n_texts)]
+        at += 4 + 12 * n_texts
+        n_strings = struct.unpack_from(">I", data, at)[0]
+        starts = struct.unpack_from(f">{n_strings}I", data, at + 4)
+        at += 4 + 4 * n_strings
+        raw = data[at:at + n_bytes]
+        ends = sorted(set(starts)) + [n_bytes]
+        pieces = {a: raw[a:b] for a, b in zip(ends, ends[1:])}
+        self.texts, first = [], 0
+        for head in heads:  # [number, window and so on, strings with their final 0]
+            self.texts.append([head[0], head[2:], [pieces[o] for o in starts[first:first + head[1]]]])
+            first += head[1]
+        at += n_bytes
+        filler = struct.unpack_from(">I", data, at)[0]
+        self.pictures = data[at + 4 + filler:]
+
+    def heading(self, number):
+        """First word of a text."""
+        return next((t[2][0].rstrip(b"\0").split(b" ")[0].upper() for t in self.texts if t[0] == number), None)
+
+    def replace(self, number, strings):
+        done = False
+        for text in self.texts:
+            if text[0] == number:
+                text[2], done = [s + b"\0" for s in strings], True
+        return done
+
+    def bytes(self):
+        strings, starts = bytearray(), []
+        for _, _, parts in self.texts:
+            for part in parts:
+                starts.append(len(strings))
+                strings += part
+        strings += bytes(-len(strings) & 3)
+        if len(strings) > 0xFFFF:
+            raise ValueError("too much text for one file")
+        out = struct.pack(">I", len(self.letters)) + b"".join(struct.pack(">I2H4b4B", *c) for c in self.letters)
+        out += struct.pack(">2H", len(self.texts), len(strings))
+        out += b"".join(struct.pack(">2H4BI", n, len(p), *rest) for n, rest, p in self.texts)
+        out += struct.pack(f">I{len(starts)}I", len(starts), *starts) + strings
+        out += struct.pack(">I", 0)
+        return out + self.pictures
+
+
+def old_texts(disc):
+    """The texts of 2001: {number: strings} of GAMETEXT.bin, which main.dol no longer reads."""
+    rows = gamedata.read_n64_text(disc.read("GAMETEXT.tab"), disc.read("GAMETEXT.bin"))[0]["texts"]
+    return {row["text"]: row["strings"] for row in rows}
+
+
+def message_files(disc, folder=None):
+    return [p for p in disc.files if re.fullmatch(r"gametext/(?:[^/]+/)?[^/]*English\.bin", p) and disc.files[p][1]
+            and (folder is None or p.split("/")[1] == folder)]
+
+
+def new_font(messages, letters):
+    """Put the slanted font into a file of messages, in place of the plain one."""
+    width, x, y, rows, number = 384, 0, 0, [], None
+    for letter in messages.letters:
+        code, picture = letter[0], letter[10]
+        c = COPYRIGHT_SIGN if code == 0xA9 else chr(code)
+        if letter[9] != FONT_ID or c not in letters:
+            continue
+        shape = letters[c]
+        size = len(shape[0])
+        if x + size + 1 > width:
+            x, y = 0, y + 17
+        while len(rows) < y + 24:
+            rows += [bytearray(width) for _ in range(8)]
+        for v, row in enumerate(shape):
+            rows[y + v][x:x + size] = bytes(row)
+        # place in the picture; free space left, right, above, below; size; font; picture
+        letter[1:] = [x, y, 0, 0 if size > 6 else 1, 3, 2, size, len(shape), FONT_ID, picture]
+        x += size + 1
+        number = picture
+    data = bytearray()
+    for top in range(0, len(rows), 8):
+        for left in range(0, width, 8):
+            for v in range(top, top + 8):
+                data += bytes(rows[v][u] << 4 | rows[v][u + 1] for u in range(left, left + 8, 2))
+    out, at, k = b"", 0, 0
+    while True:
+        fmt, bits, w, h = struct.unpack_from(">4H", messages.pictures, at)
+        if not w:
+            break
+        size = w * h * bits // 8
+        if k == number:
+            out += struct.pack(">4H", 2, 4, width, len(rows)) + data
+        else:
+            out += messages.pictures[at:at + 8 + size]
+        at, k = at + 8 + size, k + 1
+    messages.pictures = out + bytes(8)
+
+
+# ---------------------------------------------------------------------------------- features
+
+class Work:
+    """What the features work on: the disc, main.dol and the files that will be written."""
+
+    def __init__(self, disc, tier, features, extras):
+        self.disc, self.dol, self.files, self.tier = disc, Dol(disc.read("sys/main.dol")), {}, tier
+        self.parts, self.messages = set(features) | set(extras), {}
+        self.entry, self.order = {}, []
+
+    def read(self, path):
+        return self.files[path] if path in self.files else self.disc.read(path)
+
+    def message(self, path):
+        if path not in self.messages:
+            self.messages[path] = Messages(self.read(path))
+        return self.messages[path]
+
+
+def add_program(work):
+    """The new code and its pictures; features only send calls of the game to it."""
+    code = (PARTS / "payload_2001.bin").read_bytes()
+    work.entry = dict(zip(("boot", "start", "menu", "place", "hud", "control", "pads"),
+                          struct.unpack_from(">7I", code, 4)))
+    if struct.unpack_from(">I", code)[0] != MAGIC or LOAD + len(code) > ASSETS:
+        raise ValueError("payload_2001.bin does not fit")
+    data, work.order = make_assets(work.disc, work.parts)
+    work.dol.add(LOAD, code + bytes(ASSETS - LOAD - len(code)) + data)
+    raise_heap(work.dol, ASSETS + len(data))
+    work.dol.call(0x8012A660, 0x8011F570, work.entry["hud"])
+    if "ytarget" in work.parts:
+        for address in (0x8002261C, 0x800228D0):
+            work.dol.call(address, 0x800148DC, work.entry["pads"])
+    print(f"added {len(code)} bytes of code and {len(data)} bytes of pictures and texts to main.dol")
+
+
+def feature_menu(work):
+    """level select of 2001 instead of the title, and back to it with START"""
+    dol, order = work.dol, work.order
+    folder = struct.unpack_from(">I", dol.data, dol.at(emu.MAP_TO_FOLDER + 4 * 41))[0]
+    values = {"folder": folder, "map": 41, "point": 0, "player": 1, "mode": 1, "camera": -3 & 0xFFFF}
+    for address, name, old in emu.START_MAP[2:]:  # without the first two: the sun needs the files of the title
+        dol.patch(address, old & 0xFFFF0000 | values[name], old)
+    dol.call(0x80112B94, 0x80022154, work.entry["boot"])
+    dol.call(0x8020FC00, 0x800558EC, work.entry["start"])
+    dol.call(0x8012A588, 0x8012843C, work.entry["menu"])
+    dol.call(0x8012A56C, 0x801290A4, work.entry["place"])
+    dol.call(0x8012A7D0, 0x80125EA4, work.entry["control"])
+    dol.patch(0x8020FE98, 0x2C000000 | len(order), 0x2C000005)  # places that can be chosen
+    dol.patch(0x8020FE60, 0x38800000 | len(order) - 1, 0x38800004)
+    dol.patch(0x80210E3C, 0x41820118, 0x41820080)  # do not draw the red arrow
+    dol.write(0x803C5D90, bytes(4))  # the first of the list is chosen at first
+    dol.write(0x803C5D80, bytes([START[name][0] for name in order] + [41] * (5 - len(order))))  # maps read early
+
+
+def feature_levels(work):
+    """let the boss of Dark Ice Mines be started alone: read the folder with the models of Fox and Tricky too"""
+    parent = 0x802BC040 + 2 * 35  # the folder that is read with folder 35, bossgaldon: none in the shipped game
+    work.dol.write(parent, struct.pack(">h", 34))
+
+
+KEEP = set()  # objects that stay although the old ground does not fit
+REMOVE = {7: {294916}}  # map -> objects; the gate of the cave that did not exist yet
+BURIED = -30000.0
+
+
+def feature_land(work):
+    """older landscape of ThornTail Hollow and CloudRunner Fortress (rebuild/land.py)"""
+    land = load(PARTS / "land.py")
+    new, disc = {}, work.disc
+    moves = {}
+    for number, level in ((7, land.hollow), (12, land.fortress)):
+        changed, old, later = level(disc)
+        new.update(changed)
+        moves[number], lost = land.moved_objects(disc, number, old, later)
+        # things of 2002 for which the older ground has no place go far below it: the list keeps its order
+        moves[number].update({uid: BURIED for _, uid, _ in lost if uid not in KEEP})
+        moves[number].update({uid: BURIED for uid in REMOVE.get(number, ())})
+        if number == 12:
+            new["HITS.bin"] = land.fit_lines((disc.read("HITS.tab"), new["HITS.bin"]), land.first_block(disc, 19),
+                                             old, later)[0]
+        print(f"land: map {number}, {len(moves[number])} objects put at a new height, {len(lost)} of them out of sight")
+    new.update(land.move_objects(disc, moves, work.files))
+    work.files.update(new)
+    print("land: these are the oldest files of the two levels that fit. Which version of the Fortress was shown in 2001 "
+          "is not known")
+
+
+def feature_hud(work):
+    """status display of 2001"""
+    dol = work.dol
+    dol.patch(0x8011DB0C, 0x3B600000, 0x83610024)  # hearts, staff, sidekick of 2002: opacity 0
+    dol.patch(0x8011FBB0, 0x4800073C, 0x4182073C)  # its display of the buttons
+    dol.patch(0x8011EB38, 0x4E800020, dol.word(0x8011EB38))  # its counters
+
+
+def feature_window(work):
+    """message window of 2001"""
+
+
+def feature_font(work):
+    """slanted font of 2001 in all messages"""
+    letters = font(Bank(work.disc))
+    for path in message_files(work.disc):
+        new_font(work.message(path), letters)
+
+
+def feature_texts(work):
+    """texts of 2001 for objects and items"""
+    old, count = old_texts(work.disc), 0
+    # The texts from number 10000 on are the 112 strings of text 3 of 2001, in the same order. A few numbers
+    # were given to something new; their heading begins with another word.
+    for path in message_files(work.disc):
+        messages = work.message(path)
+        for number, text in enumerate(old[3]):
+            strings = [part.strip().encode("latin1") for part in text.split("|")]
+            if messages.heading(10000 + number) == strings[0].split(b" ")[0].upper():
+                count += messages.replace(10000 + number, strings)
+    print(f"texts: {count} messages with the words of 2001")
+
+
+# Queen's scene. Speech file -> second in the film of the show floor at which it starts, and its line in GAMETEXT.bin
+SCENE_ZERO = 10.0  # second of the film at which the scene begins (the status display goes away)
+SCENE = [("a_gn", 12.2, ("You dare to", "It is something")), ("b_qu", 18.7, ("My tribe will",)),
+         ("c_qu", 23.0, ("...you're just",)), ("d_kt", 25.7, ("She's the Queen",)),
+         ("e_gn", 27.6, ("I assure you",)), ("f_qu", 34.9, ("Aaaa",)),
+         ("g_gn", 37.8, ("For the last",)), ("h_qu", 44.6, ("Never",)), ("i_gn", 51.8, ("Enough. Show",))]
+SPEAKER = {"gn": (85, 255, 85, 255), "qu": (255, 255, 255, 255), "kt": (255, 255, 0, 255)}
+SCENE_TEXT, SCENE_STREAM = 16, 65  # message of folder CRFort and stream that sequence 0x41 uses
+FRAME, RATE = 28, 48000  # samples in 32 bytes of a stream, samples per second
+
+
+def feature_scene(work):
+    """older version of the queen's scene in CloudRunner Fortress: speech and texts"""
+    lines = [s.replace("|", " ").strip() for strings in old_texts(work.disc).values() for s in strings]
+    sound, strings = bytearray(), [b"\xEE\x80\x80" + struct.pack(">H", SCENE_STREAM)]
+    for name, second, heads in SCENE:
+        data = work.disc.read(f"streams/CRF/cf03{name}.adp")
+        data = data.rstrip(b"\0")
+        data += bytes(-len(data) % 32)
+        start = int((second - SCENE_ZERO) * RATE / FRAME) * 32
+        if start < len(sound):
+            sound = sound[:start]
+        sound += SILENCE * ((start - len(sound)) // 32) + data
+        length = len(data) / 32 * FRAME / RATE
+        for i, head in enumerate(heads):
+            text = next(line for line in lines if line.startswith(head))
+            at = second - SCENE_ZERO + i * length / 2
+            strings.append(mark(0xE018, int(at // 60), int(at % 60 + .5), 0) + mark(0xF8FF, *SPEAKER[name[2:]])
+                           + text.encode("latin1"))
+    strings.insert(1, mark(0xE018, 0, 0, 0) + b" ")
+    end = len(sound) / 32 * FRAME / RATE + 1
+    strings.append(mark(0xE018, int(end // 60), int(end % 60 + .5), 0) + b" ")
+    sound += SILENCE * (RATE // FRAME)  # a second of rest
+    sound += SILENCE * (-len(sound) // 32 % 1024)
+    work.files["streams/CRF/cf03a_gn.adp"] = bytes(sound)
+    table = bytearray(work.read("audio/data/Streams.bin"))
+    row = next(i for i in range(0, len(table), 20) if table[i:i + 2] == struct.pack(">H", SCENE_STREAM))
+    table[row + 4:row + 20] = b"CRF/cf03a_gn".ljust(16, b"\0")
+    work.files["audio/data/Streams.bin"] = bytes(table)
+    if not work.message("gametext/CRFort/English.bin").replace(SCENE_TEXT, strings):
+        raise ValueError("the message of the queen's scene was not found")
+
+
+SILENCE = bytes(32)
+
+
+def mark(code, *values):
+    """A control character of a message with its values."""
+    return chr(code).encode("utf-8") + struct.pack(f">{len(values)}H", *values)
+
+
+# ---------------------------------------------------------------------------------- versions
+
+TIERS = {
+    # a first look only: status display and texts are those of the show, the places are not the older ones
+    "early2001": ("build of the films from before the show", ["hud", "window", "font", "texts"]),
+    "e32001": ("build that could be played at the E3 of May 2001",
+               ["menu", "levels", "land", "hud", "window", "font", "texts", "scene"]),
+    "spaceworld2001": ("build of the Space World show of August 2001; nothing is written for it yet", []),
+}
+FEATURES = {name[8:]: function for name, function in list(globals().items()) if name.startswith("feature_")}
+
+
+# ---------------------------------------------------------------------------------- everything together
+
+def names(text, known, parser):
+    chosen = {name for name in text.split(",") if name}
+    if chosen - set(known):
+        parser.error(f"unknown: {', '.join(sorted(chosen - set(known)))}")
+    return chosen
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("source", help="plain image of the demo of May 2002 (StarFox051702)")
+    parser.add_argument("target", help="the image to write")
+    parser.add_argument("--tier", choices=TIERS, default="e32001", help="; ".join(
+        f"{name}: {about} ({', '.join(features) or 'no features'})" for name, (about, features) in TIERS.items()))
+    parser.add_argument("--without", default="", help="features to leave out: " + "; ".join(
+        f"{name} = {function.__doc__}" for name, function in FEATURES.items()))
+    parser.add_argument("--with", dest="extra", default="", help="more: " + "; ".join(
+        f"{k} = {v}" for k, v in EXTRAS.items()) + "; or a feature the tier does not have")
+    parser.add_argument("--plugin", action="append", default=[], help="Python module with files(disc)")
+    options = parser.parse_args()
+    features = [f for f in TIERS[options.tier][1] if f not in names(options.without, FEATURES, parser)]
+    extra = names(options.extra, {**FEATURES, **EXTRAS}, parser)
+    features += [f for f in FEATURES if f in extra and f not in features]
+    if not features and not options.plugin:
+        parser.error(f"nothing to do: {options.tier} has no features yet; choose some with --with or --plugin")
+    build(options.source, options.target, options.tier, features, extra & set(EXTRAS), options.plugin)
+
+
+def load(path):
+    spec = importlib.util.spec_from_file_location(Path(path).stem, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(Path(path).resolve().parent))
+    spec.loader.exec_module(module)
+    return module
+
+
+def check(source):
+    """Only one disc is accepted: the patches are made for its main.dol."""
+    if os.path.getsize(source) != SIZE:
+        sys.exit(f"{source}: {os.path.getsize(source)} bytes, but the right image has {SIZE}")
+    digest = hashlib.sha1()
+    with open(source, "rb") as file:
+        while piece := file.read(1 << 22):
+            digest.update(piece)
+    if digest.hexdigest() != SHA1:
+        sys.exit(f"{source}: SHA-1 {digest.hexdigest()}, but the right image has {SHA1}")
+
+
+def build(source, target, tier, features, extras=(), plugins=()):
+    if os.path.exists(target) and os.path.samefile(source, target):
+        sys.exit("source and target are the same file")
+    check(source)
+    work = Work(Disc(source), tier, features, extras)
+    add_program(work)
+    for name in features:
+        FEATURES[name](work)
+    for path, messages in work.messages.items():
+        work.files[path] = messages.bytes()
+    for path in plugins:
+        module = load(path)
+        new = module.files(work.disc)
+        for name in sorted(set(new) & set(work.files)):
+            print(f"{path}: replaces {name}, which a feature had changed")
+        work.files.update(new)
+        for address, data in (module.patches(work.disc) if hasattr(module, "patches") else {}).items():
+            work.dol.write(address, data)
+        print(f"{path}: {len(new)} files")
+    emu.copy_image(source, target)
+    with open(target, "r+b") as out:
+        for path, data in work.files.items():
+            emu.put_file(out, path, data)
+        end = out.seek(0, os.SEEK_END)
+        start = (end + 0x7FFF) & ~0x7FFF
+        out.write(bytes(start - end) + work.dol.data + bytes(-len(work.dol.data) & 0x7FFF))
+        out.seek(emu.DOL_OFFSET_FIELD)
+        out.write(struct.pack(">I", start))
+        size = out.seek(0, os.SEEK_END)
+    if size > LIMIT:
+        sys.exit(f"{target}: {size} bytes do not fit on a disc ({LIMIT})")
+    print(f"{target}: {size} bytes, {tier}: {', '.join(features)}" + "".join(f", {e}" for e in sorted(extras)))
+
+
+if __name__ == "__main__":
+    main()

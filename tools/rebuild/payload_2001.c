@@ -1,0 +1,400 @@
+/* Code that rebuild_2001.py adds to the shipped main.dol. Freestanding C, linked at 0x803E4000.
+ * It draws the level select, the status display and the message window of the May 2001 build, and
+ * starts the missions. Pictures, texts and settings stand in the asset block that the script writes.
+ *
+ * clang --target=powerpc-unknown-eabi -mcpu=750 -O2 -ffreestanding -fno-builtin -fno-pic \
+ *       -fno-zero-initialized-in-bss -fno-jump-tables -c payload_2001.c -o payload.o
+ * ld.lld -T payload_2001.ld payload.o -o payload.elf && llvm-objcopy -O binary payload.elf payload.bin */
+typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
+typedef unsigned int u32; typedef int s32; typedef float f32;
+#define ASSETS ((Assets *)0x803EA000)
+#define G(type, address) (*(volatile type *)(address))
+#define FN(address, ret, ...) ((ret(*)(__VA_ARGS__))(address))
+
+typedef struct { s16 tex, u, w, adv; } Glyph;
+typedef struct { s32 map, point, player; const char *name, *brief; s16 face, frames; const u16 *bits; } Mission;
+typedef struct {
+    u32 magic, options, missions, nmission;
+    const char *str[16];
+    Glyph glyph[128];
+    Mission mission[5];
+    void *tex[96];
+} Assets;
+enum { O_HUD = 1, O_LETTERBOX = 2, O_WINDOW = 8, O_MENU = 16, O_DEBUG = 32 };
+enum { S_COPYRIGHT, S_PLAY, S_RETURN, S_QUIT, S_STATUS, S_SCARABS, S_PRESS, S_ACTIVE, S_PAUSED };
+/* numbers of the pictures, the same order as TEXTURES in the script */
+enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL, T_PLATER, T_WINGR, T_PLATEM,
+       T_BIGTL, T_BIGTR, T_BIGBL, T_BIGBR, T_FACE0, T_FACE1, T_FACE2, T_A, T_B, T_SCARAB, T_BADGE, T_MASK,
+       T_FOX, T_SNOW, T_TRICKY, T_PACK, T_STAFF, T_CSTICK,
+       T_TFRAME, T_PFRAME, T_PIP, T_BAR, T_RIBBON, T_ACTIVE, T_ARROWH, T_ARROWV, T_KNOB, T_CELL, T_MAP, T_FONT };
+
+#define mainGetBits FN(0x80021AD4, u32, u32)
+#define mainSetBits FN(0x80021BEC, void, u32, u32)
+#define padGetPressed FN(0x800147CC, u32, u32)
+#define padDisableButtons FN(0x80014520, void, u32, u32)
+#define objGetPlayer FN(0x8002D810, void *, void)
+#define mainStartMap FN(0x80022154, void, s32, s32, s32, s32)
+#define mapGetFolder FN(0x80049B14, s32, s32)
+#define folderLoad FN(0x80046068, void, s32, u32)
+#define timeStop FN(0x80021FF8, void, s32)
+#define timeStopKeepsDisplay FN(0x80021FEC, void, s32)
+#define sfxPlay FN(0x8000BB28, u32, void *, u32)
+
+static struct { s32 ready, mission, paused, frames, shown, bars, status, first; s32 last[4]; u32 rnd; } st = { 0, -1, 0, 0, 0, 0, 0, 1, { 0, 0, 0, 0 }, 12345 };
+
+/* ---------------------------------------------------------------- drawing */
+static void texInit(u8 *t) {
+    FN(0x80258608, void, void *, void *, u16, u16, u32, u32, u32, u32)
+    (t + 0x20, t + 0x60, *(u16 *)(t + 10), *(u16 *)(t + 12), t[0x16], t[0x17], t[0x18], 0);
+    FN(0x8025887C, void, void *, u32, u32, u32, u32, u32, f32, f32, f32)(t + 0x20, 1, 1, 0, 0, 0, 0.f, 0.f, 0.f);
+    FN(0x80258A10, void, void *, void *)(t + 0x20, t);
+    *(u32 *)(t + 0x40) = 0; t[0x48] = 0;
+}
+static void setup(void) {
+    int i;
+    if (st.ready) return;
+    st.ready = 1;
+    for (i = 0; i < 96; i++) if (ASSETS->tex[i]) texInit(ASSETS->tex[i]);
+}
+
+/* A rectangle in screen pixels with a part of a texture (u0 to v1 in texels), or in one colour. */
+static void quad(void *tex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1, u32 rgba, f32 skew) {
+    volatile u8 *f8 = (u8 *)0xCC008000; volatile s16 *f16 = (s16 *)0xCC008000; volatile f32 *ff = (f32 *)0xCC008000;
+    u32 colour = rgba; int i;
+    f32 tw = 1, th = 1;
+    FN(0x80255898, void, void)();
+    FN(0x80254E28, void, u32, u32)(0, 1); FN(0x80254E28, void, u32, u32)(9, 1);
+    if (tex) {
+        FN(0x80254E28, void, u32, u32)(13, 1);
+        tw = *(u16 *)((u8 *)tex + 10); th = *(u16 *)((u8 *)tex + 12);
+    }
+    FN(0x8025A128, void, u32, u32 *)(0, &colour);
+    FN(0x8025A19C, void, u32, u32)(0, 0x0C); FN(0x8025A208, void, u32, u32)(0, 0x1C);
+    FN(0x80259A98, void, u32)(0);
+    if (tex) {
+        FN(0x8025A440, void, u32, u32, u32, u32)(0, 0, 0, 0xFF);
+        FN(0x80259DBC, void, u32, u32, u32, u32, u32)(0, 15, 8, 14, 15);
+        FN(0x80259E3C, void, u32, u32, u32, u32, u32)(0, 7, 4, 6, 7);
+    } else {
+        FN(0x8025A440, void, u32, u32, u32, u32)(0, 0xFF, 0xFF, 0xFF);
+        FN(0x80259DBC, void, u32, u32, u32, u32, u32)(0, 15, 15, 15, 14);
+        FN(0x80259E3C, void, u32, u32, u32, u32, u32)(0, 7, 7, 7, 6);
+    }
+    FN(0x8025A274, void, u32, u32, u32)(0, 0, 0);
+    FN(0x80259EC0, void, u32, u32, u32, u32, u32, u32)(0, 0, 0, 0, 1, 0);
+    FN(0x80259F80, void, u32, u32, u32, u32, u32, u32)(0, 0, 0, 0, 1, 0);
+    FN(0x80259A6C, void, u32)(0); FN(0x80258150, void, u32)(0);
+    FN(0x80256680, void, u32)(tex != 0); FN(0x8025A61C, void, u32)(1);
+    if (tex) {
+        FN(0x802563B0, void, u32, u32, u32, u32, u32, u32)(0, 1, 4, 0x3C, 0, 0x7D);
+        FN(0x8004D848, void, void *, u32)(tex, 0);
+    }
+    FN(0x80256F9C, void, u32)(0);
+    FN(0x8025B2C4, void, void *, u32)((void *)0x80381168, 1);
+    FN(0x8025AA84, void, u32, u32, u32)(0, 7, 0);
+    G(u8, 0x803C6B38) = 0; G(u32, 0x803C6B34) = 7; G(u8, 0x803C6B32) = 0; G(u8, 0x803C6B3A) = 1;
+    FN(0x8025A900, void, u32, u32, u32, u32)(1, 4, 5, 5);
+    FN(0x80256D28, void, u32, u32, u32)(0x80, 1, 4);
+    for (i = 0; i < 4; i++) {
+        int right = i == 1 || i == 2, low = i > 1;
+        *f8 = 0x3C;
+        *f16 = (s16)(4.f * (x + (right ? w : 0.f) + (low ? 0.f : skew)));
+        *f16 = (s16)(4.f * (y + (low ? h : 0.f)));
+        *f16 = -8;
+        if (tex) { *ff = (right ? u1 : u0) / tw; *ff = (low ? v1 : v0) / th; }
+    }
+    FN(0x8000F404, void, void)();
+}
+static void *T(int n) { return ASSETS->tex[n]; }
+static int tw(int n) { return T(n) ? *(u16 *)((u8 *)T(n) + 10) : 0; }
+static int th(int n) { return T(n) ? *(u16 *)((u8 *)T(n) + 12) : 0; }
+static void pic(int n, f32 x, f32 y, f32 w, f32 h, int alpha) {
+    if (T(n)) quad(T(n), x, y, w, h, 0, 0, tw(n), th(n), 0xFFFFFF00 | (alpha & 255), 0);
+}
+static void pic1(int n, f32 x, f32 y, int alpha) { pic(n, x, y, tw(n), th(n), alpha); }
+static void box(f32 x, f32 y, f32 w, f32 h, u32 rgba) { quad(0, x, y, w, h, 0, 0, 0, 0, rgba, 0); }
+
+static f32 textWidth(const char *s, f32 size, int count) {
+    f32 w = 0;
+    for (; *s && *s != '\n' && count; s++, count--) w += ASSETS->glyph[*s & 127].adv * size;
+    return w;
+}
+/* The slanted font of 2001: 16 texels high. count: letters to show, -1 = all. Returns the letters drawn. */
+static int text(const char *s, f32 x, f32 y, f32 size, u32 rgba, int count) {
+    f32 left = x; int n = 0;
+    for (; *s && n != count; s++, n++) {
+        const Glyph *g = &ASSETS->glyph[*s & 127];
+        if (*s == '\n') { x = left; y += 17.f * size; continue; }
+        if (g->w && T(g->tex)) quad(T(g->tex), x, y, g->w * size, 16.f * size, g->u, 0, g->u + g->w, 16, rgba, 0);
+        x += g->adv * size;
+    }
+    return n;
+}
+static void textMid(const char *s, f32 x, f32 y, f32 size, u32 rgba) {
+    text(s, x - textWidth(s, size, -1) * .5f, y, size, rgba, -1);
+}
+/* Lines in the middle of a window; count as in text(). */
+static void lines(const char *s, f32 x, f32 y, f32 size, f32 step, u32 rgba, int count) {
+    while (*s && count) {
+        const char *end = s;
+        int n = 0;
+        while (*end && *end != '\n') { end++; n++; }
+        text(s, x - textWidth(s, size, -1) * .5f, y, size, rgba, count < 0 || count > n ? n : count);
+        if (count > 0) count = count > n ? count - n : 0;
+        y += step;
+        s = *end ? end + 1 : end;
+    }
+}
+static char *number(char *end, int v, int digits) {
+    *end = 0;
+    if (v < 0) v = 0;
+    while (digits--) { *--end = '0' + v % 10; v /= 10; }
+    return end;
+}
+static int rnd(int n) { st.rnd = st.rnd * 1103515245 + 12345; return (st.rnd >> 16) % n; }
+
+static void plate(const char *name, f32 cx, f32 y, f32 w) {
+    f32 x = cx - w * .5f;
+    pic(T_PLATEM, x + 12, y, w - 24, 58, 255);
+    pic1(T_PLATEL, x, y, 255); pic1(T_PLATER, x + w - 12, y, 255);
+    pic1(T_WINGL, x - 48, y - 18, 255); pic1(T_WINGR, x + w - 4, y - 18, 255);
+    textMid(name, cx, y + 21, 1.f, 0xFFFFFFFF);
+}
+/* The window with white and blue lines; the message window has a knob at every corner. */
+static void frame(f32 x, f32 y, f32 w, f32 h, int a) {
+    box(x - 5, y - 5, w + 10, 5, 0x1860C000 | a); box(x - 5, y + h, w + 10, 5, 0x1860C000 | a);
+    box(x - 5, y, 5, h, 0x1860C000 | a); box(x + w, y, 5, h, 0x1860C000 | a);
+    box(x - 4, y - 4, w + 8, 3, 0xE8F4FF00 | a); box(x - 4, y + h + 1, w + 8, 3, 0xE8F4FF00 | a);
+    box(x - 4, y - 1, 3, h + 2, 0xE8F4FF00 | a); box(x + w + 1, y - 1, 3, h + 2, 0xE8F4FF00 | a);
+}
+static void window(f32 x, f32 y, f32 w, f32 h, int a) {
+    int i;
+    for (i = 0; i < 4; i++) box(x, y + h * i / 4, w, h / 4, (0x18508C00 + 0x00080C00 * (3 - i)) | (a * 190 / 255));
+    frame(x, y, w, h, a);
+    pic1(T_KNOB, x - 13, y - 13, a); pic1(T_KNOB, x + w - 9, y - 13, a);
+    pic1(T_KNOB, x - 13, y + h - 9, a); pic1(T_KNOB, x + w - 9, y + h - 9, a);
+}
+
+/* ---------------------------------------------------------------- level select */
+/* What a mission needs: number and value, up to FFFF. A game bit, with 0x8000 a group of objects of the map, with
+ * 0x2000 an effect (sky, fog), which needs the player and comes later; with 0x4000, for tests, when Z is pressed. */
+static void state(int map, const u16 *bits, int later) {
+    void *player = objGetPlayer();
+    if (bits) for (; bits[0] != 0xFFFF; bits += 2) {
+        if ((bits[0] & 0x6000) != later) continue;
+        if (bits[0] & 0x8000) FN(0x800E7374, void, s32, s32, s32)(map, bits[0] & 0xFF, bits[1]);
+        else if (later == 0x2000) FN(0x80008798, void, void *, void *, u32, s32)(player, player, bits[0] & 0xFFF, 0);
+        else mainSetBits(bits[0] & 0x1FFF, bits[1]);
+    }
+}
+static void toMenu(void) {
+    u32 bit;
+    st.mission = -1; st.paused = 0; st.frames = 0;
+    mainStartMap(41, 0, 1, -1);
+    for (bit = 0xA63; bit <= 0xA67; bit++) mainSetBits(bit, 1);
+}
+/* in place of mainStartMap, when the front end starts. The files of the title must have been read before: the sun,
+ * the moon and the marker above a target are made then, and their models are in no other folder. */
+void hookBoot(void) { folderLoad(mapGetFolder(41), 0x10000000); toMenu(); }
+
+/* in place of mapWarp in the world map */
+void hookStart(void) {
+    int n = G(s8, 0x803C72CA);
+    const Mission *m;
+    if (n < 0 || n >= (int)ASSETS->missions) n = 0;
+    m = &ASSETS->mission[n];
+    st.mission = n; st.frames = 0; st.shown = 300; st.first = 1;
+    mainStartMap(m->map, m->point, m->player, -1);
+    state(m->map, m->bits, 0);
+}
+
+/* in place of the drawing of the 2002 world map display */
+void hookMenu(void) {
+    int n = G(s8, 0x803C72CA), timer = G(u16, 0x803C72C6), i;
+    const Mission *m;
+    setup();
+    if (n < 0 || n >= (int)ASSETS->missions) n = 0;
+    m = &ASSETS->mission[n];
+    st.frames++;
+    pic1(T_LOGO, 28, 398, 255);
+    textMid(ASSETS->str[S_COPYRIGHT], 330, 416, 1.f, 0xE0E8F0FF);
+    plate(m->name, 321, 352, 296);
+    if (!timer) {
+        st.shown = 0;
+        pic1(T_CHOOSE, 34, 40, 255);
+        pic1(T_ROTATE, 440, 24, 255);
+    } else {
+        int a = timer * 15 > 255 ? 255 : timer * 15;
+        st.shown += 2;
+        window(28, 28, 420, 236, a);
+        if (st.shown > 30) lines(m->brief, 238, 44, .92f, 17.5f, 0xFFFFFFFF, st.shown - 30);
+        if (m->face >= 0) {
+            int f = m->face + (m->frames > 1 ? (st.frames / 6) % m->frames : 0);
+            box(476, 38, 140, 162, 0x10406000 | a);
+            pic(f, 482, 52, 128, 128, a * (75 + rnd(8)) / 100);
+        }
+        if (T(T_NOISE)) {
+            f32 u = rnd(30), v = rnd(30);
+            quad(T(T_NOISE), 476, 38, 140, 162, u, v, u + 34, v + 34, 0x80C0E000 | (a / 7), 0);
+        }
+        for (i = 0; i < 162; i += 4) box(476, 38 + i, 140, 2, 0x2868A000 | (a * (60 + rnd(20)) / 255));
+        frame(476, 38, 140, 162, a);
+        pic1(T_HOLO, 540, 172, a);
+    }
+}
+
+/* in place of the box for the name of a place: not needed on the level select */
+void hookPlace(void *a, void *b, void *c) {
+    if (!G(u8, 0x803C72CE)) FN(0x801290A4, void, void *, void *, void *)(a, b, c);
+}
+
+/* ---------------------------------------------------------------- status display */
+static void bar(f32 x, f32 y, int part, int whole, int n, int a) {
+    f32 full = 56, w = whole > 0 ? full * part / whole : 0;
+    char s[2] = { '1' + n, 0 };
+    pic1(T_BAR, x + 12, y, a);
+    if (w > full) w = full;
+    if (w > 0) quad(T(T_CELL), x + 24, y + 5, w, 9, 0, 0, w, 9, 0xFFFFFF00 | a, 0);
+    pic1(T_SNOW, x, y, a);
+    text(s, x + 17, y + 3, .8f, 0xFFFFFF00 | a, -1);
+}
+static void counter(int icon, const char *label, f32 x, f32 y, int value, int a) {
+    char buffer[8];
+    pic(T_RIBBON, x, y, 78, 13, a);
+    text(label, x + 74 - textWidth(label, .62f, -1), y + 1, .62f, 0xFFFFFF00 | a, -1);
+    pic(icon, x, y + 7, 26, 26, a);
+    text(number(buffer + 4, value, 3), x + 30, y + 13, 1.25f, 0xFFFFFF00 | a, -1);
+}
+static void status(int a) {
+    s32 *v = (s32 *)0x80392EC0;  /* life, scarabs and so on as the shipped display keeps them */
+    int life = v[0], most = v[7] / 4, i;
+    if (most > 14) most = 14;
+    pic(T_PFRAME, 25, 23, 88, 62, a);
+    pic(T_RIBBON, 88, 32, 72, 16, a);
+    text(ASSETS->str[S_STATUS], 98, 33, .85f, 0xFFFFFF00 | a, -1);
+    if (T(T_FOX)) quad(T(T_FOX), 40, 14, 54, 65, 0, 0, tw(T_FOX), 78, 0xFFFFFF00 | a, 0);
+    for (i = 0; i < most; i++) {
+        int part = life - 4 * i;
+        f32 x = 109 + 20 * (i % 7), y = 56 + 20 * (i / 7);
+        pic(T_PIP, x, y, 18, 18, a);
+        if (part > 0) pic(T_BADGE, x + 2, y + 2, 14, 14, part >= 4 ? a : a * part / 5);
+    }
+    /* two bars: the staff's energy fills the first, then the second */
+    { int whole = v[8] > 1 ? v[8] / 2 : 1;
+      bar(20, 95, v[2] > whole ? whole : v[2], whole, 0, a);
+      bar(20, 117, v[2] > whole ? v[2] - whole : 0, whole, 1, a); }
+    counter(T_SCARAB, ASSETS->str[S_SCARABS], 542, 432, v[3], a);
+}
+static void sticks(int a) {
+    pic1(T_TFRAME, 503, 30, a);
+    pic(T_STAFF, 512, 38, 28, 32, a); pic(T_PACK, 578, 38, 28, 32, a); pic(T_TRICKY, 547, 74, 30, 28, a);
+    pic(T_CSTICK, 551, 45, 17, 17, a);
+    pic1(T_ARROWH, 541, 48, a); quad(T(T_ARROWH), 569, 48, 9, 11, 9, 0, 0, 11, 0xFFFFFF00 | a, 0);
+    pic1(T_ARROWV, 554, 64, a);
+}
+/* The item that is ready to be used: the game keeps its picture for the Y button. */
+static void active(int a) {
+    void *icon = (void *)G(u32, 0x803C73B0);
+    if (G(s16, 0x803C73B6) <= 0 || !icon) return;
+    pic1(T_ACTIVE, 512, 350, a);
+    quad(icon, 534, 358, 32, 32, 0, 0, *(u16 *)((u8 *)icon + 10), *(u16 *)((u8 *)icon + 12), 0xFFFFFF00 | a, 0);
+    text(ASSETS->str[S_ACTIVE], 580 - textWidth(ASSETS->str[S_ACTIVE], .85f, -1), 389, .85f, 0xFFFFFF00 | a, -1);
+}
+static int step(int value, int to, int by) {
+    if (value < to) return value + by > to ? to : value + by;
+    return value - by < to ? to : value - by;
+}
+static int cameraMode(void) {
+    u32 *table = *(u32 **)G(u32, 0x803C6580);
+    return ((int (*)(void))table[4])();
+}
+void hookHud(void *a, void *b, void *c) {
+    int alpha = (int)G(f32, 0x803C7380), i, fight, mode;
+    s32 *now = (s32 *)0x80392EC0;
+    static const u8 watched[4] = { 0, 2, 3, 7 };
+    setup();
+    st.frames++;
+    if (alpha > 255) alpha = 255;
+    if (st.first && st.mission >= 0 && objGetPlayer()) {
+        st.first = 0;
+        state(ASSETS->mission[st.mission].map, ASSETS->mission[st.mission].bits, 0x2000);
+    }
+    mode = cameraMode();
+    fight = st.mission != -1 && (mode == 0x46 || mode == 0x49);
+    /* the status comes up in a fight, when one of its values changes and at the start of a mission */
+    for (i = 0; i < 4; i++)
+        if (st.last[i] != now[watched[i]]) { st.last[i] = now[watched[i]]; st.shown = 240; }
+    if (st.shown) st.shown--;
+    st.status = step(st.status, fight || st.shown ? 255 : 0, 16);
+    st.bars = step(st.bars, fight ? 47 : 0, 3);
+    if ((ASSETS->options & O_LETTERBOX) && st.bars) {
+        box(0, 0, 640, st.bars, 0x000000FF); box(0, 480 - st.bars, 640, st.bars, 0x000000FF);
+    }
+    FN(0x8011F570, void, void *, void *, void *)(a, b, c);
+    if (G(u8, 0x803C72CE)) return;
+    if ((ASSETS->options & O_HUD) && alpha > 0) {
+        if (st.status) status(alpha * st.status / 255);
+        sticks(alpha);
+        active(alpha);
+        if (st.mission >= 0 && ASSETS->mission[st.mission].map == 7) pic1(T_MAP, 18, 368, alpha);
+        if (st.mission >= 0 && st.frames < 400) textMid(ASSETS->str[S_COPYRIGHT], 330, 416, 1.f, 0xE0E8F000 | alpha);
+    }
+    if ((ASSETS->options & O_WINDOW) && G(u16, 0x803C5430) != 0xFFFF && G(s16, 0x803C7410)) {
+        u8 *w = FN(0x80016B28, u8 *, u32)(0x7C);
+        int k = G(s16, 0x803C7410);
+        if (k > 255) k = 255;
+        window(*(s16 *)(w + 0x14) - 14, *(s16 *)(w + 0x16) - 10, *(u16 *)(w + 2) + 28, *(u16 *)(w + 10) + 44, k);
+        text(ASSETS->str[S_PRESS], *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 - 40, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 10,
+             1.f, 0xFFFFFF00 | k, -1);
+        pic(T_A, *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 + 24, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 8, 20, 20, k);
+    }
+    if (ASSETS->options & O_DEBUG) {
+        if (st.mission >= 0 && padGetPressed(0) & 0x10)
+            state(ASSETS->mission[st.mission].map, ASSETS->mission[st.mission].bits, 0x4000);
+        char buffer[8];
+        text(number(buffer + 6, mode, 3), 300, 60, 1.f, 0xFFFF00FF, -1);
+        text(number(buffer + 6, FN(0x800FECC4, u8, void)(), 3), 340, 60, 1.f, 0xFFFF00FF, -1);
+        text(number(buffer + 6, G(u16, 0x803C5430), 5), 380, 60, 1.f, 0xFFFF00FF, -1);
+    }
+    if (st.paused) {
+        window(150, 190, 340, 84, 255);
+        textMid(ASSETS->str[S_PAUSED], 320, 204, 1.f, 0xFFFFFFFF);
+        textMid(ASSETS->str[S_QUIT], 320, 240, 1.f, 0xFFFFFFFF);
+    }
+}
+
+/* once a frame, before the menus of the shipped display: START leads back to the level select */
+void hookControl(void) {
+    if ((ASSETS->options & O_MENU) && st.mission >= 0 && objGetPlayer()) {
+        u32 pressed = padGetPressed(0);
+        if (st.paused) {
+            padDisableButtons(0, 0xFFFF);
+            if (pressed & 0x1200) { st.paused = 0; timeStop(0); }
+            else if (pressed & 0x100) {
+                timeStop(0);
+                folderLoad(mapGetFolder(41), 0x10000000);
+                toMenu();
+            }
+        } else if (pressed & 0x1000) {
+            padDisableButtons(0, 0x1000);
+            st.paused = 1; timeStop(1); timeStopKeepsDisplay(1);  /* or this function is not called any more */
+        }
+    }
+    FN(0x80125EA4, void, void)();
+}
+
+/* in place of padUpdate, with the option to lock on with Y: Y and the L trigger change places */
+void hookPads(void) {
+    static const u32 buttons[3] = { 0x80328900, 0x80328910, 0x80328920 };  /* held, released, pressed */
+    static const u32 triggers[3] = { 0x803C644C, 0x803C6454, 0x803C645C };
+    int i;
+    FN(0x800148DC, void, void)();
+    for (i = 0; i < 3; i++) {
+        u32 b = G(u32, buttons[i]), t = G(u16, triggers[i]);
+        G(u32, buttons[i]) = (b & ~0x800) | (t & 0x40 ? 0x800 : 0);
+        G(u16, triggers[i]) = (t & ~0x40) | (b & 0x800 ? 0x40 : 0);
+    }
+}
+
+void *const table[] __attribute__((section(".head"), used)) = {
+    (void *)0x45323031, hookBoot, hookStart, hookMenu, hookPlace, hookHud, hookControl, hookPads };

@@ -42,6 +42,8 @@ Pepper says that "The head honchos at Nintendo have set up an exclusive E3 missi
 
 The shipped build has another list instead, on its [Game Front](Game-Front.md). The English text of the set `FrontEnd` is: CHAPTER SELECT, Play Full Game, Ice Mountain, ArWing, ThornTail Hollow (messages 0x450 to 0x454). The French and Japanese texts hold other lists.
 
+With converted data from the same disc the program runs in an emulator ([how](https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/program_2001.md)). The menu appears with a planet, floating islands and the [Arwing](Arwing.md), and three of the four missions can be entered; the boss level stays empty. (Proven)
+
 ## Older story text
 
 It also holds the lines of a scene between [Krystal](Krystal.md) and Randorn from *Dinosaur Planet*. See [Sabre](Sabre.md).

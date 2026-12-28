@@ -8,7 +8,7 @@
 | Missions | ThornTail Hollow, CloudRunner Fortress, Dark Ice Mines Boss, Test of Fear |
 | On this disc | Mission menu, script, title picture, voices of one scene |
 
-The **E3 2001 version** of the game was shown a year before the kiosk build on this disc. It still had the second title *Dinosaur Planet* and its own display, menu and dialogue. The program itself is not on the disc, but a surprising part of its contents is.
+The **E3 2001 version** of the game was shown a year before the kiosk build on this disc. It still had the second title *Dinosaur Planet* and its own display, menu and dialogue. The very program of the show is not on the disc, but a slightly younger relative of it is, and a surprising part of its contents.
 
 ## The show
 
@@ -36,7 +36,8 @@ The target was held with the Y button [3]. ROB's message in the [debug executabl
 | Script | `GAMETEXT.bin` | Proven: item texts and dialogue agree with the films |
 | Title picture | `splashScreen.bin` | Proven: the film begins with it |
 | Voices of the queen's scene | `streams/CRF/cf03a_gn` to `cf03i_gn` | Proven: heard in a recording from the show |
-| Older landscapes of ThornTail Hollow | `Copy of swaphol`, `swaphol/mod13.bin` | Unknown whether one of them is that of the show |
+| Older landscapes of ThornTail Hollow | `Copy of swaphol/mod13.bin` is the closest | Probable: near to that of the show, not the same |
+| Pictures of the mission menu, slanted letters | An unused bank, `cloudtreasure/TEX0` | Proven: the same as in the trailer |
 
 The script still calls the first area SwapHollow: a [ThornTail](ThornTail.md) is one of the "Inhabitants Of SwapHollow". The kiosk build says [ThornTail Hollow](ThornTail-Hollow.md).
 
@@ -48,7 +49,9 @@ The silent trailer `crap starfox.h4m` on the disc has the same title but another
 
 ## More
 
-- [The E3 2001 version, in detail](https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/e3_2001.md), with the evidence and the plan for a reconstruction from your own disc
+- [The E3 2001 version, in detail](https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/e3_2001.md), with the evidence
+- [Rebuilding it](https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/reconstruction.md) from your own disc, with the game of 2002
+- [Running the program of 2001](https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/program_2001.md) that is still on the disc
 
 ## Sources
 

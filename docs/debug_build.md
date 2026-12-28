@@ -38,11 +38,14 @@ Confidence is one of:
 
 ## Can it run from this disc?
 
-**No, not as it is.** `sys/main.dol` does not contain the name `default.dol`, so the game does not start it.
+**Not as it is, but with converted data.** `sys/main.dol` does not contain the name `default.dol`, so the game does not start it.
 It also asks for files that are not on the disc: the sound bank `/audio/starfox.poo`, `.pro`, `.sdi` and `.sam`. The disc has two banks,
 `starfoxm` and `starfoxs`, instead. The other data files have the same names but changed in the year between.
-Started in an emulator from a changed disc image, it prints its set-up messages and then stops on a failed check, before it shows a picture:
+Started from a disc image that is otherwise unchanged, it prints its set-up messages and stops on a failed check, before it shows a picture:
 see [debugging.md](debugging.md).
+
+`tools/boot_2001.py` converts the data of your own disc. With it the program shows its development menu and the level select below, and
+three of the four levels can be entered: see [program_2001.md](program_2001.md).
 
 ## Demo front end
 
