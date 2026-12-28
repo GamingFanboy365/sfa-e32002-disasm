@@ -67,6 +67,7 @@ Nothing is made smaller or compressed again on the way. What it cannot convert, 
 * [Unused content](docs/unused_content.md), with separate pages for the leftovers of
   [Dinosaur Planet](docs/leftovers_dinosaur_planet.md) and [Diddy Kong Racing](docs/leftovers_diddy_kong_racing.md)
 * [Code map of the shipped executable](docs/code_map.md) and its [DLL modules](docs/data/dlls.md)
+* [133 maps of the old game world](docs/minimaps.md) with the names of the places
 * Earlier versions of the game: [E3 2001](docs/e3_2001.md) and [Space World 2001](docs/spaceworld_2001.md), what they had and what of it is still on this disc, and tools that [rebuild them from your own disc](docs/reconstruction.md) or [start the original program of 2001](docs/program_2001.md)
 * A start on [Dinosaur Planet for the GameCube](docs/dinosaur_planet_gc.md), built from your own disc
 * [The debug executable](docs/debug_build.md) and its [recovered source files](docs/source_files.md)

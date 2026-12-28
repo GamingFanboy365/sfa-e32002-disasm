@@ -12,7 +12,7 @@ It needs Python only and takes some seconds. It accepts only the image with SHA-
 
 | Tier | Version | State |
 |---|---|---|
-| `early2001` | The version of the B-roll films, spring 2001 | A first look: display and texts only. Builds, not tried yet |
+| `early2001` | The version of a B-roll film of 2001, probably from before E3 | A first look: display and texts only. Runs in the emulator |
 | `e32001` | [Playable at E3, May 2001](e3_2001.md) | Runs in the emulator: level select and all three missions |
 | `spaceworld2001` | [Space World, August 2001](spaceworld_2001.md) | Runs in the emulator: menu and all three missions can be started |
 | - | E3, May 2002 | This is the disc itself |
@@ -46,7 +46,14 @@ Options: `testoffear` (fourth mission; whether visitors could choose it is **Unk
 
 The older Hollow is the closest one on the disc, not the exact one: the recordings have plain masonry where the file has carvings, so a similar picture is used there. Which Fortress was shown is **Unknown**; `mod19.bin` is the oldest that fits.
 
-The Hollow of the B-roll films is `BLOCKS.bin`, with palms and pines all over the meadow (**Probable**). Its pictures are not on the disc.
+## What `early2001` changes
+
+| Part | Restored: it is on the disc | Remade: it is not |
+|---|---|---|
+| `earlyhud` | Painted head of Fox, stars for his health, thin bar for the staff, yellow maps of SwapStone Hollow, CloudRunner Fortress and Northern Wastes, see [minimaps.md](minimaps.md) | Their places on the screen, measured in the film. Black bars in a fight, as in the film |
+| `window`, `font`, `texts` | The same as in `e32001`; whether the older version had them is **Unknown** | |
+
+Seen in the emulator: the display in the Hollow and in Northern Wastes. Not tried: a fight. The game starts with the title screen of 2002, and the places are those of 2002. The Hollow of the film is `BLOCKS.bin`, with palms and pines all over the meadow (**Probable**), but its pictures are not on the disc.
 
 ## What `spaceworld2001` changes
 

@@ -20,13 +20,14 @@ typedef struct {
     Mission mission[5];
     void *tex[96];
 } Assets;
-enum { O_HUD = 1, O_LETTERBOX = 2, O_WINDOW = 8, O_MENU = 16, O_DEBUG = 32 };
+enum { O_HUD = 1, O_LETTERBOX = 2, O_WINDOW = 8, O_MENU = 16, O_DEBUG = 32, O_EARLY = 64 };
 enum { S_COPYRIGHT, S_PLAY, S_RETURN, S_QUIT, S_STATUS, S_SCARABS, S_PRESS, S_ACTIVE, S_PAUSED };
 /* numbers of the pictures, the same order as TEXTURES in the script */
 enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL, T_PLATER, T_WINGR, T_PLATEM,
        T_BIGTL, T_BIGTR, T_BIGBL, T_BIGBR, T_FACE0, T_FACE1, T_FACE2, T_A, T_B, T_SCARAB, T_BADGE, T_MASK,
        T_FOX, T_SNOW, T_TRICKY, T_PACK, T_STAFF, T_CSTICK,
-       T_TFRAME, T_PFRAME, T_PIP, T_BAR, T_RIBBON, T_ACTIVE, T_ARROWH, T_ARROWV, T_KNOB, T_CELL, T_MAP, T_FONT };
+       T_TFRAME, T_PFRAME, T_PIP, T_BAR, T_RIBBON, T_ACTIVE, T_ARROWH, T_ARROWV, T_KNOB, T_CELL, T_MAP,
+       T_STAR0, T_STAR4 = T_STAR0 + 4, T_LINE, T_LINEFULL, T_MAPHOLLOW, T_MAPFORT, T_MAPWASTES, T_FONT };
 
 #define mainGetBits FN(0x80021AD4, u32, u32)
 #define mainSetBits FN(0x80021BEC, void, u32, u32)
@@ -285,6 +286,29 @@ static void status(int a) {
       bar(20, 117, v[2] > whole ? v[2] - whole : 0, whole, 1, a); }
     counter(T_SCARAB, ASSETS->str[S_SCARABS], 542, 432, v[3], a);
 }
+/* The display before E3: painted head, a star for four points of life, a thin bar. Places after the B-roll film. */
+static void statusEarly(int a) {
+    s32 *v = (s32 *)0x80392EC0;
+    int most = v[7] / 4, whole = v[8] > 0 ? v[8] : 1, full = v[2] > whole ? whole : v[2] < 0 ? 0 : v[2], i;
+    if (most > 14) most = 14;
+    pic1(T_FOX, 20, 8, a);
+    for (i = 0; i < most; i++) {
+        int part = v[0] - 4 * i;
+        pic1(T_STAR0 + (part < 0 ? 0 : part > 4 ? 4 : part), 90 + 20 * (i % 7), 18 + 21 * (i / 7), a);
+    }
+    pic1(T_LINE, 26, 99, a);
+    full = 8 + 58 * full / whole;  /* the knob at the left end is always bright */
+    if (T(T_LINEFULL)) quad(T(T_LINEFULL), 26, 99, full, 14, 0, 0, full, 14, 0xFFFFFF00 | a, 0);
+}
+/* The film shows one picture for each place, with its lower edge at the same height. */
+static void mapEarly(int a) {
+    u8 *player = objGetPlayer();
+    int map, n;
+    if (!player) return;
+    map = FN(0x8005B864, s32, f32, f32)(*(f32 *)(player + 0xC), *(f32 *)(player + 0x14)) & 255;
+    n = map == 7 ? T_MAPHOLLOW : map == 12 ? T_MAPFORT : map == 10 ? T_MAPWASTES : -1;
+    if (n >= 0) pic1(n, 54 - tw(n) / 2, 458 - th(n), a);
+}
 static void sticks(int a) {
     pic1(T_TFRAME, 503, 30, a);
     pic(T_STAFF, 512, 38, 28, 32, a); pic(T_PACK, 578, 38, 28, 32, a); pic(T_TRICKY, 547, 74, 30, 28, a);
@@ -320,7 +344,7 @@ void hookHud(void *a, void *b, void *c) {
         state(ASSETS->mission[st.mission].map, ASSETS->mission[st.mission].bits, 0x2000);
     }
     mode = cameraMode();
-    fight = st.mission != -1 && (mode == 0x46 || mode == 0x49);
+    fight = (st.mission != -1 || ASSETS->options & O_EARLY) && (mode == 0x46 || mode == 0x49);
     /* the status comes up in a fight, when one of its values changes and at the start of a mission */
     for (i = 0; i < 4; i++)
         if (st.last[i] != now[watched[i]]) { st.last[i] = now[watched[i]]; st.shown = 240; }
@@ -332,6 +356,10 @@ void hookHud(void *a, void *b, void *c) {
     }
     FN(0x8011F570, void, void *, void *, void *)(a, b, c);
     if (G(u8, 0x803C72CE)) return;
+    if ((ASSETS->options & O_EARLY) && alpha > 0) {
+        if (st.status) statusEarly(alpha * st.status / 255);
+        if (!fight) mapEarly(alpha);  /* the film has no map in the fight */
+    }
     if ((ASSETS->options & O_HUD) && alpha > 0) {
         if (st.status) status(alpha * st.status / 255);
         sticks(alpha);

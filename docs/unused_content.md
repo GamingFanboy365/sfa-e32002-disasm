@@ -95,6 +95,10 @@ them afterwards (No reference found). The kiosk build takes its text from the `g
 
 Only one film is named in the program: `starfox.thp`, 60 seconds long.
 
+### Maps and display in the bank `frontend`
+
+`frontend/TEX0` has 133 yellow maps of the world of *Dinosaur Planet*, and the painted head of Fox, the stars and the bar of the status display that went with them, see [minimaps.md](minimaps.md).
+
 ### Folders
 
 | Folder | Finding |

@@ -91,7 +91,7 @@ Folders and maps where the pieces do not fit together. All follow from the table
 | `cloudtreasure`, `insidegal`, `linklevel` | No packed terrain (`.zlb.bin` or `.lzo.bin`), only one unpacked `mod<N>.bin` each. The terrain of map 15 (CloudRunner - Treasure), 30 (Inside Galleon) and 64 (LinkK) cannot be loaded | **Proven** |
 | `Copy of swaphol` | An old copy of the ThornTail Hollow folder, with the same terrain number, 13 (`mod13`). The name is in neither executable | **No reference found** |
 | `swapcircle` | An old LightFoot Village folder: its only terrain file is `mod22`, the number of `lightfoot`. The name is in neither executable | **No reference found** |
-| `frontend` | Old textures and models of the title screen. The folder table has `gamefront` instead | **Proven** |
+| `frontend` | Old textures and models of the title screen, an older status display and [133 maps of the old world](minimaps.md). The folder table has `gamefront` instead | **Proven** |
 | `gpshrine` | `mod43.tab` starts at block 956, but `TRKBLK.tab` says 998, so the terrain of the Test Of Knowledge is not found by its number | **Probable** that the map does not load properly |
 | `linkb` | The folder has the blocks of map 56, LinkB, but the table gives it to map 57 and sends map 56 to `animtest` | **Proven** |
 

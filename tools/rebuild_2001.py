@@ -269,6 +269,8 @@ TEXTURES = [
     ("staff", "", 38, "TEXPRE"), ("cstick", "", 62, "TEXPRE"),
     "tframe", "pframe", "pip", "bar", "ribbon", "active", "arrowh", "arrowv", "knob", "cell",
     ("map", "Copy of swaphol", 802),
+    # display before E3: stars from empty to full, bar, maps of SwapStone Hollow, CloudRunner Fortress, Northern Wastes
+    *((f"early{n}", "frontend", n) for n in (540, 541, 542, 543, 544, 513, 514, 918, 913, 906)),
 ]
 FONT = [  # number in the same bank, its characters from left to right
     (914, "abcdefghijklm"), (915, "nopqrstuvwxyz"), (916, "ABCDEFGHIJKLM"), (917, "NOPQRSTUVWXYZ"),
@@ -391,11 +393,12 @@ def make_assets(disc, parts):
     bank, block = Bank(disc), Assets()
     names, prompts, briefings = mission_texts(disc)
     own = own_pictures()
-    listed = [own[t] if isinstance(t, str) else bank.get(*t[1:]) for t in TEXTURES]
+    listed = [own[t] if isinstance(t, str) else None if t[0].startswith("early") and "earlyhud" not in parts
+              else bank.get(*t[1:]) for t in TEXTURES]
     strips, places = font_pictures(font(bank))
     order = [n for n in ORDER if n in names and (n != "Test of Fear" or "testoffear" in parts)]
     options = sum(bit for bit, name in ((1, "hud"), (2, "letterbox"), (8, "window"), (16, "menu"),
-                                          (32, "debug")) if name in parts)
+                                          (32, "debug"), (64, "earlyhud")) if name in parts)
     block.set(0, "4I", MAGIC, options, len(order), 0)
     words = [prompts["copyright"], prompts["play"], prompts["return"], prompts["quit"], "status", "scarabs", "PRESS",
              "active", "Paused"]
@@ -411,7 +414,7 @@ def make_assets(disc, parts):
         block.set(1104 + 28 * i, "3i2I2hI", number, point, 1, block.string(name), block.string(briefings[speaker]),
                   face, 3 if face >= 0 else 0, flags)
     for i, picture in enumerate(listed + strips):
-        block.set(1244 + 4 * i, "I", block.put(picture, 32))
+        block.set(1244 + 4 * i, "I", block.put(picture, 32) if picture else 0)
     return bytes(block.data), order
 
 
@@ -478,6 +481,8 @@ class Work:
     def __init__(self, disc, tier, features, extras):
         self.disc, self.dol, self.files, self.tier = disc, Dol(disc.read("sys/main.dol")), {}, tier
         self.parts, self.messages = set(features) | set(extras), {}
+        if "earlyhud" in self.parts:  # the film before E3 has both in the same scene
+            self.parts.add("letterbox")
         self.entry, self.order = {}, []
 
     def read(self, path):
@@ -566,6 +571,11 @@ def feature_hud(work):
     dol.patch(0x8011EB38, 0x4E800020, dol.word(0x8011EB38))  # its counters
 
 
+def feature_earlyhud(work):
+    """status display before E3, with black bars in a fight (instead of hud)"""
+    feature_hud(work)
+
+
 def feature_window(work):
     """message window of 2001"""
 
@@ -650,8 +660,8 @@ def feature_spaceworld(work):
 # ---------------------------------------------------------------------------------- versions
 
 TIERS = {
-    # a first look only: status display and texts are those of the show, the places are not the older ones
-    "early2001": ("build of the films from before the show", ["hud", "window", "font", "texts"]),
+    # a first look only: window and texts are those of the show, the places are not the older ones
+    "early2001": ("build of the B-roll film, probably older than the show", ["earlyhud", "window", "font", "texts"]),
     "e32001": ("build that could be played at the E3 of May 2001",
                ["menu", "levels", "land", "hud", "window", "font", "texts", "scene"]),
     "spaceworld2001": ("build of the Space World show of August 2001", ["spaceworld"]),
@@ -685,6 +695,8 @@ def main():
     features += [f for f in FEATURES if f in extra and f not in features]
     if not features and not options.plugin:
         parser.error("nothing to do: no feature is left")
+    if {"hud", "earlyhud"} <= set(features):
+        parser.error("choose one of hud and earlyhud")
     if "spaceworld" in features and len(features) > 1:
         parser.error("the feature spaceworld cannot be combined with other features")
     build(options.source, options.target, options.tier, features, extra & set(EXTRAS), options.plugin)
