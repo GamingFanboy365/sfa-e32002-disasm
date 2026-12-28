@@ -51,7 +51,7 @@ python3 tools/disc.py --help
 python3 tools/extract.py game.iso
 ```
 
-`disc.py` lists and copies the files of your disc image. `extract.py` turns them into files you can open, in `assets/`, which git ignores: so far pictures, text, objects, maps,
+`disc.py` lists and copies the files of your disc image. `extract.py` turns them into files you can open, in `assets/`, which git ignores: so far pictures, films, text, objects, maps,
 speech, sounds, music, cutscenes and all other tables. What it cannot convert yet, it copies unchanged. `--unused` takes only what the game itself does not use. No game data comes with it: bring your own disc image.
 
 ## Running it
@@ -62,6 +62,7 @@ speech, sounds, music, cutscenes and all other tables. What it cannot convert ye
 ## Documentation
 
 * [Disc layout](docs/disc_layout.md) and [file formats](docs/formats.md)
+* [Unused content in the running game](docs/unused_in_game.md): which unused maps and objects still work
 * [Unused content](docs/unused_content.md), with separate pages for the leftovers of
   [Dinosaur Planet](docs/leftovers_dinosaur_planet.md) and [Diddy Kong Racing](docs/leftovers_diddy_kong_racing.md)
 * [Code map of the shipped executable](docs/code_map.md) and its [DLL modules](docs/data/dlls.md)

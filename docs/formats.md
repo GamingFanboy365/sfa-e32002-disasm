@@ -441,6 +441,63 @@ Diddy Kong Racing disassemblies for the fields of the Nintendo 64 files.
 
 **`audio/data/Music.bin`**: 133 entries of 16 bytes: u16 number, u16 song in `midi.wad` counted from 0 (Probable), 12 bytes unknown.
 
+## Films
+
+### THP
+
+`starfox.thp` (1800 pictures, 60.1 s) and `rebirth.thp` (811 pictures, 27.1 s): 640 x 480, 29.97 pictures per second, stereo sound at 32,000 Hz.
+
+| Offset | Type | Meaning | Evidence |
+|---|---|---|---|
+| 0x00 | char[4] | `THP\0` | Proven |
+| 0x04 | u32 | Version, `0x00010000` | Proven |
+| 0x08 | u32 | Size of the largest frame | Proven |
+| 0x0C | u32 | Largest number of sound samples in a frame | Proven |
+| 0x10 | f32 | Pictures per second | Proven |
+| 0x14 | u32 | Number of frames | Proven |
+| 0x18 | u32 | Size of the first frame | Proven |
+| 0x1C | u32 | Size of all frames | Proven |
+| 0x20 | u32 | Offset of the list of parts | Proven |
+| 0x24 | u32 | Offset of a list with the end of each frame, counted from the first frame: 0x58 in `rebirth.thp`, 0 (no list) in `starfox.thp` | Proven |
+| 0x28 | u32 | Offset of the first frame | Proven |
+| 0x2C | u32 | Offset of the last frame | Proven |
+
+The list of parts is a u32 count and 16 bytes with the kinds (0 = picture, 1 = sound, 0xFF = none), then u32 width and height, then u32 channels, samples per second and number of samples.
+
+Each frame begins with four u32: size of the next frame, size of the frame before, size of the picture, size of the sound. The picture is a JPEG in which the byte 0x00 after each 0xFF of the compressed data is left out; putting it back gives a normal JPEG (**Proven**: all 2,611 pictures). The sound is a u32 size per channel, a u32 number of samples, 16 s16 factors per channel, two s16 earlier samples per channel, and then per channel blocks of 8 bytes for 14 samples: one byte with the pair of factors (high half) and the shift (low half), and 14 numbers of 4 bits. `sample = (number * 2^shift * 2048 + f1 * last + f2 * last_but_one + 1024) >> 11` (**Proven**: with the 1024, the last samples of a frame are those that the next frame stores in 98% of 1,196 cases checked; without it in under 1%).
+
+### HVQM4
+
+`crap starfox.h4m`: version 1.3, 320 x 240, 2,269 pictures, 75.7 s at 29.97 pictures per second. The header gives no sound and no sound blocks are in the file.
+
+| Offset | Type | Meaning | Evidence |
+|---|---|---|---|
+| 0x00 | char[16] | `HVQM4 1.3` | Proven |
+| 0x10 | u32 | Size of the header, 0x44 | Proven |
+| 0x14 | u32 | Size of the rest. The file ends exactly there | Proven |
+| 0x18 | u32 | Groups, 76 | Proven |
+| 0x1C | u32 | Pictures, 2,269 | Proven |
+| 0x20 | u32 | Sound blocks, 0 | Proven |
+| 0x24 | u32 | Microseconds per picture, 33,367 | Proven |
+| 0x34 | u16[2] | Width, height | Proven |
+| 0x38 | u8[2] | Colour planes are 1/2 as wide, 1/2 as high | Proven |
+
+A group has a header of five u32 (size of the group before, size, pictures, sound blocks, 0x01000000) and holds 30 pictures, the last one 19. A picture has a header of u16 1, u16 kind (0x10 = I, stands alone; 0x20 = P, made from the picture before), u32 size. Every group is one I picture and then P pictures; there are no B pictures (**Proven**).
+
+| Offset in picture | Type | Meaning | Evidence |
+|---|---|---|---|
+| 0x00 | u32 | Number in the group | Proven |
+| 0x04 | u8 | Shift of block means, 1 | Proven |
+| 0x05 | u8 | Shift of pattern sums, 9 | Proven |
+| 0x08 | u16[2] | I: column and row of the nest. P: 0 | Proven |
+| 0x0C | u32[16] or u32[17] | Offsets of the pieces, from the end of this list | Proven |
+
+Each piece is a u32 size and that many bytes. Pieces: kinds and zero runs of the Y blocks; the same for the U and V blocks; means, factors and raw bytes for Y, for U and for V; then in I pictures the zero runs of the means of Y, U, V, in P pictures the moves across, the moves down, the kinds of squares and the "only moved" flags. A piece that needs a Huffman tree begins with it (bit 1 = fork, bit 0 = value of 8 bits). U and V use the trees of Y, all zero runs use the tree of the second piece, and moves down use that of moves across.
+
+Blocks are 4 x 4 pixels. Kind 0 is a slope towards the neighbours' means, 1-5 a sum of that many patterns, 6 plain pixels, 8 flat. The mean is coded as a change from the average of the left and upper means (127 before the first); in P pictures from the mean before it, which starts at 127 again only after a moved square. A pattern is 16 bits: column (6), row (5), two bits for steps of 2 pixels, the two low bits of the factor, sign. Its 4 x 4 values are the top four bits of nest pixels. The nest of an I picture is a 70 x 38 part of its Y means; blocks of a P picture that are not moved use the nest of the last I picture. P pictures are made of squares of 8 x 8 pixels, moved in half pixels or coded anew; a moved block can get a new mean, a new contrast and up to four patterns from the picture before.
+
+**Proven** by the data: in all 2,269 pictures the raw pieces are used up to the last byte, and other pieces to the end apart from padding. Changing the block order, the place of the nest, or the size of any factor makes the last picture of a group fit the next I picture worse. **Probable**: the rounding of the last bit, chosen the same way.
+
 ## Cutscenes: OBJSEQ and ANIMCURV
 
 An object sequence is a list of actors. Every actor has a curve with events and key frames. `OBJSEQ.tab` holds u16 numbers: the first actor of each

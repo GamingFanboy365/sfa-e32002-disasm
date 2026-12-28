@@ -43,6 +43,7 @@ KINDS = {
     "streams": ("sound", "speech and music streams: WAV"),
     "sounds": ("sound", "sound effects and instruments: WAV, and lists: JSON"),
     "songs": ("sound", "sequenced music: MIDI"),
+    "video": ("video", "films: AVI"),
     "data": ("gamedata", "all other tables: JSON"),
 }
 MAIN_DOL_SHA1 = "03ad768abf1dfb6cb207f70b4b4cbe8b70fa16b5"

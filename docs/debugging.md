@@ -100,6 +100,53 @@ This script reaches the chapter list of the demo:
 2760 press A 10
 ```
 
+## Starting in any map
+
+The `warp` command makes a copy of the disc image that starts in the map you ask for, instead of the title screen:
+
+```bash
+python3 tools/emu.py warp orig/GSAJ01_E3/disc.iso map26.iso --map 26
+python3 tools/emu.py gc map26.iso --out run4 --frames 1500 --every 125 --files
+```
+
+The Rareware logo still comes first; the map appears after about 1000 frames. Map numbers are in [data/maps.md](data/maps.md). What this showed for
+the unused maps is in [unused_in_game.md](unused_in_game.md).
+
+| Option | Meaning |
+|---|---|
+| `--map N` | Map to start |
+| `--point K` | Which start position of the map: the number stored in its `setuppoint` objects (default 0) |
+| `--player 0` or `1` | Krystal or Fox (default) |
+| `--folder NAME` | Take the map's files from another level folder. Many unused maps point to `animtest`, which does not have their terrain |
+| `--place X,Z` | Position in the world layout, in blocks. A map without a position gets 45,0, where no other map lies |
+| `--put DISC_PATH=FILE` | Replace a file of the disc by one of yours, or add one |
+
+### What is changed in the copy
+
+The game starts a map with the function at `0x80022154`: map, `setuppoint` number, player and act. Its only caller is `dll_032_initialise` (`0x80112B40`),
+which starts the front end, map 63 (**Proven**). `warp` changes the constants there:
+
+| Address in `main.dol` | Before | After |
+|---|---|---|
+| `0x80112B5C` | folder number 61 | folder number of the map |
+| `0x80112B6C`, `0x80112B84` | map 63 | the map |
+| `0x80112B88` | `setuppoint` 0 | `--point` |
+| `0x80112B8C` | player 0 | `--player` |
+| `0x80112B20` | mode 4, title screen | mode 1, game |
+| `0x8002DA78` | the fixed title camera is used from mode 2 on | from mode 3 on, so the map gets the game camera |
+| `0x802BBF14` + 4 x map | folder of the map | only with `--folder` |
+
+`globalma.bin` gets one more entry when the map has no place in the world layout or `--place` is given; the file has room for exactly one. New versions of files
+are appended to the image, and a new file table points to them.
+
+The start function calls `0x80057AD8`, which looks through the object list of the map for the `setuppoint` with the right number. It takes the position from
+it, and also the act and the object groups that are switched on. Map 1 is an exception in the code: it always starts at position 0, 0, 0 (**Proven**).
+
+### A debug shortcut that no longer works
+
+The main loop (`0x80022384`) tests Z on the third controller and would then warp to entry `0x60` of `WARPTAB.bin`, the World Map.
+The function that reads the buttons (`0x800147CC`) returns 0 for every controller but the first, so it can never happen (**Proven** from the code).
+
 ## Printed text
 
 - **Debug executable**: `OSReport` works and its text goes to the emulated serial port. Nothing else is needed.

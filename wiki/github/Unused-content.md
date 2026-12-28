@@ -19,7 +19,17 @@ Twenty of the 117 entries in `MAPINFO.bin` have a name that begins with "ZNot Us
 | 3 to 5 objects | 0x2D WMinsert, 0x2E DarkIce Mines -, 0x39 CloudRunner2Rac... |
 | 45 to 73 objects | 0x03 Krazoa Palace, 0x0F CloudRunner - T..., 0x14 Krazoa Shrine, 0x18 Ice Mountain 2, 0x19 Ice Mountain 3, 0x1E Inside Galleon, 0x2A WGShrine |
 
-Three more are named like tests or stand-ins: 0x05 "Rolling Demo - Just In Case", 0x09 "MazeTest" and 0x1A "Animtest". Whether they can be reached was not checked here.
+Three more are named like tests or stand-ins: 0x05 "Rolling Demo - Just In Case", 0x09 "MazeTest" and 0x1A "Animtest".
+
+The game can be made to load any map with a changed copy of the disc image. What an emulator then shows (Proven by [tests in the running game](https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/unused_in_game.md)):
+
+| Map | Result |
+| --- | --- |
+| MazeTest | Works: a maze of dark brick walls below glowing rock. Fox appears as a coloured box, because his model is not in the folder of this map |
+| Animtest | Works: a flat field with low steps between brown rock walls |
+| 0x01, 0x19, 0x2D, 0x2E, 0x2F, 0x31, 0x37, 0x39 of the "ZNot Used" maps | Show terrain when they are pointed to the right level folder. All of it belongs to maps that are still used |
+| The other 12 "ZNot Used" maps and 0x05 | Fox falls through empty space, or the game stops: their terrain is missing or in an older format |
+| 0x22 "Test Of Knowledge" | On the disc, but its block table is out of date and Fox falls through the floor. With a corrected table the shrine appears and can be explored |
 
 ## Names from Dinosaur Planet
 
@@ -39,6 +49,7 @@ Three more are named like tests or stand-ins: 0x05 "Rolling Demo - Just In Case"
 | File | What it is | Confidence |
 | --- | --- | --- |
 | `STORYBOARD.bin` | 92 drawn sheets, see [Storyboards](Storyboards.md) | Proven |
+| `crap starfox.h4m` | A 76-second trailer without sound for "StarFox Adventures: Dinosaur Planet". It shows an older display, and four counters for things that the [Arwing](Arwing-levels.md) collects | Film Proven, use: no reference found |
 | `default.dol` | An older program, see [Debug executable](Debug-executable.md) | No reference found |
 | `KRYSTALHELP.bin`, `TIMBERHELP.bin` | Empty files. Timber is a character of *Diddy Kong Racing* | No reference found |
 | `out` | A developer's directory listing probably from the year 2000 | No reference found |
@@ -51,6 +62,8 @@ Message 0x3C3 describes a Krazoa Spirit as "Collected on DarkIce Mines." and goe
 ## Objects
 
 Of the 1526 object definitions, 802 are placed in at least one map. The other 724 are not all unused, because code and cutscenes create many of them. Examples are in the articles [SharpClaw](SharpClaw.md) (`sharpclawShadow`), [Scarab](Scarab.md) (`WM_MediumScarab`) and [Dark Ice Mines](Dark-Ice-Mines.md) (`DIM2SilverKey`).
+
+`BattleDroid` is an enemy that no map contains. Put into a map, it still works: a big dark machine, folded up like a beetle at first, that stands up on jointed legs and raises a segmented tail with two blades. `SwarmBaddie` (a swarm of black dots), `WispBaddie` (a cloud of small red lights) and `WM_dummyfox` (a second Fox, who stands still) work, too. (Proven, tested in the running game)
 
 ## Sources
 

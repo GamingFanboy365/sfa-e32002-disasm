@@ -98,7 +98,7 @@ The ROM of December 2000 has no `ARW` or `WORLD` objects. The flights belong to 
 | `ARWGroundGun`, `ARWShipTwin`, `ARWGenerator` | 1365, 1367, 1360 | |
 | `ARWBlockerSmall`, `ARWStarField` | 1347, 1370 | |
 
-Flights that collect mushrooms, spores, dinosaur eggs or MoonSeeds were probably planned. (Probable) See [Unused content](Unused-content.md).
+An unused trailer on the disc, `crap starfox.h4m`, shows what they were for: its Arwing flights have four counters at the bottom right, with pictures of an egg, red mushrooms and two more round things. (The counters are Proven; that they belong to these four objects is Probable) See [Unused content](Unused-content.md).
 
 ## Sources
 

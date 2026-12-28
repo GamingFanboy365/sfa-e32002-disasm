@@ -146,7 +146,7 @@ The ROM of December 2000 has no <code>ARW</code> or <code>WORLD</code> objects. 
 | <code>ARWBlockerSmall</code>, <code>ARWStarField</code> || 1347, 1370 || &nbsp;
 |}
 
-Flights that collect mushrooms, spores, dinosaur eggs or MoonSeeds were probably planned. (Probable) See [[Unused content]].
+An unused trailer on the disc, <code>crap starfox.h4m</code>, shows what they were for: its Arwing flights have four counters at the bottom right, with pictures of an egg, red mushrooms and two more round things. (The counters are Proven; that they belong to these four objects is Probable) See [[Unused content]].
 
 == Sources ==
 

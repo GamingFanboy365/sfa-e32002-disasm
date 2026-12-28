@@ -133,6 +133,7 @@ def struct_tables(version):
     return out
 
 
+LOCAL = re.compile(r"(.+)_[0-9A-F]{8}$")
 STRING_ESCAPE = re.compile(r'\\(?:[0-7]{1,3}|.)')
 
 
@@ -189,6 +190,9 @@ def measure_disassembly(version):
                 bss = "nobits" in line or line.startswith(".bss")
             elif line.startswith(".obj "):
                 name, entries, values = line[5:].rsplit(",", 1)[0].strip().strip('"'), [], set()
+                if name not in kinds and name not in structs:       # dtk adds the address to local names: Type_8031DF24
+                    local = LOCAL.match(name)
+                    name = local[1] if local and local[1] in kinds else name
             elif line.startswith(".endobj") and name is not None:
                 size = sum(n for n, _ in entries)
                 known = name in kinds or name.startswith(("jumptable_", "@etb_", "@eti_", "gap_"))

@@ -22,7 +22,7 @@ Confidence:
 | About 34 MB of sound, speech and program code for the Nintendo 64, listed in the file table but never asked for | `MUSIC`, `MPEG`, `SFX`, `DLLS` and others | Proven |
 | 20 maps that the developers themselves named "ZNot Used"; for seven areas without a loadable landscape, an older one is still there, uncompressed | `MAPINFO.bin`, `mod*.bin` | Proven |
 | 443 of 1526 object definitions that nothing places or creates, among them `BattleDroid`, `ShadowHunter`, `N64logo` and `Rarelogo` | `OBJECTS.bin` | No reference found |
-| A 27-second film titled "Rebirth" and a film file called `crap starfox.h4m` | root folder | No reference found |
+| A 76-second trailer for "StarFox Adventures: Dinosaur Planet", in a file called `crap starfox.h4m`, and a 27-second film titled "Rebirth" | root folder | No reference found |
 | Title cards "Sabre's Adventure" and "Krystal's Adventure" | `SCREENS.bin` | Proven that they are never drawn |
 | A title picture with the subtitle "Dinosaur Planet" | `splashScreen.bin` | No reference found |
 
@@ -81,7 +81,7 @@ them afterwards (No reference found). The kiosk build takes its text from the `g
 | `default.dol` | An older game program, see [below](#the-older-program) | Proven |
 | `splashScreen.bin` | 640 x 480 picture (YUV, 2 bytes per pixel): the silver fox emblem with "STARFOX ADVENTURES" and, below it, "DINOSAUR PLANET" | Proven |
 | `rebirth.thp` | Film, 640 x 480, 27 seconds, with sound: a dark forest, a glowing blue cocoon with a figure inside, then the title "Rebirth" in root-like letters. Nothing in it shows Star Fox | Proven; origin Unknown |
-| `crap starfox.h4m` | Film in the HVQM4 format, 320 x 240, 7 MB. Not decoded yet | Unknown |
+| `crap starfox.h4m` | Trailer in the HVQM4 format, 320 x 240, 76 seconds, without sound, see [below](#an-older-trailer) | Proven |
 | `dnt-02.tpl` | Two 256 x 256 textures. The second is a pattern of green and orange hexagons | Proven; purpose Unknown |
 | `LEVELNAMES.bin`, `LEVELS.bin` | An early level list with names that no later map has: "Yeti Mountain", "Force Point 1", "Snowball Mines", "Test Room", "Intro Sequence", "Krazoa Hall" | Proven |
 | `KRYSTALHELP.bin`, `TIMBERHELP.bin` | Both empty. The names point to help texts for Krystal and for Timber, the tiger of Diddy Kong Racing | Names Proven, purpose Probable |
@@ -142,6 +142,22 @@ are in the Nintendo 64 text of *Dinosaur Planet* ("You coward Scales.", "You're 
 lines, Probable for the scenes). Format: a table of offsets; every picture is a little-endian size, the byte 09 and a deflate stream, then width, height
 and 3 bits per pixel, lowest bits first.
 
+## An older trailer
+
+`crap starfox.h4m` is a complete trailer without sound. `tools/extract.py --only video` turns it into an AVI file. The program names only `starfox.thp` (No reference found).
+What it shows (Proven, seen in the decoded film):
+
+- The GameCube logo, then the title "StarFox Adventures: Dinosaur Planet", which also ends the film. A small Rare logo stays in the corner from then on.
+- Krystal on a flying mount in the storm, and on the ship; the Arwing in space and in two flight scenes with rings and enemies.
+- Fox in ThornTail Hollow, in caves, in a village on the water, at a temple with a Tyrannosaurus, against a large boss in a purple cavern, and in a shop with its keeper.
+- **A different display.** Health is a row of small round emblems at the top left, with a snowflake-like emblem and a blue bar below it; the button display is smaller. The kiosk build shows
+  red shields, the staff bar and a larger button display.
+- **Four counters in the Arwing flight**, at the bottom right: an egg, red mushrooms and two more round pictures, each with a 0. The unused objects `ARWDinoEggColle`, `ARWMushroomColl`,
+  `ARWSporeCollect` and `ARWMoonSeedColl` are four collectable things for the Arwing, too, so the counters most likely belong to them (Probable). Three empty rings and a line that shows the way
+  still to go are at the top.
+
+No date is in the file. The long title and the older display suggest that it was made before the kiosk build (Probable).
+
 ## The older program
 
 `default.dol` is a complete earlier version of the game's program. `main.dol` never mentions it.
@@ -183,6 +199,8 @@ Picture 0, Sabre's, is never asked for.
 
 ## Unused maps
 
+What happens when the game is made to load these maps is in [unused_in_game.md](unused_in_game.md): 8 of the 20 "ZNot Used" maps show terrain there.
+
 `MAPINFO.bin` names 117 maps, and the first 75 can be played areas. A map needs a place in the world layout to be entered on foot, a folder to load from, and its landscape files
 (`mod<n>.zlb.bin`). Maps with a missing part:
 
@@ -200,24 +218,27 @@ Picture 0, Sabre's, is never asked for.
 | 25 | ZNot Used - Ice Mountain 3 | no | partly missing | 73 |
 | 30 | ZNot Used - Inside Galleon | no | old: `insidegal/mod38.bin` | 45 |
 | 35 | ZNot Used - Diamond Bay | yes | old: `mod49.bin`, 402656 bytes, only in the root folder | 1 |
-| 36 | ZNot Used - EarthWalker Tem(ple) | no | missing | 1 |
+| 34 | Test Of Knowledge | yes | 13 of 17 blocks, but the table `gpshrine/mod43.tab` is out of date, so the game finds none of them | 126 |
+| 36 | ZNot Used - EarthWalker Tem(ple) | no | `mod50` missing | 1 |
 | 37 | ZNot Used - Willow Grove | yes | missing | 1 |
 | 42 | ZNot Used - WGShrine | yes | missing | 58 |
 | 45 | ZNot Used - WMinsert | no | another map's, wrong folder | 4 |
 | 46, 47 | ZNot Used - DarkIce Mines - | no | another map's, wrong folder | 3, 1 |
 | 49 | ZNot Used - MikesLava | no | another map's, wrong folder | 1 |
 | 53 | ZNot Used - BOSS Kamerian D(ragon) | yes | missing | 1 |
-| 55 | ZNot Used - Duster Cave | yes | folder `cloudjoin` missing | 1 |
+| 55 | ZNot Used - Duster Cave | yes | folder `cloudjoin` missing; its `mod55` is in `linkb` | 1 |
 | 57 | ZNot Used - CloudRunner2Rac(e) | yes | partly missing | 5 |
-| 64 | LinkK - Nik Test | yes | old: `linklevel/mod63.bin` | 4 |
+| 64 | LinkK - Nik Test | yes | old: `linklevel/mod63.bin`; `TEX0` in that folder is empty | 4 |
 
 Names are cut off in the file; the parts in brackets come from the ROM's map list, except "Race". "Old" means that only the uncompressed `mod<n>.bin` is left. The kiosk
-program asks for `mod<n>.zlb.bin` and cannot load it; `default.dol` still asks for `mod<n>.bin`. `mod12.bin` holds the same landscape as
+program asks for `mod<n>.zlb.bin`; `default.dol` still asks for `mod<n>.bin`. Packing and renaming the old files is not enough: their blocks have another layout, and the game shows
+nothing of them ([tested](unused_in_game.md#the-old-terrain-files)). `mod49.bin` is older still and has no block headers. `mod12.bin` holds the same landscape as
 `mod5.bin`: 163 bytes differ, mostly the names of the blocks ("12.0" for "5.0"), and no map uses either. The other old files hold their own data (Proven). Whether they still show
 a complete area has not been looked at yet (Unknown).
 
-The folder of an unused map is mostly `animtest`, which seems to be the default. Two maps with ordinary names are test areas by name: 9 "MazeTest" and 26 "Animtest". Both are complete.
-Map 56 "LinkB - Ice2Wastes" is in use by its data, but the table sends it to `animtest` and map 57 to `linkb`: either an error or corrected elsewhere (Unknown).
+The folder of an unused map is mostly `animtest`, which seems to be the default. Two maps with ordinary names are test areas by name: 9 "MazeTest" and 26 "Animtest". Both are complete
+and work in the game. Map 56 "LinkB - Ice2Wastes" is in use by its data, but the table sends it to `animtest`, where it has no terrain; with `linkb`, the folder of map 57, it loads. The entries of maps
+55 to 57 seem to be mixed up (Probable).
 
 ### Older copies of the landscape files
 
@@ -257,6 +278,8 @@ only by an unused object, like `WM_Galleon` by `WM_ObjCreator`, are not in it. A
 | Warlock Mountain (`WM`) | 41 objects: planets, sun, crystal, spell book, laser beam, podiums, worm |
 | Arwing levels | Collectable mushroom, spore, dinosaur egg and Moon Seed, twin ship, timed mine, ground gun, star field |
 | Spells and items | `FireSpell`, `IllusionSpell`, `ProjectileSpell`, `WeaponUp`, `foodbagLarge`, five energy gems, magic dust as cutscene props |
+
+`BattleDroid`, `SwarmBaddie`, `WispBaddie` and `WM_dummyfox` still work when they are put into a map ([tested](unused_in_game.md#objects-that-no-map-contains)).
 
 290 of the 443 names are also in the *Dinosaur Planet* ROM.
 
