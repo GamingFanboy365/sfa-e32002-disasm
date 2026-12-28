@@ -18,11 +18,12 @@ Confidence:
 | Find | Where | Confidence |
 | --- | --- | --- |
 | 92 hand-drawn storyboard pictures for the CloudRunner Fortress story, with Krystal, Kyte and General Scales, from March 1999 | `STORYBOARD.bin` | Proven |
-| A second, older game program with its own level menu, a different kiosk introduction and the names of 247 source files | `default.dol` | Proven |
+| A second, older game program with its own level menu, a different kiosk introduction and hundreds of source file names | `default.dol` | Proven |
 | About 34 MB of sound, speech and program code for the Nintendo 64, listed in the file table but never asked for | `MUSIC`, `MPEG`, `SFX`, `DLLS` and others | Proven |
 | 20 maps that the developers themselves named "ZNot Used"; for seven areas without a loadable landscape, an older one is still there, uncompressed | `MAPINFO.bin`, `mod*.bin` | Proven |
 | 443 of 1526 object definitions that nothing places or creates, among them `BattleDroid`, `ShadowHunter`, `N64logo` and `Rarelogo` | `OBJECTS.bin` | No reference found |
 | A 27-second film titled "Rebirth" and a film file called `crap starfox.h4m` | root folder | No reference found |
+| Title cards "Sabre's Adventure" and "Krystal's Adventure" | `SCREENS.bin` | Proven that they are never drawn |
 | A title picture with the subtitle "Dinosaur Planet" | `splashScreen.bin` | No reference found |
 
 ## How this was checked
@@ -65,7 +66,8 @@ to the 8.3 names that the program uses (`OBJSEQ2CURVE.tab` becomes `OBJSEQ2C.tab
 ### Nintendo 64 data in the table, never requested
 
 No loading call asks for these numbers, so the files take up space only: `AUDIO`, `SFX`, `AMBIENT`, `MUSIC`, `MPEG` (each `.bin` and `.tab`),
-`MUSICACT.bin`, `DLLS.bin`, `DLLS.tab` and `DLLSIMPO.bin`. The game plays sound from the `audio` and `streams` folders. `DLLS.bin` contains 800
+`MUSICACT.bin`, `DLLS.bin`, `DLLS.tab` and `DLLSIMPO.bin`. The game plays sound from the `audio` and `streams` folders (the program names
+`/audio/starfoxm.*`, `/audio/starfoxs.*`, `audio/midi.wad` and `/audio/data/`). The folder `musyxbin` holds older sound projects; neither program names it (No reference found). `DLLS.bin` contains 800
 Nintendo 64 program modules, see [leftovers_dinosaur_planet.md](leftovers_dinosaur_planet.md).
 
 `FONTS.bin`, `GAMETEXT.bin` and the save game templates are still loaded at the start, but no code was found that uses
@@ -144,10 +146,10 @@ and 3 bits per pixel, lowest bits first.
 | | `default.dol` | `main.dol` |
 | --- | --- | --- |
 | Date and time stamp of the game code | 03/01/01 16:09, user `ptossell` | 28/03/02 12:19 |
-| Date of the linked Dolphin system library | 22 May 2001 | 17 December 2001 |
-| Source file names in its messages | 247 | 3 |
+| Date of the linked Dolphin system library | 22 May 2001, sound library 23 May 2001 | 17 December 2001 |
+| Source file names that stand alone as a string | 247 | 3 |
 
-The stamp dates one source file, not the whole program: with a library of 22 May 2001 inside, `default.dol` cannot be from January (Proven). The stamp itself fits the build tool: the newest `.changed` marker
+The stamp dates one source file, not the whole program: with libraries of May 2001 inside, `default.dol` cannot be from January (Proven). The stamp itself fits the build tool: the newest `.changed` marker
 is from the same day, 16:05 UTC.
 
 What it shows (all Proven, from its own text and tables):
@@ -156,12 +158,25 @@ What it shows (all Proven, from its own text and tables):
   "Press 'PAUSE' To Return".
 - **An introduction to each level** by General Pepper, Peppy, ROB and Slippy. Pepper's begins "The head honchos at Nintendo have set up an exclusive E3 mission for you."
   None of these lines is in `main.dol`. The program was put together
-  between May 2001 and March 2002, so the menu was either kept from the E3 of 2001 or made early for that of 2002 (Unknown).
+  between May 2001 and March 2002, and its copyright line says 2001, so the menu more likely belongs to the E3 of 2001 than to that of 2002 (Probable).
 - **A developer menu**: "Select Map to Play", "Select savepoint", "romdef view", and a line for the code version.
 - **Dialogue from the earlier story**, stored in the program itself: Krystal talks with a dying Randorn about Sabre, a wormhole and
   how they came to Dinosaur Planet.
-- **Source file names** such as `TREX_Lazerwall.c`, `SHthorntail.c`, `BWlog.c` and `cfguardian.c`. They tell how the game's code was divided, which is
-  useful for naming parts of `main.dol`.
+- **Source file names** such as `TREX_Lazerwall.c`, `SHthorntail.c`, `BWlog.c` and `cfguardian.c`. More are inside longer messages: [debug_build.md](debug_build.md)
+  studies this program in detail, and [source_files.md](source_files.md) lists the files.
+
+## Title cards for two heroes
+
+`SCREENS.bin` holds two pictures of 320 x 240 pixels, orange letters on black: "Sabre's Adventure . . ." (0) and "Krystal's Adventure . . ." (1). They are left from the time when the game had
+two heroes. The kiosk build cannot show either of them:
+
+| Step | Finding | Confidence |
+| --- | --- | --- |
+| Loading | `fn_800E87DC` (module `0x11`) loads a picture by number. The only call is in `fn_801F0F10`, the drawing function of the object `WM_Galleon`, and it always asks for picture 1 | Proven for calls through the module's own pointer |
+| Reaching it | `WM_Galleon` is placed in no map. Only `WM_ObjCreator` creates it, and that object is itself placed in no map and created by nothing | No reference found |
+| Drawing | The loader sets a "show" flag at `0x803C6FE8`, but no code reads it. The address of the picture (`0x803C6FE0`) is used only to load and free it | Proven |
+
+Picture 0, Sabre's, is never asked for.
 
 ## Unused maps
 
@@ -226,7 +241,8 @@ Map 56 "LinkB - Ice2Wastes" is in use by its data, but the table sends it to `an
 
 `OBJECTS.bin` has 1526 definitions. 443 of them are placed in no map, have no number in the creation calls or tables of the code and appear in no cutscene
 (No reference found). For 210 of these, the same number occurs somewhere in the settings of a placed object. Most of that will be chance,
-but a chest, for example, names its contents this way; 233 do not even have that. Another 18 are placed only in maps called "Not Used". `tools/unused.py objects` prints the full list. A selection:
+but a chest, for example, names its contents this way; 233 do not even have that. Another 18 are placed only in maps called "Not Used". `tools/unused.py objects` prints the full list. It is a lower limit: objects that are created
+only by an unused object, like `WM_Galleon` by `WM_ObjCreator`, are not in it. A selection:
 
 | Group | Definitions |
 | --- | --- |
@@ -282,7 +298,8 @@ The counts include texts that are repeated in several files; the English files h
 `audio/data/Streams.bin` lists 594 streams, and 749 files are in the `streams` folder. The game opens streams through this list, so a file without an entry cannot be
 played (Probable).
 
-- **177 files (61 MB) have no entry**, see [data/audio.md](data/audio.md). 118 of them are the scenes `TTH/th01a_gp` to `th10w_tl` in ThornTail Hollow.
+- **177 files (61 MB) have no entry**, see [data/audio.md](data/audio.md). 118 of the 177 are the scenes `TTH/th01a_gp` to `th10w_tl` in ThornTail Hollow.
+  92 of the 177 have the same contents as a listed file with another name; the other 85 have no listed copy, so the game can probably not play them at all.
 - 48 files in `streams/COMM` exist twice, as `01b_pe` and as `cm01b_pe`, with identical contents. Only the `cm` names are in the list.
 - **3 entries have no file**: `CRF/cf09f_sa`, `IM/arrive` and `LF/mommyhelp3`. For the last one, the file is there in the folder `LV`; the entry has the wrong folder name.
 - `audio/data/Empty0.bin` to `Empty7.bin` are identical: 256 KB of the same random-looking characters, fillers by name (purpose Probable).

@@ -60,7 +60,8 @@ How sure a statement is:
 | `DLLS`, `DLLSIMPO.bin` | Code modules for the MIPS processor of the Nintendo 64. The GameCube cannot run them |
 
 `SCREENS.bin` has two full-screen pictures with the words "Sabre's Adventure..." and "Krystal's Adventure...", from the time when the game had two heroes. The function
-that shows a picture, `fn_800E87DC`, is still in `main.dol` and is reached through a table of functions; whether anything asks for a picture was not followed (**Unknown**).
+that shows a picture, `fn_800E87DC`, is still in `main.dol` and is reached through a table of functions. Only an object that is placed nowhere
+calls it, and the picture is never drawn; see [Title cards for two heroes](unused_content.md#title-cards-for-two-heroes) (**Proven** that it is not drawn).
 
 Outside the table, `main.dol` names `starfox.thp` (the movie), and the paths of the level, `audio`, `gametext` and `streams` files.
 
@@ -87,7 +88,7 @@ Folders and maps where the pieces do not fit together. All follow from the table
 
 | Folder | Finding | Evidence |
 |---|---|---|
-| `cloudtreasure`, `insidegal`, `linklevel` | No `.zlb.bin`, only older files with LZO. The terrain of map 15 (CloudRunner - Treasure), 30 (Inside Galleon) and 64 (LinkK) cannot be loaded | **Proven** |
+| `cloudtreasure`, `insidegal`, `linklevel` | No packed terrain (`.zlb.bin` or `.lzo.bin`), only one unpacked `mod<N>.bin` each. The terrain of map 15 (CloudRunner - Treasure), 30 (Inside Galleon) and 64 (LinkK) cannot be loaded | **Proven** |
 | `Copy of swaphol` | An old copy of the ThornTail Hollow folder, with the same terrain number, 13 (`mod13`). The name is in neither executable | **No reference found** |
 | `swapcircle` | An old LightFoot Village folder: its only terrain file is `mod22`, the number of `lightfoot`. The name is in neither executable | **No reference found** |
 | `frontend` | Old textures and models of the title screen. The folder table has `gamefront` instead | **Proven** |
