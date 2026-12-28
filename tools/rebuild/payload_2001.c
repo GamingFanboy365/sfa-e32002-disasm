@@ -41,7 +41,7 @@ enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL
 #define timeStopKeepsDisplay FN(0x80021FEC, void, s32)
 #define sfxPlay FN(0x8000BB28, u32, void *, u32)
 
-static struct { s32 ready, mission, paused, frames, shown, bars, status, first; s32 last[4]; u32 rnd; } st = { 0, -1, 0, 0, 0, 0, 0, 1, { 0, 0, 0, 0 }, 12345 };
+static struct { s32 ready, mission, paused, frames, shown, over, won, bars, status, first; s32 last[4]; u32 rnd; } st = { 0, -1, 0, 0, 0, 0, 0, 0, 0, 1, { 0, 0, 0, 0 }, 12345 };
 
 /* ---------------------------------------------------------------- drawing */
 static void texInit(u8 *t) {
@@ -204,9 +204,24 @@ void hookStart(void) {
     const Mission *m;
     if (n < 0 || n >= (int)ASSETS->missions) n = 0;
     m = &ASSETS->mission[n];
-    st.mission = n; st.frames = 0; st.shown = 300; st.first = 1;
+    st.mission = n; st.over = 0; st.won = 0; st.frames = 0; st.shown = 300; st.first = 1;
     mainStartMap(m->map, m->point, m->player, -1);
     state(m->map, m->bits, 0);
+}
+
+/* in place of every mapWarp. The ways out of a mission lead to the level select: place 0x12 is the title, where the game
+ * goes after a death, and the boss has no other places than the four of his cave. Place 0x0C is the prison, where Fox wakes
+ * up after the queen's scene; the jump from the Fortress leaves wrong pictures and lights there, a new start does not. */
+void hookWarp(int place, int fade) {
+    int map = st.mission >= 0 && ASSETS->options & O_MENU ? ASSETS->mission[st.mission].map : -1;
+    int cave = place == 0x1D || place == 0x1E || place == 0x36 || place == 0x5C;
+    if (map >= 0 && (place == 0x12 || (map == 28 && !cave))) st.over = 1;
+    else if (map == 12 && place == 0x0C) {
+        const u16 *bits = ASSETS->mission[st.mission].bits;
+        mainStartMap(16, 0, 1, -1);  /* this is a new game: the powers have to be given again */
+        for (; bits && bits[0] != 0xFFFF; bits += 2) if (!(bits[0] & 0xE000)) mainSetBits(bits[0], bits[1]);
+    }
+    else FN(0x800558EC, void, int, int)(place, fade);
 }
 
 /* in place of the drawing of the 2002 world map display */
@@ -332,19 +347,58 @@ static int cameraMode(void) {
     u32 *table = *(u32 **)G(u32, 0x803C6580);
     return ((int (*)(void))table[4])();
 }
+#ifdef WALK
+void hookWarp(int place, int fade);
+/* for tests without pictures: pushes Fox along a list of points at the speed of a run (walls stop him as usual) and
+ * leaves values that `tools/emu.py gc --watch` can read */
+static void walk(void) {
+    static const s16 way[][2] = { WALK };
+    static int at;
+    u8 *fox = objGetPlayer();
+    u32 *out = (u32 *)0x803E9F00;
+    f32 *v = (f32 *)(fox + 12), dx, dz, d;
+    int i;
+    if (!fox || st.mission < 0) return;
+    for (i = 0; i < 3; i++) out[i] = ((u32 *)v)[i];
+    out[3] = st.mission << 24 | at << 16 | *(u16 *)(fox + 0xB0);
+    out[4] = G(u8, 0x803C6B94) << 16 | cameraMode();
+    out[5] = **(u32 **)(*(u8 **)(fox + 0xB8) + 0x358);  /* health, most health */
+#ifdef EVENTS  /* { frame of the mission, game bit } in order; bit 0 leaves one point of health */
+    {
+        static const u16 events[][2] = { EVENTS };
+        static int next;
+        if (next < (int)(sizeof events / sizeof *events) && st.frames >= events[next][0]) {
+            if (events[next][1] & 0x8000) hookWarp(events[next][1] & 0xFFF, 0);  /* warp */
+            else if (events[next][1]) mainSetBits(events[next][1], 1);
+            else **(u8 **)(*(u8 **)(fox + 0xB8) + 0x358) = 1;
+            next++;
+        }
+    }
+#endif
+    if (st.frames < 200 || at >= (int)(sizeof way / sizeof *way) || (*(u16 *)(fox + 0xB0) & 0x1000)) return;
+    dx = way[at][0] - v[0]; dz = way[at][1] - v[2];
+    d = dx * dx + dz * dz;
+    if (d < 400) { at++; return; }
+    d = FN(0x80290BC8, f32, f32)(d);
+    v[0] += 2.2f * dx / d; v[2] += 2.2f * dz / d;
+}
+#endif
 void hookHud(void *a, void *b, void *c) {
     int alpha = (int)G(f32, 0x803C7380), i, fight, mode;
     s32 *now = (s32 *)0x80392EC0;
     static const u8 watched[4] = { 0, 2, 3, 7 };
     setup();
     st.frames++;
+#ifdef WALK
+    walk();
+#endif
     if (alpha > 255) alpha = 255;
     if (st.first && st.mission >= 0 && objGetPlayer()) {
         st.first = 0;
         state(ASSETS->mission[st.mission].map, ASSETS->mission[st.mission].bits, 0x2000);
     }
     mode = cameraMode();
-    fight = (st.mission != -1 || ASSETS->options & O_EARLY) && (mode == 0x46 || mode == 0x49);
+    fight = (st.mission != -1 || ASSETS->options & O_EARLY) && (mode == 0x46 || mode == 0x49 || mode == 0x4C);  /* 4C: the boss */
     /* the status comes up in a fight, when one of its values changes and at the start of a mission */
     for (i = 0; i < 4; i++)
         if (st.last[i] != now[watched[i]]) { st.last[i] = now[watched[i]]; st.shown = 240; }
@@ -365,7 +419,6 @@ void hookHud(void *a, void *b, void *c) {
         sticks(alpha);
         active(alpha);
         if (st.mission >= 0 && ASSETS->mission[st.mission].map == 7) pic1(T_MAP, 18, 368, alpha);
-        if (st.mission >= 0 && st.frames < 400) textMid(ASSETS->str[S_COPYRIGHT], 330, 416, 1.f, 0xE0E8F000 | alpha);
     }
     if ((ASSETS->options & O_WINDOW) && G(u16, 0x803C5430) != 0xFFFF && G(s16, 0x803C7410)) {
         u8 *w = FN(0x80016B28, u8 *, u32)(0x7C);
@@ -393,6 +446,17 @@ void hookHud(void *a, void *b, void *c) {
 
 /* once a frame, before the menus of the shipped display: START leads back to the level select */
 void hookControl(void) {
+    /* the boss is beaten (game bit 0x311) and his last scene is over */
+    if (st.mission >= 0 && ASSETS->mission[st.mission].map == 28 && objGetPlayer() && mainGetBits(0x311)) {
+        if (*(u16 *)((u8 *)objGetPlayer() + 0xB0) & 0x1000) st.won = 1;
+        else if (st.won) st.over = 1;
+    }
+    if (st.over) {
+        st.over = 0; st.won = 0; st.paused = 0;
+        folderLoad(mapGetFolder(41), 0x10000000);
+        toMenu();
+        return;
+    }
     if ((ASSETS->options & O_MENU) && st.mission >= 0 && objGetPlayer()) {
         u32 pressed = padGetPressed(0);
         if (st.paused) {
@@ -425,4 +489,4 @@ void hookPads(void) {
 }
 
 void *const table[] __attribute__((section(".head"), used)) = {
-    (void *)0x45323031, hookBoot, hookStart, hookMenu, hookPlace, hookHud, hookControl, hookPads };
+    (void *)0x45323031, hookBoot, hookStart, hookMenu, hookPlace, hookHud, hookControl, hookPads, hookWarp };

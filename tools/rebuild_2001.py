@@ -356,14 +356,16 @@ def mission_texts(disc):
 
 GROUP = 0x8000  # with this, the number of a group of objects of the map instead of a game bit
 EFFECT = 0x2000  # with this, the number of a sky or fog of ENVFXACT.bin
-POWERS = [(0x2D, 1), (0x40, 1)]  # two staff powers, or the C-stick opens nothing; which ones Fox had is not known
+# two staff powers, or the C-stick has nothing to show (which ones Fox had is not known), and the permission to open the
+# list, which the shipped game only gives later in the story
+POWERS = [(0x2D, 1), (0x40, 1), (0xA7B, 1)]
 # map, number of the setuppoint, speaker of the briefing, game bits to set
 START = {
     # 4E4 and 4E5: Tricky is there and follows; sky and fog as the level control of the map starts them
     "ThornTail Hollow": (7, 2, "Pepper", [*POWERS, (0x4E4, 1), (0x4E5, 1), (EFFECT | 0x1BB, 1), (EFFECT | 0x1BC, 1),
                                           (EFFECT | 0x1BD, 1)]),
     # group 2: the queen's scene behind the gap in the wall; sky and fog of the arrival by Arwing
-    "CloudRunner Fortress": (12, 1, "Peppy", [*POWERS, (GROUP | 2, 1), (EFFECT | 0x1FB, 1), (EFFECT | 0x1FD, 1)]),
+    "CloudRunner Fortress": (12, 2, "Peppy", [*POWERS, (GROUP | 2, 1), (EFFECT | 0x1FB, 1), (EFFECT | 0x1FD, 1)]),
     "Dark Ice Mines Boss": (28, 0, "Slippy", [*POWERS, (0x4E4, 1), (0x4E5, 1)]),
     "Test of Fear": (32, 0, "Rob", []),
 }
@@ -497,8 +499,8 @@ class Work:
 def add_program(work):
     """The new code and its pictures; features only send calls of the game to it."""
     code = (PARTS / "payload_2001.bin").read_bytes()
-    work.entry = dict(zip(("boot", "start", "menu", "place", "hud", "control", "pads"),
-                          struct.unpack_from(">7I", code, 4)))
+    work.entry = dict(zip(("boot", "start", "menu", "place", "hud", "control", "pads", "warp"),
+                          struct.unpack_from(">8I", code, 4)))
     if struct.unpack_from(">I", code)[0] != MAGIC or LOAD + len(code) > ASSETS:
         raise ValueError("payload_2001.bin does not fit")
     data, work.order = make_assets(work.disc, work.parts)
@@ -520,6 +522,7 @@ def feature_menu(work):
         dol.patch(address, old & 0xFFFF0000 | values[name], old)
     dol.call(0x80112B94, 0x80022154, work.entry["boot"])
     dol.call(0x8020FC00, 0x800558EC, work.entry["start"])
+    load(PARTS / "spaceworld.py").ways_out(dol, work.entry["warp"])
     dol.call(0x8012A588, 0x8012843C, work.entry["menu"])
     dol.call(0x8012A56C, 0x801290A4, work.entry["place"])
     dol.call(0x8012A7D0, 0x80125EA4, work.entry["control"])
@@ -569,6 +572,7 @@ def feature_hud(work):
     dol.patch(0x8011DB0C, 0x3B600000, 0x83610024)  # hearts, staff, sidekick of 2002: opacity 0
     dol.patch(0x8011FBB0, 0x4800073C, 0x4182073C)  # its display of the buttons
     dol.patch(0x8011EB38, 0x4E800020, dol.word(0x8011EB38))  # its counters
+    dol.patch(0x80109F44, 0x38000000, 0x38000030)  # black bars of the camera that looks at a target, as at the boss
 
 
 def feature_earlyhud(work):
@@ -612,6 +616,21 @@ SCENE_TEXT, SCENE_STREAM = 16, 65  # message of folder CRFort and stream that se
 FRAME, RATE = 28, 48000  # samples in 32 bytes of a stream, samples per second
 
 
+# Commands of trigger objects: when, what, two bytes for it. 12 40 42 sets game bit 0x42, which starts the scene. The
+# trigger in the gap of the wall still has this command, but "when" is 0, never; in 2002 the trigger at the start of the
+# courtyard does it. In the recordings Fox walks to the gap first, so the two change places.
+QUEEN_TRIGGERS = {12: {198753: [(0x18, bytes.fromhex("00124042"), bytes.fromhex("05124042"))],
+                       1398: [(0x1C, bytes.fromhex("05124042"), bytes.fromhex("00124042"))]}}
+
+
+# The floating crates in the river below each keep one of the 20 places for running sequences, and with 16 of them always
+# loaded there is no place left for the queen's scene. One crate of the map (295159) is only loaded near Fox; the others
+# get the same flags.
+CRATES = [294969, 294970, 294971, 305405, 305408, 305412, 305413, 305417, 305418, 305419, 305421, 305422, 305423, 305424,
+          305425, 305474]
+QUEEN_TRIGGERS[12].update({uid: [(4, b"\x10", b"\x04"), (6, None, b"\x63")] for uid in CRATES})
+
+
 def feature_scene(work):
     """older version of the queen's scene in CloudRunner Fortress: speech and texts"""
     lines = [s.replace("|", " ").strip() for strings in old_texts(work.disc).values() for s in strings]
@@ -642,6 +661,8 @@ def feature_scene(work):
     work.files["audio/data/Streams.bin"] = bytes(table)
     if not work.message("gametext/CRFort/English.bin").replace(SCENE_TEXT, strings):
         raise ValueError("the message of the queen's scene was not found")
+    land = load(PARTS / "land.py")
+    work.files.update(land.edit_objects(work.disc, QUEEN_TRIGGERS, work.files))
 
 
 SILENCE = bytes(32)

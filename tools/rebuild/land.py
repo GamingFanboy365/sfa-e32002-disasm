@@ -744,15 +744,22 @@ def moved_objects(disc, number, old, new, highest=60, lowest=-100):
 
 def move_objects(disc, moves, files=None):
     """{map: {number of the object: height}} -> new MAPS.bin and MAPS.tab. `files`: earlier changes of the two files, if any."""
+    return edit_objects(disc, {m: {uid: [(12, None, struct.pack(">f", y))] for uid, y in wanted.items()}
+                               for m, wanted in moves.items()}, files)
+
+
+def edit_objects(disc, edits, files=None):
+    """{map: {number of the object: [(offset in its entry, old bytes or None, new bytes)]}} -> new MAPS.bin and MAPS.tab"""
     files = files or {}
     data, tab = files.get("MAPS.bin", disc.read("MAPS.bin")), words(files.get("MAPS.tab", disc.read("MAPS.tab")))
-    for number, wanted in moves.items():
+    for number, wanted in edits.items():
         objects, start, end = placements(disc, number, data, tab)
         objects, p = bytearray(objects), 0
         while p + 0x18 <= len(objects) and objects[p + 2]:
-            uid = u32(objects, p + 0x14)
-            if uid in wanted:
-                struct.pack_into(">f", objects, p + 12, wanted[uid])
+            for at, old, new in wanted.get(u32(objects, p + 0x14), ()):
+                if old is not None and objects[p + at:p + at + len(old)] != old:
+                    raise ValueError(f"map {number}: an object is not as expected")
+                objects[p + at:p + at + len(new)] = new
             p += objects[p + 2] * 4
         packed = zlb(bytes(objects))
         new = struct.pack(">4I", MAPS_MAGIC, len(objects), 8, len(packed)) + data[start + 16:start + 0x20] + packed

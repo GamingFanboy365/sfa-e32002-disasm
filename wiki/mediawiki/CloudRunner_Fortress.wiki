@@ -51,6 +51,7 @@ Map names are cut to 27 characters. <code>LEVELNAMES.bin</code> has "CloudRunner
 
 * 0x0F still has objects: <code>CFTreasureChest</code>, <code>CFMagicWall</code>, <code>CFExplodeTunnel</code>, a <code>GuardClaw</code> and 16 effect emitters.
 * 0x11 holds a single start point.
+* A trigger in a gap of the courtyard wall of map 0x0C is switched off. It would start the [[Queen CloudRunner|queen's]] scene, as in the [[E3 2001 version]]. (Trigger: Proven; version: Probable)
 * The folder <code>cloudtreasure</code> is still named in <code>main.dol</code>, so the marking does not prove that nothing loads it.
 
 == Kyte's mother ==

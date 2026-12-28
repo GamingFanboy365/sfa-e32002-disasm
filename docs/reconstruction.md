@@ -23,14 +23,14 @@ There is a second way to see the E3 2001 version: the disc also has an original 
 
 | Part | Restored: it is on the disc | Remade: it is not |
 |---|---|---|
-| `menu` | Names and briefings from `default.dol`; plate, logo and labels from an unused picture bank; three pictures of Slippy | Window frames; General Pepper, Peppy and ROB use the heads of the 2002 map screen; START opens a small window that leads back |
+| `menu` | Names and briefings from `default.dol`; plate, logo and labels from an unused picture bank; three pictures of Slippy | Window frames; General Pepper, Peppy and ROB use the heads of the 2002 map screen; START opens a small window that leads back. So do Fox's death and the end of the boss level. The copyright line stands only here: the trailer has it over scenes of play too, the recordings of the show do not |
 | `levels` | - | Fox's models are read for the boss too, so that this level can be started alone |
 | `land` | Older ThornTail Hollow (`Copy of swaphol/mod13.bin`) and older CloudRunner Fortress (`mod19.bin`) | A few pictures that the older files lack; heights of the objects of 2002 on the older ground, 31 of them put out of sight; sky of the Fortress |
 | `hud` | Scarab, badge and item pictures | Frames, pips, bars and arrows, drawn after the films. Fox's portrait is an older painted head of the disc; the films show a rendered one |
 | `window` | - | Blue message window with "PRESS A" |
 | `font` | Slanted letters from the unused bank | - |
 | `texts` | 160 messages with the words of `GAMETEXT.bin` | - |
-| `scene` | Nine speech files of the queen's scene and their texts | Camera and movements are those of 2002 |
+| `scene` | Nine speech files of the queen's scene and their texts; the trigger in the gap of the wall, which 2002 has switched off, see [e3_2001.md](e3_2001.md#where-the-queens-scene-starts) | Camera and movements are those of 2002. 16 floating crates are only loaded near Fox, because each keeps one of the 20 places for running scenes |
 
 Options: `testoffear` (fourth mission; whether visitors could choose it is **Unknown**), `letterbox` (black bars in a fight, as in the trailer), `ytarget` (lock on with Y, as reports describe it).
 
@@ -38,11 +38,14 @@ Options: `testoffear` (fourth mission; whether visitors could choose it is **Unk
 
 | Seen in the emulator | Not working or not tried |
 |---|---|
-| Level select, names and briefings | The queen's scene was seen with a test start only; walking to its trigger did not work yet |
-| ThornTail Hollow with Fox, Tricky, map and item window | The C-stick opens no list. Cause **Unknown** |
-| CloudRunner Fortress with the status display | Prison and hall of the Fortress, the "PRESS A" window, the display in a fight |
-| Arrival scene of the boss | The fight itself |
-| START, then A, back to the level select | The three options |
+| Level select, names and briefings | The heads of the briefings are those of 2002, except Slippy's |
+| ThornTail Hollow with Fox, Tricky, map and item window | The "PRESS A" window |
+| CloudRunner Fortress: walk to the gap in the wall, the queen's scene with the words of 2001, Fox wakes up in the prison | The way out of the prison and the hall |
+| The three lists of the C-stick: staff powers, items, Tricky's commands. The list needs game bit 0xA7B, which 2002 gives later in the story | Using what is in the lists |
+| The boss: arrival, and the first blows with status display and Scarab counter as in the recording | The fight was not won by playing. Its later stages (swallowed, inside, out again, end) were started by setting their game bits. "Boss Galdon" appears at the start; it was not seen in the recording |
+| START and A, Fox's death and the end of the boss level lead back to the level select | The three options |
+
+The way to the queen was walked with control stick input from a file; nobody has played it with a controller in the hand yet.
 
 The older Hollow is the closest one on the disc, not the exact one: the recordings have plain masonry where the file has carvings, so a similar picture is used there. Which Fortress was shown is **Unknown**; `mod19.bin` is the oldest that fits.
 

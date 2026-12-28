@@ -63,6 +63,8 @@ still on the disc:
 
 `qu` is the queen and `gn` is General Scales; `kt` is discussed in [Kyte](Kyte.md). Which line belongs to which file follows from order, speaker and length. (Probable) The files are in the stream list, but whether anything plays them was not checked.
 
+At the show the scene began when Fox reached a gap in the wall. The trigger in that gap is still in the map and would still start the scene, but it is switched off; the kiosk build starts the scene at the beginning of the courtyard. (Trigger: Proven; that it is the one of 2001: Probable)
+
 ## Dinosaur Planet
 
 She dies there. The task list of the December 2000 ROM has "GENERAL SCALES KILLS KYTE'S MOTHER", and a later line there tells Kyte how proud her mother would have been. The [storyboards](Storyboards.md) of March 1999 draw that scene. The line "She's dead... she's... dead!" is still in `GAMETEXT.bin` on the disc, right after the milder

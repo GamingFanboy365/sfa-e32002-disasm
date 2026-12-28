@@ -147,10 +147,26 @@ Entries follow each other; the length is in the entry. All 117 lists end exactly
 |---|---|---|---|
 | 0x00 | s16 | Type, translated by `OBJINDEX.bin` | Proven |
 | 0x02 | u8 | Length of the entry in units of 4 bytes | Proven |
-| 0x03 | u8[5] | Load and fade settings | Unknown |
+| 0x03 | u8 | Load and fade settings | Unknown |
+| 0x04 | u8 | Load flags: 0x04 = only near the player, 0x10 = always, together with a group | Probable |
+| 0x05 | u8 | Load and fade settings | Unknown |
+| 0x06 | u8 | With flag 0x04 the distance, with 0x10 the number of the group | Probable |
+| 0x07 | u8 | Load and fade settings | Unknown |
 | 0x08 | f32[3] | Position | Proven |
 | 0x14 | u32 | Number of this placement | Probable |
 | 0x18 | | Settings that depend on the object | Unknown |
+
+### Commands of trigger objects
+
+`TriggerPlane`, `TriggerPoint` and their relatives have eight commands of 4 bytes from offset 0x18 of their entry. `trigger_runCommands` (`0x80192A80`) carries them out (**Proven**).
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0 | u8 | When: 1 on entering, 2 on leaving, 4 again on entering, 8 again on leaving, 0x10 special, 0x20 on loading. 0 is never |
+| 1 | u8 | What to do. 0x12: change a game bit; 0x13 and 0x14: switch a group of objects on and off |
+| 2 | u16 | For 0x12: number of the bit in the low 14 bits; the top two are 0 to clear it, 1 to set it, 2 to turn it over |
+
+44 commands on the disc are complete except for their "when", which is 0: they are switched off. One of them started the queen's scene in 2001, see [e3_2001.md](e3_2001.md#where-the-queens-scene-starts).
 
 ### globalma.bin
 

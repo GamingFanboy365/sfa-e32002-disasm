@@ -59,6 +59,8 @@ The target was held with the Y button [3]. ROB's message in the [[Debug executab
 | Older landscapes of ThornTail Hollow || <code>Copy of swaphol/mod13.bin</code> is the closest || Probable: near to that of the show, not the same
 |-
 | Pictures of the mission menu, slanted letters || An unused bank, <code>cloudtreasure/TEX0</code> || Proven: the same as in the trailer
+|-
+| Trigger of the queen's scene || Map 0x0C, in a gap of the wall; switched off || Probable: the scene begins there in the recordings
 |}
 
 The script still calls the first area SwapHollow: a [[ThornTail]] is one of the "Inhabitants Of SwapHollow". The kiosk build says [[ThornTail Hollow]].

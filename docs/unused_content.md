@@ -308,6 +308,11 @@ the game, but no object that needs them was found.
 `projenergise1` and `2`, `projtesla`, `projrobotfire`, `projquakeshock`, `projcore1` to `3` and more), and in objects such as `doorswitch`, `dfperchwitch`, `platform1`,
 `laser.c` and `textblock.c` (Proven). `default.dol` does not contain this message once: the clean-up took place between the two programs.
 
+### Triggers that were switched off
+
+44 commands of trigger objects are still in `MAPS.bin` but are set to run "never" (Proven). The clearest one stands in a gap of the wall in CloudRunner Fortress (placement 198753) and would start [the queen's scene](e3_2001.md#where-the-queens-scene-starts), as in the recordings of E3 2001.
+How a command is built: [formats.md](formats.md#commands-of-trigger-objects).
+
 ## Text
 
 Ids are those of the text files.
