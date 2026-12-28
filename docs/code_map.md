@@ -10,17 +10,19 @@ Confidence words: **Proven** (shown by data or code), **Probable** (fits, not ce
 
 | Range | Content |
 |---|---|
-| `0x800066C0`-`0x8007ED94` | Engine: sound, cameras, curves, text, file loading, memory, models, objects, tracks, shaders |
-| `0x8007ED94`-`0x800E8EC8` | Subsystem DLLs: sequences, clouds, particles, walk groups, game state |
+| `0x80003100`-`0x8000554C` | `.init`: program start, `memset` and `memcpy`, the exception vectors of the debugger stub |
+| `0x800066C0`-`0x8007EBA4` | Engine: sound, cameras, curves, text, file loading, memory, models, objects, tracks, shaders |
+| `0x8007EBA4`-`0x800E8EC8` | Subsystem DLLs: sequences, clouds, particles, walk groups, game state |
 | `0x800E8EC8`-`0x800FECC4` | Effect DLLs, ids 0x5B to 0xC6 |
 | `0x800FECD0`-`0x8010EC00` | Camera DLLs |
 | `0x80110E08`-`0x80131E3C` | Front end DLLs: title, menus, saves |
-| `0x80132CA8`-`0x8023E950` | Debug text, then the object DLLs from id 0xC7 on |
+| `0x80113CD8`-`0x80116604` | Movie player (THP), between the front end DLLs |
+| `0x80131E40`-`0x8023E950` | Debug text and crash screen, then the object DLLs from id 0xC7 on |
 | `0x8023E980`-`0x80269944` | Console library (Dolphin SDK): OS, DVD, VI, PAD, AI, AR, DSP, SI, EXI, GX, CARD, THP |
-| `0x8026994C`-`0x80282EB0` | MusyX sound library. The end is **Probable** |
-| `0x80282EB0`-`0x8028AEBC` | C runtime helpers and the debugger stub (MetroTRK). The end is **Probable** |
-| `0x8028AEBC`-`0x80292A1C` | C library and maths |
-| `0x80292A1C`-`0x802B0DE0` | Player code, one file |
+| `0x8026994C`-`0x80282EB0` | MusyX sound library |
+| `0x80282EB0`-`0x8028AF78` | Debugger link, C runtime helpers and the debugger stub (MetroTRK) |
+| `0x8028AF78`-`0x80292A1C` | C library and maths |
+| `0x80292A1C`-`0x802B1160` | Player code, one file |
 | `0x802B1160`-`0x802B2F58` | DLL 0x1E1, `SC_lightfoot`. It is linked after the player |
 
 ## How the file limits were found
@@ -40,17 +42,36 @@ Confidence words: **Proven** (shown by data or code), **Probable** (fits, not ce
    separately, gives the same names in the same places for 200 functions; the 27 differences are pairs of equal static functions
    or a neighbour. The analyser's own signatures then recognised the DVD variables and the C library's `__files` table.
 
-Code that nothing ties to a file stays in the automatic units. So does the SDK stopwatch code: a split at
-`0x80243DFC` makes the linker hang.
+5. **Turned order against the debug build.** Inside a game file the order is turned round, but the files follow each other in the
+   same order. So where a run of debug counterparts stops counting down and jumps up, a new file starts. This gave most of the
+   limits between the engine files that have no constants.
+6. **Every data section follows the file order.** `.rodata`, `.data`, `.bss`, `.sdata`, `.sbss` and `.sdata2` were checked in both
+   executables: the private data of the files never goes back. The same constant at two addresses means two files.
+7. **A DLL file ends with its `initialise` function.** Of 684 DLL files, none has a function of its own after the last function
+   of its table, and 261 have functions before the first one. Code between two DLLs therefore belongs to the second one, except
+   where only the first one's `initialise` uses it (four callback tables and two debug print stubs).
+
+The enemy DLL 0xCC is one DLL made of many files. Its `init` function picks a kind of enemy by the object id, and each kind has
+its own constants and ends with its own set-up function. The files in `dlls/0CC/` are named after the objects.
+
+Two pieces have no file. The destructor chain at `0x802839F8` and the exception set-up at `0x80284164` stay automatic units,
+because the tool builds their tables itself. The text "Metrowerks Target Resident Kernel for PowerPC" at `0x80003514` still
+shows as code: the tool allows no data object between functions of a code section.
+
+`OSSync.c` needs `comment:0` in `splits.txt`. Without it the linker hangs on this file, which has a public label inside a function.
 
 ## File names
 
 | Files | Name is |
 |---|---|
 | `main.c` `models_dolphin.c` `objects.c` `objanim.c` `objhits.c` `expr.c` `lightmap.c` `track.c` `newshadows.c` `intersect.c` `fox.c` | Original, from the debug build, by matching code. `objanim.c` is also printed by the shipped game |
-| `sparsearray.c` `front.c` `light.c` `objlib.c` `objprint_dolphin.c` `shader.c` `maketex.c` | Original, but **Probable** here: the place in the order fits and the code does the same work, but few functions match |
+| `sparsearray.c` `front.c` `light.c` `objlib.c` `objprint_dolphin.c` `shader.c` `maketex.c` `audio.c` `rcp_dolphin.c` `pi_dolphin.c` `mm_dolphin.c` `SKNControl.c` `tex_dolphin.c` `timer.c` | Original, but **Probable** here: the place in the order fits and the code does the same work, but few functions match |
 | `synth.c` | Original, from the debug build |
-| `sound.c` `camera.c` `curve.c` `voxmaps.c` `pad.c` `gametext.c` `maths.c` `video.c` `tevmodes.c` | **Ours** |
+| Other files in `musyx/`, all in `metrotrk/`, `msl/` and `runtime/` | File names of the known libraries, **Probable**: no string in the shipped build confirms them. The limits follow the order of the functions and the private data |
+| `thp/THPPlayer.c` `THPAudioDecode.c` `THPVideoDecode.c` `THPRead.c` `THPDraw.c` | Names of the console library's movie player example, **Probable** |
+| `dlls/0CC/`: `template.c` `sharpClaw.c` `robotPatrol.c` `mikadalon.c` `mutatedeba.c` | Original, from the debug build |
+| `dlls/0CC/`: the other files | **Ours**, after the object |
+| All other files in `main/`, for example `camera.c` `voxmaps.c` `gametext.c` `maths.c` `tevmodes.c` `route.c` `savecard.c` `crashscreen.c` | **Ours**. The limits of `loopsfx.c`, `tasktext.c` and `fastmath.c` are **Probable** |
 | `PPCArch.c` `OSContext.c` `OSFont.c` `OSTime.c` `__ppc_eabi_init.c` `db.c` `fstload.c` `Padclamp.c` | **Ours**: no string confirms them |
 | Other files in `dolphin/` | Original, from asserts in the debug build |
 | `dlls/<id>/...` | See the last column of [data/dlls.md](data/dlls.md). Without an entry there, the name is ours |
@@ -65,9 +86,17 @@ name `objHitReact.c` come from inside the range of `objhits.c`, so that file was
 - Original names come from messages in the shipped code, or from a matching function in the debug build. The `evidence` column
   of `functions.tsv` says which, and gives the debug address.
 - All other names are ours and describe what the code does. "Probable name" in the description marks a guess.
-- `<owner>_func<nn>` is slot nn of a DLL, in **hexadecimal**. `<owner>_func00_<address>` is a function inside that DLL's file
-  that is in no slot.
+- `<owner>_func<nn>` is slot nn of a DLL, in **hexadecimal**. `<owner>_func00_<address>` is a function inside that
+  file whose job is not known: only its owner is.
 - The debug build calls slot 1 of an object `setup` in some places. Here it is `init`, the word in the shipped messages.
+
+## State functions
+
+Many objects are state machines run by `fsaTick` (`0x800D841C`). It takes two tables of functions: one for the movement (state
+number at offset 0x274 of the object's state) and one for the AI (offset 0x270). A state function returns 0 to stay, *n* + 1 to go
+to state *n* and run it at once, or -*n* to go to state *n* in the next step. **Proven** from the code. The tables of 20 files were
+read this way: 299 functions, 70 of them the player's movement states (table `0x803C4B88`, filled by `playerInitStateTable`).
+`functions.tsv` gives the number of each.
 
 ## How a frame runs
 
@@ -102,11 +131,12 @@ for load flags and for the size of its private state.
 
 They end at 0x1D240. The rest of the 0x40000 bytes is 0xFF. `videoInit` (`0x8004B120`) copies the whole block to the top of memory,
 then hands the block itself to `GXInit` as the graphics command buffer. The program so wins back 256 KB that would be
-wasted after the logos. **Unknown**: which code draws them.
+wasted after the logos. `bootLogoInit` (`0x801129DC`) prepares the
+textures there, and `bootLogoDraw` (`0x80112848`) fades them in and out, Nintendo first.
 
 ## Still open
 
-- About 2,000 functions have only an address: the engine between the named ones, most of MusyX, the debugger stub and parts of the C library.
-- Between some DLLs there is code that no constant and no call ties to one side. It has no file yet.
+- For about 3,800 functions only the owner is known: most of the engine, the player's states and the inner functions of the DLLs.
+- The names in the libraries come from the order, the calls and the work of the functions. Pairs of equal functions could be swapped.
 - About half of `.data` has no type. The largest pieces are the 0xFF filler above, `0x80312A30`, `0x80320440` and `0x802B8BB0`.
 - Some removed DLLs left a stub that `dllLoad` would misread. Whether a map can still ask for one is **Unknown**.

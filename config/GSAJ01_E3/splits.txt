@@ -13,44 +13,101 @@ Sections:
 	.sdata2     type:rodata align:8
 	.sbss2      type:bss align:4
 
-main/sound.c:
-	.text       start:0x8000B2E4 end:0x8000CA00
+main/objdefload.c:
+	.text       start:0x800066C0 end:0x80006724
+
+main/animdecode.c:
+	.text       start:0x80006724 end:0x80008604
+
+main/seqtoggle.c:
+	.text       start:0x80008604 end:0x8000862C
+
+main/actions.c:
+	.text       start:0x8000862C end:0x800088F4
+
+main/audio.c:
+	.text       start:0x800088F4 end:0x8000D130
+
+main/loopsfx.c:
+	.text       start:0x8000D130 end:0x8000D4BC
 
 main/camera.c:
-	.text       start:0x8000D8C8 end:0x8000F79C
+	.text       start:0x8000D4BC end:0x8000F79C
 
 main/curve.c:
 	.text       start:0x8000F79C end:0x80010858
 
+main/heapsift.c:
+	.text       start:0x80010858 end:0x800108E0
+
 main/voxmaps.c:
-	.text       start:0x800108E0 end:0x80012BDC
+	.text       start:0x800108E0 end:0x80013090
+
+main/queue.c:
+	.text       start:0x80013090 end:0x800131F0
+
+main/stack.c:
+	.text       start:0x800131F0 end:0x80013390
+
+main/bitstream.c:
+	.text       start:0x80013390 end:0x800133D0
+
+main/list.c:
+	.text       start:0x800133D0 end:0x800134B0
 
 main/sparsearray.c:
 	.text       start:0x800134B0 end:0x80013760
 
+main/dll.c:
+	.text       start:0x80013760 end:0x80013914
+
 main/front.c:
-	.text       start:0x80013984 end:0x80014418
+	.text       start:0x80013914 end:0x80014418
 
 main/pad.c:
 	.text       start:0x80014418 end:0x80014F8C
 
+main/dvdfile.c:
+	.text       start:0x80014F8C end:0x800153A4
+
 main/gametext.c:
-	.text       start:0x80015664 end:0x80019838
+	.text       start:0x800153A4 end:0x8001A7C0
+
+main/subtitles.c:
+	.text       start:0x8001A7C0 end:0x8001B2B0
+
+main/textbuttons.c:
+	.text       start:0x8001B2B0 end:0x8001B36C
+
+main/textbox.c:
+	.text       start:0x8001B36C end:0x8001C000
 
 main/light.c:
-	.text       start:0x8001C158 end:0x8001E65C
+	.text       start:0x8001C000 end:0x8001E7EC
+
+main/loader.c:
+	.text       start:0x8001E7EC end:0x8001EA94
 
 main/main.c:
-	.text       start:0x80021A08 end:0x80022C0C
+	.text       start:0x8001EA94 end:0x80022C38
 
 main/maths.c:
-	.text       start:0x80022C38 end:0x80023DF0
+	.text       start:0x80022C38 end:0x80024140
+
+main/lockedcache.c:
+	.text       start:0x80024140 end:0x80024264
+
+main/mm_dolphin.c:
+	.text       start:0x80024264 end:0x80025AA4
 
 main/models_dolphin.c:
-	.text       start:0x80025AA4 end:0x8002A754
+	.text       start:0x80025AA4 end:0x8002B910
+
+main/SKNControl.c:
+	.text       start:0x8002B910 end:0x8002C5F0
 
 main/objects.c:
-	.text       start:0x8002C5F0 end:0x8002FC10
+	.text       start:0x8002C5F0 end:0x8003077C
 
 main/objanim.c:
 	.text       start:0x8003077C end:0x800322B8
@@ -58,41 +115,89 @@ main/objanim.c:
 main/objhits.c:
 	.text       start:0x800322B8 end:0x80039F74
 
+main/objtypes.c:
+	.text       start:0x80039F74 end:0x8003A780
+
+main/objmsg.c:
+	.text       start:0x8003A780 end:0x8003ACD8
+
 main/objlib.c:
-	.text       start:0x8003AD3C end:0x8003BC1C
+	.text       start:0x8003ACD8 end:0x8003BC1C
 
 main/expr.c:
-	.text       start:0x8003BC1C end:0x8003E620
+	.text       start:0x8003BC1C end:0x8003EB9C
 
 main/objprint_dolphin.c:
-	.text       start:0x8003EBAC end:0x80044B78
+	.text       start:0x8003EB9C end:0x80044B80
 
-main/video.c:
-	.text       start:0x8004B0E0 end:0x8004C008
+main/pi_dolphin.c:
+	.text       start:0x80044B80 end:0x8004AD60
+
+main/rcp_dolphin.c:
+	.text       start:0x8004AD60 end:0x8004C008
+
+main/route.c:
+	.text       start:0x8004C008 end:0x8004CC0C
+
+main/zlib.c:
+	.text       start:0x8004CC0C end:0x8004D56C
 
 main/shader.c:
-	.text       start:0x8004D7C8 end:0x80052414
+	.text       start:0x8004D56C end:0x80053650
 
 main/lightmap.c:
 	.text       start:0x80053650 end:0x800541A0
 
+main/tex_dolphin.c:
+	.text       start:0x800541A0 end:0x8005561C
+
 main/track.c:
-	.text       start:0x80055BD0 end:0x80060DD8
+	.text       start:0x8005561C end:0x80061384
 
 main/newshadows.c:
-	.text       start:0x80061604 end:0x800631DC
+	.text       start:0x80061384 end:0x800631DC
 
 main/intersect.c:
-	.text       start:0x800631DC end:0x8006A220
+	.text       start:0x800631DC end:0x8006A400
 
 main/maketex.c:
-	.text       start:0x8006A4D0 end:0x800701EC
+	.text       start:0x8006A400 end:0x800701EC
+
+main/footprints.c:
+	.text       start:0x800701EC end:0x80071180
+
+main/texsettle.c:
+	.text       start:0x80071180 end:0x80071244
+
+main/screenmode.c:
+	.text       start:0x80071244 end:0x8007127C
+
+main/projection.c:
+	.text       start:0x8007127C end:0x80071514
+
+main/fastsqrt.c:
+	.text       start:0x80071514 end:0x800715A4
+
+main/mtx44scale.c:
+	.text       start:0x800715A4 end:0x80071628
 
 main/tevmodes.c:
-	.text       start:0x80071774 end:0x8007CD50
+	.text       start:0x80071628 end:0x8007CE08
+
+main/print.c:
+	.text       start:0x8007CE08 end:0x8007CE58
+
+main/savecard.c:
+	.text       start:0x8007CE58 end:0x8007E7B4
+
+main/objtilt.c:
+	.text       start:0x8007E7B4 end:0x8007EB0C
+
+main/timer.c:
+	.text       start:0x8007EB0C end:0x8007EBA4
 
 dlls/002/objseq.c:
-	.text       start:0x8007ED94 end:0x8008724C
+	.text       start:0x8007EBA4 end:0x80087274
 
 dlls/005/dll_005.c:
 	.text       start:0x80087274 end:0x8008C320
@@ -102,6 +207,9 @@ dlls/006/dll_006.c:
 
 dlls/007/newclouds.c:
 	.text       start:0x8008E730 end:0x80093F18
+
+main/stars.c:
+	.text       start:0x80093F18 end:0x800947A4
 
 dlls/009/dll_009.c:
 	.text       start:0x800947A4 end:0x800953F8
@@ -205,6 +313,9 @@ dlls/010/dll_010.c:
 dlls/012/dll_012.c:
 	.text       start:0x800D8AF4 end:0x800D8B28
 
+main/walkgroups.c:
+	.text       start:0x800D8B28 end:0x800DC2D4
+
 dlls/014/curves.c:
 	.text       start:0x800DC2D4 end:0x800E4088
 
@@ -212,7 +323,10 @@ dlls/015/dll_015.c:
 	.text       start:0x800E4088 end:0x800E69C4
 
 dlls/017/gameplay.c:
-	.text       start:0x800E7374 end:0x800E8270
+	.text       start:0x800E69C4 end:0x800E8270
+
+main/tasktext.c:
+	.text       start:0x800E8270 end:0x800E8758
 
 dlls/011/dll_011.c:
 	.text       start:0x800E8758 end:0x800E8900
@@ -542,7 +656,7 @@ dlls/0C5/projdfp1r.c:
 	.text       start:0x800FEC8C end:0x800FECC4
 
 dlls/001/camcontrol.c:
-	.text       start:0x800FECD0 end:0x801011CC
+	.text       start:0x800FECC4 end:0x801011CC
 
 dlls/045/dll_045.c:
 	.text       start:0x801011CC end:0x80103E9C
@@ -608,13 +722,16 @@ dlls/059/dll_059.c:
 	.text       start:0x8010DD44 end:0x8010E4D4
 
 dlls/05A/dll_05A.c:
-	.text       start:0x8010E4DC end:0x8010EC04
+	.text       start:0x8010E4D4 end:0x8010EC04
 
 dlls/019/baddieControl.c:
-	.text       start:0x8010ED38 end:0x80110E08
+	.text       start:0x8010EC04 end:0x80110E08
 
 dlls/02E/dll_02E.c:
 	.text       start:0x80110E08 end:0x80112848
+
+main/bootlogo.c:
+	.text       start:0x80112848 end:0x80112AEC
 
 dlls/032/dll_032.c:
 	.text       start:0x80112AEC end:0x80112BB0
@@ -623,10 +740,25 @@ dlls/033/n_rareware.c:
 	.text       start:0x80112BB0 end:0x80112DAC
 
 dlls/034/dll_034.c:
-	.text       start:0x80112EAC end:0x80113CD8
+	.text       start:0x80112DAC end:0x80113CD8
+
+thp/THPAudioDecode.c:
+	.text       start:0x80113CD8 end:0x8011403C
+
+thp/THPDraw.c:
+	.text       start:0x8011403C end:0x8011453C
+
+thp/THPPlayer.c:
+	.text       start:0x8011453C end:0x80115E38
+
+thp/THPRead.c:
+	.text       start:0x80115E38 end:0x80116108
+
+thp/THPVideoDecode.c:
+	.text       start:0x80116108 end:0x80116604
 
 dlls/035/dll_035.c:
-	.text       start:0x80114648 end:0x80117FF0
+	.text       start:0x80116604 end:0x80117FF0
 
 dlls/036/dll_036.c:
 	.text       start:0x80117FF0 end:0x801189FC
@@ -650,7 +782,7 @@ dlls/03B/dll_03B.c:
 	.text       start:0x8012B590 end:0x8012B7E8
 
 dlls/03C/picmenu.c:
-	.text       start:0x8012B808 end:0x8012CC0C
+	.text       start:0x8012B7E8 end:0x8012CC0C
 
 dlls/03D/control.c:
 	.text       start:0x8012CC0C end:0x8012D560
@@ -674,16 +806,22 @@ dlls/30D/FrontFox.c:
 	.text       start:0x8012FAE8 end:0x801319E8
 
 dlls/042/dll_042.c:
-	.text       start:0x80131D8C end:0x80131D94
+	.text       start:0x801319E8 end:0x80131D94
 
 dlls/044/dll_044.c:
-	.text       start:0x80131E2C end:0x80131E34
+	.text       start:0x80131D94 end:0x80131E34
 
 dlls/043/dll_043.c:
-	.text       start:0x80131E38 end:0x80131E40
+	.text       start:0x80131E34 end:0x80131E40
+
+main/debugtext.c:
+	.text       start:0x80131E40 end:0x80132E00
+
+main/crashscreen.c:
+	.text       start:0x80132E00 end:0x801332E0
 
 dlls/0C7/tricky.c:
-	.text       start:0x80132E00 end:0x80142428
+	.text       start:0x801332E0 end:0x801424C8
 
 dlls/0CC/enemy.c:
 	.text       start:0x801424C8 end:0x8014706C
@@ -697,8 +835,56 @@ dlls/0E2/swarm_baddie.c:
 dlls/0E3/wisp_baddie.c:
 	.text       start:0x801484B0 end:0x80148D88
 
+dlls/0CC/template.c:
+	.text       start:0x80148D88 end:0x80148E44
+
+dlls/0CC/sharpClaw.c:
+	.text       start:0x80148E44 end:0x8014A990
+
+dlls/0CC/guardClaw.c:
+	.text       start:0x8014A990 end:0x8014AE70
+
+dlls/0CC/robotPatrol.c:
+	.text       start:0x8014AE70 end:0x8014B5C4
+
+dlls/0CC/mikadalon.c:
+	.text       start:0x8014B5C4 end:0x8014BA30
+
+dlls/0CC/vambat.c:
+	.text       start:0x8014BA30 end:0x8014BF6C
+
+dlls/0CC/kooshy.c:
+	.text       start:0x8014BF6C end:0x8014C588
+
+dlls/0CC/weevil.c:
+	.text       start:0x8014C588 end:0x8014CBA4
+
+dlls/0CC/pinPon.c:
+	.text       start:0x8014CBA4 end:0x8014D850
+
+dlls/0CC/rachnop.c:
+	.text       start:0x8014D850 end:0x8014E644
+
+dlls/0CC/spittingEba.c:
+	.text       start:0x8014E644 end:0x8014ECBC
+
+dlls/0CC/wb.c:
+	.text       start:0x8014ECBC end:0x8014F3DC
+
+dlls/0CC/mutatedeba.c:
+	.text       start:0x8014F3DC end:0x8014F6C0
+
+dlls/0CC/hoodedZyck.c:
+	.text       start:0x8014F6C0 end:0x80150304
+
+dlls/0CC/fireCrawler.c:
+	.text       start:0x80150304 end:0x80151934
+
+dlls/0CC/hagabonMK2.c:
+	.text       start:0x80151934 end:0x80152360
+
 dlls/0CD/core_snowworm.c:
-	.text       start:0x80152360 end:0x80154F18
+	.text       start:0x80152360 end:0x80155034
 
 dlls/0D1/baby_snowworm.c:
 	.text       start:0x80155034 end:0x801569D0
@@ -713,16 +899,16 @@ dlls/0CE/wall_crawler.c:
 	.text       start:0x8015758C end:0x801584F8
 
 dlls/0D3/rope_baddie.c:
-	.text       start:0x8015862C end:0x8015A388
+	.text       start:0x801584F8 end:0x8015A388
 
 dlls/0D2/CannonClaw.c:
-	.text       start:0x8015A45C end:0x8015A614
+	.text       start:0x8015A388 end:0x8015A614
 
 dlls/0D4/tumbleweedbush.c:
 	.text       start:0x8015A614 end:0x8015ACC8
 
 dlls/0D5/Tumbleweed.c:
-	.text       start:0x8015AD9C end:0x8015C440
+	.text       start:0x8015ACC8 end:0x8015C440
 
 dlls/0D6/skeetla.c:
 	.text       start:0x8015C440 end:0x8015E950
@@ -737,7 +923,7 @@ dlls/0D9/MMP_critterspit.c:
 	.text       start:0x8016070C end:0x80160DFC
 
 dlls/0DA/PinPonSpike.c:
-	.text       start:0x80160F60 end:0x801612D0
+	.text       start:0x80160DFC end:0x801612D0
 
 dlls/0DB/Pollen.c:
 	.text       start:0x801612D0 end:0x801617D4
@@ -779,7 +965,7 @@ dlls/0E6/cannonball.c:
 	.text       start:0x80166448 end:0x80166648
 
 dlls/0E7/projball.c:
-	.text       start:0x80166654 end:0x80167248
+	.text       start:0x80166648 end:0x80167248
 
 dlls/0EB/grenade.c:
 	.text       start:0x80167248 end:0x80167ACC
@@ -839,13 +1025,13 @@ dlls/0F9/iceblast.c:
 	.text       start:0x8016FE70 end:0x801700A0
 
 dlls/0FA/flameblast.c:
-	.text       start:0x801700B0 end:0x8017032C
+	.text       start:0x801700A0 end:0x8017032C
 
 dlls/0FB/door.c:
 	.text       start:0x8017032C end:0x801712AC
 
 dlls/0FC/sidekicktoy.c:
-	.text       start:0x801712C0 end:0x80171C90
+	.text       start:0x801712AC end:0x80171C90
 
 dlls/0FD/Area.c:
 	.text       start:0x80171C90 end:0x80171CCC
@@ -1133,7 +1319,7 @@ dlls/163/CFPrisonUncle.c:
 	.text       start:0x8019923C end:0x8019972C
 
 dlls/164/GCRobotLightBea.c:
-	.text       start:0x8019973C end:0x801999E4
+	.text       start:0x8019972C end:0x801999E4
 
 dlls/16A/CFPerch.c:
 	.text       start:0x801999E4 end:0x80199B04
@@ -1145,7 +1331,7 @@ dlls/16E/SpiritDoorSpiri.c:
 	.text       start:0x80199E30 end:0x80199FB0
 
 dlls/16F/CFbarrel.c:
-	.text       start:0x80199FC0 end:0x8019B7EC
+	.text       start:0x80199FB0 end:0x8019B7EC
 
 dlls/170/CFBlastedRoof.c:
 	.text       start:0x8019B7EC end:0x8019BC10
@@ -1274,7 +1460,7 @@ dlls/1EF/DIMGate.c:
 	.text       start:0x801A951C end:0x801A9738
 
 dlls/1F0/DIMIceWall.c:
-	.text       start:0x801A9764 end:0x801A98A4
+	.text       start:0x801A9738 end:0x801A98A4
 
 dlls/1F1/DIMBarrier.c:
 	.text       start:0x801A98A4 end:0x801A9A9C
@@ -1313,7 +1499,7 @@ dlls/1FC/DIM_tricky.c:
 	.text       start:0x801AE150 end:0x801AE264
 
 dlls/1FD/DIMTruthHornIce.c:
-	.text       start:0x801AE290 end:0x801AE43C
+	.text       start:0x801AE264 end:0x801AE43C
 
 dlls/201/DIM2conveyor.c:
 	.text       start:0x801AE43C end:0x801AE858
@@ -1349,7 +1535,7 @@ dlls/20B/dll_20B.c:
 	.text       start:0x801B1324 end:0x801B153C
 
 dlls/20C/DIMBoss.c:
-	.text       start:0x801B1D20 end:0x801B4D20
+	.text       start:0x801B153C end:0x801B4E0C
 
 dlls/20D/DIM_BossGut.c:
 	.text       start:0x801B4E0C end:0x801B4F24
@@ -1466,7 +1652,7 @@ dlls/1CB/NW_geyser.c:
 	.text       start:0x801C6064 end:0x801C625C
 
 dlls/1CC/NW_mammoth.c:
-	.text       start:0x801C6268 end:0x801C7814
+	.text       start:0x801C625C end:0x801C7814
 
 dlls/1CD/NWtricky.c:
 	.text       start:0x801C7814 end:0x801C7BAC
@@ -1484,7 +1670,7 @@ dlls/1D1/SH_tricky.c:
 	.text       start:0x801C8608 end:0x801C878C
 
 dlls/1D2/SHmushroom.c:
-	.text       start:0x801C87E4 end:0x801C9A60
+	.text       start:0x801C878C end:0x801C9A60
 
 dlls/1D3/SHkillermushroom.c:
 	.text       start:0x801C9A60 end:0x801CA51C
@@ -1565,7 +1751,7 @@ dlls/214/ship.c:
 	.text       start:0x801D5E34 end:0x801D887C
 
 dlls/215/SB_Propeller.c:
-	.text       start:0x801D8884 end:0x801D8DB0
+	.text       start:0x801D887C end:0x801D8DB0
 
 dlls/216/shiphead.c:
 	.text       start:0x801D8DB0 end:0x801D94FC
@@ -1784,7 +1970,7 @@ dlls/250/VFP_PodiumPoint.c:
 	.text       start:0x802000F8 end:0x80200330
 
 dlls/251/VFP_flamepoint.c:
-	.text       start:0x8020036C end:0x80200504
+	.text       start:0x80200330 end:0x80200504
 
 dlls/252/lavaflow.c:
 	.text       start:0x80200504 end:0x802009CC
@@ -1811,7 +1997,7 @@ dlls/285/DBkillboulder.c:
 	.text       start:0x802031FC end:0x80203ABC
 
 dlls/287/DBstealerworm.c:
-	.text       start:0x80203ABC end:0x80207824
+	.text       start:0x80203ABC end:0x8020794C
 
 dlls/28B/DBHoleControl1.c:
 	.text       start:0x8020794C end:0x80207C34
@@ -1904,7 +2090,7 @@ dlls/297/TREX_levelcontrol.c:
 	.text       start:0x802147FC end:0x80214A74
 
 dlls/298/TREX_trex.c:
-	.text       start:0x80214BEC end:0x80217D80
+	.text       start:0x80214A74 end:0x80217E90
 
 dlls/299/KT_RexFloorSwit.c:
 	.text       start:0x80217E90 end:0x80218924
@@ -1937,7 +2123,7 @@ dlls/2B0/DRcagecontrol.c:
 	.text       start:0x8021C9D4 end:0x8021CC28
 
 dlls/2B3/DR_Chimmey.c:
-	.text       start:0x8021CC54 end:0x8021CECC
+	.text       start:0x8021CC28 end:0x8021CECC
 
 dlls/2B4/DRcloudcage.c:
 	.text       start:0x8021CECC end:0x8021DAF4
@@ -1955,7 +2141,7 @@ dlls/2B7/DR_Generator.c:
 	.text       start:0x80221F88 end:0x802224A0
 
 dlls/2BB/BossDrakorFireH.c:
-	.text       start:0x802224D8 end:0x8022304C
+	.text       start:0x802224A0 end:0x8022304C
 
 dlls/2C1/DR_EnergyDisc.c:
 	.text       start:0x8022304C end:0x8022324C
@@ -1967,10 +2153,13 @@ dlls/2C8/DR_CloudPerch.c:
 	.text       start:0x802234CC end:0x80223784
 
 dlls/2C9/DR_EarthCallPad.c:
-	.text       start:0x802237A4 end:0x80223A50
+	.text       start:0x80223784 end:0x80223A50
 
 dlls/2CA/BarrelGenerator.c:
-	.text       start:0x80223AB8 end:0x80223D78
+	.text       start:0x80223A50 end:0x80223D78
+
+main/flightutil.c:
+	.text       start:0x80223D78 end:0x802250A4
 
 dlls/2CB/DR_BarrelGrabbe.c:
 	.text       start:0x802250A4 end:0x802258BC
@@ -2000,7 +2189,7 @@ dlls/2D8/WClevcontrol.c:
 	.text       start:0x802278C4 end:0x802294F8
 
 dlls/2D9/WCbeacon.c:
-	.text       start:0x8022950C end:0x802298A4
+	.text       start:0x802294F8 end:0x802298A4
 
 dlls/2DC/WCTile.c:
 	.text       start:0x802298A4 end:0x80229DA4
@@ -2045,7 +2234,7 @@ dlls/2EC/ARWArwingBomb.c:
 	.text       start:0x80230F18 end:0x80231348
 
 dlls/2ED/ARWarwingattachment.c:
-	.text       start:0x8023147C end:0x802316A8
+	.text       start:0x80231348 end:0x802316A8
 
 dlls/2EE/dll_2EE.c:
 	.text       start:0x802316A8 end:0x802316D4
@@ -2102,7 +2291,7 @@ dlls/2FF/BrokenPipe.c:
 	.text       start:0x80237868 end:0x802379AC
 
 dlls/300/CombustionSourc.c:
-	.text       start:0x80237A0C end:0x80238610
+	.text       start:0x802379AC end:0x80238610
 
 dlls/301/DustMoteSource.c:
 	.text       start:0x80238610 end:0x80238898
@@ -2138,13 +2327,13 @@ dlls/30B/Andross_30B.c:
 	.text       start:0x8023DEC8 end:0x8023E724
 
 dlls/30C/AndrossBrain.c:
-	.text       start:0x8023E794 end:0x8023E980
+	.text       start:0x8023E724 end:0x8023E980
 
 dolphin/os/PPCArch.c:
 	.text       start:0x8023E980 end:0x8023E9D4
 
 dolphin/os/OS.c:
-	.text       start:0x8023E9D4 end:0x8023F258
+	.text       start:0x8023E9D4 end:0x8023F26C
 
 dolphin/os/OSAlarm.c:
 	.text       start:0x8023F26C end:0x8023F914
@@ -2173,8 +2362,35 @@ dolphin/os/OSFont.c:
 dolphin/os/OSInterrupt.c:
 	.text       start:0x80241AF4 end:0x8024235C
 
+dolphin/os/OSLink.c:
+	.text       start:0x8024235C end:0x80242374
+
+dolphin/os/OSMessage.c:
+	.text       start:0x80242374 end:0x80242578
+
+dolphin/os/OSMemory.c:
+	.text       start:0x80242578 end:0x80242858
+
+dolphin/os/OSMutex.c:
+	.text       start:0x80242858 end:0x802428C8
+
+dolphin/os/OSReboot.c:
+	.text       start:0x802428C8 end:0x80242AE0
+
+dolphin/os/OSReset.c:
+	.text       start:0x80242AE0 end:0x80242EB4
+
+dolphin/os/OSResetSW.c:
+	.text       start:0x80242EB4 end:0x80243240
+
 dolphin/os/OSRtc.c:
 	.text       start:0x80243240 end:0x80243DFC
+
+dolphin/os/OSStopwatch.c:
+	.text       start:0x80243DFC end:0x80243F9C
+
+dolphin/os/OSSync.c: comment:0
+	.text       start:0x80243F9C end:0x80244020
 
 dolphin/os/OSThread.c:
 	.text       start:0x80244020 end:0x80245020
@@ -2182,7 +2398,11 @@ dolphin/os/OSThread.c:
 dolphin/os/OSTime.c:
 	.text       start:0x80245020 end:0x802450A4
 
+runtime/__start.c:
+	.init       start:0x80003100 end:0x80003330
+
 dolphin/os/__ppc_eabi_init.c:
+	.init       start:0x80003330 end:0x80003384
 	.text       start:0x802450A4 end:0x80245138
 
 dolphin/db/db.c:
@@ -2200,6 +2420,9 @@ dolphin/mtx/mtx44.c:
 dolphin/mtx/vec.c:
 	.text       start:0x80245A74 end:0x80245CFC
 
+dolphin/mtx/psmtx.c:
+	.text       start:0x80245CFC end:0x80245D48
+
 dolphin/dvd/dvdlow.c:
 	.text       start:0x80245D48 end:0x80246B9C
 
@@ -2211,6 +2434,9 @@ dolphin/dvd/dvd.c:
 
 dolphin/dvd/dvdqueue.c:
 	.text       start:0x80249D50 end:0x8024A054
+
+dolphin/dvd/dvderror.c:
+	.text       start:0x8024A054 end:0x8024A1EC
 
 dolphin/dvd/fstload.c:
 	.text       start:0x8024A1EC end:0x8024A42C
@@ -2240,10 +2466,16 @@ dolphin/dsp/dsp_task.c:
 	.text       start:0x8024F608 end:0x8024FE8C
 
 dolphin/os/OSSerial.c:
-	.text       start:0x8024FE8C end:0x80250FD4
+	.text       start:0x8024FE8C end:0x8025156C
+
+dolphin/si/SISamplingRate.c:
+	.text       start:0x8025156C end:0x80251674
 
 dolphin/os/OSExi.c:
 	.text       start:0x80251674 end:0x80252F10
+
+dolphin/exi/EXIUart.c:
+	.text       start:0x80252F10 end:0x80253180
 
 dolphin/gx/GXInit.c:
 	.text       start:0x80253180 end:0x8025426C
@@ -2279,7 +2511,7 @@ dolphin/gx/GXPixel.c:
 	.text       start:0x8025A650 end:0x8025AD98
 
 dolphin/gx/GXDraw.c:
-	.text       start:0x8025AD98 end:0x8025B0B4
+	.text       start:0x8025AD98 end:0x8025B0B8
 
 dolphin/gx/GXDisplayList.c:
 	.text       start:0x8025B0B8 end:0x8025B2C4
@@ -2329,13 +2561,320 @@ dolphin/card/CARDDelete.c:
 dolphin/card/CARDStat.c:
 	.text       start:0x80261990 end:0x80261E70
 
+dolphin/thp/THPDec.c:
+	.text       start:0x80261E70 end:0x802693E4
+
+dolphin/thp/THPAudio.c:
+	.text       start:0x802693E4 end:0x80269914
+
+dolphin/amcstubs/AmcExi2Stubs.c:
+	.text       start:0x80269914 end:0x80269944
+
+dolphin/odemustubs/odemustubs.c:
+	.text       start:0x80269944 end:0x8026994C
+
+musyx/seq.c:
+	extab       start:0x80005600 end:0x80005668
+	extabindex  start:0x80005CA0 end:0x80005D3C
+	.text       start:0x8026994C end:0x8026CF34
+
 musyx/synth.c:
-	extab       start:0x80005690 end:0x80005710
-	extabindex  start:0x80005D78 end:0x80005E38
-	.text       start:0x8026E270 end:0x80270098
+	extab       start:0x80005668 end:0x80005718
+	extabindex  start:0x80005D3C end:0x80005E44
+	.text       start:0x8026CF34 end:0x802700BC
+
+musyx/seq_api.c:
+	extab       start:0x80005718 end:0x80005740
+	extabindex  start:0x80005E44 end:0x80005E80
+	.text       start:0x802700BC end:0x80270254
+
+musyx/snd_synthapi.c:
+	extab       start:0x80005740 end:0x800057A8
+	extabindex  start:0x80005E80 end:0x80005F1C
+	.text       start:0x80270254 end:0x80270950
+
+musyx/stream.c:
+	extab       start:0x800057A8 end:0x800057C0
+	extabindex  start:0x80005F1C end:0x80005F40
+	.text       start:0x80270950 end:0x80271464
+
+musyx/synthdata.c:
+	extab       start:0x800057C0 end:0x80005860
+	extabindex  start:0x80005F40 end:0x80006030
+	.text       start:0x80271464 end:0x80272E10
+
+musyx/synthmacros.c:
+	extab       start:0x80005860 end:0x80005938
+	extabindex  start:0x80006030 end:0x80006174
+	.text       start:0x80272E10 end:0x80276950
+
+musyx/synthvoice.c:
+	extab       start:0x80005938 end:0x80005968
+	extabindex  start:0x80006174 end:0x800061BC
+	.text       start:0x80276950 end:0x80277F98
+
+musyx/synth_ac.c:
+	extab       start:0x80005968 end:0x80005970
+	extabindex  start:0x800061BC end:0x800061C8
+	.text       start:0x80277F98 end:0x802780C4
+
+musyx/synth_adsr.c:
+	extab       start:0x80005970 end:0x800059A0
+	extabindex  start:0x800061C8 end:0x80006210
+	.text       start:0x802780C4 end:0x80278770
+
+musyx/synth_vsamples.c:
+	extab       start:0x800059A0 end:0x800059C0
+	extabindex  start:0x80006210 end:0x80006240
+	.text       start:0x80278770 end:0x80278ED8
+
+musyx/s_data.c:
+	extab       start:0x800059C0 end:0x800059E8
+	extabindex  start:0x80006240 end:0x8000627C
+	.text       start:0x80278ED8 end:0x802794BC
+
+musyx/hw_dspctrl.c:
+	extab       start:0x800059E8 end:0x80005A30
+	extabindex  start:0x8000627C end:0x800062E8
+	.text       start:0x802794BC end:0x8027CD38
+
+musyx/hw_volconv.c:
+	extab       start:0x80005A30 end:0x80005A38
+	extabindex  start:0x800062E8 end:0x800062F4
+	.text       start:0x8027CD38 end:0x8027D4D0
+
+musyx/snd3d.c:
+	extab       start:0x80005A38 end:0x80005A68
+	extabindex  start:0x800062F4 end:0x8000633C
+	.text       start:0x8027D4D0 end:0x8027EAD0
+
+musyx/snd_init.c:
+	extab       start:0x80005A68 end:0x80005A78
+	extabindex  start:0x8000633C end:0x80006354
+	.text       start:0x8027EAD0 end:0x8027EC3C
+
+musyx/snd_math.c:
+	.text       start:0x8027EC3C end:0x8027ED9C
+
+musyx/snd_midictrl.c:
+	extab       start:0x80005A78 end:0x80005B20
+	extabindex  start:0x80006354 end:0x80006450
+	.text       start:0x8027ED9C end:0x802808E8
+
+musyx/snd_service.c:
+	extab       start:0x80005B20 end:0x80005B30
+	extabindex  start:0x80006450 end:0x80006468
+	.text       start:0x802808E8 end:0x80280A6C
+
+musyx/hardware.c:
+	extab       start:0x80005B30 end:0x80005BD0
+	extabindex  start:0x80006468 end:0x80006558
+	.text       start:0x80280A6C end:0x80281A2C
+
+musyx/hw_aramdma.c:
+	extab       start:0x80005BD0 end:0x80005BF8
+	extabindex  start:0x80006558 end:0x80006594
+	.text       start:0x80281A2C end:0x802820FC
+
+musyx/hw_dolphin.c:
+	extab       start:0x80005BF8 end:0x80005C68
+	extabindex  start:0x80006594 end:0x8000663C
+	.text       start:0x802820FC end:0x802825F8
+
+musyx/hw_memory.c:
+	extab       start:0x80005C68 end:0x80005C78
+	extabindex  start:0x8000663C end:0x80006654
+	.text       start:0x802825F8 end:0x8028264C
+
+musyx/reverb_fx.c:
+	extab       start:0x80005C78 end:0x80005C88
+	extabindex  start:0x80006654 end:0x8000666C
+	.text       start:0x8028264C end:0x802826E4
+
+musyx/reverb.c:
+	extab       start:0x80005C88 end:0x80005C98
+	extabindex  start:0x8000666C end:0x80006684
+	.text       start:0x802826E4 end:0x80282EB0
+
+dolphin/odemu/DebuggerDriver.c:
+	.text       start:0x80282EB0 end:0x80283388
+
+dolphin/odemu/odemuexi.c:
+	.text       start:0x80283388 end:0x80283930
+
+runtime/va_arg.c:
+	.text       start:0x80283930 end:0x802839F8
+
+runtime/runtime.c:
+	.text       start:0x80283A40 end:0x80284164
+
+msl/dolphin_heap.c:
+	.text       start:0x80284248 end:0x802842E8
+
+metrotrk/mainloop.c:
+	.text       start:0x802842E8 end:0x802843E0
+
+metrotrk/nubevent.c:
+	.text       start:0x802843E0 end:0x80284608
+
+metrotrk/nubinit.c:
+	.text       start:0x80284608 end:0x80284788
+
+metrotrk/msg.c:
+	.text       start:0x80284788 end:0x80284964
+
+metrotrk/msgbuf.c:
+	.text       start:0x80284964 end:0x80285390
+
+metrotrk/serpoll.c:
+	.text       start:0x80285390 end:0x8028575C
+
+metrotrk/usr_put.c:
+	.text       start:0x8028575C end:0x802857E8
+
+metrotrk/dispatch.c:
+	.text       start:0x802857E8 end:0x80285884
+
+metrotrk/msghndlr.c:
+	.text       start:0x80285884 end:0x802880E4
+
+metrotrk/support.c:
+	.text       start:0x802880E4 end:0x802889A4
+
+metrotrk/mutex_TRK.c:
+	.text       start:0x802889A4 end:0x802889BC
+
+metrotrk/notify.c:
+	.text       start:0x802889BC end:0x80288A94
+
+metrotrk/flush_cache.c:
+	.text       start:0x80288A94 end:0x80288ACC
+
+runtime/__mem.c:
+	.init       start:0x80003384 end:0x800034C0
+
+metrotrk/mem_TRK.c:
+	.init       start:0x800034C0 end:0x80003514
+	.text       start:0x80288ACC end:0x80288B88
+
+metrotrk/targimpl.c:
+	.text       start:0x80288B88 end:0x8028A420
+
+metrotrk/targsupp.s:
+	.text       start:0x8028A420 end:0x8028A440
+
+metrotrk/__exception.s:
+	.init       start:0x80003514 end:0x80005448
+
+metrotrk/dolphin_trk.c:
+	.init       start:0x80005448 end:0x8000554C
+	.text       start:0x8028A440 end:0x8028A580
+
+metrotrk/mpc_7xx_603e.c:
+	.text       start:0x8028A580 end:0x8028A8F8
+
+metrotrk/main_TRK.c:
+	.text       start:0x8028A8F8 end:0x8028A93C
+
+metrotrk/dolphin_trk_glue.c:
+	.text       start:0x8028A93C end:0x8028ADE8
+
+metrotrk/targcont.c:
+	.text       start:0x8028ADE8 end:0x8028AE1C
+
+metrotrk/target_options.c:
+	.text       start:0x8028AE1C end:0x8028AE38
+
+metrotrk/mslsupp.c:
+	.text       start:0x8028AE38 end:0x8028AF78
+
+msl/abort_exit.c:
+	.text       start:0x8028AF78 end:0x8028B044
+
+msl/alloc.c:
+	.text       start:0x8028B044 end:0x8028B5AC
+
+msl/ansi_files.c:
+	.text       start:0x8028B5AC end:0x8028B6B4
+
+msl/ansi_fp.c:
+	.text       start:0x8028B6B4 end:0x8028C2CC
+
+msl/buffer_io.c:
+	.text       start:0x8028C2CC end:0x8028C3C4
+
+msl/direct_io.c:
+	.text       start:0x8028C3C4 end:0x8028C6F0
+
+msl/file_io.c:
+	.text       start:0x8028C6F0 end:0x8028C8E8
+
+msl/FILE_POS.c:
+	.text       start:0x8028C8E8 end:0x8028CBB4
+
+msl/mbstring.c:
+	.text       start:0x8028CBB4 end:0x8028CCF8
+
+msl/mem.c:
+	.text       start:0x8028CCF8 end:0x8028CE68
+
+msl/mem_funcs.c:
+	.text       start:0x8028CE68 end:0x8028D148
+
+msl/misc_io.c:
+	.text       start:0x8028D148 end:0x8028D158
+
+msl/printf.c:
+	.text       start:0x8028D158 end:0x8028F0B4
+
+msl/rand.c:
+	.text       start:0x8028F0B4 end:0x8028F0DC
+
+msl/string.c:
+	.text       start:0x8028F0DC end:0x8028F3B8
+
+msl/wchar_io.c:
+	.text       start:0x8028F3B8 end:0x8028F440
+
+msl/s_ceil.c:
+	.text       start:0x8028F440 end:0x8028F584
+
+msl/s_copysign.c:
+	.text       start:0x8028F584 end:0x8028F5AC
+
+msl/s_floor.c:
+	.text       start:0x8028F5AC end:0x8028F6F4
+
+msl/s_frexp.c:
+	.text       start:0x8028F6F4 end:0x8028F780
+
+msl/s_ldexp.c:
+	.text       start:0x8028F780 end:0x8028F944
+
+msl/s_modf.c:
+	.text       start:0x8028F944 end:0x8028FA40
+
+main/fastmath.c:
+	.text       start:0x8028FA40 end:0x80291D28
+
+dolphin/os/PPCArch2.c:
+	.text       start:0x80291D28 end:0x80291D44
+
+msl/ctype.c:
+	.text       start:0x80291D44 end:0x80291D6C
+
+msl/uart_console_io.c:
+	.text       start:0x80291D6C end:0x80291E04
+
+msl/trigf.c:
+	.text       start:0x80291E04 end:0x802922A0
+	.ctors      start:0x802B2F64 end:0x802B2F68
+
+msl/powf.c:
+	.text       start:0x802922A0 end:0x80292A1C
 
 main/fox.c:
-	.text       start:0x80292A1C end:0x802B0DE0
+	.text       start:0x80292A1C end:0x802B1160
 
 dlls/1E1/SC_lightfoot.c:
 	.text       start:0x802B1160 end:0x802B2F58
