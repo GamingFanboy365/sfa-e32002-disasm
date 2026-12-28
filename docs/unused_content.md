@@ -80,7 +80,7 @@ them afterwards (No reference found). The kiosk build takes its text from the `g
 | `STORYBOARD.bin`, `.tab`, `.ind` | 92 drawings, see [below](#storyboard) | Proven |
 | `default.dol` | An older game program, see [below](#the-older-program) | Proven |
 | `splashScreen.bin` | 640 x 480 picture (YUV, 2 bytes per pixel): the silver fox emblem with "STARFOX ADVENTURES" and, below it, "DINOSAUR PLANET" | Proven |
-| `rebirth.thp` | Film, 640 x 480, 27 seconds, with sound: a dark forest, a glowing blue cocoon with a figure inside, then the title "Rebirth" in root-like letters. It begins with "(c)2000 Nintendo". Nothing in it shows Star Fox | Proven. Probable: part of the GameCube demonstration [Rebirth](https://nintendoworldreport.com/guide/1792/gamecube-faq-spaceworld-demos) |
+| `rebirth.thp` | Film, 640 x 480, 27 seconds, with sound: "(c)2000 Nintendo", a dark forest, a glowing blue cocoon, a walking tree with blue eyes, the title "Rebirth" in root-like letters. It is the GameCube demonstration [Rebirth](https://nintendoworldreport.com/guide/1792/gamecube-faq-spaceworld-demos) of Space World 2000 and has nothing to do with Star Fox | Proven: title, year and the tree creature agree |
 | `crap starfox.h4m` | Trailer in the HVQM4 format, 320 x 240, 76 seconds, without sound, see [below](#an-older-trailer) | Proven |
 | `dnt-02.tpl` | Two 256 x 256 textures. The second is a pattern of green and orange hexagons | Proven; purpose Unknown |
 | `LEVELNAMES.bin`, `LEVELS.bin` | An early level list with names that no later map has: "Yeti Mountain", "Force Point 1", "Snowball Mines", "Test Room", "Intro Sequence", "Krazoa Hall" | Proven |

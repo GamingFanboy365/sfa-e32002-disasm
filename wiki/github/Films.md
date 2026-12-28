@@ -35,9 +35,9 @@ There is no date in the file. The same display was at Space World in August 2001
 
 ## rebirth.thp
 
-A dark forest, a glowing blue cocoon with a figure in it, then "Rebirth" in letters made of roots. The first picture says "(c)2000 Nintendo". (Proven)
+The GameCube demonstration *Rebirth*. After "(c)2000 Nintendo" the film shows a dark forest, a glowing blue cocoon that bursts, and a walking tree with blue eyes. The title is written in letters made of roots, and the tree walks off towards the light. (Proven)
 
-This is a demonstration film for the GameCube. A report of March 2001 describes *Rebirth*, first shown at Nintendo's Space World show, as "a mysterious tree creature wandering through the forest", and gives Mix-Core as its maker [1]. That the film on this disc is a part of that work follows from the title, the year and the forest. (Probable) Why it is here is unknown; it may have served to test the film player.
+*Rebirth* was at Nintendo's show Space World 2000. A report describes it as "a mysterious tree creature wandering through the forest" [1], and it is said to be by Mix-Core [2]. Title, year and creature agree, so this is the same work. (Proven) Whether the 27 seconds are all that was shown there is unknown. So is the reason why the film is on this disc; it may have served to test the film player. (Probable)
 
 ## Watch them
 
@@ -46,6 +46,7 @@ This is a demonstration film for the GameCube. A report of March 2001 describes 
 ## Sources
 
 1. [Nintendo World Report: Spaceworld Demos, 7 March 2001](https://nintendoworldreport.com/guide/1792/gamecube-faq-spaceworld-demos)
-2. Disc: the three films, strings of `main.dol`, `OBJECTS.bin`
+2. [Unseen64: Rebirth, GameCube tech demo](https://www.unseen64.net/2008/04/08/rebirth-gc-fmv-tech-demo/). It gives the year of the show as 2003 in the text, but 2000 with its video
+3. Disc: the three films, strings of `main.dol`, `OBJECTS.bin`
 
 Categories: The build, Unused content
