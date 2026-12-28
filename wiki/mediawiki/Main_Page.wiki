@@ -18,6 +18,8 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 | [[SharpClaw]] || The army of General Scales; five kinds are placed in maps
 |-
 | [[ThornTail]] || The tribe of ThornTail Hollow
+|-
+| [[WarpStone]] || The talking stone of ThornTail Hollow; still called SwapStone in the files
 |}
 
 == Places ==
@@ -30,6 +32,12 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 | [[Dark Ice Mines]] || Two mine maps and a boss arena
 |-
 | [[CloudRunner Fortress]] || Fortress, dungeon, race, and two parts marked as not used
+|-
+| [[Krazoa Palace]] || Home of the Spirits, called Warlock Mountain in ''Dinosaur Planet''
+|-
+| [[Ice Mountain]] || Snow bike race and prison; a chapter of the demo
+|-
+| [[Arwing levels]] || Five flights through gold rings, and the fight with Andross
 |}
 
 == Items ==
@@ -38,12 +46,18 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 ! Article !! In one line
 |-
 | [[Scarab]] || The currency, with values and bag sizes read from the code
+|-
+| [[Arwing]] || Fox's ship, flying and landed, with values read from the code
+|-
+| [[Staff]] || Krystal's weapon, its upgrades and what it works on
 |}
 
 == The build ==
 
 {| class="wikitable"
 ! Article !! In one line
+|-
+| [[Game Front]] || Title screen, options and chapter list
 |-
 | [[Unused content]] || Short overview with links to the detailed documents
 |-

@@ -1,0 +1,135 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Krazoa Palace
+|-
+! scope="row" style="text-align: left;" | Role
+| Place where the Krazoa Spirits are returned
+|-
+! scope="row" style="text-align: left;" | Map
+| 0x0B "Krazoa Palace", 12 x 16 blocks, 455 placements
+|-
+! scope="row" style="text-align: left;" | Folder
+| <code>warlock</code> (<code>mod16</code>)
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>Warlock</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>WM</code>, for Warlock Mountain
+|-
+! scope="row" style="text-align: left;" | Older name
+| Warlock Mountain
+|}
+
+'''Krazoa Palace''' is "an ancient palace of mysterious power", "once home to the magical Krazoa race" (message 0x44D). The Spirits of the Krazoa have to be brought back to it: message 0x285 speaks of six. The screen name is message 0x42C, shown by the map's control object <code>WM_LevelControl</code>.
+
+== In this build ==
+
+The palace is a full map: 36 of the 37 landscape blocks that it needs are on the disc.
+
+{| class="wikitable"
+! Objects in map 0x0B !! Number !! DLL
+|-
+| <code>WM_WallTorch</code> || 56 || 0x232
+|-
+| <code>WM_seqpoint</code> || 19 || 0x239
+|-
+| <code>LargeCrate</code> || 14 || &nbsp;
+|-
+| <code>HagabonMK2</code> || 12 || &nbsp;
+|-
+| <code>WM_drape</code> || 11 || &nbsp;
+|-
+| <code>sharpclawGrunt</code> ([[SharpClaw]]) || 8 || 0x0CC
+|-
+| <code>WM_spiritplace</code> (924) || 6 || 0x238
+|-
+| <code>WM_deaddino</code> (907) || 5 || 0x2D3
+|-
+| <code>Transporter</code> || 5 || &nbsp;
+|-
+| <code>Landed_Arwing</code> (1200, see [[Arwing]]) || 2 || 0x121
+|-
+| <code>WM_krazoastatue</code> (865, 866), <code>WM_newcrystal</code> (867), <code>WM_LaserTarget</code>, <code>WM_padlock</code>, <code>SB_Cloudrunner</code> || 1 each || &nbsp;
+|-
+| <code>WM_LevelControl</code> (935) || 1 || 0x235
+|}
+
+* There are six <code>WM_spiritplace</code> objects, as many as the Spirits in message 0x285. (Proven count; that each one takes one Spirit is Probable)
+* The five <code>WM_deaddino</code> use model 11, not a model of their own.
+* Dying EarthWalkers inside the palace explain the controls (messages 0x4C to 0x4F): rolling, looking around, side steps. They also say that General Scales attacked to capture the Spirits.
+* The Spirits are called "Peace Spirits" in message 0x50B5.
+
+=== Bringing back a Spirit ===
+
+The player comes here by [[WarpStone]]. The passage map 0x42 "LinkA" checks which Spirit the player holds, sets the act of the palace, and warps. (Proven from the code at 0x8020D10C, not played)
+
+{| class="wikitable"
+! Game bit held !! Act of map 0x0B !! Warp
+|-
+| 0xBFD || 2 || 0x20
+|-
+| 0x0FF || 3 || 0x22
+|-
+| 0xC6E || 4 || 0x22
+|-
+| 0xC85 || 5 || 0x22
+|}
+
+So the code has a way back for four Spirits. The task texts go up to a fifth (0xFC, 0x13C, 0x165, 0x17E, 0x1A3). Two later task texts give away the end of the story: "Found the Krazoa Throne Room" (0x1A7) and "The Krazoa was Andross" (0x1A8). No map is named after a throne room.
+
+== Internal names ==
+
+The palace had another name in ''Dinosaur Planet'', and the files keep it. (Proven)
+
+{| class="wikitable"
+! Where !! What it says
+|-
+| ''Dinosaur Planet'' ROM of December 2000, map 0x0B || "Warlock Mountain"
+|-
+| This disc, map 0x0B || "Krazoa Palace"
+|-
+| ''Dinosaur Planet'' ROM, map 0x03 || "Krazoa Palace", a different map
+|-
+| This disc, map 0x03 || "ZNot Used - Krazoa Palace"
+|-
+| <code>LEVELNAMES.bin</code>, which neither executable names || "Warlock Mountain"
+|-
+| [[Debug executable]], developer menu || both "Warlock-Mountain" and "Krazoa Palace"
+|}
+
+* In the ROM most of the objects are called <code>WL_...</code>. All 35 of those names come back here as <code>WM_...</code>.
+* The ROM's text has "You cannot go to Warlock Mountain until you are carrying a Spirit!" This build has the same rule for the palace.
+* Source files in the debug executable include <code>WMlevcontrol.c</code>, <code>WMgeneralscales.c</code> and <code>wmcrystal.c</code>.
+* Music names include <code>inside_warlock</code>, <code>warlockmagic</code> and <code>krazoa_doors_open</code>.
+
+== Related maps ==
+
+{| class="wikitable"
+! Map !! Name !! Placements !! Notes
+|-
+| 0x03 || "ZNot Used - Krazoa Palace" || 51 || The older place with this name. The landscape is missing. Warps 0x5D and 0x5E lead here, and nothing was found that uses them
+|-
+| 0x14 || "ZNot Used - Krazoa Shrine" || 46 || 10 <code>Krazcol</code>
+|-
+| 0x16 || "krazchamber" || 1 || &nbsp;
+|-
+| 0x2D || "ZNot Used - WMinsert" || 4 || <code>WM</code> is the prefix of this palace
+|}
+
+== Not in any map ==
+
+* 41 objects with the prefix <code>WM</code> are not placed. They include planets, a sun, a spell book, a laser beam, podiums and a worm.
+* <code>WM_Galleon</code> is created only by <code>WM_ObjCreator</code>, and that object is placed nowhere either.
+* <code>WM_GeneralScale</code> (906, DLL 0x236) is not in the palace. It is placed once, in map 0x2B.
+* The Krazoa themselves, <code>Krazoa</code> (150), <code>WM_Krazoa1</code> and <code>2</code> (878, 879), <code>KP_AnimKrazoa</code> (694) and <code>MMP_Krazoa</code>, all use model 617; <code>KP_RedKrazoa</code> (695) uses model 618. They are run by the cutscene DLL 0x0C9, so not being placed is normal for them.
+* The objects with the prefix <code>KP</code>, such as <code>KP_console_fire</code> and <code>KP_textblock_fi</code> with their versions for the other elements, are in no map. The ROM has them too. The exception is <code>KP_Transporter</code>, with two in map 0x03.
+
+See [[Unused content]] for more.
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>WARPTAB.bin</code>, <code>LEVELNAMES.bin</code>, <code>gametext</code>, code of DLLs 0x235 and 0x264 in <code>main.dol</code>, strings of <code>default.dol</code>
+* Map names, object names and text in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]
+[[Category:Dinosaur Planet leftovers]]

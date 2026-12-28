@@ -56,7 +56,7 @@ For its own date, <code>main.dol</code> has the string <code>dino_np_internalUTD
 
 Pepper says that "The head honchos at Nintendo have set up an exclusive E3 mission for you." So this menu was made for a show. Rob's text is about fighting with the staff, and does not name its level.
 
-The data of the shipped build has another list instead, in the text set <code>FrontEnd</code>: CHAPTER SELECT, Play Full Game, Ice Mountain, ArWing, ThornTail Hollow (messages 0x450 to 0x454).
+The shipped build has another list instead, on its [[Game Front]]. The English text of the set <code>FrontEnd</code> is: CHAPTER SELECT, Play Full Game, Ice Mountain, ArWing, ThornTail Hollow (messages 0x450 to 0x454). The French and Japanese texts hold other lists.
 
 == Older story text ==
 

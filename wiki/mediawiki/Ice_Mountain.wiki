@@ -1,0 +1,108 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Ice Mountain
+|-
+! scope="row" style="text-align: left;" | Role
+| Level with a snow bike race; second entry of the demo's chapter list
+|-
+! scope="row" style="text-align: left;" | Map
+| 0x17 "Ice Mountain", 8 x 9 blocks, 794 placements
+|-
+! scope="row" style="text-align: left;" | Folder
+| <code>icemountain</code> (<code>mod31</code>)
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>IceMountain</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>IM</code>
+|-
+! scope="row" style="text-align: left;" | Older name
+| "NewIceMt1"
+|}
+
+'''Ice Mountain''' is "a huge mountain that towers above the planet", used by the [[SharpClaw]] "as a makeshift prison" (message 0x44F). [[Tricky]] has been taken there, and Fox comes to free him (messages 0x501C and 0x105). It is one of the four chapters of the demo.
+
+== In the demo ==
+
+Choosing "Ice Mountain" in the chapter list of the [[Game Front]] loads map 0x17 in act 1. Fox stands on a glowing round platform in a dark cave lit by a torch, with three hearts and a "Staff" button on the display. (Seen in an emulator run without further input)
+
+All 48 landscape blocks that the map needs are on the disc.
+
+{| class="wikitable"
+! Objects in map 0x17 !! Number !! DLL
+|-
+| <code>SnowTree4</code>, <code>SnowTree1</code> || 298, 29 || 0x2FE
+|-
+| <code>checkpoint4</code> || 69 || &nbsp;
+|-
+| <code>PoleFlame</code> || 47 || &nbsp;
+|-
+| <code>SnowLog</code> || 39 || &nbsp;
+|-
+| <code>HangingLight</code> || 33 || &nbsp;
+|-
+| <code>DIMSnowHorn1</code> || 5 || &nbsp;
+|-
+| <code>fuelCell</code> (see [[Arwing]]) || 3 || 0x129
+|-
+| <code>sharpclawSnowcl</code> || 2 || &nbsp;
+|-
+| <code>StaffBoulderLif</code> (see [[Staff]]) || 2 || 0x122
+|-
+| <code>IMSnowBike</code> (459) || 1 || 0x29D
+|-
+| <code>IMSnowClawBike</code> (460), <code>IMSnowClawBike2</code> (461) || 1 each || 0x29D
+|-
+| <code>IMSnowClaw</code> (462), <code>IMSnowClaw2</code> (463) || 1 each || 0x2A4
+|-
+| <code>IMPrisonGate</code> (464), <code>IMFence</code> (472) || 1 each || 0x116
+|-
+| <code>IMAnimSpaceCraf</code> (467), <code>IMSpaceRingGen</code> (471) || 1 each || 0x188, 0x18B
+|-
+| <code>IMIceMountain</code> (454), the control object || 1 || 0x183
+|}
+
+=== The race ===
+
+Fox races SharpClaws on snow bikes: the map holds one bike for him and two for SnowClaws. The task text says "Raced SharpClaws on Ice Mountain" and warns of falling ice (0x106). The object for that ice, <code>IMIcicle</code> (457), is however only placed in map 0x19, which is marked as not used. The other texts are "WRONG WAY" (0x475) and "Press A To Replay Race" (0x2715). Music names on the disc include <code>ice_race</code>, <code>new_ice_race</code>, <code>win_ice_race</code> and <code>lose_ice_race</code>. The bikes share DLL 0x29D with the race of [[CloudRunner Fortress]].
+
+=== The way out leads to the title screen ===
+
+In the code of <code>IMIceMountain</code> (from 0x801A46BC), the exit of the level sets act 1 of map 0x42 "LinkA - Warpstone to Others" and warps there. The control object of map 0x42 answers act 1 by loading map 0x3F "[[Game Front]]". The chapter therefore ends at the title screen and not in the next area. (Proven from the code, not played)
+
+The [[WarpStone]] uses the same passage. Its code still releases the data of map 0x17, a sign that this route once led to Ice Mountain. (Probable)
+
+== Other maps ==
+
+{| class="wikitable"
+! Map !! Name !! Placements !! Notes
+|-
+| 0x18 || "ZNot Used - Ice Mountain 2" || 49 || 33 checkpoints, 13 <code>MagicDust</code>; not placed in the world, only an old landscape file
+|-
+| 0x19 || "ZNot Used - Ice Mountain 3" || 73 || 38 checkpoints, 8 <code>IMIcicle</code>; part of the landscape is missing
+|-
+| 0x66 || <code>imspacecraft</code> || 8 || A movable piece: the space craft with 7 engine flames
+|}
+
+The checkpoints in 0x18 and 0x19 suggest that they were further parts of a longer race. (Probable)
+
+== Internal names ==
+
+* The ''Dinosaur Planet'' ROM of December 2000 calls the maps "NewIceMt1", "NewIceMt2" and "NewIceMt3". Its text already uses the name Ice Mountain, and mentions a race and a key for the snow bike.
+* <code>LEVELNAMES.bin</code>, which neither executable names, has "Ice Mountain 2", all three "NewIceMt" names, and a "Yeti Mountain". Whether the last is the same place is Unknown.
+* Every <code>IM</code> object listed here has the same name in the ROM.
+* Source files in the debug executable: <code>IMicicle.c</code>, <code>IMspacecraft.c</code>, <code>IMsnowbike.c</code>.
+
+== Not in any map ==
+
+<code>IMIcePillar</code> (458), <code>IMSpaceThruster</code> (468), <code>IMSpaceRing</code> (469) and <code>IMSpaceTractor</code> (470) are not placed. <code>IMSpaceRing</code> uses the same model (112) as the placed <code>IMSpaceRingGen</code>, so the generator may create it. (Not checked)
+
+Two <code>IM</code> objects ended up elsewhere: <code>IMMagicLight</code> (465) and <code>IMMagicLightHol</code> (466) are in map 0x0A "SnowHorn Wastes". <code>IMSnowBike</code> is also in maps 0x05 "Rolling Demo - Just In Case" and 0x13 "DarkIce Mines - Top" ([[Dark Ice Mines]]).
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>LEVELNAMES.bin</code>, <code>gametext</code>, code of DLLs 0x183 and 0x264 in <code>main.dol</code>, strings of <code>default.dol</code>
+* Map names, object names and text in the ''Dinosaur Planet'' ROM of December 2000
+* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/debugging.md How the emulator runs were made]
+
+[[Category:Places]]

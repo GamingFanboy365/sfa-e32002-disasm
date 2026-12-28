@@ -1,0 +1,97 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Staff
+|-
+! scope="row" style="text-align: left;" | Role
+| Weapon and tool of the player
+|-
+! scope="row" style="text-align: left;" | Objects
+| <code>staff</code> (15), <code>staffAnim</code> (17), <code>staffEnd</code> (18), <code>SH_staff</code> (670)
+|-
+! scope="row" style="text-align: left;" | Type
+| 0x69
+|-
+! scope="row" style="text-align: left;" | DLLs
+| 0x0E4 (weapon), 0x122 (things it works on), 0x1DD (lying in the Hollow)
+|-
+! scope="row" style="text-align: left;" | Model
+| 120; <code>staffEnd</code> uses 121 to 125
+|-
+! scope="row" style="text-align: left;" | Source file
+| <code>staffaction.c</code> (debug executable)
+|}
+
+The '''staff''' belongs to [[Krystal]] and is found by [[Fox McCloud]]: "KRYSTAL'S STAFF", "Weapon of magical power." (message 0x2814). He fights with it, and with upgrades it shoots fire, freezes, shakes the ground and lifts him onto ledges.
+
+== Finding it ==
+
+Krystal loses it in the storm at the start of the game ("My staff!", 0x4E89). <code>SH_staff</code> is placed once, in map 0x07 [[ThornTail Hollow]]. Picking it up sets game bit 0x18B, and the object does not appear again. (Proven) A recorded message from Krystal follows (0x529F). The task text is "Discovered Krystal's staff." (0xFE).
+
+Another set of texts, in CloudRunner Fortress, calls it "FOX'S STAFF" and "Ultimate in weapon technology." (0x277C).
+
+== Upgrades ==
+
+Names from the texts of the magic caves and of the menu:
+
+{| class="wikitable"
+! Upgrade !! Message !! Use
+|-
+| Fire Blaster || 0x24D || "your first Staff Upgrade"
+|-
+| Rocket Boost || 0x342 || Lifts Fox from a boost pad
+|-
+| Portal Device || 0x343 || Opens magical doorways (0x3B7)
+|-
+| Ice Blast || 0x344 || &nbsp;
+|-
+| Ground Quake || 0x3E5 || Breaks switches, knocks enemies over (0x3C2)
+|-
+| Super Ground Quake || 0x3AB || Only a name in the list of the menu
+|-
+| Staff Hit Booster || 0x4A0 || More damage. Sold in the shop, <code>SPStaffHitBoost</code> (959)
+|}
+
+The caves are map 0x36, with six <code>MCUpgrade</code> objects and nine <code>MCStaffEffect</code> (1191, DLL 0x307). The upgrades use staff energy, which comes from gems (0x248) and from Magic Plants (0x98).
+
+== What it works on ==
+
+DLL 0x122 runs everything that the staff is pushed into. (Proven)
+
+{| class="wikitable"
+! Object !! Number !! Placed !! Model
+|-
+| <code>StaffBoostPad</code> || 1459 || 30 || 128
+|-
+| <code>StaffBoulderLif</code> || 1460 || 18 || 129
+|-
+| <code>StaffBoulderLif</code> || 1461 || 8 || 130
+|-
+| <code>StaffBoulderFli</code> || 1462 || 2 || 131
+|-
+| <code>StaffLeverOneWa</code> || 1463 || 45 || 132
+|-
+| <code>StaffLeverTwoWa</code> || 1464 || 14 || 133
+|-
+| <code>LINKStaffLeverO</code> || 480 || 1 || 1244
+|}
+
+Object names are cut to 15 characters: one-way and two-way levers, and boulders to lift or flip. (The last two words are Probable)
+
+== The sword next to it ==
+
+Object 14 is a <code>sword</code>, run by the same DLL 0x0E4 as the staff. The ''Dinosaur Planet'' ROM of December 2000 has both as well (objects 7 and 8). There [[Sabre]] was the second hero. In this build <code>sword</code> uses model 1139, which control objects without a shape of their own also use. (Proven) Nothing was seen that gives Fox a sword.
+
+== Compared with *Dinosaur Planet* ==
+
+The ROM has the staff, but none of the names <code>StaffBoostPad</code>, <code>StaffBoulder...</code> or <code>StaffLever...</code>, and no <code>MCUpgrade</code>. It has other lever objects instead, such as <code>DIMLever</code> and <code>CCLever</code>. Levers worked by the staff belong to the later version of the game. (Probable)
+
+== Not in any map ==
+
+* <code>staff</code> and <code>staffAnim</code> are not placed, which is normal: code and cutscenes create them.
+* <code>StaffAction</code> (1458) is a member of DLL 0x122 that no map uses.
+
+== Sources ==
+
+* Disc: <code>OBJECTS.bin</code>, <code>OBJINDEX.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, code of DLLs 0x0E4, 0x122 and 0x1DD in <code>main.dol</code>, strings of <code>default.dol</code>
+* Object names in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Items]]

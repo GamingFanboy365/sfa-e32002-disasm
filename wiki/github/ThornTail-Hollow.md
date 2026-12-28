@@ -9,8 +9,8 @@
 | Object prefix | `SH_` |
 | Older name | SwapStone Hollow |
 
-**ThornTail Hollow** is a valley that connects several areas. It is the home of the [ThornTail](ThornTail.md) and of the WarpStone, "a safe place to stock up on supplies" (message 0x3EE). It is one of the four missions offered by the menu text of the
-[debug executable](Debug-executable.md), and "ThornTail Hollow" is an entry of the CHAPTER SELECT text (0x450 to 0x454) in the set `FrontEnd`.
+**ThornTail Hollow** is a valley that connects several areas. It is the home of the [ThornTail](ThornTail.md) and of the [WarpStone](WarpStone.md), "a safe place to stock up on supplies" (message 0x3EE). It is one of the four missions offered by the menu text of the
+[debug executable](Debug-executable.md), and "ThornTail Hollow" is an entry of the English CHAPTER SELECT text (0x450 to 0x454) on the [Game Front](Game-Front.md).
 
 ## In this build
 

@@ -16,6 +16,7 @@ The text of this wiki is [CC0 1.0](https://github.com/GamingFanboy365/sfa-e32002
 | [Tricky](Tricky.md) | Fox's EarthWalker sidekick |
 | [SharpClaw](SharpClaw.md) | The army of General Scales; five kinds are placed in maps |
 | [ThornTail](ThornTail.md) | The tribe of ThornTail Hollow |
+| [WarpStone](WarpStone.md) | The talking stone of ThornTail Hollow; still called SwapStone in the files |
 
 ## Places
 
@@ -24,17 +25,23 @@ The text of this wiki is [CC0 1.0](https://github.com/GamingFanboy365/sfa-e32002
 | [ThornTail Hollow](ThornTail-Hollow.md) | The hub, called `swaphol` inside the files |
 | [Dark Ice Mines](Dark-Ice-Mines.md) | Two mine maps and a boss arena |
 | [CloudRunner Fortress](CloudRunner-Fortress.md) | Fortress, dungeon, race, and two parts marked as not used |
+| [Krazoa Palace](Krazoa-Palace.md) | Home of the Spirits, called Warlock Mountain in *Dinosaur Planet* |
+| [Ice Mountain](Ice-Mountain.md) | Snow bike race and prison; a chapter of the demo |
+| [Arwing levels](Arwing-levels.md) | Five flights through gold rings, and the fight with Andross |
 
 ## Items
 
 | Article | In one line |
 | --- | --- |
 | [Scarab](Scarab.md) | The currency, with values and bag sizes read from the code |
+| [Arwing](Arwing.md) | Fox's ship, flying and landed, with values read from the code |
+| [Staff](Staff.md) | Krystal's weapon, its upgrades and what it works on |
 
 ## The build
 
 | Article | In one line |
 | --- | --- |
+| [Game Front](Game-Front.md) | Title screen, options and chapter list |
 | [Unused content](Unused-content.md) | Short overview with links to the detailed documents |
 | [Debug executable](Debug-executable.md) | The older program left on the disc as `default.dol` |
 
