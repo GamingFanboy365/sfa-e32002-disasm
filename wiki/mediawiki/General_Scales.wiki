@@ -1,0 +1,105 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | General Scales
+|-
+! scope="row" style="text-align: left;" | Role
+| Ruler of the [[SharpClaw]], the main enemy
+|-
+! scope="row" style="text-align: left;" | Boss object
+| <code>BossGeneralScal</code> (98), type 0x7A6, DLL 0x0CC, model 77
+|-
+! scope="row" style="text-align: left;" | Scene objects
+| <code>generalscales</code> (142), <code>WM_GeneralScale</code> (906), <code>MMSH_Scales</code> (989), all model 78
+|-
+! scope="row" style="text-align: left;" | Boss map
+| 0x28 "BOSS Scales"
+|-
+! scope="row" style="text-align: left;" | Source files
+| <code>scalesanim.c</code>, <code>WMgeneralscales.c</code> (debug executable)
+|}
+
+'''General Scales''' leads the SharpClaw against the other tribes. When Krystal meets him on his galleon, he is called "Ruler, tyrant and dictator of Dinosaur Planet." (message 0x4E8B). The press release for the finished game describes the task of [[Fox McCloud|Fox]] as defeating "the devious General Scales" and mutated dinosaurs [1].
+
+== What the text says about him ==
+
+{| class="wikitable"
+! Message !! Text set !! Content
+|-
+| 0x4F || <code>Warlock</code> || He attacked Krazoa Palace to capture the Krazoa Spirits, and left an evil in it
+|-
+| 0x4EF5, 0x52BD || <code>Sequences</code> || He broke the seals of the Force Point Temples and took the SpellStones; the planet was torn apart
+|-
+| 0x4F3E || <code>Sequences</code> || He gave Garunda Te an ultimatum; the GateKeeper's daughter gave in, and Scales enslaved the tribe
+|-
+| 0x10 || <code>CRFort</code> || He questions the [[Queen CloudRunner]] and captures Fox
+|-
+| 0x2AB || <code>WorldMap</code> || He plans to turn dinosaurs into "powerful killing machines" on Dragon Rock
+|-
+| 0x20C || <code>WallCity</code> || He gives the order to fire on Fox, until Falco arrives
+|-
+| 0x20B || <code>WallCity</code> || Tricky reports: "I've just destroyed the evil General Scales, Tricky out!"
+|}
+
+He explains his rule himself: "I must control this planet with fear." (0x4E8B)
+
+== In this build ==
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Model !! Placed
+|-
+| 98 || <code>BossGeneralScal</code> || 0x7A6 || 0x0CC || 77 || one in map 0x28 "BOSS Scales"
+|-
+| 142 || <code>generalscales</code> || 0x012 || 0x221 || 78 || maps 0x05 "Rolling Demo - Just In Case" and 0x1E "ZNot Used - Inside Galleon", one each
+|-
+| 906 || <code>WM_GeneralScale</code> || 0x189 || 0x236 || 78 || one in map 0x2B "CloudRunner - Race"
+|-
+| 989 || <code>MMSH_Scales</code> || 0x1B2 || 0x1B5 || 78 || no
+|-
+| 991 || <code>scalessword</code> || 0x1B8 || 0x132 || 136 || no
+|-
+| 210 || <code>CFScalesGalleon</code> || 0x0CE || 0x165, removed || 142 || no
+|}
+
+* '''The boss''' uses the DLL of ordinary enemies, 0x0CC, which also runs <code>GuardClaw</code> and <code>GCRobotPatrol</code>. The map holds him, 8 SharpClaw Assassins and 4 objects for cutscenes. Its landscape folder is <code>nwshrine</code>, the name of a Krazoa shrine. (Proven)
+* '''The sword''' is a separate object. The scene commands of DLL 0x236 can create type 0x1B8 and attach it to him, take it away, and make him appear or vanish with an effect and two sounds. (Proven, code at 0x801F6568)
+* '''CFScalesGalleon''' has a DLL number whose code was removed. It is in no map. (Proven)
+
+== Cutscenes ==
+
+<code>OBJSEQ.bin</code> lists the actors of every cutscene, and an object definition lists the cutscenes that it can start.
+
+{| class="wikitable"
+! Sequence !! Started by !! Actors besides him
+|-
+| 0x083 || <code>SB_Galleon</code>, map 0x00 || Krystal, <code>SB_Cloudrunner</code>, and the prisoner and cage described under [[Kyte]]. Stream 131 (0x83) is <code>GB/Meeting</code>, 104 seconds
+|-
+| 0x041 || <code>CFseqobject</code>, map 0x0C || <code>AnimKytesMum</code>, five SharpClaw, a robot. The scene with the queen
+|-
+| 0x11E || <code>NW_seqobject</code>, map 0x0A || Garunda Te's story, message 0x4F3E: <code>NW_guardiandaug</code> and three SnowHorn
+|-
+| 0x3AD || <code>DFP_seqpoint</code>, map 0x15 "Ocean Force Point - Bottom" || Tricky, a SpellStone, two SharpClaw
+|-
+| 0x110, 0x2E0, 0x2E1 || <code>MMSH_Shrine</code>, map 0x20 "Test Of Fear" || none
+|}
+
+In the Test Of Fear he is probably an illusion that the shrine shows to the player. (Actor: Proven; meaning: Probable)
+
+== His voice ==
+
+The files in the <code>streams</code> folder carry a mark for the speaker. The lines of Scales are marked <code>gn</code>, for General. Message 0x20C is spoken in ten files from <code>WC/wc05a_sa</code> to <code>wc05j_fa</code>, and the order fits line by line: Fox, Scales, Fox, Scales, Scales ("Open fire!", 1.8 seconds), then Falco. (Proven for the order)
+
+== Dinosaur Planet ==
+
+* The names <code>generalscales</code>, <code>MMSH_Scales</code>, <code>scalessword</code> and <code>CFScalesGalleon</code> are also in the ROM of December 2000. (Proven)
+* There Krystal meets him in the same scene, but he is only "ruler, tyrant and dictator of the Sharpclaw tribe" and calls her "animal girl".
+* The older text shows a master above him. The queen tells him: "You will never get what Drakor has promised you!" The copy of this scene in <code>GAMETEXT.bin</code> on the disc has lost that line. (Proven)
+* A task there reads "GENERAL SCALES KILLS KYTE'S MOTHER". In this build she is captured and lives.
+* In the [[Storyboards|storyboards]] of 1999 he wears a horned helmet and has claws in place of one hand.
+
+== Sources ==
+
+# Nintendo of America press release, 23 September 2002, [https://nintendoworldreport.com/pr/7793/star-fox-adventures-ships printed by Nintendo World Report]
+# Disc: <code>OBJECTS.bin</code>, <code>OBJSEQ.bin</code>, <code>OBJSEQ.tab</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>GAMETEXT.bin</code>, <code>audio/data/Streams.bin</code>; code of <code>main.dol</code>; names in <code>default.dol</code>
+# Object names and text of the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Characters]]
+[[Category:Enemies]]

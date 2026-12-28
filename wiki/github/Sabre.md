@@ -26,7 +26,7 @@ The names `Sabre`, `AnimSabre` and `Krystal` are also object names in the Decemb
 
 ## Dialogue in the debug executable
 
-`default.dol` holds a block of about 35 lines behind the source file name `WMgeneralscales.c`. WM probably stands for Warlock Mountain, the older name of Krazoa Palace: objects with that prefix are placed there. Two people talk; one is addressed as Krystal, the other as Randorn. Among the lines:
+`default.dol` holds a block of about 35 lines. The function at 0x802869F8 prints them; it belongs to the counterpart of `WM_seqpoint`, the cutscene points of [Krazoa Palace](Krazoa-Palace.md). WM probably stands for Warlock Mountain, the older name of Krazoa Palace: objects with that prefix are placed there. Two people talk; one is addressed as Krystal, the other as [Randorn](Randorn.md). Among the lines:
 
 - "Krystal! How Is My Son?"
 - "Sabre Is Just Glad Your Alive"

@@ -76,7 +76,7 @@ Error messages in both executables show that he moves inside numbered "walk grou
 
 == Internal names ==
 
-<code>Tricky</code>, <code>AnimTricky</code> and <code>TrickyWarp</code> are also object names in the ''Dinosaur Planet'' ROM of December 2000. There he went with [[Sabre]]; Krystal had a flying companion named Kyte [2]. Kyte's objects are still in this build: <code>AnimKyte</code> (10), <code>SB_CageKyte</code> (764) and <code>SB_KyteCage</code> (760), the last two in map 0x50 "galleonship", and <code>KytesMum</code> (143) in [[CloudRunner Fortress]].
+<code>Tricky</code>, <code>AnimTricky</code> and <code>TrickyWarp</code> are also object names in the ''Dinosaur Planet'' ROM of December 2000. There he went with [[Sabre]]; Krystal had a flying companion named [[Kyte]] [2]. Kyte's objects are still in this build: <code>AnimKyte</code> (10), <code>SB_CageKyte</code> (764) and <code>SB_KyteCage</code> (760), the last two in map 0x50 "galleonship", and <code>KytesMum</code> (143) in [[CloudRunner Fortress]].
 
 == Sources ==
 

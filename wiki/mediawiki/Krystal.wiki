@@ -49,7 +49,7 @@ The definitions <code>Krystal</code> and [[Sabre|<code>Sabre</code>]] hold the s
 
 == Older story ==
 
-''Dinosaur Planet'' had two leads, Sabre and Krystal, and the player switched between them [3]. The debug executable keeps a conversation from that story, in which Krystal speaks with Randorn, a dying man who is Sabre's father. See [[Sabre]]. The strings are not in <code>main.dol</code>. (Proven)
+''Dinosaur Planet'' had two leads, Sabre and Krystal, and the player switched between them [3]. The debug executable keeps a conversation from that story, in which Krystal speaks with [[Randorn]], a dying man who is Sabre's father. See [[Sabre]]. The strings are not in <code>main.dol</code>. (Proven)
 
 == Sources ==
 

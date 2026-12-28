@@ -28,9 +28,13 @@ Three more are named like tests or stand-ins: 0x05 "Rolling Demo - Just In Case"
 {| class="wikitable"
 ! Item !! Article
 |-
-| Player object called <code>Sabre</code>; dialogue between Krystal and Randorn in the debug executable || [[Sabre]]
+| Player object called <code>Sabre</code> || [[Sabre]]
 |-
-| Kyte's objects || [[Tricky]]
+| Dialogue between Krystal and Randorn in the debug executable || [[Randorn]]
+|-
+| Kyte's objects and cutscenes || [[Kyte]]
+|-
+| Pictures "Sabre's Adventure" and "Krystal's Adventure" || [[Title cards]]
 |-
 | SwapStone Hollow, SwapStone Circle || [[ThornTail Hollow]]
 |-
@@ -43,6 +47,8 @@ Three more are named like tests or stand-ins: 0x05 "Rolling Demo - Just In Case"
 
 {| class="wikitable"
 ! File !! What it is !! Confidence
+|-
+| <code>STORYBOARD.bin</code> || 92 drawn sheets, see [[Storyboards]] || Proven
 |-
 | <code>default.dol</code> || An older program, see [[Debug executable]] || No reference found
 |-

@@ -5,7 +5,7 @@
 | Common enemies
 |-
 ! scope="row" style="text-align: left;" | Leader
-| General Scales
+| [[General Scales]]
 |-
 ! scope="row" style="text-align: left;" | DLL
 | 0x0CC

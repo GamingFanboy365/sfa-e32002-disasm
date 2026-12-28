@@ -51,7 +51,7 @@ unloaded while STATE_ONLY_MOVEMENT".
 
 ## Internal names
 
-`Tricky`, `AnimTricky` and `TrickyWarp` are also object names in the *Dinosaur Planet* ROM of December 2000. There he went with [Sabre](Sabre.md); Krystal had a flying companion named Kyte [2]. Kyte's objects are still in this build: `AnimKyte` (10), `SB_CageKyte` (764) and
+`Tricky`, `AnimTricky` and `TrickyWarp` are also object names in the *Dinosaur Planet* ROM of December 2000. There he went with [Sabre](Sabre.md); Krystal had a flying companion named [Kyte](Kyte.md) [2]. Kyte's objects are still in this build: `AnimKyte` (10), `SB_CageKyte` (764) and
 `SB_KyteCage` (760), the last two in map 0x50 "galleonship", and `KytesMum` (143) in [CloudRunner Fortress](CloudRunner-Fortress.md).
 
 ## Sources

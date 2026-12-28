@@ -39,7 +39,7 @@ The definitions `Krystal` and [`Sabre`](Sabre.md) hold the same list of models: 
 
 ## Older story
 
-*Dinosaur Planet* had two leads, Sabre and Krystal, and the player switched between them [3]. The debug executable keeps a conversation from that story, in which Krystal speaks with Randorn, a dying man who
+*Dinosaur Planet* had two leads, Sabre and Krystal, and the player switched between them [3]. The debug executable keeps a conversation from that story, in which Krystal speaks with [Randorn](Randorn.md), a dying man who
 is Sabre's father. See [Sabre](Sabre.md). The strings are not in `main.dol`. (Proven)
 
 ## Sources

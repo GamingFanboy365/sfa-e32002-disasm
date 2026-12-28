@@ -134,6 +134,9 @@ The drawings stand in groups, and the groups are not in story order:
 | 15, 16 | Kyte: "We've collected everything, let's return to the Guardian." The Guardian sends them to the trap rooms for the SpellStone |
 | 18 | Scales has survived and leads the Guardian away |
 
+A command to show them once existed: action 14 of the trigger objects in `default.dol` (and in the *Dinosaur Planet* ROM) only prints "Storyboard disabled, please remove trigger"
+(Proven for the text; that it showed these pictures is Probable).
+
 Krystal wears a short-sleeved dress here. Parts of this dialogue
 are in the Nintendo 64 text of *Dinosaur Planet* ("You coward Scales.", "You're just a fool."), so the scenes were carried on into that game (Proven for the
 lines, Probable for the scenes). Format: a table of offsets; every picture is a little-endian size, the byte 09 and a deflate stream, then width, height

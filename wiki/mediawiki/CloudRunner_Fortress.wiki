@@ -55,7 +55,7 @@ Map names are cut to 27 characters. <code>LEVELNAMES.bin</code> has "CloudRunner
 
 == Kyte's mother ==
 
-The queen of the text is probably the object <code>KytesMum</code> (143, DLL 0x2AE), the only one in the build, which stands in map 0x0C. Kyte was the flying companion of [[Krystal]] in ''Dinosaur Planet'' [1], and the name is in that game's ROM as well. The babies, <code>CFCloudBaby</code>, have the model of the caged Kyte, <code>SB_CageKyte</code> (number 10). (Models: Proven)
+The [[Queen CloudRunner]] of the text is the object <code>KytesMum</code> (143, DLL 0x2AE), which stands in map 0x0C. (Probable, close to certain) <code>AnimKytesMum</code> (144) plays her in cutscenes, and <code>CCqueen</code> (513) stands for her in Cape Claw. [[Kyte]] was the flying companion of [[Krystal]] in ''Dinosaur Planet'' [1], and the name is in that game's ROM as well. The babies, <code>CFCloudBaby</code>, have the model of the caged Kyte, <code>SB_CageKyte</code> (number 10). (Models: Proven)
 
 == Internal names ==
 

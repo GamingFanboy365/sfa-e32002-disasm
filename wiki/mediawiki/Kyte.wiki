@@ -1,0 +1,93 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Kyte
+|-
+! scope="row" style="text-align: left;" | Role
+| Krystal's companion in ''Dinosaur Planet''; only leftovers in this build
+|-
+! scope="row" style="text-align: left;" | Cutscene object
+| <code>AnimKyte</code> (10), type 0x25A, DLL 0x0C9, model 9
+|-
+! scope="row" style="text-align: left;" | Cage objects
+| <code>SB_KyteCage</code> (760), <code>SB_CageKyte</code> (764)
+|-
+! scope="row" style="text-align: left;" | Source file
+| <code>cagekyte.c</code> (debug executable)
+|}
+
+'''Kyte''' is a young CloudRunner, a flying dinosaur. In ''Dinosaur Planet'' she was the sidekick of [[Krystal]], as [[Tricky]] was the sidekick of [[Sabre]] [1]. The ''Dinosaur Planet'' ROM calls her "Princess Kyte": her mother is the [[Queen CloudRunner]].
+
+No <code>gametext</code> file of the kiosk build has her name, in any language, at least not in Latin letters. (Proven) Her objects and cutscenes were left in.
+
+== The cage on the galleon ==
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Model !! Placed
+|-
+| 760 || <code>SB_KyteCage</code> || 0x120 || 0x21C || 166 || one in map 0x50 "galleonship"
+|-
+| 764 || <code>SB_CageKyte</code> || 0x121 || 0x21E || 10 || one in map 0x50 "galleonship"
+|}
+
+Map 0x50 is a movable piece: the deck of General Scales' ship in map 0x00 "Ship Battle", where the player is Krystal.
+
+* <code>SB_KyteCage</code> looks for the object of type 0x121 and holds on to it. (Proven)
+* It has four cutscenes. Number 3 starts by itself once, and game bit 0x92A remembers that. After that it starts number 1 when the player talks to it, and number 2 every further time. (Order: Proven, code at 0x801DADA8; that the button is A: Probable)
+* Cutscenes 1 and 2 of the cage are the sequences 0x0EC and 0x4CB. Both numbers belong to the same speech stream in the list, <code>GB/Bird</code>, 4.8 seconds. (Proven)
+* <code>SB_CageKyte</code> makes a sound at random intervals while the player is near. (Proven, code at 0x801DB140)
+
+The text of the galleon does not tell who sits in the cage. Message 0x47C, "By pressing A you were able to talk to me.", seems to be the prisoner speaking. In the ROM the same prisoner asks Krystal to "Find the wizard and get me out of here."
+
+Model 10 is shared with <code>CFCloudBaby</code> (230), the queen's young in [[CloudRunner Fortress]]. (Proven)
+
+== Cutscenes with AnimKyte ==
+
+<code>AnimKyte</code> is an actor in 16 sequences of <code>OBJSEQ.bin</code>. An object must have a sequence in its own list to start it.
+
+{| class="wikitable"
+! Sequences !! Who lists them !! State
+|-
+| 0x00F, 0x016, 0x02E, 0x02F, 0x039, 0x03C, 0x067, 0x068, 0x06A, 0x167, 0x2AD || no object || No reference found
+|-
+| 0x43B, 0x43C, 0x43D, 0x43F || <code>KP_sequences</code>, with <code>KP_AnimKrazoa</code> || The object is in no map
+|-
+| 0x29E || <code>RD_seqobj</code> || One in map 0x05 "Rolling Demo - Just In Case" is set to it
+|}
+
+Whether code starts one of the eleven by number was not checked. All but 0x039 also name type 0x1F, which is Krystal's player object.
+
+== Voice ==
+
+Five speech files in <code>streams/CRF</code> end in <code>_kt</code>: <code>cf01b_kt</code>, <code>cf03d_kt</code>, <code>cf04c_kt</code>, <code>cf04e_kt</code> and <code>cf04f_kt</code>. All five are in the stream list. The endings mark the speaker, and here <code>kt</code> is probably Kyte: <code>cf03d_kt</code> stands where the older text of the queen's scene has an onlooker's short line, "We've got to help her!" in the ROM and "She's the Queen?" in <code>GAMETEXT.bin</code> on the disc. (Order: Proven; name: Probable; not listened to)
+
+Message 9, "This is CloudRunner Fortress. I'll fly ahead and check if it's safe.", fits her as well, and <code>cf01b_kt</code> is the first of the five. [[Tricky]] is an EarthWalker and has no wings. (Probable)
+
+== In the older data ==
+
+* <code>GAMETEXT.bin</code>, the Nintendo 64 text on the disc, names her in four lines, among them "I think you'll make a wonderful queen Kyte," and "Close your eyes Kyte." The kiosk build loads this file but takes its text from <code>gametext</code>.
+* The [[Debug executable|debug executable]] prints "KYTE TRAPPED" and "KYTE ESCAPPED", and two of its trigger messages about her flight end with "please remove". <code>main.dol</code> does not contain her name. (Proven)
+* The [[Storyboards|storyboards]] of March 1999 show her in most scenes.
+
+== Dinosaur Planet ==
+
+The ROM of December 2000 has more of her:
+
+{| class="wikitable"
+! There !! Here
+|-
+| Object <code>Kyte</code>, with messages such as "Performing Kyte action" and "cleaning Up Kyte" || Gone
+|-
+| Objects <code>kyteFireFlys</code>, <code>CFKyteGoldPerch</code>, <code>KyteCurveCreate</code>, <code>FindKyteObject</code> || Gone
+|-
+| Tasks "FOUND PRINCESS KYTE", "RESCUED PRINCESS KYTE" || Not in the task texts
+|-
+| "KYTE'S FLAME COMMAND WILL GET YOU OUT" || "Use Flame" is a command for Tricky
+|}
+
+== Sources ==
+
+# Interview with Phil Tossell of Rare, [https://www.timeextension.com/features/the-making-of-star-fox-adventures-nintendo-was-really-trusting-of-our-ability-to-make-a-great-game Time Extension]
+# Disc: <code>OBJECTS.bin</code>, <code>OBJSEQ.bin</code>, <code>OBJSEQ.tab</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>GAMETEXT.bin</code>, <code>audio/data/Streams.bin</code>; code of <code>main.dol</code>; strings of <code>default.dol</code>
+# Object names, strings and text of the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Characters]]
+[[Category:Dinosaur Planet leftovers]]

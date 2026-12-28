@@ -81,6 +81,7 @@ Most `.bin` files have a `.tab` with u32 offsets, one for each entry and one for
 | 0x04 | f32 | Scale | Probable |
 | 0x08 | u32 | Offset of the list of model numbers | Proven |
 | 0x0C | u32 | Offset of the list of texture numbers | Probable |
+| 0x1C | u32 | Offset of the list of cutscene numbers (u16) that the object can start; the number of entries is the u16 at 0x70 | Proven |
 | 0x50 | s16 | Number of the code module (DLL), -1 for none | Proven |
 | 0x52 | s16 | Class | Probable |
 | 0x55 | u8 | Number of models | Proven |

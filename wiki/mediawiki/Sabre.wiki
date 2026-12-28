@@ -37,7 +37,7 @@ The names <code>Sabre</code>, <code>AnimSabre</code> and <code>Krystal</code> ar
 
 == Dialogue in the debug executable ==
 
-<code>default.dol</code> holds a block of about 35 lines behind the source file name <code>WMgeneralscales.c</code>. WM probably stands for Warlock Mountain, the older name of Krazoa Palace: objects with that prefix are placed there. Two people talk; one is addressed as Krystal, the other as Randorn. Among the lines:
+<code>default.dol</code> holds a block of about 35 lines. The function at 0x802869F8 prints them; it belongs to the counterpart of <code>WM_seqpoint</code>, the cutscene points of [[Krazoa Palace]]. WM probably stands for Warlock Mountain, the older name of Krazoa Palace: objects with that prefix are placed there. Two people talk; one is addressed as Krystal, the other as [[Randorn]]. Among the lines:
 
 * "Krystal! How Is My Son?"
 * "Sabre Is Just Glad Your Alive"

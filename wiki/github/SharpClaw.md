@@ -3,7 +3,7 @@
 | SharpClaw | |
 | --- | --- |
 | Role | Common enemies |
-| Leader | General Scales |
+| Leader | [General Scales](General-Scales.md) |
 | DLL | 0x0CC |
 | Placed | 124, in 16 maps |
 | Source file | `sharpClaw.c` (debug executable) |

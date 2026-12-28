@@ -1,0 +1,119 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Peppy, Slippy and ROB
+|-
+! scope="row" style="text-align: left;" | Role
+| Crew of the Great Fox, Fox's helpers by radio
+|-
+! scope="row" style="text-align: left;" | Communicator heads
+| <code>commPeppyHead</code> (555), <code>commSlippyHead</code> (556), <code>commRobHead</code> (553), <code>commPepperHead</code> (554)
+|-
+! scope="row" style="text-align: left;" | On the menu screen
+| <code>FrontPeppy</code> (968), <code>FrontSlippy</code> (969), <code>FrontRob</code> (970)
+|-
+! scope="row" style="text-align: left;" | In the Great Fox
+| <code>Animpeppy</code> (580), <code>Animrob</code> (585)
+|-
+! scope="row" style="text-align: left;" | Name in the text
+| The robot is always "Rob"
+|}
+
+'''Peppy''', '''Slippy''' and '''ROB''' stay on the Great Fox while [[Fox McCloud|Fox]] is on Dinosaur Planet. The player reaches them, and their client General Pepper, through the communicator. A visitor to E3 2002 already heard Slippy speak: his "annoying voice is admittedly well acted" [1].
+
+== The communicator ==
+
+Pepper introduces it in message 0x501A: choose a speaker and press A, "Each team member will give you different information." The six entries of the menu are the objects of a table at 0x8030AC50 in <code>main.dol</code>, in the same order as the words of message 0x2B1. (Proven)
+
+{| class="wikitable"
+! Entry !! Object !! Speaker !! Typical message
+|-
+| "Rob" || <code>commRobHead</code>, type 0x6A8 || ROB || "Location confirmed. Transporting supplies." (0x2DB)
+|-
+| "Status" || <code>commPepperHead</code>, type 0x6A9 || General Pepper || "I'll display your current mission status." (0x2D0)
+|-
+| "World Map" || <code>commPeppyHead</code>, type 0x6AA || Peppy || "I'll display the World Map." (0x018)
+|-
+| "Advice" || <code>commSlippyHead</code>, type 0x6AB || Slippy || "Got yourself stuck again?" (0x2C2)
+|-
+| "Quit" || <code>commQuitObj</code>, type 0x752 || &nbsp; || &nbsp;
+|-
+| "Save" || <code>commMemoryCard</code>, type 0x6AC || &nbsp; || &nbsp;
+|}
+
+* '''Slippy''' sells his advice: "Are you going to pay for this clue Fox?" (0x2C5). He also works on a translator for the dinosaurs' language, and translates by himself until it is ready (0x501A, 0x501C).
+* '''Peppy''' has studied the records of the planet, explains the Force Points (0x03F), and gives the briefings for CloudRunner Fortress and the Walled City (0x2A9, 0x2AA).
+* '''ROB''' sends supplies down. His Fuel Cells got lost on the way, which is why they lie about everywhere: "Rob had a few problems getting them down" (0x480).
+* '''General Pepper''' gives the mission and pays for it (0x092).
+
+== Objects ==
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Model !! Placed
+|-
+| 553 || <code>commRobHead</code> || 0x6A8 || 0x0C9 || 441 || no, made by the menu
+|-
+| 554 || <code>commPepperHead</code> || 0x6A9 || 0x0C9 || 440 || no, made by the menu and cutscenes
+|-
+| 555 || <code>commPeppyHead</code> || 0x6AA || 0x0C9 || 442 || no, made by the menu and cutscenes
+|-
+| 556 || <code>commSlippyHead</code> || 0x6AB || 0x0C9 || 443 || no, made by the menu and cutscenes
+|-
+| 968 || <code>FrontPeppy</code> || 0x77E || 0x30D || 448 || one in map 0x3F "Game Front"
+|-
+| 969 || <code>FrontSlippy</code> || 0x77F || 0x30D || 449 || one in map 0x3F "Game Front"
+|-
+| 970 || <code>FrontRob</code> || 0x780 || 0x30D || 450 || one in map 0x3F "Game Front"
+|-
+| 580 || <code>Animpeppy</code> || 0x71D || 0x0C9 || 432 || no, for cutscenes
+|-
+| 585 || <code>Animrob</code> || 0x720 || 0x0C9 || 434 || no, for cutscenes
+|-
+| 581 || <code>GF_PepperHead</code> || 0x80B || 0x0C9 || 440 || no, for cutscenes
+|}
+
+There is no <code>Animslippy</code>. <code>GF_LevelControl</code> (583, type 0x71E, model 433) has the type number after <code>Animpeppy</code> and a model number between his and ROB's, stands in the cutscenes where Slippy speaks, and is the only object of that model, so it is probably Slippy himself. (Numbers: Proven; that it is Slippy: Probable)
+
+The crew has two cutscenes in map 0x41 "Great Fox", both started by <code>GF_sequences</code>:
+
+{| class="wikitable"
+! Sequence !! Content !! Extra actors
+|-
+| 0x4C3 || The opening, message 0x092: Peppy complains about Slippy's music while ROB is repaired, then Pepper calls. Stream <code>GF/intro</code>, 108 seconds || <code>Animspanner</code>, <code>GF_PepperHead</code>
+|-
+| 0x4EA || The ending, message 0x00E: Andross is beaten, and Falco joins the team again || <code>AnimFalco</code>, <code>AnimKrystal</code>
+|}
+
+== Voices ==
+
+The ends of the file names in <code>streams</code> mark the speaker. (Probable for the meaning, since they fit the text sets)
+
+{| class="wikitable"
+! Mark !! Speaker !! Listed files in <code>streams/COMM</code>
+|-
+| <code>_sl</code> || Slippy || 19
+|-
+| <code>_pe</code> || Peppy || 14
+|-
+| <code>_gp</code> || General Pepper || 13
+|-
+| <code>_rb</code> || ROB || 2
+|}
+
+Each of the 48 files is there twice; the copies without <code>cm</code> in the name are not in the stream list.
+
+The same marks show what the hero was called when the lines were recorded or named: Fox's own lines end in <code>_sa</code>. In the ten files of the last talk with [[General Scales]], <code>wc05a_sa</code>, <code>wc05c_sa</code> and <code>wc05h_sa</code> are Fox's turns. <code>sa</code> is most likely [[Sabre]]. (Order: Proven; meaning: Probable)
+
+== In the debug executable ==
+
+<code>default.dol</code> has a menu of demo levels, each with a briefing by one of the four. ROB's begins "Greetings, Fox McCloud." and ends "I compute a successful outcome." None of these lines is in <code>main.dol</code>. See [[Debug executable]].
+
+== Dinosaur Planet ==
+
+None of the objects above has a name that is in the ROM of December 2000. (Proven) General Pepper is there in one line of text, spoken by the King EarthWalker.
+
+== Sources ==
+
+# E3 2002 impressions, 23 May 2002, [https://nintendoworldreport.com/hands-on-preview/2863 Nintendo World Report]
+# Disc: <code>OBJECTS.bin</code>, <code>OBJSEQ.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>audio/data/Streams.bin</code>; code and tables of <code>main.dol</code>; strings of <code>default.dol</code>
+# Object names and text of the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Characters]]

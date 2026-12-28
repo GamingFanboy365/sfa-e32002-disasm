@@ -25,8 +25,10 @@ Three more are named like tests or stand-ins: 0x05 "Rolling Demo - Just In Case"
 
 | Item | Article |
 | --- | --- |
-| Player object called `Sabre`; dialogue between Krystal and Randorn in the debug executable | [Sabre](Sabre.md) |
-| Kyte's objects | [Tricky](Tricky.md) |
+| Player object called `Sabre` | [Sabre](Sabre.md) |
+| Dialogue between Krystal and Randorn in the debug executable | [Randorn](Randorn.md) |
+| Kyte's objects and cutscenes | [Kyte](Kyte.md) |
+| Pictures "Sabre's Adventure" and "Krystal's Adventure" | [Title cards](Title-cards.md) |
 | SwapStone Hollow, SwapStone Circle | [ThornTail Hollow](ThornTail-Hollow.md) |
 | Snowball Mines | [Dark Ice Mines](Dark-Ice-Mines.md) |
 
@@ -36,6 +38,7 @@ Three more are named like tests or stand-ins: 0x05 "Rolling Demo - Just In Case"
 
 | File | What it is | Confidence |
 | --- | --- | --- |
+| `STORYBOARD.bin` | 92 drawn sheets, see [Storyboards](Storyboards.md) | Proven |
 | `default.dol` | An older program, see [Debug executable](Debug-executable.md) | No reference found |
 | `KRYSTALHELP.bin`, `TIMBERHELP.bin` | Empty files. Timber is a character of *Diddy Kong Racing* | No reference found |
 | `out` | A developer's directory listing probably from the year 2000 | No reference found |
