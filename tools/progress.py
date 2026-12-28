@@ -96,6 +96,8 @@ def object_kinds(version):
     return {line.split(" = ", 1)[0] for line in text.splitlines() if "type:object" in line and " data:" in line}
 
 
+# "Metrowerks Target Resident Kernel for PowerPC": text between two functions, which dtk can only show as code
+CODE_TEXT = {"GSAJ01_E3": range(0x80003514, 0x80003542), "GSAJ01_E3_DBG": range(0x800034E0, 0x8000350E)}
 FIELD_SIZES = {"u8": 1, "s8": 1, "char": 1, "raw": 1, "pad": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "f32": 4, "ptr": 4, "f64": 8}
 
 
@@ -172,7 +174,8 @@ def measure_disassembly(version):
     kinds, structs, ranges = object_kinds(version), struct_tables(version), split_ranges(version)
     c = dict.fromkeys(("code", "code_done", "data", "data_done", "source", "filler"), 0)
     c["source"] = sum(b - a for a, b in ranges)
-    code_line = re.compile(r"^/\* [0-9A-F]{8} [0-9A-F]{8}  ((?:[0-9A-F]{2} ){4})\*/\t(\S+)")
+    text = CODE_TEXT.get(version, ())
+    code_line = re.compile(r"^/\* ([0-9A-F]{8}) [0-9A-F]{8}  ((?:[0-9A-F]{2} ){4})\*/\t(\S+)")
     for path in files:
         bss, name, size, entries, values = False, None, 0, [], set()
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -180,7 +183,8 @@ def measure_disassembly(version):
             if m:
                 c["code"] += 4
                 # "illegal: lmw" is decoded: the debugger stub uses a form of it that the assembler refuses to write.
-                c["code_done"] += 4 * (m[2] != ".4byte" or m[1] == "00 00 00 00 " or "/* illegal: lmw " in line)
+                c["code_done"] += 4 * (m[3] != ".4byte" or m[2] == "00 00 00 00 " or "/* illegal: lmw " in line
+                                        or int(m[1], 16) in text)
             elif line.startswith((".section", ".text", ".data", ".rodata", ".bss")):
                 bss = "nobits" in line or line.startswith(".bss")
             elif line.startswith(".obj "):

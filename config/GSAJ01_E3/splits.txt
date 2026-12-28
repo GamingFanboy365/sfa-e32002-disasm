@@ -2718,6 +2718,9 @@ runtime/__init_cpp_exceptions.cpp:
 	.dtors      start:0x802B2F80 end:0x802B2F88
 	.sdata      start:0x803C61E8 end:0x803C61EC
 
+runtime/Gecko_ExceptionPPC.cp:
+	.text       start:0x802841E0 end:0x80284248
+
 msl/dolphin_heap.c:
 	.text       start:0x80284248 end:0x802842E8
 
