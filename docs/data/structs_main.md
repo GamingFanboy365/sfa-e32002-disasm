@@ -21,8 +21,8 @@ It is used as evidence only where a table holds the same values and code there r
 |---|---:|---|---|
 | `0x802B8BB0` | 146 x 0x20 | Text windows: position at +8 and +0xA, scale at +0xC. `gametext_func00_80015664` reads them | Proven |
 | `0x802BA360` | 42 x 0x10 | Characters of the built-in font: code, place in the texture, spacing | Proven |
-| `0x80309050` and 12 more | 44 x 0x3C | Menu items for `picmenu_func01`: text number, position, texture, flags, and the next item for up, down, left and right | Proven |
-| `0x8030B188` | 10 x 0x98 | Screens of the credits (`dll_040_func01`): up to nine entries of 0x10 bytes, their count at +0x94 | Proven |
+| `0x80309050` and 12 more | 44 x 0x3C | Menu items for `picmenuOpen`: text number, position, texture, flags, and the next item for up, down, left and right | Proven |
+| `0x8030B188` | 10 x 0x98 | Screens of the credits (`menuCreditsUpdate`): up to nine entries of 0x10 bytes, their count at +0x94 | Proven |
 | `0x8030A630` and 3 more | 49 x 0x20 | Elements of the front end, with position, four signed bytes at +0xC and a float at +0x10 | Proven, meaning mostly Unknown |
 | `0x8030C908` and 34 more | 347 x 0xC | Moves of enemies: a float, flags, the animation at +8 and two more bytes | Proven |
 | `0x8030CE84` and 6 more | 72 x 0x10 | The longer form of the same record; +0xB is the next move | Proven |
@@ -39,7 +39,7 @@ Other tables of interest:
   neither loads from it: the console version works the sine out instead. The type comes from the N64, where the same 2,052 bytes are read as
   floats by `func_8001B6F0`.
 - `dspMixerProgram` (`0x80320440`): the program of the sound processor, sent to it by `salInitDsp`.
-- `0x80309634`, `0x80309C58`, `0x8030AEB0`: three numbers each, handed to `picmenu_func01`. This executable stores the address and never
+- `0x80309634`, `0x80309C58`, `0x8030AEB0`: three numbers each, handed to `picmenuOpen`. This executable stores the address and never
   loads it again. On the N64 `picmenuUpdate` plays them as sounds.
 
 ## Data that no code was found to read
@@ -80,7 +80,7 @@ two small-data registers. "Nothing points to it" means that this search was empt
 | `0x80311CC0` | +0x4 to +0x7, +0xC to +0xF | 24 | Two pairs of numbers |
 | `0x8031DA08` | +0x22, +0x24 to +0x25 | 24 | Field of the SDK table |
 | `0x80309F34` | +0x14 to +0x15 | 10 | Meaning Unknown |
-| `0x802BB400` | +0x18 to +0x1F | 8 | After the three floats that `objects_func00_8002D850` writes |
+| `0x802BB400` | +0x18 to +0x1F | 8 | After the three floats that `objSpawnPlayer` writes |
 | `0x80312508` | +0x0 to +0x3 | 8 | Meaning Unknown |
 | `0x80311E08` | +0x0, +0x2 | 6 | Meaning Unknown |
 | `0x80309B74` | +0x9 | 4 | Meaning Unknown |

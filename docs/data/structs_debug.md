@@ -26,12 +26,12 @@ Lists for two draw functions: `fn_800A6D88` turns pairs of entries into display 
 | Address | Records | Read by |
 |---|---|---|
 | `0x802CFC90` | 12 | fox_func28_8019719C, fn_800A6D88 |
-| `0x802CFE88` | 12 | tricky_func3F_801AF3D4, fn_800A6D88 |
-| `0x802D0500` | 12 | dll_20B_func09_8022A694, fn_800A6D88 |
+| `0x802CFE88` | 12 | tricky_drawWarpTube, fn_800A6D88 |
+| `0x802D0500` | 12 | dll_20B_drawBurning, fn_800A6D88 |
 | `0x802D0650` | 6 | dll_18A_draw, fn_800A6D88 |
-| `0x802D0790` | 12 | scalesanim_func0A_80266700, fn_800A6D88 |
-| `0x802D0940` | 12 | WMgeneralscales_func0A_80285464, fn_800A6D88 |
-| `0x802D0A88` | 12 | dll_251_func09_8028ACE8, fn_800A6D88 |
+| `0x802D0790` | 12 | scalesanim_drawBeam, fn_800A6D88 |
+| `0x802D0940` | 12 | WMgeneralscales_drawBeam, fn_800A6D88 |
+| `0x802D0A88` | 12 | dll_251_drawBeam, fn_800A6D88 |
 | `0x802EDDE0` | 12 | objprint_func06_800953E8, objprint_func0F_800968B8, fn_800A6D88 |
 | `0x802EDEE0` | 2 | objprint_func0E_800966B4, fn_800A6D88 |
 | `0x802EDF50` | 10 | objprint_func0A_80095CD4, fn_800A6D88 |
@@ -44,13 +44,13 @@ Lists for two draw functions: `fn_800A6D88` turns pairs of entries into display 
 | `0x80311740` | 12 | dll_0FA_draw, fn_800A6D88 |
 | `0x80313A58` | 12 | newtrigger_func1A_802007CC, fn_800A6D88 |
 | `0x80314DE8` | 8 | laser_15C_draw, fn_800A6D88 |
-| `0x80315FB8` | 2 | robotpatrol_19B_func15_8021815C, fn_800A6D88 |
+| `0x80315FB8` | 2 | robotpatrol_19B_drawLaser, fn_800A6D88 |
 | `0x80319738` | 2 | laser_19A_draw, fn_800A6D88 |
 | `0x8031C978` | 12 | Dinosaur Planet (N64, same engine, same values): DBFireBall_drawTrail passes the same 12 triangles to DBFireBall_drawRibbon |
 | `0x8031D408` | 2 | laser_239_draw, fn_800A6E50 |
-| `0x80321340` | 12 | dll_26E_func0B_80296A30, dll_26E_func0F_80296D84, fn_800A6D88 |
-| `0x80321448` | 2 | dll_26F_func10_80297C34, fn_800A6D88 |
-| `0x80321468` | 2 | dll_26F_func10_80297C34, fn_800A6D88 |
+| `0x80321340` | 12 | dll_26E_drawTrail, dll_26E_drawRibbon, fn_800A6D88 |
+| `0x80321448` | 2 | dll_26F_drawIcon, fn_800A6D88 |
+| `0x80321468` | 2 | dll_26F_drawIcon, fn_800A6D88 |
 
 ## Vertex (N64 style)
 
@@ -65,8 +65,8 @@ Lists for two draw functions: `fn_800A6D88` turns pairs of entries into display 
 | `0x802EEBC0` | 12 | objprint_dolphin_func10_80098A00, fn_800A6E50 |
 | `0x802F5CB0` | 20 | modelfx_init |
 | `0x8030CE98` | 8 | fn_80185A14 |
-| `0x80321488` | 4 | dll_26F_func10_80297C34 loads them with a display list command |
-| `0x803214C8` | 5 | dll_26F_func10_80297C34 loads them with a display list command |
+| `0x80321488` | 4 | dll_26F_drawIcon loads them with a display list command |
+| `0x803214C8` | 5 | dll_26F_drawIcon loads them with a display list command |
 
 `s16 x; s16 y; s16 z; u16 flag; s16 s; s16 t; u8 r; u8 g; u8 b; u8 a` (0x10 bytes)
 
@@ -154,33 +154,33 @@ Used by the object editor of this build. In the data, every list ends with kind 
 
 ## Picture menu item
 
-Items of the front-end menus. `picmenu_func02_80173B18` copies them to a work array and the drawing and input functions read them there. `textureId` is -1 for no picture; the menu writes the loaded texture over it. `up`, `down`, `left` and `right` are the items the stick moves to, `child` is a second item that is used with it: when it is set, left and right change `child` and do not move the selection.
+Items of the front-end menus. `picmenu_open` copies them to a work array and the drawing and input functions read them there. `textureId` is -1 for no picture; the menu writes the loaded texture over it. `up`, `down`, `left` and `right` are the items the stick moves to, `child` is a second item that is used with it: when it is set, left and right change `child` and do not move the selection.
 
 `ptr text; s16 textX; s16 textY; u16 textWidth; s16 x; s16 y; pad pad0E[2]; s32 textureId; u16 width; u16 flags; u8 font; u8 font2; s8 up; s8 down; s8 left; s8 right; s8 child; s8 glyphs[25]; s8 redraw; pad pad39[3]` (0x3C bytes)
 
 | Address | Records | Read by |
 |---|---|---|
-| `0x80302AE0` | 9 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80302D38` | 5 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80302E64` | 3 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80302F18` | 2 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80302F90` | 2 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303008` | 3 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x803030BC` | 2 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303134` | 2 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x803031AC` | 1 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303300` | 30 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303A30` | 6 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303B98` | 2 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303C10` | 2 | Probable: picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303C94` | 6 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303DFC` | 4 | Probable: picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303EF8` | 4 | Probable: picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80303FF8` | 2 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x8030407C` | 1 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x803040B8` | 1 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x803042C8` | 2 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
-| `0x80304398` | 4 | picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there |
+| `0x80302AE0` | 9 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80302D38` | 5 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80302E64` | 3 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80302F18` | 2 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80302F90` | 2 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303008` | 3 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x803030BC` | 2 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303134` | 2 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x803031AC` | 1 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303300` | 30 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303A30` | 6 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303B98` | 2 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303C10` | 2 | Probable: picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303C94` | 6 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303DFC` | 4 | Probable: picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303EF8` | 4 | Probable: picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80303FF8` | 2 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x8030407C` | 1 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x803040B8` | 1 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x803042C8` | 2 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
+| `0x80304398` | 4 | picmenu_open copies the items to a work array; picmenu_func04_80173E80, picmenu_draw, picmenu_growBounds and picmenu_func12_80174C58 read the fields there |
 
 ## Shop item
 
@@ -208,21 +208,21 @@ The public SDK type `GXRenderModeObj`, 24 modes in five groups.
 
 ## Hit or sound event
 
-Records that `objhits_func1E_80089890` reads.
+Records that `objReactToHit` reads.
 
 `s16 unk00; s16 unk02; s16 unk04; raw unk06[2]; u8 unk08; pad pad09[3]; f32 unk0C; raw unk10[4]` (0x14 bytes)
 
 | Address | Records | Read by |
 |---|---|---|
-| `0x8031A298` | 28 | objhits_func1E_80089890 |
+| `0x8031A298` | 28 | objReactToHit |
 
 `s16 unk00; s16 unk02; s16 unk04; raw unk06[2]; u8 unk08; pad pad09[3]; f32 unk0C; pad pad10[4]` (0x14 bytes)
 
 | Address | Records | Read by |
 |---|---|---|
-| `0x8031AAC0` | 50 | objhits_func1E_80089890 |
-| `0x8031D190` | 28 | objhits_func1E_80089890 |
-| `0x8031D518` | 11 | objhits_func1E_80089890 |
+| `0x8031AAC0` | 50 | objReactToHit |
+| `0x8031D190` | 28 | objReactToHit |
+| `0x8031D518` | 11 | objReactToHit |
 
 ## Other tables
 
@@ -238,11 +238,11 @@ Records that `objhits_func1E_80089890` reads.
 | `0x802E7FA4` |  | 0x8 | 21 | `u16 id; u8 unk02; pad pad03[1]; ptr name` | audio_func04, audio_func09, audioPlayStream |
 | `0x802E8440` |  | 0x34 | 4 | `u32 area[4]; u32 posX; u32 posY; u32 width; u32 height; u32 askedArea[4]; u32 flags` | fn_80069690, fn_800698B4, fn_800695C8, fn_8006962C; 0x10 to 0x1C: Dinosaur Planet (N64, same engine, same values): camSetViewportProperties writes them |
 | `0x802E8510` |  | 0x10 | 20 | `s16 vscale[4]; s16 vtrans[4]` | fn_80069FA0 writes them and issues the N64 viewport command, fn_8006A440 reads them |
-| `0x802ECA98` |  | 0x20 | 1 | `pad pad00[8]; f32 x; f32 y; f32 z; pad pad14[4]; raw unk18[1]; u8 unk19; u16 unk1A; u16 unk1C; u8 unk1E; u8 unk1F` | objects_func27_800850E8 fills it and hands it with its size 0x20 to camcontrol_func0B_801539F0; camera DLL 0x50 reads the rest in dll_04A_func02_80155428 |
-| `0x802ED010` |  | 0x1C | 1 | `s16 objectId; u8 lengthWords; u8 unk03; u8 flags; u8 unk05; u8 unk06; u8 unk07; f32 x; f32 y; f32 z; u32 placementId; u8 unk18; u8 unk19; pad pad1A[2]` | objects_func28_80085448 fills it and objects_func08_80082AFC takes it as a placement record; the common part is read by track_func4A_800AF08C (4 to 7), dll_213_control (3) and dll_117_control (0x14) |
-| `0x802F93DC` |  | 0x8 | 3 | `u32 unk00; s16 unk04; pad pad06[2]` | dll_00F_func15_8011FC94, dll_00F_func16_8011FCFC |
-| `0x803031E8` |  | 0xC | 8 | `ptr unk00; ptr unk04; u8 unk08; u8 unk09; u8 unk0A; raw unk0B[1]` | dll_035_func0A_80167E80, dll_035_func0F_80168390, dll_035_func04_80167468, dll_035_func06_80167A80 |
-| `0x803040F4` |  | 0x10 | 9 | `ptr items; ptr extra; u8 unk08; u8 unk09; u8 unk0A; raw unk0B[1]; u8 unk0C; u8 unk0D; pad pad0E[2]` | n_options_func05_80169FE4, n_options_func09_8016A4CC, n_options_func11_8016B1BC |
+| `0x802ECA98` |  | 0x20 | 1 | `pad pad00[8]; f32 x; f32 y; f32 z; pad pad14[4]; raw unk18[1]; u8 unk19; u16 unk1A; u16 unk1C; u8 unk1E; u8 unk1F` | objSpawnPlayer fills it and hands it with its size 0x20 to camcontrol_func0B_801539F0; camera DLL 0x50 reads the rest in dll_04A_normalStart |
+| `0x802ED010` |  | 0x1C | 1 | `s16 objectId; u8 lengthWords; u8 unk03; u8 flags; u8 unk05; u8 unk06; u8 unk07; f32 x; f32 y; f32 z; u32 placementId; u8 unk18; u8 unk19; pad pad1A[2]` | objects_func28_80085448 fills it and objCreate takes it as a placement record; the common part is read by mapShouldRemove (4 to 7), dll_213_control (3) and dll_117_control (0x14) |
+| `0x802F93DC` |  | 0x8 | 3 | `u32 unk00; s16 unk04; pad pad06[2]` | dll_00F_getObjectText, dll_00F_setObjectText |
+| `0x803031E8` |  | 0xC | 8 | `ptr unk00; ptr unk04; u8 unk08; u8 unk09; u8 unk0A; raw unk0B[1]` | dll_035_gameselectOpenCopyTo, dll_035_gameselectSetTexts, dll_035_gameselectDraw, dll_035_gameselectOpenSlots |
+| `0x803040F4` |  | 0x10 | 9 | `ptr items; ptr extra; u8 unk08; u8 unk09; u8 unk0A; raw unk0B[1]; u8 unk0C; u8 unk0D; pad pad0E[2]` | n_options_setTexts, n_options_openCheats, n_options_cheatsChanged |
 | `0x8030455C` |  | 0x3C | 7 | `char name[60]` | commandmenu file; fn_800738A4 (lbz) |
 | `0x80304C04` |  | 0x8 | 4 | `ptr unk00; u8 unk04; pad pad05[1]; s16 unk06` | commandmenu_func21_8016EDFC, commandmenu_func20_8016EC74 |
 | `0x80304C24` |  | 0xC | 53 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; u8 unk0A; u8 unk0B` | commandmenu_func2B_80170DB8, commandmenu_func2D_80171300, commandmenu_func3F_80172AD8, commandmenu_func2E_80171424 |
@@ -250,27 +250,27 @@ Records that `objhits_func1E_80089890` reads.
 | `0x80304EDC` |  | 0xC | 7 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; u8 unk0A; u8 unk0B` | commandmenu_func2B_80170DB8, commandmenu_func2D_80171300, commandmenu_func3F_80172AD8, commandmenu_func2E_80171424 |
 | `0x80304F30` |  | 0x10 | 4 | `ptr items; s16 unk04; pad pad06[2]; u32 unk08; u32 unk0C` | commandmenu_func0B_8016D2F0, commandmenu_func13_8016DE18, commandmenu_func1A_8016E230 |
 | `0x80305030` |  | 0x8 | 7 | `u8 unk00; pad pad01[3]; ptr unk04` | commandmenu_func34_80171670 |
-| `0x80305374` |  | 0x8 | 6 | `u32 unk00; s16 unk04; u8 unk06; pad pad07[1]` | picmenu_func12_80174C58, picmenu_func05_801743F0, picmenu_init, picmenu_func0F_80174980 |
+| `0x80305374` |  | 0x8 | 6 | `u32 unk00; s16 unk04; u8 unk06; pad pad07[1]` | picmenu_func12_80174C58, picmenu_draw, picmenu_init, picmenu_growBounds |
 | `0x80305510` |  | 0xC | 7 | `u32 unk00; u32 unk04; s16 unk08; s16 unk0A` | fn_8009ED78, dll_03E_init, dll_03E_release |
 | `0x80305870` |  | 0x14 | 22 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; s16 unk0A; u16 unk0C; u8 unk0E; u8 unk0F; u16 unk10; u8 unk12; pad pad13[1]` | dll_031_func04_80177C24 |
 | `0x80305A28` |  | 0x14 | 6 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; s16 unk0A; u16 unk0C; u8 unk0E; u8 unk0F; u16 unk10; u8 unk12; pad pad13[1]` | dll_031_func04_80177C24 |
 | `0x80305AA0` |  | 0x14 | 118 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; s16 unk0A; u16 unk0C; u8 unk0E; u8 unk0F; u16 unk10; u8 unk12; pad pad13[1]` | dll_031_func04_80177C24 |
 | `0x803063D8` |  | 0x8 | 2 | `ptr unk00; raw unk04[2]; u8 unk06; u8 unk07` | dll_031_func04_80177C24 |
-| `0x80306438` |  | 0x98 | 10 | `u16 start0; u16 fadeInEnd0; u16 fadeOutStart0; u16 end0; s8 text0; s8 line0; s8 colour0; u8 alpha0; f32 scale0; u16 start1; u16 fadeInEnd1; u16 fadeOutStart1; u16 end1; s8 text1; s8 line1; s8 colour1; u8 alpha1; f32 scale1; u16 start2; u16 fadeInEnd2; u16 fadeOutStart2; u16 end2; s8 text2; s8 line2; s8 colour2; u8 alpha2; f32 scale2; u16 start3; u16 fadeInEnd3; u16 fadeOutStart3; u16 end3; s8 text3; s8 line3; s8 colour3; u8 alpha3; f32 scale3; u16 start4; u16 fadeInEnd4; u16 fadeOutStart4; u16 end4; s8 text4; s8 line4; s8 colour4; u8 alpha4; f32 scale4; u16 start5; u16 fadeInEnd5; u16 fadeOutStart5; u16 end5; s8 text5; s8 line5; s8 colour5; u8 alpha5; f32 scale5; u16 start6; u16 fadeInEnd6; u16 fadeOutStart6; u16 end6; s8 text6; s8 line6; s8 colour6; u8 alpha6; f32 scale6; u16 start7; u16 fadeInEnd7; u16 fadeOutStart7; u16 end7; s8 text7; s8 line7; s8 colour7; u8 alpha7; f32 scale7; u16 start8; u16 fadeInEnd8; u16 fadeOutStart8; u16 end8; s8 text8; s8 line8; s8 colour8; u8 alpha8; f32 scale8; u16 end; u16 duration; u8 count; pad pad95[3]` | dll_044_func02_801787C0, dll_044_func04_80178B10 (index below count) |
+| `0x80306438` |  | 0x98 | 10 | `u16 start0; u16 fadeInEnd0; u16 fadeOutStart0; u16 end0; s8 text0; s8 line0; s8 colour0; u8 alpha0; f32 scale0; u16 start1; u16 fadeInEnd1; u16 fadeOutStart1; u16 end1; s8 text1; s8 line1; s8 colour1; u8 alpha1; f32 scale1; u16 start2; u16 fadeInEnd2; u16 fadeOutStart2; u16 end2; s8 text2; s8 line2; s8 colour2; u8 alpha2; f32 scale2; u16 start3; u16 fadeInEnd3; u16 fadeOutStart3; u16 end3; s8 text3; s8 line3; s8 colour3; u8 alpha3; f32 scale3; u16 start4; u16 fadeInEnd4; u16 fadeOutStart4; u16 end4; s8 text4; s8 line4; s8 colour4; u8 alpha4; f32 scale4; u16 start5; u16 fadeInEnd5; u16 fadeOutStart5; u16 end5; s8 text5; s8 line5; s8 colour5; u8 alpha5; f32 scale5; u16 start6; u16 fadeInEnd6; u16 fadeOutStart6; u16 end6; s8 text6; s8 line6; s8 colour6; u8 alpha6; f32 scale6; u16 start7; u16 fadeInEnd7; u16 fadeOutStart7; u16 end7; s8 text7; s8 line7; s8 colour7; u8 alpha7; f32 scale7; u16 start8; u16 fadeInEnd8; u16 fadeOutStart8; u16 end8; s8 text8; s8 line8; s8 colour8; u8 alpha8; f32 scale8; u16 end; u16 duration; u8 count; pad pad95[3]` | dll_044_func02_801787C0, dll_044_creditsDraw (index below count) |
 | `0x80306F20` |  | 0x8 | 4 | `u32 mask; u8 r; u8 g; u8 b; pad pad07[1]` | fn_8017B10C |
-| `0x8030E710` |  | 0x40 | 6 | `s16 unk00; s16 unk02; s16 unk04; pad pad06[2]; u32 unk08; u8 unk0C; u8 unk0D; pad pad0E[2]; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; f32 unk28; f32 unk2C; u16 unk30; raw unk32[2]; u8 unk34; pad pad35[3]; u32 unk38; u32 unk3C` | Probable: fox_func7B_801A4344, fox_func87_801A5620, fox_func00_80191E5C, fox_func04_80192FD4 |
+| `0x8030E710` |  | 0x40 | 6 | `s16 unk00; s16 unk02; s16 unk04; pad pad06[2]; u32 unk08; u8 unk0C; u8 unk0D; pad pad0E[2]; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; f32 unk28; f32 unk2C; u16 unk30; raw unk32[2]; u8 unk34; pad pad35[3]; u32 unk38; u32 unk3C` | Probable: fox_func7B_801A4344, fox_func87_801A5620, fox_func00_80191E5C, player_free |
 | `0x8030FD68` |  | 0x10 | 33 | `u8 anim; pad pad01[3]; f32 speed; u32 mask; pad pad0C[4]` | sharpClaw_func01_801B63CC, sharpClaw_func04_801B69E4 |
 | `0x8030FFA0` |  | 0x10 | 8 | `u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; u8 unk0D; pad pad0E[2]` | fn_801B6BB4 |
 | `0x80310078` |  | 0x10 | 11 | `u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; raw unk0D[3]` | mutatedeba_func02_801B85D4, mutatedeba_func01_801B8530 |
-| `0x80311F0C` |  | 0xA | 12 | `u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId` | dll_030_func02_8012E700, dll_030_func05_8012EB04, dll_030_func06_8012EC1C, dll_030_func07_8012ED14, dll_030_func0A_8012EEFC, foodbag_func10_801DD8DC |
+| `0x80311F0C` |  | 0xA | 12 | `u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId` | dll_030_func02_8012E700, dll_030_func05_8012EB04, dll_030_func06_8012EC1C, dll_030_func07_8012ED14, dll_030_func0A_8012EEFC, foodbag_eat |
 | `0x80312048` |  | 0xA | 12 | `u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId` | dll_030_func02_8012E700, dll_030_func05_8012EB04, dll_030_func06_8012EC1C, dll_030_func07_8012ED14, dll_030_func0A_8012EEFC |
 | `0x80313298` |  | 0x24 | 1 | `raw unk00[24]; s8 unk18; u8 unk19; s16 sound; s16 unk1C; s16 unk1E; ptr table` | screenoverlay_setup |
-| `0x8031472C` |  | 0x8 | 3 | `s16 id; pad pad02[1]; s8 unk03; raw unk04[4]` | dll_155_func09_80201970; id -1 ends the list |
+| `0x8031472C` |  | 0x8 | 3 | `s16 id; pad pad02[1]; s8 unk03; raw unk04[4]` | dll_155_countGuards; id -1 ends the list |
 | `0x803153A0` |  | 0x10 | 12 | `u32 unk00; u32 unk04; u32 unk08; u8 unk0C; pad pad0D[3]` | CFexploder_func0A_8020DF00 |
 | `0x803159B4` |  | 0x8 | 3 | `u32 unk00; s16 unk04; u8 unk06; pad pad07[1]` | dll_176_func0D_80212B78 |
 | `0x803159CC` |  | 0x14 | 5 | `u32 placementId; raw unk04[4]; u32 unk08; raw unk0C[6]; u8 unk12; pad pad13[1]` | Dinosaur Planet (N64, same engine, same values): CFLevelControl_savePositions (5 records) |
 | `0x80315A30` |  | 0xC | 6 | `u8 unk00; u8 unk01; u8 unk02; pad pad03[1]; ptr unk04; u32 unk08` | dll_176_func0A_80212744, dll_176_func0B_80212974 |
-| `0x80318D78` |  | 0x8 | 24 | `f32 unk00; u16 unk04; pad pad06[2]` | DIMboss_func0D_8022F934 |
+| `0x80318D78` |  | 0x8 | 24 | `f32 unk00; u16 unk04; pad pad06[2]` | DIMboss_fight |
 | `0x8031A8C0` |  | 0xC | 5 | `s16 unk00; pad pad02[2]; f32 unk04; u8 unk08; pad pad09[3]` | SHrocketmushroom_control |
 | `0x8031CCF8` |  | 0x6 | 2 | `s16 unk00; s16 unk02; raw unk04[2]` | Probable: CRsnowbike_control |
 | `0x80320C74` |  | 0x8 | 2 | `s16 unk00; pad pad02[2]; ptr unk04` | DBrockfall_setup |
@@ -279,9 +279,9 @@ Records that `objhits_func1E_80089890` reads.
 | `0x80320CA4` |  | 0x8 | 2 | `s16 unk00; pad pad02[2]; ptr unk04` | DBrockfall_setup |
 | `0x80320CB4` |  | 0x8 | 2 | `s16 unk00; pad pad02[2]; ptr unk04` | DBrockfall_setup |
 | `0x80320CC4` |  | 0x8 | 2 | `s16 unk00; pad pad02[2]; ptr unk04` | DBrockfall_setup |
-| `0x80320D98` |  | 0x8 | 2 | `u32 unk00; f32 unk04` | DBpointmum_func0C_80292220 |
-| `0x80320E0C` |  | 0x10 | 13 | `u32 unk00; s16 unk04; s16 unk06; s16 unk08; pad pad0A[2]; u32 unk0C` | DBpointmum_setup, DBpointmum_func09_80291D60, DBpointmum_func0A_80291E44 |
-| `0x80321518` |  | 0x24 | 3 | `u32 unk00; u32 unk04; u8 unk08; pad pad09[3]; u32 unk0C; u32 unk10; ptr triangles; u32 numTriangles; ptr vertices; u32 numVertices` | dll_26F_setup, dll_26F_func0C_8029773C, dll_26F_free |
+| `0x80320D98` |  | 0x8 | 2 | `u32 unk00; f32 unk04` | DBpointmum_stepLieDown |
+| `0x80320E0C` |  | 0x10 | 13 | `u32 unk00; s16 unk04; s16 unk06; s16 unk08; pad pad0A[2]; u32 unk0C` | DBpointmum_setup, DBpointmum_seqCallback, DBpointmum_updateSteps |
+| `0x80321518` |  | 0x24 | 3 | `u32 unk00; u32 unk04; u8 unk08; pad pad09[3]; u32 unk0C; u32 unk10; ptr triangles; u32 numTriangles; ptr vertices; u32 numVertices` | dll_26F_setup, dll_26F_drawMap, dll_26F_free |
 | `0x80321BE0` |  | 0x1C | 2 | `f32 unk00; f32 unk04; f32 unk08; raw unk0C[8]; u32 unk14; u8 unk18; pad pad19[3]` | DBwaterflow_control |
 | `0x80321D20` |  | 0x18 | 2 | `f32 unk00; f32 unk04; f32 unk08; raw unk0C[8]; u32 unk14` | dll_278_control |
 | `0x8032236C` |  | 0x8 | 6 | `ptr steps; s16 count; pad pad06[2]` | DBstealerworm_setup, DBstealerworm_func32_802A4F60 |
@@ -350,7 +350,7 @@ The enemy tables near `0x803101B0` come in pairs. Assert texts of the build name
 | `0x80312650` | 24 | zero bytes at the start of the file pool |
 | `0x803126B0` | 24 | zero bytes at the start of the file pool |
 | `0x80315B78` | 16 | 4 ids |
-| `0x8031CF94` | 24 | 6 floats before the float tables that DRcloudrunner_func1F_8027C25C reads |
+| `0x8031CF94` | 24 | 6 floats before the float tables that DRcloudrunner_stateFly reads |
 | `0x80321584` | 8 | zero bytes between two tables |
 | `0x803225A0` | 24 | zero bytes after 3 records |
 | `0x80323258` | 24 | zero bytes at the start of the file pool |

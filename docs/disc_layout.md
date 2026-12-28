@@ -60,7 +60,7 @@ How sure a statement is:
 | `DLLS`, `DLLSIMPO.bin` | Code modules for the MIPS processor of the Nintendo 64. The GameCube cannot run them |
 
 `SCREENS.bin` has two full-screen pictures with the words "Sabre's Adventure..." and "Krystal's Adventure...", from the time when the game had two heroes. The function
-that shows a picture, `dll_011_func01` (`0x800E87DC`), is still in `main.dol` and is reached through a table of functions. Only an object that is placed nowhere
+that shows a picture, `screenLoad` (`0x800E87DC`), is still in `main.dol` and is reached through a table of functions. Only an object that is placed nowhere
 calls it, and the picture is never drawn; see [Title cards for two heroes](unused_content.md#title-cards-for-two-heroes) (**Proven** that it is not drawn).
 
 Outside the table, `main.dol` names `starfox.thp` (the movie), and the paths of the level, `audio`, `gametext` and `streams` files.

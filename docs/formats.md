@@ -605,7 +605,7 @@ Blocks are 4 x 4 pixels. Kind 0 is a slope towards the neighbours' means, 1-5 a 
 ## Cutscenes: OBJSEQ and ANIMCURV
 
 An object sequence is a list of actors. Every actor has a curve with events and key frames. `OBJSEQ.tab` holds u16 numbers: the first actor of each
-sequence, up to the first actor of the next one (**Proven**, `objseq_func12`). 51 folders have the same file as the root, `gpshrine` a slightly shorter one, and the six folders with the older curve format older ones.
+sequence, up to the first actor of the next one (**Proven**, `animseqPlay`). 51 folders have the same file as the root, `gpshrine` a slightly shorter one, and the six folders with the older curve format older ones.
 
 **Actor**, 8 bytes in `OBJSEQ.bin`
 
@@ -615,10 +615,10 @@ sequence, up to the first actor of the next one (**Proven**, `objseq_func12`). 5
 | 0x04 | u16 | Flags: 0x4000 use an object of this type that is already there; 0x8000 clears two bytes of the placement; 0x2000 and 0x1000, only in the first actor, two calls to the player; 0x0F00 a number that is stored at 0x24 of the placement; low byte: switches for what the sequence drives | Proven for what the code does, purpose partly unknown |
 | 0x06 | u16 | Object type, 0xFFFF the object that starts the sequence, 0xFFFE the camera | Proven |
 
-`OBJSEQ2C.tab` (`OBJSEQ2CURVE.tab` for `ANIMCURVES`) holds for each sequence the number of the curve of its first actor; the others follow (**Proven**, `objseq_func07`).
+`OBJSEQ2C.tab` (`OBJSEQ2CURVE.tab` for `ANIMCURVES`) holds for each sequence the number of the curve of its first actor; the others follow (**Proven**, `animseqLoadActor`).
 
 **ANIMCURV.tab**: a u32 for each curve, up to 0xFFFFFFFF. Bit 31: the curve is in the file of this folder; the rest is its offset. **Curve**: char[4] `SEQA` or `SEQB`,
-u16 size of what follows, u16 number of 4-byte words with events, the events, then the keys (**Proven**, `objseq_func08`). Encoding all 52,045 curves of the disc again gives
+u16 size of what follows, u16 number of 4-byte words with events, the events, then the keys (**Proven**, `animseqIndexCurves`). Encoding all 52,045 curves of the disc again gives
 the same bytes. In 23 folders one curve (566 or 568) has a wrong size field.
 
 Older version, in `ANIMCURVES` and the folders `Copy of swaphol`, `cloudtreasure`, `frontend`, `insidegal`, `linklevel`, `swapcircle`: 8-byte table entries
