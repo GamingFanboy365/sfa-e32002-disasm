@@ -10,7 +10,7 @@ Documentation progress only needs the files in the repository.
 Disassembly, in bytes:
   code        of the code sections: decoded to instructions (zero words between functions are padding and count)
   data        of the data sections: with a known type (pointer, string, float, sized by the code that reads it, jump
-              table, exception table), not plain hexadecimal. Filler (an object of 256 bytes or more, named <something>Fill, that is
+              table, exception table) or a record layout in symbols/<version>/structs.tsv, not plain hexadecimal. Filler (an object of 256 bytes or more, named <something>Fill, that is
               one byte value all through) holds nothing to type, so it is left out of both the count and the total
   source      of the code sections: assigned to a named source file in config/<version>/splits.txt
 Disassembly progress is the mean of the three.
@@ -96,6 +96,41 @@ def object_kinds(version):
     return {line.split(" = ", 1)[0] for line in text.splitlines() if "type:object" in line and " data:" in line}
 
 
+FIELD_SIZES = {"u8": 1, "s8": 1, "char": 1, "raw": 1, "pad": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "f32": 4, "ptr": 4, "f64": 8}
+
+
+def layout_bytes(layout):
+    """(size, bytes with a known type) of a record like "s16 x; s16 y; pad pad04[2]; raw raw06[2]; ptr next".
+
+    "pad" is zero in every record and never read. "raw" holds something, but no code was found that reads it: it counts as unknown."""
+    size = known = 0
+    for field in layout.split(";"):
+        m = re.fullmatch(r"\s*(\w+)\s+\w+((?:\[(?:0x)?[0-9A-Fa-f]+\])*)\s*", field)
+        if not m or m[1] not in FIELD_SIZES:
+            raise SystemExit(f"structs.tsv: cannot read the field {field.strip()!r}")
+        n = FIELD_SIZES[m[1]]
+        for count in re.findall(r"\[(\w+)\]", m[2]):
+            n *= int(count, 0)
+        size += n
+        known += n * (m[1] != "raw")
+    return size, known
+
+
+def struct_tables(version):
+    """name -> (bytes, bytes with a known type) of the tables whose record layout is written down in structs.tsv."""
+    path, out = ROOT / "symbols" / version / "structs.tsv", {}
+    if not path.exists():
+        return out
+    with path.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+            size, stride = int(r["size"], 0), int(r["stride"], 0)
+            record, known = layout_bytes(r["layout"])
+            if record != stride or size % stride:
+                raise SystemExit(f"structs.tsv: {r['name']}: a layout of {record:#x} bytes does not fit {size:#x} bytes in steps of {stride:#x}")
+            out[r["name"]] = size, size // stride * known
+    return out
+
+
 STRING_ESCAPE = re.compile(r'\\(?:[0-7]{1,3}|.)')
 
 
@@ -134,7 +169,7 @@ def measure_disassembly(version):
     units = json.loads((build / "config.json").read_text(encoding="utf-8"))["units"]
     objects = [Path(u["object"]).relative_to(Path("build") / version / "obj") for u in units]
     files = [build / "asm" / o.with_suffix(".s") for o in objects]
-    kinds, ranges = object_kinds(version), split_ranges(version)
+    kinds, structs, ranges = object_kinds(version), struct_tables(version), split_ranges(version)
     c = dict.fromkeys(("code", "code_done", "data", "data_done", "source", "filler"), 0)
     c["source"] = sum(b - a for a, b in ranges)
     code_line = re.compile(r"^/\* [0-9A-F]{8} [0-9A-F]{8}  ((?:[0-9A-F]{2} ){4})\*/\t(\S+)")
@@ -157,7 +192,12 @@ def measure_disassembly(version):
                     c["filler"] += size
                 elif not bss:
                     c["data"] += size
-                    c["data_done"] += size if known else sum(n for n, typed in entries if typed)
+                    done = sum(n for n, typed in entries if typed)
+                    if name in structs:
+                        if abs(structs[name][0] - size) > 7:        # the assembly rounds the end of an object
+                            raise SystemExit(f"structs.tsv: {name} has {size:#x} bytes, not {structs[name][0]:#x}")
+                        done = max(done, min(size, structs[name][1]))
+                    c["data_done"] += size if known else done
                 name = None
             elif name is not None and line.startswith("\t."):
                 entries.append(directive_size(line))
