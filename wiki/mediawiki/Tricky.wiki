@@ -5,7 +5,7 @@
 | Sidekick of Fox
 |-
 ! scope="row" style="text-align: left;" | Tribe
-| EarthWalker; the text calls him a prince
+| [[EarthWalker]]; the text calls him a prince
 |-
 ! scope="row" style="text-align: left;" | Object
 | <code>Tricky</code> (4), type 0x24, DLL 0x0C7
@@ -39,7 +39,7 @@ Names in messages 0x3F7 to 0x3FC, with the shorter list in message 0x3AB:
 | 0x3FC || Tricky Stay! || Stay
 |}
 
-He is fed Blue GrubTub Fungus, 15 [[Scarab|scarabs]] each in the shop. His ball costs 25.
+He is fed [[GrubTub|Blue GrubTub Fungus]], 15 [[Scarab|scarabs]] each in the shop. His ball costs 25.
 
 == In this build ==
 

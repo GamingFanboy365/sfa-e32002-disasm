@@ -8,7 +8,7 @@
 | none in this build
 |-
 ! scope="row" style="text-align: left;" | Where he is named
-| <code>default.dol</code>, <code>GAMETEXT.bin</code>
+| <code>default.dol</code>, [[Text files|<code>GAMETEXT.bin</code>]]
 |}
 
 '''Randorn''' was the wizard of ''Dinosaur Planet'' and the father of [[Sabre]]. He has no object, no cutscene and no line in the kiosk game. Two leftovers on the disc still name him.

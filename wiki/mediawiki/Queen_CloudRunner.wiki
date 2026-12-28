@@ -8,7 +8,7 @@
 | <code>KytesMum</code> (143), <code>AnimKytesMum</code> (144), <code>CCqueen</code> (513)
 |-
 ! scope="row" style="text-align: left;" | Models
-| 9 in the fortress, 453 in Cape Claw
+| 9 in the fortress, 453 in [[Cape Claw]]
 |-
 ! scope="row" style="text-align: left;" | Home
 | [[CloudRunner Fortress]]
@@ -61,7 +61,7 @@ She and Tricky do not get on: "He is an EarthWalker, I am a CloudRunner. Our tri
 |-
 | 0x041 || <code>AnimKytesMum</code>, <code>generalscales</code>, five SharpClaw, a robot || <code>CFseqobject</code>, map 0x0C
 |-
-| 0x477 || <code>AnimKytesMum</code>, <code>AnimCFGuardian</code>, four babies, six CloudRunners || <code>CFseqobject</code>, map 0x0C
+| 0x477 || <code>AnimKytesMum</code>, <code>AnimCFGuardian</code>, four babies, six [[CloudRunner|CloudRunners]] || <code>CFseqobject</code>, map 0x0C
 |}
 
 The last one looks like the end of the level, with the whole tribe present. (Actors: Proven; meaning: Probable)

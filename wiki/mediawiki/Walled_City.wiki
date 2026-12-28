@@ -1,0 +1,117 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Walled City
+|-
+! scope="row" style="text-align: left;" | Role
+| Level with a boss
+|-
+! scope="row" style="text-align: left;" | Maps
+| 0x0D "Walled City", 0x30 "BOSS TRex"; flight 0x3D "Arwing City"
+|-
+! scope="row" style="text-align: left;" | Folders
+| <code>wallcity</code>, <code>bosstrex</code>
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>WallCity</code>
+|-
+! scope="row" style="text-align: left;" | Object prefixes
+| <code>WC</code>, <code>KT_</code> (boss)
+|}
+
+'''Walled City''' was once the home of the [[EarthWalker]] tribe, and is "over-run by the deadly RedEye Tribe" (message 0x2AA). General Scales has locked up the King EarthWalker in it, the father of [[Tricky]]. The city has broken away from the planet, so it is reached by [[Arwing levels|Arwing]].
+
+In the English CHAPTER SELECT only the flight to it is offered. The French list on the same disc has a chapter "Walled City" of its own, and the Japanese one a chapter about the RedEye (see [[Game Front]]).
+
+== In this build ==
+
+{| class="wikitable"
+! Map !! Size !! Placements !! Landscape blocks
+|-
+| 0x0D "Walled City" || 9 x 13 || 1263, the most of all maps || 63 of 63
+|-
+| 0x30 "BOSS TRex" || 4 x 5 || 334 || 16 of 16
+|}
+
+{| class="wikitable"
+! Objects of the city !! Number !! Note
+|-
+| <code>WCEarthWalker</code> (293), <code>WCKingEarthWalk</code> (292) || 9, 2 || &nbsp;
+|-
+| <code>RedEye</code> (63) || 4 || See [[RedEye]]
+|-
+| <code>WCBeacon</code> (312) || 2 || One for the sun, one for the moon
+|-
+| <code>WCPushBlock</code> (328), <code>WCTile</code> (330) || 8 each || Two sliding puzzles
+|-
+| <code>WCSunStone</code> (318), <code>WCMoonStone</code> (319) || 1 each || &nbsp;
+|-
+| <code>WCTrexStatue</code> (313) || 2 || &nbsp;
+|-
+| <code>WCTempleDial</code>, <code>WCTempleBridge</code> || 2 each || &nbsp;
+|-
+| <code>DR_EarthWarrior</code> || 1 || The EarthWalker to ride on, named after [[Dragon Rock]]
+|}
+
+== Sun and moon ==
+
+Everything in the city comes in pairs, one for the day and one for the night. The task texts say "Look for the Sun and Moon Fox" (0x16B) and "Night is shorter so you must be quick" (0x19C). From the code of <code>WCLevelControl</code> (DLL 0x2D8, Proven, not played):
+
+* First visit: each beacon has a countdown of 120 seconds.
+* Second visit: a countdown of 60 seconds with doors, and two block puzzles of four blocks each. One belongs to the day and the other to the night, and both are reset when day or night comes.
+* RedEye teeth open the lower temple (task text 0x16D). The tooth has two models, and the one we looked at is golden.
+* The city also leads to the Test Of Knowledge, one of the [[Krazoa Shrines|Krazoa shrines]].
+
+== The boss ==
+
+The boss is the king of the RedEye, a tyrannosaur with orange stripes and armoured legs. Its object is <code>KT_Rex</code> (132, DLL 0x298); the name of its source is <code>TREX_trex</code>. The arena is a corridor around a square, and both walk around it.
+
+{| class="wikitable"
+! Part !! Per side !! In all
+|-
+| Floor switch, <code>KT_RexFloorSwit</code> (136) || 2 || 8
+|-
+| Laser wall, <code>KT_Lazerwall</code> (137) || 4 || 16
+|}
+
+"Stand on the switches until the beam is on full. Time this right and you'll stun the RedEye!" (task text 0x171). A hit only counts while the RedEye is stunned, and only on two of its hit spheres; everything else gives sparks and a clank. (Proven from the code at 0x80216584)
+
+The boss was already playable in 2001. An article of 5 September 2001 about a show called The Nintendo Show describes the same fight: a corridor "going round in a square", and a block to stand on, which sends rays from the walls [1]. The unused <code>GAMETEXT.bin</code>, which holds the [[Text files|2001 script]], lists "T.Rex Boss" among the levels of a demo, with "ThornTail Hollow", "Arwing 1" and "Arwing 2", and has Peppy's briefing for it: "The King of the RedEye Tribe is terrorizing Walled City."
+
+== The end of the visit ==
+
+General Scales attacks with his galleon and gives the order "Open fire!" (0x20C). A pilot saves Fox: "Different time, different planet and I'm still saving your skin!" In 0x20B Fox makes Tricky an honorary member of the Star Fox team.
+
+== Not in any map ==
+
+{| class="wikitable"
+! Object !! Number !! Note
+|-
+| <code>WCQueenEarthWal</code> || 290 || &nbsp;
+|-
+| <code>WCTrex</code> || 295 || A plainer, dark green tyrannosaur (model 60). Has no DLL
+|-
+| <code>WCBouncyCrate</code>, <code>WCTeethBowl</code> || 296, 297 || Both have model 968
+|-
+| <code>WCSabreChase</code> || 303 || Named after [[Sabre]], with its own code (DLL 0x2D7). Its model, number 1, is also that of <code>AnimSabre</code> and <code>AnimFox</code>
+|-
+| <code>WCSunTempleDoor</code>, <code>WCMoonTempleDoo</code> || 305, 306 || &nbsp;
+|-
+| <code>WCPressureSwitc</code>, <code>WCTemplePressur</code> || 310, 311 || &nbsp;
+|-
+| <code>WCFlameBurst</code>, <code>WCFlameSource</code> || 326, 327 || &nbsp;
+|-
+| <code>WCSunTempleLase</code> || 334 || &nbsp;
+|}
+
+<code>WCTrexTooth</code> (321) is not placed either, but the RedEye may drop it. (Not checked)
+
+== Compared with *Dinosaur Planet* ==
+
+The ROM of December 2000 has the city under the same name and with the same size of 9 x 13 blocks, but with 614 objects, less than half as many.
+
+== Sources ==
+
+# "Star Fox Adventures Hands-on Preview", 5 September 2001, [https://www.nintendoworldreport.com/hands-on-preview/2700 Nintendo World Report]
+# Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>GAMETEXT.bin</code>, <code>gametext</code>, models of the folders <code>wallcity</code> and <code>bosstrex</code>, code of DLLs 0x298 and 0x2D8 in <code>main.dol</code>
+# Map data in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]

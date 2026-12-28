@@ -2,7 +2,7 @@
 ! colspan="2" | SharpClaw
 |-
 ! scope="row" style="text-align: left;" | Role
-| Common enemies
+| Common [[Enemies|enemies]]
 |-
 ! scope="row" style="text-align: left;" | Leader
 | [[General Scales]]

@@ -25,7 +25,7 @@ The game can be made to load any map with a changed copy of the disc image. What
 
 | Map | Result |
 | --- | --- |
-| MazeTest | Works: a maze of dark brick walls below glowing rock. Fox appears as a coloured box, because his model is not in the folder of this map |
+| [MazeTest](Test-maps.md) | Works: a maze of dark brick walls below glowing rock. Fox appears as a coloured box, because his model is not in the folder of this map |
 | Animtest | Works: a flat field with low steps between brown rock walls |
 | 0x01, 0x19, 0x2D, 0x2E, 0x2F, 0x31, 0x37, 0x39 of the "ZNot Used" maps | Show terrain when they are pointed to the right level folder. All of it belongs to maps that are still used |
 | The other 12 "ZNot Used" maps and 0x05 | Fox falls through empty space, or the game stops: their terrain is missing or in an older format |
@@ -51,7 +51,7 @@ The landscape of Willow Grove still exists in `BLOCKS.bin`, in an old form that 
 | File | What it is | Confidence |
 | --- | --- | --- |
 | `STORYBOARD.bin` | 92 drawn sheets, see [Storyboards](Storyboards.md) | Proven |
-| `crap starfox.h4m` | A 76-second trailer without sound for "StarFox Adventures: Dinosaur Planet". It shows an older display, and four counters for things that the [Arwing](Arwing-levels.md) collects | Film Proven, use: no reference found |
+| `crap starfox.h4m` | A 76-second trailer without sound for "StarFox Adventures: Dinosaur Planet". It shows an older display, and four counters for things that the [Arwing](Arwing-levels.md) collects | [Film](Films.md) Proven, use: no reference found |
 | `default.dol` | An older program, see [Debug executable](Debug-executable.md) | No reference found |
 | `KRYSTALHELP.bin`, `TIMBERHELP.bin` | Empty files. Timber is a character of *Diddy Kong Racing* | No reference found |
 | `out` | A developer's directory listing probably from the year 2000 | No reference found |
@@ -67,7 +67,7 @@ Of the 1526 object definitions, 802 are placed in at least one map. The other 72
 
 The unused level folder `frontend` holds an older model of [Fox McCloud](Fox-McCloud.md): a darker, almost teal suit, a yellowish vest and yellow toes on his boots. (Proven, seen in the extracted model)
 
-`BattleDroid` is an enemy that no map contains. Put into a map, it still works: a big dark machine, folded up like a beetle at first, that stands up on jointed legs and raises a segmented tail with two blades. `SwarmBaddie` (a swarm of black dots), `WispBaddie` (a cloud of small red lights) and `WM_dummyfox` (a second Fox, who stands still) work, too. (Proven, tested in the running game)
+`BattleDroid` is an [enemy](Enemies.md) that no map contains. Put into a map, it still works: a big dark machine, folded up like a beetle at first, that stands up on jointed legs and raises a segmented tail with two blades. `SwarmBaddie` (a swarm of black dots), `WispBaddie` (a cloud of small red lights) and `WM_dummyfox` (a second Fox, who stands still) work, too. (Proven, tested in the running game)
 
 ## Sources
 

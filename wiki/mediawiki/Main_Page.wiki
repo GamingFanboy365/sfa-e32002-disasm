@@ -30,6 +30,34 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 | [[Queen CloudRunner]] || Queen of the fortress, "Kyte's mum" in the files
 |-
 | [[WarpStone]] || The talking stone of ThornTail Hollow; still called SwapStone in the files
+|-
+| [[Shopkeeper]] || Haggling and the scarab bet
+|-
+| [[EarthWalker]] || Tricky's tribe, its king and queen, the mount
+|-
+| [[SnowHorn]] || The mammoths, Garunda Te and Belina Te
+|-
+| [[LightFoot]] || The village tribe, its tests, a missing model
+|-
+| [[CloudRunner]] || The flying tribe, the mount, Gradabug
+|-
+| [[HighTop]] || The giants of Dragon Rock and Cape Claw
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+! Article !! In one line
+|-
+| [[Enemies]] || All common enemies, with life values
+|-
+| [[Galdon]] || Boss of the DarkIce Mines
+|-
+| [[RedEye]] || The tyrannosaurs and their king
+|-
+| [[Drakor]] || Boss of Dragon Rock, once probably the power behind Scales
+|-
+| [[Andross]] || The last boss
 |}
 
 == Places ==
@@ -48,6 +76,32 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 | [[Ice Mountain]] || Snow bike race and prison; a chapter of the demo
 |-
 | [[Arwing levels]] || Five flights through gold rings, and the fight with Andross
+|-
+| [[SnowHorn Wastes]] || Snow country, once Northern Wastes; six frost weeds in the text, ten in the code
+|-
+| [[Moon Mountain Pass]] || Where a moon fell; the meteor and the dying Krazoa
+|-
+| [[LightFoot Village]] || Once SwapStone Circle; totem poles and a toll of 60 scarabs
+|-
+| [[Cape Claw]] || Beach with a captive queen, gold bars and a removed shrine
+|-
+| [[Dragon Rock]] || Three prisoners and the lair of Drakor; not complete
+|-
+| [[Walled City]] || Sun and moon puzzles and the king of the RedEye
+|-
+| [[Ocean Force Point]] || Water temple, still called Desert Force Point in the files
+|-
+| [[Volcano Force Point]] || Fire temple; what a Force Point is
+|-
+| [[Krazoa Shrines|Krazoa shrines]] || Five tests, a sixth only in text, eight older shrines
+|-
+| [[ThornTail Store]] || Real prices, haggling, the bet
+|-
+| [[Great Fox]] || The stage for the mission scene
+|-
+| [[World Map]] || Where the next flight is chosen
+|-
+| [[Test maps]] || MazeTest, Animtest and other trial maps
 |}
 
 == Items ==
@@ -60,6 +114,22 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 | [[Arwing]] || Fox's ship, flying and landed, with values read from the code
 |-
 | [[Staff]] || Krystal's weapon, its upgrades and what it works on
+|-
+| [[SpellStone]] || The four stones and their temples
+|-
+| [[Krazoa Spirit]] || Shrine rewards; the sixth is missing
+|-
+| [[Fuel Cell]] || Too few for all four flights
+|-
+| [[BafomDad]] || The extra life, once "Duster"
+|-
+| [[Magic Plant]] || Staff energy
+|-
+| [[GrubTub]] || The runaway mushroom
+|-
+| [[Bomb Spore]] || Exploding plants
+|-
+| [[WarpPad|Warp pads]] || Which pad leads where
 |}
 
 == The build ==
@@ -80,6 +150,16 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 | [[Space World 2001 version]] || The version of August 2001 and what is left of it
 |-
 | [[Debug executable]] || The older program left on the disc as <code>default.dol</code>
+|-
+| [[Text files]] || Languages, placeholders, the 2001 script
+|-
+| [[Voices]] || Speech files and their speaker marks
+|-
+| [[Films]] || One film used, two left over
+|-
+| [[Object names]] || What the names reveal
+|-
+| [[Development menu]] || Tools in the debug executable
 |}
 
 == How to read the numbers ==

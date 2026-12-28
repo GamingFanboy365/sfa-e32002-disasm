@@ -1,0 +1,84 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Cape Claw
+|-
+! scope="row" style="text-align: left;" | Role
+| Level
+|-
+! scope="row" style="text-align: left;" | Map
+| 0x1D "Cape Claw", 12 x 11 blocks, 906 placements
+|-
+! scope="row" style="text-align: left;" | Folder
+| <code>capeclaw</code>
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>CapeClaw</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>CC</code>
+|}
+
+'''Cape Claw''' is "a beach paradise taken over by SharpClaw" (message 0x3F4). It is reached from [[LightFoot Village]], and the [[Ocean Force Point]] lies behind it.
+
+== In this build ==
+
+All 34 landscape blocks are on the disc.
+
+{| class="wikitable"
+! Objects !! Number !! Note
+|-
+| <code>tallpalmtree</code>, <code>FernCurly</code> || 29, 18 || &nbsp;
+|-
+| <code>sharpclawGrunt</code>, <code>CannonClaw</code> (97) || 5, 1 || [[SharpClaw]]; the cannon beside it is a <code>DIMCannon</code> from the Dark Ice Mines
+|-
+| <code>CC_HighTop</code> (494) || 1 || A [[HighTop]], DLL 0x2BA
+|-
+| <code>CClightfoot</code> (509) || 1 || A captive [[LightFoot]], DLL 0x1B0
+|-
+| <code>CCqueen</code> (513) || 1 || The [[Queen CloudRunner]], DLL 0x1AF
+|-
+| <code>CCgoldbar</code> (519) || 4 || &nbsp;
+|-
+| <code>CCgasvent</code> (515) || 4 || &nbsp;
+|-
+| <code>CCfireCrystal</code> (508), <code>CCpedstal</code> (502) || 1, 3 || &nbsp;
+|-
+| <code>CCSharpclawPad</code> (507), <code>CCclawOnlyDoor</code> (504) || 1 each || For the SharpClaw disguise
+|-
+| <code>CCTestInfotext</code> (492) || 1 || A test object by its name, but placed
+|}
+
+The passage to the temple is map 0x49 "LinkJ - capeclaw 2 ocean fo".
+
+== What happens here ==
+
+* '''The queen in the cell.''' The Queen CloudRunner has been locked in by General Scales. She does not get on with Tricky's tribe: "He is an EarthWalker, I am a CloudRunner. Our tribes do not see eye to eye" (0x4B). Task text 0x142 names the way to free her: "A room full of gas leads to a dino in trouble."
+* '''Gold for the HighTop.''' "The HighTop has a fondness for all things gold" (0x4AF). The code counts the bars that are brought and sets a bit at the fourth. There are four bars in the map. (Proven)
+* '''The Fire Gem.''' It holds "the sacred Krazoa Flame" and has to go back to a Krazoa head, which opens the path to the temple (0x474). Another text of the same build calls it FIRE CRYSTAL, and so does the object.
+* '''The LightFoot captive.''' Freed, he is not grateful: "Me trust no one" (0x56).
+
+== A shrine that is gone ==
+
+The object list has a whole group for a shrine of Cape Claw, and no map uses it (Not placed: Proven):
+
+{| class="wikitable"
+! Object !! Number
+|-
+| <code>CCSHcol</code> || 1033
+|-
+| <code>CCSH_Shrine</code> || 1034, with its own code, DLL 0x1C3
+|-
+| <code>CCSH_Spirit</code>, <code>CCSH_SpiritPriz</code> || 1035, 1036
+|-
+| <code>CCSH_ObjCreator</code> || 1037
+|-
+| <code>CCSH_Door1</code> to <code>CCSH_Door4</code> || 1038 to 1041
+|}
+
+The ''Dinosaur Planet'' ROM of December 2000 has a map "CCShrine" at number 0x29. In this build that number belongs to the [[World Map]].
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>gametext</code>, code of DLLs 0x1AF to 0x1B3, 0x1C3 and 0x2BA in <code>main.dol</code>
+* Map names in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]

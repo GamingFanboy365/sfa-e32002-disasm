@@ -3400,7 +3400,7 @@ address	name	description	evidence
 0x801C5BA8	NW_tree_seqCallback		counterpart of NWtree_seqCallback in Dinosaur Planet (DLL 494): 7 of 8 calls; constants 0xCE, 0xCF, 0xD3, 0xCD
 0x801C5E14	NW_tree_getStateSize	Returns the size of the object's private state: 0xC bytes.	auto: whole function decoded; DLL 0x1CA descriptor 0x80315BD8, slot 7
 0x801C6064	NW_geyser_seqCallback	Scrolls the water textures. Probable name.	counterpart of NWgeyser_seqCallback in Dinosaur Planet (DLL 495): 3 of 3 calls; constants 0xA
-0x801C65F8	NW_mammoth_updateWeedEater	Collects 12 tumbleweeds (prints "noweeds=%d"), then sets bit 0x102. Probable name.	counterpart of NWmammothhelp_updateWeedEater in Dinosaur Planet (DLL 496): 13 of 26 calls; constants 6.25, 0x48B, 0x3FB, 0x102; 1 caller; place between matched neighbours
+0x801C65F8	NW_mammoth_updateWeedEater	Collects 10 tumbleweeds (prints "noweeds=%d"), then sets bit 0x102. Probable name.	counterpart of NWmammothhelp_updateWeedEater in Dinosaur Planet (DLL 496): 13 of 26 calls; constants 6.25, 0x48B, 0x3FB, 0x102; 1 caller; place between matched neighbours
 0x801C6BC8	NW_mammoth_updateWalker		counterpart of NWmammothhelp_updateWalker in Dinosaur Planet (DLL 496): 5 of 8 calls; constants 0.05, 0.1, 0.5; 1 caller; probable name
 0x801C6EE0	NW_mammoth_updateItemQuest	Talks by stage. Probable name.	counterpart of NWmammothhelp_updateItemQuest in Dinosaur Planet (DLL 496): 8 of 21 calls; constants 0x578, 0x576, 0xD3, 3; 1 caller
 0x801C7088	NW_mammoth_getStateSize	Returns the size of the object's private state: 0x488 bytes.	auto: whole function decoded; DLL 0x1CC descriptor 0x80315D68, slot 7
@@ -3670,7 +3670,7 @@ address	name	description	evidence
 0x801DD6E4	SPShopKeeper_seqEnd	After the bet: starts the 30 s timer, music and the number of scarabs to catch.	counterpart of SPShopKeeper_seqEnd in Dinosaur Planet (DLL 769): 5 of 8 calls; constants 0x626, 0xF5, 0x11, 0x1E
 0x801DD78C	SPShopKeeper_seqCallback	Starts haggling with the current item, commands for scarabs, warps, menu and camera. Probable name.	counterpart of SPShopKeeper_seqCallback in Dinosaur Planet (DLL 769): 10 of 24 calls; constants 0xE, 0xF, 0x10, 0xFF
 0x801DDD38	SPShopKeeper_faceTarget	Turns to an object, at once or slowly; returns the distance.	counterpart of SPShopKeeper_faceTarget in Dinosaur Planet (DLL 769): 2 of 2 calls; constants -0x2000, 0x2000, 0xA, -0x8000; 3 callers
-0x801DDEB4	SPShopKeeper_createScarabs	Creates n scarabs and three quarters of n of the second kind.	counterpart of SPShopKeeper_createScarabs in Dinosaur Planet (DLL 769): 8 of 8 calls; constants 0x47F, -0x80, 0x24, 0x7F; 1 caller
+0x801DDEB4	SPShopKeeper_createScarabs	Creates n scarabs and always five of the second kind.	counterpart of SPShopKeeper_createScarabs in Dinosaur Planet (DLL 769): 8 of 8 calls; constants 0x47F, -0x80, 0x24, 0x7F; 1 caller
 0x801DE08C	SPShopKeeper_getStateSize	Returns the size of the object's private state: 0x9D4 bytes.	auto: whole function decoded; DLL 0x2CE descriptor 0x80317808, slot 7
 0x801DE094	SPShopKeeper_getLoadFlags	Returns the load flags of the object: 0x0.	auto: whole function decoded; DLL 0x2CE descriptor 0x80317808, slot 6
 0x801DE164	SPShopKeeper_updateLate	Empty: the object does nothing after hit detection.	auto: whole function decoded; DLL 0x2CE descriptor 0x80317808, slot 3

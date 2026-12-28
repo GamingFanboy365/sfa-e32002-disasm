@@ -1,0 +1,87 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Voices
+|-
+! scope="row" style="text-align: left;" | Files
+| 749 in the folder <code>streams</code>, 1.7 hours, music included
+|-
+! scope="row" style="text-align: left;" | List
+| <code>audio/data/Streams.bin</code>, 594 entries
+|-
+! scope="row" style="text-align: left;" | Files without an entry
+| 177
+|-
+! scope="row" style="text-align: left;" | Older speech
+| <code>MPEG.bin</code>, 1,037 clips from the Nintendo 64 version
+|}
+
+Most '''voices''' on the disc are single files in the folder <code>streams</code>, sorted by place. Their names tell more than they were meant to: who speaks, in which scene, and in which order.
+
+== How the names work ==
+
+<code>cf03g_gn</code> is a line in <code>CRF</code>, [[CloudRunner Fortress]]: scene 3, line g, spoken by [[General Scales]]. The last two letters mark the speaker. The marks below fit the order of speakers in the texts; the files were compared by name, order and length, and not listened to. (Probable)
+
+{| class="wikitable"
+! Mark !! Speaker !! Files
+|-
+| <code>sa</code> || [[Fox McCloud|Fox]], after [[Sabre]], the hero before him || 69
+|-
+| <code>tl</code> || [[ThornTail]] || 63
+|-
+| <code>kr</code> || [[Krystal]] || 40
+|-
+| <code>pe</code>, <code>sl</code>, <code>gp</code>, <code>rb</code> || [[Peppy Slippy and ROB|Peppy, Slippy]], General Pepper, ROB || 40, 39, 36, 4
+|-
+| <code>qu</code> || A queen: EarthWalker in <code>TTH</code>, [[Queen CloudRunner|CloudRunner]] in <code>CRF</code> || 32
+|-
+| <code>tr</code> || [[Tricky]] || 31
+|-
+| <code>gn</code> || General Scales || 24
+|-
+| <code>sk</code> || [[Shopkeeper]] || 17
+|-
+| <code>sh</code> || [[SnowHorn]] || 15
+|-
+| <code>gd</code> || The GateKeeper's daughter, in the DarkIce Mines || 9
+|-
+| <code>ka</code> || A Krazoa || 8
+|-
+| <code>ht</code> || [[HighTop]] || 8
+|-
+| <code>ke</code> || The king of the EarthWalkers || 7
+|-
+| <code>ew</code> || [[EarthWalker]] || 7
+|-
+| <code>kt</code> || [[Kyte]] || 5
+|-
+| <code>ss</code> || The [[WarpStone]], once SwapStone || 4
+|-
+| <code>fa</code> || Falco || 4
+|}
+
+Not settled: <code>bh</code> (19 files, all in <code>CRF</code>), <code>cr</code>, <code>sc</code>, <code>sf</code>, <code>mt</code> and <code>cb</code>. In ''Dinosaur Planet'' the guardian of the CloudRunner Fortress is called Bonehead, which would fit <code>bh</code>.
+
+Kyte's mark is the odd one. She has no part in the text of this build, yet her five files are in the list.
+
+== Two systems of names ==
+
+The shopkeeper's 17 lines are on the disc twice: as <code>SSS/ss01a_sk</code> and as <code>SK/shop1a</code>, and so on. The files are the same, byte for byte, and so are the last letters. (Proven) This shows that files were renamed from plain names to the system with speakers. Which came first is not on the disc, but folders such as <code>SW</code> (<code>mtalkg1</code>, <code>trguide1</code>) keep the plain style.
+
+== Files the game cannot play ==
+
+177 files are missing in the list, so the game has no number for them. (No reference found)
+
+* 92 are copies of a listed file under another name. All 48 of the messages from the [[Great Fox]] in <code>COMM</code> are there twice, with and without <code>cm</code> in the name.
+* 85 exist only once and are recordings heard nowhere else. 75 of them are in <code>TTH</code>, the folder of [[ThornTail Hollow]].
+* Three entries point to nothing: <code>CRF/cf09f_sa</code>, <code>IM/arrive</code> and <code>LF/mommyhelp3</code>. The last file does exist, in the folder <code>LV</code>.
+
+== The Nintendo 64 speech ==
+
+<code>MPEG.bin</code> is the speech bank of ''Dinosaur Planet'', with 1,037 clips. 1,033 of them are in the ROM of December 2000. The other four, 669, 670, 748 and 749, are only here. Nothing in the kiosk game plays the bank. (No reference found)
+
+== Sources ==
+
+* Disc: <code>streams</code>, <code>audio/data/Streams.bin</code>, <code>gametext</code>, <code>MPEG.bin</code>
+* <code>MPEG.bin</code> and text in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:The build]]
+[[Category:Unused content]]

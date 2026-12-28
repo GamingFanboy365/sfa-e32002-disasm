@@ -1,0 +1,113 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Object names
+|-
+! scope="row" style="text-align: left;" | File
+| <code>OBJECTS.bin</code>
+|-
+! scope="row" style="text-align: left;" | Objects
+| 1,526
+|-
+! scope="row" style="text-align: left;" | Different names
+| 1,498
+|-
+! scope="row" style="text-align: left;" | Longest name
+| 15 characters
+|-
+! scope="row" style="text-align: left;" | Shared with ''Dinosaur Planet''
+| 768 names
+|}
+
+Everything that can stand in a map has an entry in <code>OBJECTS.bin</code>, with a '''name''' the player never sees. These names were seldom changed, and so they are the best record of what a thing or place used to be.
+
+== Cut off ==
+
+The file has room for 15 characters. 451 names fill it completely, and many of those are cut: <code>BossGeneralScal</code>, <code>SH_BombWallPiec</code>, <code>DIM2CellDoorLef</code>. Some different objects end up with the same name in this way.
+
+== Prefixes ==
+
+Many names begin with the place they were made for. Where the place was renamed, the prefix stayed. (Proven)
+
+{| class="wikitable"
+! Prefix !! Made for !! Place in this build !! Names with it
+|-
+| <code>WM</code> || Warlock Mountain || [[Krazoa Palace]] || 74
+|-
+| <code>DR</code> || Dragon Rock || [[Dragon Rock]] || 59
+|-
+| <code>DFP</code> || Desert Force Point || [[Ocean Force Point]] || 43
+|-
+| <code>VFP</code> || Volcano Force Point || [[Volcano Force Point]] || 42
+|-
+| <code>SH</code> || SwapStone Hollow || [[ThornTail Hollow]] || 40
+|-
+| <code>SC</code> || SwapStone Circle || [[LightFoot Village]] || 35
+|-
+| <code>NW</code> || Northern Wastes || [[SnowHorn Wastes]] || 31
+|-
+| <code>SB</code> || Ship Battle || The galleon || 25
+|-
+| <code>KP</code> || Krazoa Palace, the older one || Only the unused map 0x03 || 19
+|-
+| <code>MMP</code> || Moon Mountain Pass || [[Moon Mountain Pass]] || 18
+|-
+| <code>CF</code>, <code>CR</code> || CloudRunner Fortress || [[CloudRunner Fortress]] || not counted
+|-
+| <code>ECSH</code>, <code>DFSH</code>, <code>MMSH</code>, <code>DBSH</code>, <code>GPSH</code>, <code>CCSH</code>, <code>WGSH</code> || The shrines || [[Krazoa Shrines|Krazoa shrines]] || 69
+|}
+
+The number counts names with an underscore after the prefix. In the ROM of December 2000 the objects of Warlock Mountain begin with <code>WL</code>; here all 35 of them are back as <code>WM</code>.
+
+A prefix does not tie an object to its place. 42 objects placed in the [[Walled City]] and 36 in the shop are named <code>WM</code>.
+
+== Names that mislead ==
+
+{| class="wikitable"
+! Name !! What it is
+|-
+| <code>Sabre</code> (2) || The object of the player, today [[Fox McCloud|Fox]]. See [[Sabre]]
+|-
+| <code>Duster</code> (1264) || [[BafomDad]]
+|-
+| <code>BlueMushroom</code> (1266) || [[GrubTub|Blue GrubTub]]
+|-
+| <code>SH_swapstone</code> (681) || [[WarpStone]]
+|-
+| <code>MagicDustSmall</code> (1274) || Gem of staff energy, see [[Magic Plant]]
+|-
+| <code>KytesMum</code> (143) || The [[Queen CloudRunner|queen of the CloudRunners]]
+|-
+| <code>Mammoth</code> (148) || A [[SnowHorn]]
+|-
+| <code>SPBinoculars</code> || Fox Zoom Goggles, sold in the [[ThornTail Store]]
+|}
+
+== Placed most often ==
+
+{| class="wikitable"
+! Object !! Times !! What it is
+|-
+| <code>curve</code> || 4,913 || Point of a path
+|-
+| <code>TrickyWarp</code> || 2,079 || Spot for [[Tricky]] to appear
+|-
+| <code>TriggerPlane</code> || 1,180 || Starts something when it is crossed
+|-
+| <code>SnowTree4</code> || 443 || Tree
+|-
+| <code>ARWSmallAsteroi</code> || 392 || Small asteroid in the [[Arwing levels]]
+|}
+
+18,313 objects are placed in all maps together.
+
+== Never used ==
+
+For 443 of the 1,526 objects nothing was found that places or creates them. 290 of these have a name from the ''Dinosaur Planet'' ROM. Among them are <code>AnimSabre</code> and <code>N64logo</code>. (No reference found) See [[Unused content]].
+
+== Sources ==
+
+* Disc: <code>OBJECTS.bin</code>, <code>OBJINDEX.bin</code>, <code>MAPS.bin</code>
+* Object names in the ''Dinosaur Planet'' ROM of December 2000
+* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/leftovers_dinosaur_planet.md Leftovers of Dinosaur Planet]
+
+[[Category:The build]]
+[[Category:Dinosaur Planet leftovers]]

@@ -54,7 +54,7 @@ The crew has two cutscenes in map 0x41 "Great Fox", both started by `GF_sequence
 
 ## Voices
 
-The ends of the file names in `streams` mark the speaker. (Probable for the meaning, since they fit the text sets)
+The ends of the file names in `streams` mark the speaker. (Probable for the meaning, since they fit the text sets) All marks are in [Voices](Voices.md).
 
 | Mark | Speaker | Listed files in `streams/COMM` |
 | --- | --- | --- |

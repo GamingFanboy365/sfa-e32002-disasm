@@ -1,0 +1,82 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | CloudRunner
+|-
+! scope="row" style="text-align: left;" | Role
+| Flying tribe
+|-
+! scope="row" style="text-align: left;" | Home
+| [[CloudRunner Fortress]] (map 0x0C)
+|-
+! scope="row" style="text-align: left;" | Queen
+| [[Queen CloudRunner]], GateKeeper
+|-
+! scope="row" style="text-align: left;" | Engineer
+| Gradabug
+|-
+! scope="row" style="text-align: left;" | To ride
+| <code>DR_CloudRunner</code> (1057), DLL 0x2A0
+|}
+
+The '''CloudRunners''' are the winged dinosaurs. [[Kyte]] was one of them in ''Dinosaur Planet''. They and the [[EarthWalker|EarthWalkers]] "do not see eye to eye" (message 0x4B).
+
+This page is about the tribe. The [[Queen CloudRunner|queen]] and the [[CloudRunner Fortress|fortress]] have their own.
+
+== Objects ==
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Model !! Placed
+|-
+| 1057 || <code>DR_CloudRunner</code> || 0x419 || 0x2A0 || 12 || [[Dragon Rock]] 1, "Rolling Demo - Just In Case" 2
+|-
+| 176 || <code>CFPrisonUncle</code> || 0x0C2 || 0x163 || 12 || CloudRunner - Dungeon 1
+|-
+| 181 || <code>CFGuardian</code> || 0x0C3 || 0x15C || 139 || CloudRunner Fortress 1, CloudRunner - Dungeon 1
+|-
+| 230 || <code>CFCloudBaby</code> || 0x0E4 || 0x160 || 10 || CloudRunner Fortress 4, [[ThornTail Hollow]] 1, "Inside Galleon" 1
+|-
+| 231 || <code>CFAmbientCloudr</code> || 0x788 || 0x160 || 13 || [[Ice Mountain]] 6, [[Walled City]] 4
+|-
+| 747 || <code>SB_Cloudrunner</code> || 0x08C || 0x2A1 || 12 || Ship Battle and [[Krazoa Palace]]
+|-
+| 152 || <code>CFrunnerstatue</code> || 0x63D || 0x13A || 865 || CloudRunner Fortress 6
+|}
+
+Models 12 and 13 are orange-red with yellow wings, a neck band and a chest strap.
+
+<code>SB_Cloudrunner</code> is the one that carries [[Krystal]] in the fight with the ship.
+
+== Riding a CloudRunner ==
+
+<code>DR_CloudRunner</code> is the flying counterpart of the EarthWarrior. From its code (Proven):
+
+* It starts caged. When free, it stands, and Fox can mount it when he is near.
+* In the air it beats its wings, glides and steers.
+* It shoots fireballs, object <code>DR_FireBall</code> (1059).
+* Each hit takes one point of energy. Without energy it lies on the ground until it has some again.
+
+The task texts describe its part at Dragon Rock: "Rescued CloudRunner" (0x189), and then "Destroy the generators but keep an eye on the CloudRunner" (0x18A).
+
+<code>DR_CloudCallPad</code> (1133) and <code>DR_CloudPerch</code> (1131) belong to it. Both are in no map, while the call pads of the EarthWarrior are placed. <code>DRPerch</code> (1094) is in no map either, and its code is gone. (Proven)
+
+== The children ==
+
+The queen has four children. They are hiding in the fortress, and a toy calls them back: "CLOUDRUNNER CALL" (0x277D). <code>CFCloudBaby</code> is placed there four times, once for each. In the code, a child eats the food it gets, then flies away along a route and leans into the turns. (Proven)
+
+== Gradabug ==
+
+"My name is Gradabug, CloudRunner's chief engineer" (0x11). He tells Fox where the queen is held. <code>CFGuardian</code> is probably Gradabug: it is a brown, feathered figure with broken chains on its legs. Its code talks, takes an item and rides the wind lifts that he speaks of. (Probable)
+
+== In the older texts ==
+
+The [[Text files|2001 script]], the unused <code>GAMETEXT.bin</code>, has "Rescued Cloudrunner" with another hint: "Try getting to the rooms above". The children are won over with a flute there, not with a toy. It also has signs from the fortress that show what the tribe did, and the ''Dinosaur Planet'' ROM has them too. The jewel mines thank "the Great Kameria Dragon" for their wealth. The treasure rooms open only "when Regal Perches are in use".
+
+== Compared with *Dinosaur Planet* ==
+
+The ROM of December 2000 already has <code>DR_CloudRunner</code>, <code>SB_Cloudrunner</code>, <code>CFGuardian</code> and <code>CFPrisonUncle</code>. <code>CRCloudRace</code> is in both as well; here it is object 276 in map 0x2B, "CloudRunner - Race".
+
+== Sources ==
+
+# Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>GAMETEXT.bin</code>; code of <code>main.dol</code>
+# Object names and text of the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Characters]]

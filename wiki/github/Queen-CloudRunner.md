@@ -4,7 +4,7 @@
 | --- | --- |
 | Role | Queen of the CloudRunner tribe and a GateKeeper |
 | Objects | `KytesMum` (143), `AnimKytesMum` (144), `CCqueen` (513) |
-| Models | 9 in the fortress, 453 in Cape Claw |
+| Models | 9 in the fortress, 453 in [Cape Claw](Cape-Claw.md) |
 | Home | [CloudRunner Fortress](CloudRunner-Fortress.md) |
 
 The **Queen CloudRunner** rules the flying dinosaurs of [CloudRunner Fortress](CloudRunner-Fortress.md). The text gives her no other name. Inside the files she is still "Kyte's mum": [Kyte](Kyte.md), her daughter, was [Krystal](Krystal.md)'s companion in *Dinosaur Planet*.
@@ -40,7 +40,7 @@ She and Tricky do not get on: "He is an EarthWalker, I am a CloudRunner. Our tri
 | --- | --- | --- |
 | 0x17C | `AnimKytesMum`, the landed Arwing. Stream `CRF/landing`, 29 seconds | `CFLandingPad_se`, map 0x0C |
 | 0x041 | `AnimKytesMum`, `generalscales`, five SharpClaw, a robot | `CFseqobject`, map 0x0C |
-| 0x477 | `AnimKytesMum`, `AnimCFGuardian`, four babies, six CloudRunners | `CFseqobject`, map 0x0C |
+| 0x477 | `AnimKytesMum`, `AnimCFGuardian`, four babies, six [CloudRunners](CloudRunner.md) | `CFseqobject`, map 0x0C |
 
 The last one looks like the end of the level, with the whole tribe present. (Actors: Proven; meaning: Probable)
 

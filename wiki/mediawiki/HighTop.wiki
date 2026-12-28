@@ -1,0 +1,66 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | HighTop
+|-
+! scope="row" style="text-align: left;" | Role
+| Tribe of giants
+|-
+! scope="row" style="text-align: left;" | Objects
+| <code>DR_HighTop</code> (1058), <code>CC_HighTop</code> (494)
+|-
+! scope="row" style="text-align: left;" | DLL
+| 0x2BA
+|-
+! scope="row" style="text-align: left;" | Model
+| 140, at scale 4
+|-
+! scope="row" style="text-align: left;" | Source file
+| <code>DRhightop.c</code> (debug executable)
+|}
+
+The '''HighTops''' are the long-necked giants among the dinosaurs. The model is a sauropod in brown and yellow, with dark spots. One stands in [[Dragon Rock]] and one in [[Cape Claw]].
+
+== Objects ==
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Model !! Placed
+|-
+| 1058 || <code>DR_HighTop</code> || 0x484 || 0x2BA || 140 || Dragon Rock - Top 1, "Rolling Demo - Just In Case" 1
+|-
+| 494 || <code>CC_HighTop</code> || 0x790 || 0x2BA || 140 || Cape Claw 1
+|}
+
+== At Dragon Rock ==
+
+The HighTop is a prisoner behind a forcefield. Two task texts follow each other: "Freed the HighTop", with the hint "Need to dust off your shooting skills" (message 0x187), and "Protected the HighTop", "Keep them off for as long as possible" (0x188).
+
+The code follows the same order (Proven):
+
+# '''Captive''': it moans until game bit 0x62B is set.
+# '''Waiting''': it stays until game bit 0x630 is set.
+# '''Walking''': it follows a path. The points of the path give it commands, such as lights and scenes.
+# '''Rest''': it lowers its body for a while.
+# '''Hurt''': it reacts to a hit.
+
+Other states make it stand and walk by the input of a rider.
+
+<code>DR_Shackle</code> (1095, four placed) and <code>DR_BigShackle</code> (1096, two placed) are in the same map. Their code hangs a chain between two joints of a model. (Proven) That they hold this HighTop is likely, but was not tested.
+
+== At Cape Claw ==
+
+This HighTop wants gold. "The HighTop has a fondness for all things gold", says the text of the gold bar, and he may help in return (0x4AF). Four <code>CCgoldbar</code> (519) and four <code>CCFoundGoldbar</code> (520, DLL 0x2B1) are placed in the map. The code has a state that counts up to four. Four game bits show the count, and at four it sets bit 0x3F4. (Proven) What it counts is probably the bars.
+
+== Not used ==
+
+* <code>Bronto</code> (1154, type 0x329) is a cutscene actor with the same model 140. It is in no map, and no reference to it was found.
+* <code>DFanimhightop</code> (1489) is a cutscene actor without a model. It is in the cast of sequence 0x29E, together with <code>AnimKyte</code> and <code>AnimSwoop</code>. <code>DF</code> stands for Discovery Falls, a place of [[Unused content|''Dinosaur Planet'']] that is no longer in the game.
+
+== Compared with *Dinosaur Planet* ==
+
+The ROM of December 2000 has <code>DR_HighTop</code>, <code>CChightop</code>, <code>DFanimhightop</code> and <code>Bronto</code>. In its text, a member of "the Hightop tribe" tells [[Krystal]] about a shrine that his people dug up. The SharpClaw then "took Randorn and the King Earthwalker away". See [[Randorn]].
+
+== Sources ==
+
+# Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>OBJSEQ.bin</code>, <code>gametext</code>; code of <code>main.dol</code>; file names of the debug executable
+# Object names and text of the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Characters]]

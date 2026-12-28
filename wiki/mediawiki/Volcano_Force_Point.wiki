@@ -1,0 +1,83 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Volcano Force Point
+|-
+! scope="row" style="text-align: left;" | Role
+| Temple for the Fire SpellStones
+|-
+! scope="row" style="text-align: left;" | Map
+| 0x04, 8 x 6 blocks, 834 placements
+|-
+! scope="row" style="text-align: left;" | Folder
+| <code>volcano</code>
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>Volcano</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>VFP</code>
+|}
+
+The '''Volcano Force Point''' is a temple in a volcano beyond [[Moon Mountain Pass]]. "The Fire SpellStones must be returned to this blazing temple" (message 0x3F2). Its counterpart for the Water SpellStones is the [[Ocean Force Point]].
+
+== What a Force Point is ==
+
+Message 0x3F explains it when the player comes here. A Force Point is a place where magic energy is forced up from the core of the planet, so strong that it "continually attempts to break the planet apart". The ancient Krazoa placed two [[SpellStone|SpellStones]] inside each temple to absorb it. General Scales took them out, and pieces of the planet were torn away (0x52BD).
+
+== In this build ==
+
+All 34 landscape blocks are on the disc.
+
+{| class="wikitable"
+! Objects !! Number
+|-
+| Fire pipes, lava pools, lava stars || 18, 14, 10
+|-
+| Sulphur crystals || 12
+|-
+| Round doors || 8
+|-
+| [[SharpClaw]] soldiers and <code>sharpclawGrunt</code> || 7, 4
+|-
+| Places for a SpellStone || 2
+|}
+
+A ring, a platform and a small door with the prefix <code>DFP_</code> are borrowed from the Ocean Force Point.
+
+Three inscriptions guard the way: only he may pass who carries the SpellStone, who lights the Orbs of the Krazoa, and who dims their Flames (0x281A to 0x281C).
+
+{| class="wikitable"
+! Visit !! SpellStone !! Task texts !! Game bit that the holder takes
+|-
+| First || From the [[Dark Ice Mines]] || 0x12F to 0x131 || 0x123
+|-
+| Second || From [[Walled City]] || 0x172 to 0x174 || 0x83B, set when the king of the RedEye is beaten
+|}
+
+(Bits: Proven from the code)
+
+== Not in any map ==
+
+Twenty of the 47 objects with the prefix <code>VFP</code> are not placed. They show parts of the temple that were dropped or that only cutscenes use:
+
+{| class="wikitable"
+! Object !! Number
+|-
+| <code>VFPDragHead</code> || 792
+|-
+| <code>VFP_coreplat</code>, <code>VFP_coreplathol</code> || 789, 786
+|-
+| <code>VFP_Ladders</code>, <code>VFP_Ladders2</code> || 807, 782
+|-
+| <code>VFP_mocklazer</code>, <code>VFP_PitSwitch</code>, <code>VFP_stepstone</code>, <code>VFP_LiftSwitch</code>, <code>VFP_MiniFire</code>, <code>VFP_Doorlock</code> || &nbsp;
+|}
+
+== Compared with *Dinosaur Planet* ==
+
+The ROM of December 2000 has the temple under the same name, with a map of 7 x 10 blocks and 648 objects. While its sister moved from the desert to the ocean, this one stayed where it was.
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>gametext</code>, code of the <code>VFP</code> objects in <code>main.dol</code>
+* Map data in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]

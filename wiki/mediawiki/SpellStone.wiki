@@ -1,0 +1,72 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | SpellStone
+|-
+! scope="row" style="text-align: left;" | Role
+| The four stones that hold the planet together
+|-
+! scope="row" style="text-align: left;" | Objects
+| <code>Spellstone</code> (1235), <code>CRSpellstone</code> (288), and cutscene versions
+|-
+! scope="row" style="text-align: left;" | Models
+| 739, a glowing crystal in a stone frame; 495 in the temples
+|-
+! scope="row" style="text-align: left;" | Places to put them
+| <code>VFP_SpellPlace</code> (779), <code>DFP_SpellPlace</code> (831)
+|}
+
+The '''SpellStones''' are the main goal of the story. The Krazoa put two into each of the two Force Point temples to absorb the energy that "continually attempts to break the planet apart" (message 0x3F). [[General Scales]] took them out, and Fox has to bring them back.
+
+== The four stones ==
+
+Put together from the task list and the messages of General Pepper (0x478 to 0x47B). (Proven)
+
+{| class="wikitable"
+! No. !! Kind !! From !! To
+|-
+| 1 || Fire || [[Dark Ice Mines|DarkIce Mines]] || [[Volcano Force Point]]
+|-
+| 2 || Water || [[CloudRunner Fortress]] || [[Ocean Force Point]]
+|-
+| 3 || Fire || [[Walled City]], after the king of the [[RedEye|RedEyes]] || Volcano Force Point
+|-
+| 4 || Water || [[Dragon Rock]] || Ocean Force Point
+|}
+
+Two short descriptions (0x3B0, 0x3B1) say that a stone "contains Dark Matter which holds the planet together". A ThornTail adds a rule from the older story: "only a dinosaur of noble birth may breathe life into the SpellStones" (0x8E).
+
+== On the maps ==
+
+Only two stones lie in a map. (Proven)
+
+{| class="wikitable"
+! Object !! Map !! DLL
+|-
+| <code>Spellstone</code> (1235) || 0x1C "BOSS DarkIce" || 0x0F4
+|-
+| <code>CRSpellstone</code> (288) || 0x2B "CloudRunner - Race" || 0x2A6
+|}
+
+All others appear in cutscenes: <code>DIMSpellstone</code> (111), <code>AnimSpellstone</code> (287), <code>VFP_Spellstone</code> (797) and <code>DFP_Spellstone</code> (852). The third and fourth stone have no object of their own in the areas they come from.
+
+The volcano temple has two places for a stone, the ocean temple four. Four is more than the two stones that belong there. <code>SB_Spellstone</code> (746), of the galleon, and the doors <code>DFP_SpellDoor</code> (855, 856) are in no map.
+
+== How many stones? ==
+
+{| class="wikitable"
+! Source !! Number
+|-
+| ''Dinosaur Planet'' ROM, December 2000 || The queen of the EarthWalkers speaks of six; another text of five
+|-
+| <code>GAMETEXT.bin</code> on the disc, unused || "four SpellStones were placed inside the Force Point Temples"
+|-
+| <code>gametext</code>, used || Four
+|}
+
+In the ROM the ocean temple was the Desert Force Point, which is why its objects begin with <code>DFP</code>. In the ROM and in <code>GAMETEXT.bin</code> each stone has a guardian, a duty that is handed down. The text in use has only the "GateKeeper" of the [[SnowHorn]].
+
+== Sources ==
+
+* Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>OBJSEQ.bin</code>, <code>gametext</code>, <code>GAMETEXT.bin</code>
+* Objects and text in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Items]]

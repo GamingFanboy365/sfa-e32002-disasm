@@ -2,7 +2,7 @@
 
 | SharpClaw | |
 | --- | --- |
-| Role | Common enemies |
+| Role | Common [enemies](Enemies.md) |
 | Leader | [General Scales](General-Scales.md) |
 | DLL | 0x0CC |
 | Placed | 124, in 16 maps |

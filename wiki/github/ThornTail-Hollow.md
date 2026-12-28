@@ -34,7 +34,7 @@ Maps that lead here: 0x43 "LinkC - Wastes to Hollow", 0x45 "LinkE - hollow to mo
 | Item | What it is | Confidence |
 | --- | --- | --- |
 | `Copy of swaphol` | A second folder for this level, named as Windows names a copy. Its name is in neither executable | No reference found |
-| `swapcircle` | Folder with block file `mod22`, for the former SwapStone Circle. Its name is in neither executable, and no entry of `MAPINFO.bin` has that name | No reference found |
+| `swapcircle` | Folder with block file `mod22`, for the former SwapStone Circle, now [LightFoot Village](LightFoot-Village.md). Its name is in neither executable, and no entry of `MAPINFO.bin` has that name | No reference found |
 | `shaphol` | File of one byte; a slip for `swaphol` | Probable |
 
 ## Sources

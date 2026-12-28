@@ -17,10 +17,10 @@
 | <code>DIM</code>, <code>DIM2</code>
 |-
 ! scope="row" style="text-align: left;" | Boss
-| Galdon; object <code>DIM_Boss</code> (105, DLL 0x20C)
+| [[Galdon]]; object <code>DIM_Boss</code> (105, DLL 0x20C)
 |}
 
-The '''Dark Ice Mines''' (written "DarkIce Mines" in the game) float above the planet. General Scales makes the SnowHorn tribe work there, and one of the SpellStones is inside (messages 0x284, 0x2A8). [[Fox McCloud|Fox]] flies there by Arwing.
+The '''Dark Ice Mines''' (written "DarkIce Mines" in the game) float above the planet. General Scales makes the [[SnowHorn]] tribe work there, and one of the [[SpellStone|SpellStones]] is inside (messages 0x284, 0x2A8). [[Fox McCloud|Fox]] flies there by Arwing.
 
 == Maps ==
 

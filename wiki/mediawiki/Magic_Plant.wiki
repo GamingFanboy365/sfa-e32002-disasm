@@ -1,0 +1,79 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Magic Plant
+|-
+! scope="row" style="text-align: left;" | Role
+| Source of energy for the [[Staff|staff]]
+|-
+! scope="row" style="text-align: left;" | Object
+| <code>MagicPlant</code> (1296), type 0x2C0
+|-
+! scope="row" style="text-align: left;" | DLL
+| 0x105
+|-
+! scope="row" style="text-align: left;" | Models
+| 689 and 690
+|-
+! scope="row" style="text-align: left;" | Placed
+| 139, in 23 maps
+|}
+
+The '''Magic Plant''' is a thin stalk with a bud on top. When it is struck, it bursts and throws out a gem that fills the staff. A ThornTail explains it in message 0x98: "chop them down and collect the energy that they drop. And don't worry they'll soon grow back."
+
+== How it works ==
+
+The plant grows, is ripe, hums when the player is near, bursts when hit, fades, and grows again. The time it needs is stored with each plant. A freezing hit does not break it, it only stops it for a while. (Proven)
+
+Two bits in the placement choose the gem:
+
+{| class="wikitable"
+! Gem !! Object !! Energy !! Plants that give it
+|-
+| Small || <code>MagicDustSmall</code>, type 0x2C4 || 10 || 28
+|-
+| Middle || <code>MagicDustMid</code>, type 0x2CD || 20 || 63
+|-
+| Large || <code>MagicDustLarge</code>, type 0x2CE || 50 || 40
+|-
+| Huge || <code>MagicDustHuge</code>, type 0x2CF || 100 || 8
+|}
+
+Gems also lie in the maps by themselves: 15 small, 51 middle, 15 large, 4 huge. All are run by DLL 0x106. On the first one the game says "You picked up a STAFF ENERGY GEM!" (message 0x248).
+
+== Where it grows ==
+
+{| class="wikitable"
+! Map !! Plants
+|-
+| 0x12 [[Moon Mountain Pass]] || 19
+|-
+| 0x0A [[SnowHorn Wastes]] || 14
+|-
+| 0x0D [[Walled City]], 0x0E [[LightFoot Village]] || 11 each
+|-
+| 0x1B [[Dark Ice Mines|DarkIce Mines]], bottom || 9
+|-
+| 0x0B [[Krazoa Palace]], 0x13 DarkIce Mines, top || 8 each
+|-
+| 0x07 [[ThornTail Hollow]] || 7
+|-
+| 15 other maps || 1 to 6 each
+|}
+
+Three of them grow in the [[ThornTail Store]]. Seven are in maps marked "ZNot Used": four in the old Krazoa Palace (0x03), three in Ice Mountain 3 (0x19).
+
+== Magic or staff energy ==
+
+In ''Dinosaur Planet'' the gems were magic for spells. Here the spells are upgrades of the staff, and the new text says "staff energy". The files kept the old word (Proven):
+
+* The objects are still <code>MagicPlant</code> and <code>MagicDust</code>.
+* The help text of the plant is "Grows magic energy." (0x2769).
+* <code>GAMETEXT.bin</code>, which is not used, calls it a "MAGIC CRYSTAL PLANT" and already has the player chop it "with your staff". It also still sells a "MAGIC HOLDER!" for more gems.
+
+The ROM places 120 of these plants.
+
+== Sources ==
+
+* Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>GAMETEXT.bin</code>; code of DLLs 0x105 and 0x106 and the table at 0x803C5750 in <code>main.dol</code>
+* Objects and maps in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Items]]

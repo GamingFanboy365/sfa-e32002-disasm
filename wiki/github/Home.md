@@ -22,6 +22,22 @@ The text of this wiki is [CC0 1.0](https://github.com/GamingFanboy365/sfa-e32002
 | [ThornTail](ThornTail.md) | The tribe of ThornTail Hollow |
 | [Queen CloudRunner](Queen-CloudRunner.md) | Queen of the fortress, "Kyte's mum" in the files |
 | [WarpStone](WarpStone.md) | The talking stone of ThornTail Hollow; still called SwapStone in the files |
+| [Shopkeeper](Shopkeeper.md) | Haggling and the scarab bet |
+| [EarthWalker](EarthWalker.md) | Tricky's tribe, its king and queen, the mount |
+| [SnowHorn](SnowHorn.md) | The mammoths, Garunda Te and Belina Te |
+| [LightFoot](LightFoot.md) | The village tribe, its tests, a missing model |
+| [CloudRunner](CloudRunner.md) | The flying tribe, the mount, Gradabug |
+| [HighTop](HighTop.md) | The giants of Dragon Rock and Cape Claw |
+
+## Enemies
+
+| Article | In one line |
+| --- | --- |
+| [Enemies](Enemies.md) | All common enemies, with life values |
+| [Galdon](Galdon.md) | Boss of the DarkIce Mines |
+| [RedEye](RedEye.md) | The tyrannosaurs and their king |
+| [Drakor](Drakor.md) | Boss of Dragon Rock, once probably the power behind Scales |
+| [Andross](Andross.md) | The last boss |
 
 ## Places
 
@@ -33,6 +49,19 @@ The text of this wiki is [CC0 1.0](https://github.com/GamingFanboy365/sfa-e32002
 | [Krazoa Palace](Krazoa-Palace.md) | Home of the Spirits, called Warlock Mountain in *Dinosaur Planet* |
 | [Ice Mountain](Ice-Mountain.md) | Snow bike race and prison; a chapter of the demo |
 | [Arwing levels](Arwing-levels.md) | Five flights through gold rings, and the fight with Andross |
+| [SnowHorn Wastes](SnowHorn-Wastes.md) | Snow country, once Northern Wastes; six frost weeds in the text, ten in the code |
+| [Moon Mountain Pass](Moon-Mountain-Pass.md) | Where a moon fell; the meteor and the dying Krazoa |
+| [LightFoot Village](LightFoot-Village.md) | Once SwapStone Circle; totem poles and a toll of 60 scarabs |
+| [Cape Claw](Cape-Claw.md) | Beach with a captive queen, gold bars and a removed shrine |
+| [Dragon Rock](Dragon-Rock.md) | Three prisoners and the lair of Drakor; not complete |
+| [Walled City](Walled-City.md) | Sun and moon puzzles and the king of the RedEye |
+| [Ocean Force Point](Ocean-Force-Point.md) | Water temple, still called Desert Force Point in the files |
+| [Volcano Force Point](Volcano-Force-Point.md) | Fire temple; what a Force Point is |
+| [Krazoa shrines](Krazoa-Shrines.md) | Five tests, a sixth only in text, eight older shrines |
+| [ThornTail Store](ThornTail-Store.md) | Real prices, haggling, the bet |
+| [Great Fox](Great-Fox.md) | The stage for the mission scene |
+| [World Map](World-Map.md) | Where the next flight is chosen |
+| [Test maps](Test-maps.md) | MazeTest, Animtest and other trial maps |
 
 ## Items
 
@@ -41,6 +70,14 @@ The text of this wiki is [CC0 1.0](https://github.com/GamingFanboy365/sfa-e32002
 | [Scarab](Scarab.md) | The currency, with values and bag sizes read from the code |
 | [Arwing](Arwing.md) | Fox's ship, flying and landed, with values read from the code |
 | [Staff](Staff.md) | Krystal's weapon, its upgrades and what it works on |
+| [SpellStone](SpellStone.md) | The four stones and their temples |
+| [Krazoa Spirit](Krazoa-Spirit.md) | Shrine rewards; the sixth is missing |
+| [Fuel Cell](Fuel-Cell.md) | Too few for all four flights |
+| [BafomDad](BafomDad.md) | The extra life, once "Duster" |
+| [Magic Plant](Magic-Plant.md) | Staff energy |
+| [GrubTub](GrubTub.md) | The runaway mushroom |
+| [Bomb Spore](Bomb-Spore.md) | Exploding plants |
+| [Warp pads](WarpPad.md) | Which pad leads where |
 
 ## The build
 
@@ -53,6 +90,11 @@ The text of this wiki is [CC0 1.0](https://github.com/GamingFanboy365/sfa-e32002
 | [E3 2001 version](E3-2001-version.md) | What visitors saw a year earlier, and what is left of it on this disc |
 | [Space World 2001 version](Space-World-2001-version.md) | The version of August 2001 and what is left of it |
 | [Debug executable](Debug-executable.md) | The older program left on the disc as `default.dol` |
+| [Text files](Text-files.md) | Languages, placeholders, the 2001 script |
+| [Voices](Voices.md) | Speech files and their speaker marks |
+| [Films](Films.md) | One film used, two left over |
+| [Object names](Object-names.md) | What the names reveal |
+| [Development menu](Development-menu.md) | Tools in the debug executable |
 
 ## How to read the numbers
 

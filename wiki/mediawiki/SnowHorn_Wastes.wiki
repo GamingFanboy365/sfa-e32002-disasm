@@ -1,0 +1,118 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | SnowHorn Wastes
+|-
+! scope="row" style="text-align: left;" | Role
+| Level
+|-
+! scope="row" style="text-align: left;" | Map
+| 0x0A "SnowHorn Wastes", 8 x 8 blocks, 1129 placements
+|-
+! scope="row" style="text-align: left;" | Folder
+| <code>nwastes</code>
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>NWastes</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>NW_</code>, for Northern Wastes
+|-
+! scope="row" style="text-align: left;" | Older name
+| Northern Wastes
+|}
+
+'''SnowHorn Wastes''' is the snow country of the [[SnowHorn]], "covered in snow and ice and home to the SnowHorn Tribe" (message 0x3ED). The player crosses it early, on the way to [[ThornTail Hollow]], and comes back later for the SnowHorn GateKeeper, Garunda Te (message 0x4F3E).
+
+== In this build ==
+
+All 35 landscape blocks of the map are on the disc. Only Walled City has more placements.
+
+{| class="wikitable"
+! Objects !! Number !! Note
+|-
+| <code>SnowTree4</code>, <code>SnowTree1</code> || 84, 68 || &nbsp;
+|-
+| <code>sharpclawSnowcl</code> || 14 || [[SharpClaw]] in snow clothing
+|-
+| <code>GuardClaw</code> (46) || 1 || &nbsp;
+|-
+| <code>ChukChuk</code>, <code>Snipluck</code> || 5, 2 || See [[Enemies]]
+|-
+| <code>NW_mammothhelp</code>, <code>NW_mammothblue</code>, <code>NW_mammothwalk</code>, <code>NW_mammothguard</code> (630 to 633) || 1, 1, 2, 1 || The SnowHorn, all run by DLL 0x1CC
+|-
+| <code>fuelCell</code> || 9 || See [[Fuel Cell]]
+|-
+| <code>NW_alpineroot</code> (626) || 2 || Food for a hungry SnowHorn
+|-
+| <code>NW_tricky</code> (636) || 1 || See [[Tricky]]
+|-
+| <code>SC_Shrine_door</code> || 1 || Door of a [[Krazoa Shrines|shrine]]
+|}
+
+Two passages belong to the area: map 0x43 "LinkC - Wastes to Hollow" and map 0x38 "LinkB - Ice2Wastes". The second one does not load as shipped, because the folder table sends it to <code>animtest</code> (see [[Test maps]]).
+
+== Tasks ==
+
+{| class="wikitable"
+! What the player does !! Evidence
+|-
+| Learns Tricky's commands and finds the way to ThornTail Hollow || Task texts 0x107, 0x108, 0x10B
+|-
+| Gets past the GuardClaw and frees the GateKeeper || 0x116, 0x117: "A SnowHorn with a full belly can be very strong"
+|-
+| Collects frost weeds for a trapped SnowHorn || Message 0x8, code at 0x801C65F8
+|-
+| Brings two alpine roots, one after the other || Message 0x7B: "Bring me another root"; code at 0x801C6EE0
+|-
+| Returns a stolen artifact and blows the Call of the SnowHorn || Messages 0x48 and 0x71
+|-
+| Enters the shrine || Task text 0x17B
+|}
+
+=== Six weeds or ten ===
+
+The trapped SnowHorn says "If you bring me '''six''' frost weeds". The code counts the tumbleweeds that are brought to it, and is not satisfied before the count is '''ten'''. (Proven from the code at 0x801C6A5C, not played) The text is probably older than the number in the code.
+
+=== The challenge ===
+
+The artifact had been stolen "around the same time a strange floating dinosaur visited the Wastes" (0x48). Another line says that the floating dinosaur "tried to sell me the very same object" (0x218), so the thief or his fence is the [[Shopkeeper]]. (Probable)
+
+In return the player may take the challenge. The control object <code>NW_levcontrol</code> starts a countdown of 120 seconds; the horn then has to be blown at a list of points, and each of them adds time. (Proven from DLL 0x1D0, not played)
+
+== Internal names ==
+
+* The ''Dinosaur Planet'' ROM of December 2000 calls the map "Northern Wastes", and so does the unread list <code>LEVELNAMES.bin</code> on this disc.
+* <code>main.dol</code> itself still has the debug line "Northern Wastes Act is not 1!!!!!!" at 0x80315FDC.
+* The [[Krazoa Shrines|shrine map]] with the folder <code>nwshrine</code> also has its name from here.
+
+== The older story ==
+
+The unused <code>GAMETEXT.bin</code> holds the [[Text files|2001 script]]. For the Wastes it has some things that differ:
+
+* A SnowHorn gives the player a map: "this is a map of SnowHorn Wastes", with the hint that other tribes have maps too.
+* Task 268 spells out how to pass the GuardClaw: "Used Distract command to fool Guardclaw". Here the same task only says "You're not alone in this adventure" (0x116). The command itself is still in the text, as message 0x2713.
+
+== Not in any map ==
+
+{| class="wikitable"
+! Object !! Number !! Note
+|-
+| <code>NW_guardiandaug</code> || 634 || The GateKeeper's daughter, called Belina Te in message 0xCA, with the model of <code>NW_mammothwalk</code> (174). Run by the cutscene DLL 0x0C9, so not being placed is normal
+|-
+| <code>NW_animmammoth</code> || 635 || Cutscene mammoth
+|-
+| <code>NW_IcePrisonPie</code> || 615 || Pieces of <code>NW_IcePrison</code>, which is placed
+|-
+| <code>NW_tree</code>, <code>NW_AnimGeyser</code>, <code>NW_AnimBoulder</code> || 620, 622, 624 || &nbsp;
+|-
+| <code>NW_trickyball</code> || 625 || &nbsp;
+|-
+| <code>nw_testobj</code> || 643 || A test object by its name
+|}
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>LEVELNAMES.bin</code>, <code>GAMETEXT.bin</code>, <code>gametext</code>, code of DLLs 0x1CC and 0x1D0 in <code>main.dol</code>
+* Map names in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]
+[[Category:Dinosaur Planet leftovers]]

@@ -16,7 +16,7 @@
 | --- | --- | --- | --- |
 | 0x0C | "CloudRunner Fortress" | 1009 | 29 SharpClaw Grunts, 13 `GCRobotPatrol`, 4 `CFCloudBaby`, `KytesMum` |
 | 0x10 | "CloudRunner - Dungeon" | 177 | 4 cages, a guard, `CFPickKrystalSt` |
-| 0x2B | "CloudRunner - Race" | 146 | Bike chase through the mines: 3 `CRSnowClaw` riders, 3 fuel tanks, a SpellStone, General Scales |
+| 0x2B | "CloudRunner - Race" | 146 | Bike chase through the mines: 3 `CRSnowClaw` riders, 3 fuel tanks, a [SpellStone](SpellStone.md), General Scales |
 | 0x3C | "Arwing Cloud" | 211 | Flight to the level |
 | 0x4A | "LinkI - CloudRunner2Race" | 35 | Passage to the race |
 | 0x0F | "ZNot Used - CloudRunner - T" | 63 | See below |

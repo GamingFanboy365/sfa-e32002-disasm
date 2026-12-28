@@ -1,0 +1,83 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Moon Mountain Pass
+|-
+! scope="row" style="text-align: left;" | Role
+| Level between ThornTail Hollow and the Volcano Force Point
+|-
+! scope="row" style="text-align: left;" | Map
+| 0x12 "Moon Mountain Pass", 10 x 8 blocks, 899 placements
+|-
+! scope="row" style="text-align: left;" | Folder
+| <code>mmpass</code>
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>MMPass</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>MMP_</code>
+|}
+
+'''Moon Mountain Pass''' is a place where a moon fell. "Millions of years ago, the second moon of Dinosaur Planet came crashing to the ground", bringing "strange creatures from space" and creating the [[SharpClaw]] (message 0x3F1). It is the only text on the disc that we found about the origin of the SharpClaw.
+
+== In this build ==
+
+All 25 landscape blocks are on the disc. The plants are of a kind of their own: 96 <code>AlienGrassClump</code> and 25 <code>AlienTreePatch</code>.
+
+{| class="wikitable"
+! Objects !! Number !! Note
+|-
+| <code>MMP_CraterFlame</code> (596) || 14 || &nbsp;
+|-
+| <code>Kaldachom</code> (38) || 14 || Enemy that hides in the ground. The source name in the code is <code>MMP_cratercritter</code>
+|-
+| <code>MoonSeedBush</code>, <code>MoonSeedPlantin</code>, <code>MoonSeedVine</code> || 8 each || Seeds are planted in soft soil and grow to vines
+|-
+| <code>MMP_gyservent</code> (607) || 6 || Gas vents, DLL 0x1AB
+|-
+| <code>MMP_moonrock</code> (608) || 3 || Rocks to put on the vents, DLL 0x1AA
+|-
+| <code>MMP_asteroid_re</code> (604) || 1 || The meteor, DLL 0x1A8
+|-
+| <code>CFTreasWindLift</code> || 5 || Named after [[CloudRunner Fortress]]
+|}
+
+Two passages join it to its neighbours: 0x45 "LinkE - hollow to moon pass" and 0x46 "LinkF - moonpass to volcano". The second one has the cogs, the fire holes and <code>MMP_barrel</code>, the rolling barrels of task text 0x12E ("Dodge the barrels and use the key").
+
+== The meteor ==
+
+A meteor blocks the way, and "there are some gas holes in front of the meteor" (task text 0x135). The six vents each have a game bit of their own, 0x88E to 0x893. A rock on a vent sets its bit, two counters follow, and the height and the sound of the meteor depend on one of them. A cutscene then changes the stars and the light and sets bit 0x87B. (Proven from the code, not played) So closing holes drives the gas under the meteor until it lifts. (Probable)
+
+== The dying Krazoa ==
+
+A voice asks for help here: "I need Krazoa Spirits or I will not survive" (0x2F3). It also says that Krystal did its test first, and is now in danger. The scene tells Fox to collect the other [[Krazoa Spirit|Spirits]]. Behind it lies the [[Krazoa Shrines|shrine]] of the Test Of Combat: task text 0x136 says "Many MoonSeeds will lead to the shrine entrance."
+
+The recorded lines of this scene are in the folder <code>MMP</code>. Their file names end in short codes for the speakers, such as <code>kr</code>, <code>sa</code>, <code>tr</code> and <code>ka</code>. <code>sa</code> is a trace of [[Sabre]], whose place Fox took, see [[Voices]]. (Probable)
+
+== Not in any map ==
+
+{| class="wikitable"
+! Object !! Number !! Note
+|-
+| <code>MMP_telescope</code> || 600 || Has a model (337) but no DLL, so it could not do anything
+|-
+| <code>MMP_Bridge</code> || 610 || Shares its models with the bridge of [[Walled City]]
+|-
+| <code>MMP_Key</code> || 735 || &nbsp;
+|-
+| <code>MMP_OrganicLigh</code> || 597 || &nbsp;
+|-
+| <code>MMP_asteroid_fl</code> || 606 || &nbsp;
+|-
+| <code>MMP_Krazoa</code>, <code>MMPAnimSharpcla</code> || 609, 611 || Cutscene objects; not being placed is normal
+|}
+
+== Compared with *Dinosaur Planet* ==
+
+The area had the same name in the ROM of December 2000, with a slightly smaller map (9 x 8 blocks) and 555 objects.
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>gametext</code>, names of the voice files, code of DLLs 0x1A6 to 0x1AB in <code>main.dol</code>
+* Map data in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]

@@ -28,7 +28,7 @@
 |-
 | 0x10 || "CloudRunner - Dungeon" || 177 || 4 cages, a guard, <code>CFPickKrystalSt</code>
 |-
-| 0x2B || "CloudRunner - Race" || 146 || Bike chase through the mines: 3 <code>CRSnowClaw</code> riders, 3 fuel tanks, a SpellStone, General Scales
+| 0x2B || "CloudRunner - Race" || 146 || Bike chase through the mines: 3 <code>CRSnowClaw</code> riders, 3 fuel tanks, a [[SpellStone]], General Scales
 |-
 | 0x3C || "Arwing Cloud" || 211 || Flight to the level
 |-

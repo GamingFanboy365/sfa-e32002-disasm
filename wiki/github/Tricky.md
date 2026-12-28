@@ -3,7 +3,7 @@
 | Tricky | |
 | --- | --- |
 | Role | Sidekick of Fox |
-| Tribe | EarthWalker; the text calls him a prince |
+| Tribe | [EarthWalker](EarthWalker.md); the text calls him a prince |
 | Object | `Tricky` (4), type 0x24, DLL 0x0C7 |
 | Model number | 3 |
 | Source file | `tricky.c` (debug executable) |
@@ -24,7 +24,7 @@ Names in messages 0x3F7 to 0x3FC, with the shorter list in message 0x3AB:
 | 0x3FB | Decoy Move | Decoy |
 | 0x3FC | Tricky Stay! | Stay |
 
-He is fed Blue GrubTub Fungus, 15 [scarabs](Scarab.md) each in the shop. His ball costs 25.
+He is fed [Blue GrubTub Fungus](GrubTub.md), 15 [scarabs](Scarab.md) each in the shop. His ball costs 25.
 
 ## In this build
 

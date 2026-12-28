@@ -7,9 +7,9 @@
 | Folders | `darkicemines` (`mod27`), `darkicemines2` (`mod35`), `bossgaldon` (`mod36`) |
 | Text sets | `DarkIceMines`, `DarkIceMines2`, `BossGaldon` |
 | Object prefixes | `DIM`, `DIM2` |
-| Boss | Galdon; object `DIM_Boss` (105, DLL 0x20C) |
+| Boss | [Galdon](Galdon.md); object `DIM_Boss` (105, DLL 0x20C) |
 
-The **Dark Ice Mines** (written "DarkIce Mines" in the game) float above the planet. General Scales makes the SnowHorn tribe work there, and one of the SpellStones is inside (messages 0x284, 0x2A8). [Fox](Fox-McCloud.md) flies there by Arwing.
+The **Dark Ice Mines** (written "DarkIce Mines" in the game) float above the planet. General Scales makes the [SnowHorn](SnowHorn.md) tribe work there, and one of the [SpellStones](SpellStone.md) is inside (messages 0x284, 0x2A8). [Fox](Fox-McCloud.md) flies there by Arwing.
 
 ## Maps
 

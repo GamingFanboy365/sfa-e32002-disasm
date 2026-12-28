@@ -28,7 +28,7 @@ The game can be made to load any map with a changed copy of the disc image. What
 {| class="wikitable"
 ! Map !! Result
 |-
-| MazeTest || Works: a maze of dark brick walls below glowing rock. Fox appears as a coloured box, because his model is not in the folder of this map
+| [[Test maps|MazeTest]] || Works: a maze of dark brick walls below glowing rock. Fox appears as a coloured box, because his model is not in the folder of this map
 |-
 | Animtest || Works: a flat field with low steps between brown rock walls
 |-
@@ -68,7 +68,7 @@ The landscape of Willow Grove still exists in <code>BLOCKS.bin</code>, in an old
 |-
 | <code>STORYBOARD.bin</code> || 92 drawn sheets, see [[Storyboards]] || Proven
 |-
-| <code>crap starfox.h4m</code> || A 76-second trailer without sound for "StarFox Adventures: Dinosaur Planet". It shows an older display, and four counters for things that the [[Arwing levels|Arwing]] collects || Film Proven, use: no reference found
+| <code>crap starfox.h4m</code> || A 76-second trailer without sound for "StarFox Adventures: Dinosaur Planet". It shows an older display, and four counters for things that the [[Arwing levels|Arwing]] collects || [[Films|Film]] Proven, use: no reference found
 |-
 | <code>default.dol</code> || An older program, see [[Debug executable]] || No reference found
 |-
@@ -89,7 +89,7 @@ Of the 1526 object definitions, 802 are placed in at least one map. The other 72
 
 The unused level folder <code>frontend</code> holds an older model of [[Fox McCloud]]: a darker, almost teal suit, a yellowish vest and yellow toes on his boots. (Proven, seen in the extracted model)
 
-<code>BattleDroid</code> is an enemy that no map contains. Put into a map, it still works: a big dark machine, folded up like a beetle at first, that stands up on jointed legs and raises a segmented tail with two blades. <code>SwarmBaddie</code> (a swarm of black dots), <code>WispBaddie</code> (a cloud of small red lights) and <code>WM_dummyfox</code> (a second Fox, who stands still) work, too. (Proven, tested in the running game)
+<code>BattleDroid</code> is an [[Enemies|enemy]] that no map contains. Put into a map, it still works: a big dark machine, folded up like a beetle at first, that stands up on jointed legs and raises a segmented tail with two blades. <code>SwarmBaddie</code> (a swarm of black dots), <code>WispBaddie</code> (a cloud of small red lights) and <code>WM_dummyfox</code> (a second Fox, who stands still) work, too. (Proven, tested in the running game)
 
 == Sources ==
 

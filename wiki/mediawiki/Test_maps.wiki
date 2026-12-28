@@ -1,0 +1,77 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Test maps
+|-
+! scope="row" style="text-align: left;" | Role
+| Maps that were made to try something out
+|-
+! scope="row" style="text-align: left;" | Maps
+| 0x09 "MazeTest", 0x1A "Animtest", 0x40 "LinkK - Nik Test", 0x05 "Rolling Demo - Just In Case", 0x31 "ZNot Used - MikesLava"
+|-
+! scope="row" style="text-align: left;" | Folders
+| <code>mazecave</code>, <code>animtest</code>
+|}
+
+Some maps on this disc were never meant for players. Two of these '''test maps''' still work, and they can be walked around in. What they look like was seen in emulator runs with a changed start position; how that is done is described in [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/unused_in_game.md unused maps in the game].
+
+== Overview ==
+
+{| class="wikitable"
+! Map !! Name !! Objects !! Landscape !! In the game
+|-
+| 0x09 || MazeTest || 3 || Complete || Works
+|-
+| 0x1A || Animtest || 1 || Complete || Works
+|-
+| 0x40 || LinkK - Nik Test || 4 || Only in an old form || The game stops
+|-
+| 0x05 || Rolling Demo - Just In Case || 48 || Missing || Fox falls through nothing
+|-
+| 0x31 || ZNot Used - MikesLava || 1 || That of another map || Works after a change of the folder table
+|}
+
+== MazeTest ==
+
+A maze of dark brick walls and light stone pillars, with rock like glowing lava above and iron gratings in the floor. Fox is a coloured box, because the box is the only model in the folder <code>mazecave</code>. Two of the three objects are warp points. Warp 0x33 leads here, and a constant in the code at 0x801CEBB0 uses it.
+
+Map number 0x09 was "Golden Plains" in the ''Dinosaur Planet'' ROM of December 2000. The test took the place of a level that had been dropped.
+
+== Animtest ==
+
+A flat brown-green field with low steps between rock walls that end in mid-air. Its folder is a store for more than itself:
+
+* The folder table sends most unused maps to <code>animtest</code>. It seems to be the default. (Probable)
+* By mistake it also sends map 0x38 "LinkB - Ice2Wastes" there, a passage to [[SnowHorn Wastes]] that needs the folder <code>linkb</code>. As shipped, Fox falls through white. (Tested in game)
+* Its file <code>animtest.sqs</code> lists cutscenes from ''Dinosaur Planet'', among them <code>$sabre_mindread</code> and <code>$krystal_deathbydrowning</code>. See [[Sabre]] and [[Krystal]].
+
+== Rolling Demo - Just In Case ==
+
+By its name this was a demo that runs by itself on a stand, kept as a spare. Its 48 objects are still in place: nine cutscene objects of its own (<code>RD_seqobj</code>), four [[SharpClaw]] Grunts, General Scales, two <code>RollingTrex</code> (1155), two CloudRunner and a HighTop of [[Dragon Rock]], a snow bike and a mine door. So it seems to have been a parade of the best scenes. (Objects: Proven; purpose: Probable) Its block file number, <code>mod10</code>, now belongs to MazeTest.
+
+== Maps named after people ==
+
+"Nik Test" and "MikesLava" carry first names, most likely those of the developers who used them. MikesLava has the blocks and the start position of map 0x2F, one of the [[Dark Ice Mines]] maps, and looks the same.
+
+== Other test pieces ==
+
+{| class="wikitable"
+! Item !! What it is
+|-
+| <code>modules/testmod.rel</code> || A loadable program module of 569 bytes, built for another version of the program
+|-
+| <code>LEVELNAMES.bin</code> || Has the entries "Test Room" and "animtest"
+|-
+| <code>SphereTest</code>, <code>CFBrickTest</code>, <code>nw_testobj</code>, <code>DR_TestWallCrac</code> || Test objects by their names, in no map
+|-
+| <code>CCTestInfotext</code> (492) || The exception: it is placed, in [[Cape Claw]]
+|}
+
+See [[Unused content]] for the other maps that are marked as not used.
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>WARPTAB.bin</code>, <code>LEVELNAMES.bin</code>, <code>animtest.sqs</code>
+* Runs of the disc in an emulator, see [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/unused_in_game.md unused maps in the game]
+* Map names in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]
+[[Category:Unused content]]

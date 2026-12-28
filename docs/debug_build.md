@@ -67,8 +67,9 @@ The menu at `0x803074E8` is titled "Dino Planet / Development System":
 | Viewers | Texture Viewer, Model Viewer, Track Viewer |
 | Editors | Object Editor, Object Sequencer, Object Copier, Vdf Editor, Map editor, Hit editor, Correct All Rom Lists |
 | Measuring | Game Monitor, Diagnostics, Game Diagnostics, Performance Profiler, RCP counters |
-| Show on screen | Objects+hits, Objects+Active, Object hits, Object repel, View Hits, View Edges, View Voxel Maps, View Shadow Objects |
-| Settings | Resolution, World Edit, Talking, Surround, Head size, Level of Detail |
+| Show on screen | Objects+hits, Objects+Active, Object hits, Object repel, View Hits, View Edges, View Voxel Maps, View Shadow Objects, View texCache Usage, View Memory Usage, View Frame Time |
+| Settings | Resolution, World Edit, Talking, Surround, Head size, Level of Detail, Wide Screen, DinoVista |
+| More tools | Game Text, Task Text, Romdef info, Trigger Monitor, Recording, Playback, Player Selection |
 
 "RCP" is the name of the Nintendo 64 graphics and sound chip, and the texture tools still list Nintendo 64 formats (`RGBA32`, `RGBA16`, `INTA16`).
 

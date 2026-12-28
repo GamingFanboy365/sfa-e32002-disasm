@@ -5,7 +5,7 @@
 | Flights between the planet and its floating pieces
 |-
 ! scope="row" style="text-align: left;" | Maps
-| 0x3A to 0x3E, and 0x26 for the fight with Andross
+| 0x3A to 0x3E, and 0x26 for the fight with [[Andross]]
 |-
 ! scope="row" style="text-align: left;" | Object prefix
 | <code>ARW</code>

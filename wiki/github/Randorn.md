@@ -4,7 +4,7 @@
 | --- | --- |
 | Role | Wizard of *Dinosaur Planet*; only named in leftovers |
 | Object | none in this build |
-| Where he is named | `default.dol`, `GAMETEXT.bin` |
+| Where he is named | `default.dol`, [`GAMETEXT.bin`](Text-files.md) |
 
 **Randorn** was the wizard of *Dinosaur Planet* and the father of [Sabre](Sabre.md). He has no object, no cutscene and no line in the kiosk game. Two leftovers on the disc still name him.
 

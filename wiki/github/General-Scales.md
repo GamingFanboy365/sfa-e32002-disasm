@@ -15,7 +15,7 @@
 | Message | Text set | Content |
 | --- | --- | --- |
 | 0x4F | `Warlock` | He attacked Krazoa Palace to capture the Krazoa Spirits, and left an evil in it |
-| 0x4EF5, 0x52BD | `Sequences` | He broke the seals of the Force Point Temples and took the SpellStones; the planet was torn apart |
+| 0x4EF5, 0x52BD | `Sequences` | He broke the seals of the Force Point Temples and took the [SpellStones](SpellStone.md); the planet was torn apart |
 | 0x4F3E | `Sequences` | He gave Garunda Te an ultimatum; the GateKeeper's daughter gave in, and Scales enslaved the tribe |
 | 0x10 | `CRFort` | He questions the [Queen CloudRunner](Queen-CloudRunner.md) and captures Fox |
 | 0x2AB | `WorldMap` | He plans to turn dinosaurs into "powerful killing machines" on Dragon Rock |
@@ -61,7 +61,7 @@ The files in the `streams` folder carry a mark for the speaker. The lines of Sca
 
 - The names `generalscales`, `MMSH_Scales`, `scalessword` and `CFScalesGalleon` are also in the ROM of December 2000. (Proven)
 - There Krystal meets him in the same scene, but he is only "ruler, tyrant and dictator of the Sharpclaw tribe" and calls her "animal girl".
-- The older text shows a master above him. The queen tells him: "You will never get what Drakor has promised you!" The copy of this scene in `GAMETEXT.bin` on the disc has lost that line. (Proven)
+- The older text shows a master above him, [Drakor](Drakor.md). The queen tells him: "You will never get what Drakor has promised you!" The copy of this scene in `GAMETEXT.bin` on the disc has lost that line. (Proven)
 - A task there reads "GENERAL SCALES KILLS KYTE'S MOTHER". In this build she is captured and lives.
 - In the [storyboards](Storyboards.md) of 1999 he wears a horned helmet and has claws in place of one hand.
 

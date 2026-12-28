@@ -40,6 +40,8 @@ For its own date, <code>main.dol</code> has the string <code>dino_np_internalUTD
 
 == The mission menu ==
 
+For the menu of the developers, see [[Development menu]].
+
 <code>default.dol</code> has menu text that <code>main.dol</code> lacks. (Proven) It offers four missions, each with a message from a member of the team:
 
 {| class="wikitable"

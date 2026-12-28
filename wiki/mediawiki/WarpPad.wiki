@@ -1,0 +1,76 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Warp pads
+|-
+! scope="row" style="text-align: left;" | Role
+| Carry the player to another place
+|-
+! scope="row" style="text-align: left;" | Pad
+| <code>Transporter</code> (1213), type 0xEC, DLL 0x135
+|-
+! scope="row" style="text-align: left;" | Placed
+| 27
+|-
+! scope="row" style="text-align: left;" | Targets
+| <code>WARPTAB.bin</code>, 128 places, 72 of them set
+|}
+
+'''Warp pads''' are the platforms that lead into the [[Krazoa Shrines|Krazoa shrines]] and through the temples. The text calls one a "Krazoa Shrine Entrance Warp. Stand in the centre and press A to enter the Shrine." (message 0x252). The name for the object is <code>Transporter</code>.
+
+== How they are linked ==
+
+Every pad stores two numbers: its own entry in <code>WARPTAB.bin</code> and the entry it leads to. The value 0xFF as target means that the pad is only a place to arrive. (Proven)
+
+So the data shows which shrine belongs to which area:
+
+{| class="wikitable"
+! Pad in !! Leads to !! Entry there and back
+|-
+| [[Moon Mountain Pass]] || Test Of Combat || 0x24, 0x40
+|-
+| [[LightFoot Village]] || Test Of Fear || 0x2B, 0x47
+|-
+| [[Krazoa Palace]] || Test Of Skill || 0x44, 0x28
+|-
+| [[Walled City]] || Test Of Knowledge || 0x2A, 0x46
+|-
+| [[SnowHorn Wastes]] || Test Of Strength || 0x26, 0x42
+|-
+| Krazoa Palace || "BOSS Scales" || 0x25, 0x41
+|}
+
+Other pads:
+
+* Two in the Krazoa Palace lead to entry 0x0F, in [[ThornTail Hollow]].
+* The [[Ocean Force Point]] has five and the [[Volcano Force Point]] three, for ways inside the temples.
+* One at the bottom of the [[Dark Ice Mines|DarkIce Mines]] leads to entry 0x5C, in the map of the [[Galdon|boss]].
+* The pad in [[Ice Mountain]] has no target.
+
+== Unused pads ==
+
+{| class="wikitable"
+! Where !! What
+|-
+| 0x2A "ZNot Used - WGShrine" || Leads to entry 0x43, which is empty
+|-
+| 0x14 "ZNot Used - Krazoa Shrine" || Leads to entry 0x0E, which is empty. In the ''Dinosaur Planet'' ROM entry 14 is in SwapStone Circle
+|-
+| 0x03 "ZNot Used - Krazoa Palace" || Two <code>KP_Transporter</code> (696) that lead to each other, entries 0x5D and 0x5E. Both entries are still set
+|}
+
+All Proven.
+
+== Other ways to warp ==
+
+* <code>WarpPoint</code> (1214, DLL 0x0F7), 44 placed: a place without a visible pad.
+* The [[WarpStone]] in ThornTail Hollow.
+* <code>TrickyWarp</code> (1236, DLL 0x107), 2,079 placed. They are not for the player: they mark spots where [[Tricky]] can appear when he has fallen behind. (Probable) Only the points of paths, <code>curve</code>, are placed more often.
+* <code>WM_WarpDoor</code> (921) is in no map.
+* The end of the game is a warp too: entry 0x12 leads to the [[Game Front]].
+
+== Sources ==
+
+* Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>WARPTAB.bin</code>, <code>gametext</code>; code of DLL 0x135 in <code>main.dol</code>
+* <code>WARPTAB.bin</code> and maps in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Items]]
+[[Category:Places]]

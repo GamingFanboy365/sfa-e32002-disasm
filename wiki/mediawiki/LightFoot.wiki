@@ -1,0 +1,84 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | LightFoot
+|-
+! scope="row" style="text-align: left;" | Role
+| Tribe of small, quick dinosaurs
+|-
+! scope="row" style="text-align: left;" | Home
+| [[LightFoot Village]] (map 0x0E)
+|-
+! scope="row" style="text-align: left;" | Leader
+| Chief LightFoot, <code>SC_chieflightfo</code> (711)
+|-
+! scope="row" style="text-align: left;" | Champion
+| Musclefoot, <code>SC_musclelightf</code> (717)
+|-
+! scope="row" style="text-align: left;" | DLL
+| 0x1E1
+|}
+
+The '''LightFoot''' are raptors who trust nobody: "I am Chief LightFoot, and we don' like thieves!" (message 0xB9). They keep a chamber of the Krazoa hidden under their village, and Fox may enter it only after the "LightFoot Tests" (0xE6).
+
+Their object names begin with <code>SC</code>, for SwapStone Circle, an older name of the area. The [[Text files|2001 script]] (the unused <code>GAMETEXT.bin</code>) calls it the "Land of the trespassing lightfoots".
+
+== Objects ==
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Model !! Placed
+|-
+| 711 || <code>SC_chieflightfo</code> || 0x292 || 0x1E1 || 295 || LightFoot Village 1
+|-
+| 712 || <code>SC_lightfoot</code> || 0x27B || 0x1E1 || 296 || LightFoot Village 6
+|-
+| 713 || <code>SC_babylightfoo</code> || 0x27C || 0x1E1 || 297 || LightFoot Village 20
+|-
+| 717 || <code>SC_musclelightf</code> || 0x713 || 0x1E1 || 298 || LightFoot Village 1
+|-
+| 509 || <code>CClightfoot</code> || 0x0A6 || 0x1B0 || 454 || [[Cape Claw]] 1
+|}
+
+* The chief is yellow-green, with long feathers.
+* The children are red and wear a cloth.
+* Musclefoot is big and red-brown, with green paint and coloured feathers.
+* The LightFoot of Cape Claw is red, with a feather on its head and blue paint.
+
+== A model that is missing ==
+
+The six ordinary LightFoot use model 296. No <code>MODELS.bin</code> on the disc has this model. (Proven) The game shows a coloured box for such an object, because the entry of a missing model leads to the test box at the start of the file. The cutscene version, <code>SC_animlightfoo</code> (714), uses the same number. So the village has its chief, its champion and its children, but no picture for the common people.
+
+== Behaviour ==
+
+The shared module has these parts (Proven):
+
+* '''Idle''': one of seven animations at random, and a look at the player.
+* '''Flee''': runs from the player and turns away from walls.
+* '''Work''': plays a list of animations, switched by a game bit.
+
+== The tests ==
+
+{| class="wikitable"
+! Test !! Objects !! Text
+|-
+| Totem poles || <code>SC_totempole</code> (731), six placed || Reach all four within the "all time record of 4m 30secs" of Musclefoot (0x2F8)
+|-
+| Strength || <code>SC_totemstrengt</code> (739), DLL 0x1E8 || Press A as fast as possible: "Only the strongest can push him into the pit!" (0x2FB)
+|}
+
+In the code of the second test, each release of A works against a push of Musclefoot that grows with time. (Proven)
+
+A task text tells of another pole: "Escaped from the LightFoot Pole", with the hint to use the flame of a [[CloudRunner]] (0x15B). <code>SC_totembond</code> (733, DLL 0x1E7) is probably that pole.
+
+== Not used ==
+
+<code>LFweaponT1</code> (27, model 117) and <code>LFweaponT2</code> (28, model 118) are two weapons for the tribe. They are in no map, and their code is gone. (Proven) Such weapons are normally held by enemies like the [[SharpClaw]], so LightFoot were perhaps once meant to fight. (Probable) The ROM of ''Dinosaur Planet'' has a task "DEFEATED THE LIGHTFOOT", which fits.
+
+== Compared with *Dinosaur Planet* ==
+
+The ROM of December 2000 has <code>SC_lightfoot</code>, <code>SC_babylightfoo</code>, <code>SC_chieflightfo</code> and <code>CClightfoot</code>, and also <code>SC_lightfootSpe</code>, which this build lacks. The words of the chief are nearly the same there, and so is the task of the poles: "KYTE'S FLAME COMMAND WILL GET YOU OUT". In this build the flame comes from a CloudRunner.
+
+== Sources ==
+
+# Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>MODELS.bin</code>, <code>gametext</code>, <code>GAMETEXT.bin</code>; code of <code>main.dol</code>
+# Object names and text of the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Characters]]

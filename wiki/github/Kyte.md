@@ -7,7 +7,7 @@
 | Cage objects | `SB_KyteCage` (760), `SB_CageKyte` (764) |
 | Source file | `cagekyte.c` (debug executable) |
 
-**Kyte** is a young CloudRunner, a flying dinosaur. In *Dinosaur Planet* she was the sidekick of [Krystal](Krystal.md), as [Tricky](Tricky.md) was the sidekick of [Sabre](Sabre.md) [1]. The *Dinosaur Planet* ROM calls her "Princess Kyte": her mother is the [Queen CloudRunner](Queen-CloudRunner.md).
+**Kyte** is a young [CloudRunner](CloudRunner.md), a flying dinosaur. In *Dinosaur Planet* she was the sidekick of [Krystal](Krystal.md), as [Tricky](Tricky.md) was the sidekick of [Sabre](Sabre.md) [1]. The *Dinosaur Planet* ROM calls her "Princess Kyte": her mother is the [Queen CloudRunner](Queen-CloudRunner.md).
 
 No `gametext` file of the kiosk build has her name, in any language, at least not in Latin letters. (Proven) Her objects and cutscenes were left in.
 

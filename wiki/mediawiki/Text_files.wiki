@@ -1,0 +1,95 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Text files
+|-
+! scope="row" style="text-align: left;" | In use
+| folder <code>gametext</code>, 505 files
+|-
+! scope="row" style="text-align: left;" | Not in use
+| <code>GAMETEXT.bin</code> (69,376 bytes) and <code>GAMETEXT.tab</code>
+|-
+! scope="row" style="text-align: left;" | Languages
+| English, French, German, Italian, Japanese, Spanish
+|}
+
+The disc holds the words of the game twice: the '''gametext''' folder, which the game shows, and <code>GAMETEXT.bin</code>, an older script that is loaded at the start but that no code was found to use. Between the two one can watch the story change.
+
+== The gametext folder ==
+
+63 sets, most of them for one area, and 48 single files for cutscenes. Each file brings pictures of just the letters it needs.
+
+* 85 texts, such as menus, are repeated in every large set.
+* The largest set of its own is <code>FrontEnd</code>, with 318 English texts: menus and the task list.
+* Messages have numbers, and the same number means the same text in every set.
+
+{| class="wikitable"
+! Language !! State
+|-
+| English || Complete
+|-
+| French, Japanese || Nearly all sets, somewhat fewer texts
+|-
+| German, Italian, Spanish || A line of test letters in each set, and 79 real menu texts in <code>FrontEnd</code>
+|}
+
+The test text is number 995, the alphabet, the digits and some signs. The alphabet has a slip in it: "abcdefghijklmnompqrstuvwxyz". (Proven)
+
+== Notes left by the writers ==
+
+All in the English files. (Proven)
+
+{| class="wikitable"
+! Message !! Text
+|-
+| 0xF2 || "Licensing Details Here. If required."
+|-
+| 0x2B8 || "NOT USED ..." in front of a scene
+|-
+| 0x2BB || "Re-Write This Scene"
+|-
+| 0x3C0 || "Zoom goggles. Work it out for yourself."
+|-
+| 0x3C1 || "I have absolutely no idea."
+|-
+| 0x3C3 || "I'm just making this up as I go along." about the first [[Krazoa Spirit]]
+|}
+
+== The 2001 script ==
+
+<code>GAMETEXT.bin</code> keeps the format of the Nintendo 64 game. It shares 1,220 lines with the ''Dinosaur Planet'' ROM of December 2000; 738 lines are only on the disc.
+
+Many of the new lines are the script of the version shown in 2001. The trailer from E3 2001 has the scene of the [[Queen CloudRunner|queen of the CloudRunners]] with the subtitle "For the last time, surrender your Fortress!" and an item window for the [[Magic Plant]], "Grows Magic Energy". Both are in this file word for word. In the <code>gametext</code> folder the scene is different. (Proven)
+
+It has signs of a story in between:
+
+* Fox has taken over ("I am Fox McCloud, Royal Knight of the Lylat System."), but [[Randorn]], [[Sabre]] and [[Kyte]] are still named.
+* Buttons are those of the Nintendo 64: "press the LEFT C BUTTON", "hold down the Z BUTTON".
+* Some things have their first names:
+
+{| class="wikitable"
+! <code>GAMETEXT.bin</code> !! <code>gametext</code>
+|-
+| Duster || [[BafomDad]]
+|-
+| Blue mushroom || [[GrubTub|Blue GrubTub]]
+|-
+| Magic gem || Staff energy gem
+|-
+| SwapHollow || ThornTail Hollow
+|-
+| Warlock Mountain || [[Krazoa Palace]]
+|}
+
+* It has lists for things this build no longer shows: food bags in three sizes, a "MINDREAD SPELL", replay disks.
+
+== Read them yourself ==
+
+<code>python3 tools/extract.py game.iso --only text</code> writes all of it to the folder <code>assets/</code>. The format is described in [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/formats.md#gametext formats.md].
+
+== Sources ==
+
+* Disc: <code>gametext</code>, <code>GAMETEXT.bin</code>; code of <code>main.dol</code>
+* Text in the ''Dinosaur Planet'' ROM of December 2000
+* The trailer shown at E3 2001 (not on this disc)
+
+[[Category:The build]]
+[[Category:Dinosaur Planet leftovers]]

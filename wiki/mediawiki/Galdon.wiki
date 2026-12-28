@@ -1,0 +1,79 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Galdon
+|-
+! scope="row" style="text-align: left;" | Role
+| Boss of the [[Dark Ice Mines|DarkIce Mines]]
+|-
+! scope="row" style="text-align: left;" | Object
+| <code>DIM_Boss</code> (105), type 0x200, DLL 0x20C
+|-
+! scope="row" style="text-align: left;" | Model
+| 79, at scale 4
+|-
+! scope="row" style="text-align: left;" | Map
+| 0x1C "BOSS DarkIce"
+|-
+! scope="row" style="text-align: left;" | Level folder
+| <code>bossgaldon</code>
+|-
+! scope="row" style="text-align: left;" | Source files
+| <code>DIMBoss.c</code>, <code>DIMbosstonsil.c</code>, <code>DIMbossspit.c</code> (debug executable)
+|}
+
+'''Galdon''' is the first big boss. It is a monster on many blue-green legs, with a striped, orange-red belly. The text calls it "Boss Galdon" (message 0x432). A text of the [[SnowHorn Wastes]] warns: "A monster hides in the ice!" (0x90). The objects only know it as <code>DIM_Boss</code>.
+
+== Objects ==
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Model !! Placed
+|-
+| 105 || <code>DIM_Boss</code> || 0x200 || 0x20C || 79 || 1
+|-
+| 106 || <code>DIM_BossGut</code> || 0x155 || 0x20D || 80 || 1
+|-
+| 107 || <code>DIM_BossTonsil</code> || 0x24D || 0x20E || 81 || 1
+|-
+| 108 || <code>DIM_BossGutSpik</code> || 0x24C || 0x20F || 82 || 3
+|-
+| 110 || <code>DIM_BossSpit</code> || 0x290 || 0x211 || 83 || Created in the fight
+|-
+| 113 || <code>DIMbossfiregrat</code> || 0x661 || 0x213 || 1131 || 6
+|}
+
+<code>DIMBossIceSmash</code> (109) is the ice that breaks. It comes in twelve pieces, models 84 to 95.
+
+== The fight ==
+
+The fight goes inside the monster and out again. The tonsil hangs in its throat, and the count of hits on it is kept in game bit 0x20C. From the code (Proven):
+
+{| class="wikitable"
+! Part !! Where !! What ends it
+|-
+| 1 || Outside || One hit on the weak spot, while its light is on
+|-
+| 2 || Inside || Three hits on the tonsil
+|-
+| 3 || Outside || Three hits. Each counts only early in one of its animations
+|-
+| 4 || Inside || Four more hits on the tonsil, seven in all
+|}
+
+Outside it can walk, turn, stomp, spit, spit fast, breathe, roar and slam. A stomp shakes the camera. In part 3 it picks its attacks from three lists of seven, one list for each life it has left. The music follows the number of lives as well.
+
+At the end the [[SpellStone]] appears, object <code>Spellstone</code> (1235).
+
+== The name ==
+
+* "Boss Galdon" is the only text of this build with the name.
+* The lists of bosses in the [[Text files|2001 script]] (the unused <code>GAMETEXT.bin</code>) and in the ''Dinosaur Planet'' ROM both write "GALADON".
+
+== Compared with *Dinosaur Planet* ==
+
+The ROM of December 2000 already has <code>DIM_Boss</code>, <code>DIM_BossGut</code>, <code>DIM_BossGutSpik</code>, <code>DIM_BossSpit</code> and <code>DIM_BossTonsil</code>. So the idea of a fight inside the monster is older than this version of the game. (Probable)
+
+== Sources ==
+
+# Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>GAMETEXT.bin</code>; code of <code>main.dol</code>; file names of the debug executable
+# Object names and text of the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Enemies]]

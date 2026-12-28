@@ -55,7 +55,7 @@ The chapter "ThornTail Hollow" of the demo opens with a film of the ship landing
 
 ## Fuel cells
 
-The ship needs fuel cells to reach the floating places (messages 0x118, 0x119, 0x480). The object is `fuelCell` (1317, DLL 0x129). Only 28 are placed: 16 in ThornTail Hollow, 9 in SnowHorn Wastes (map 0x0A) and 3 on [Ice Mountain](Ice-Mountain.md). For Dragon Rock the player is told: "You need fuel, a LOT of fuel" (0x181). How many cells each flight takes was not checked.
+The ship needs [fuel cells](Fuel-Cell.md) to reach the floating places (messages 0x118, 0x119, 0x480). The object is `fuelCell` (1317, DLL 0x129). Only 28 are placed: 16 in ThornTail Hollow, 9 in SnowHorn Wastes (map 0x0A) and 3 on [Ice Mountain](Ice-Mountain.md). For Dragon Rock the player is told: "You need fuel, a LOT of fuel" (0x181). How many cells each flight takes was not checked.
 
 ## Compared with *Dinosaur Planet*
 

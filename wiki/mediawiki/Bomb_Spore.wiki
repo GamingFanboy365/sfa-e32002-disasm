@@ -1,0 +1,62 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Bomb Spore
+|-
+! scope="row" style="text-align: left;" | Role
+| Grows an exploding plant that breaks walls
+|-
+! scope="row" style="text-align: left;" | Plant
+| <code>BombPlant</code> (1306), type 0x36D, DLL 0x1D4, model 207
+|-
+! scope="row" style="text-align: left;" | Spore
+| <code>BombPlantSpore</code> (1307), type 0x198, DLL 0x1D5, model 211
+|-
+! scope="row" style="text-align: left;" | Planting patch
+| <code>BombPlantingSpo</code> (1309), type 0x4B2, DLL 0x1D6
+|-
+! scope="row" style="text-align: left;" | Counter
+| game bit 0x66C
+|}
+
+A '''Bomb Spore''' is "full of explosive goodness!" (message 0x456). It comes from the Bomb Plant, a fat yellow fruit in a ring of ferns, and grows into a new plant when it is put into a planting patch.
+
+== The circle ==
+
+# A hit makes the plant explode. It throws out three spores.
+# The spores drift in the wind and are collected when they reach the player.
+# At a planting patch the menu offers "Plant Bomb Spore" (0x41C). One spore is used, and the patch sets the game bit of a new plant.
+# That plant explodes next to something the player wants to break.
+
+A plant that grew from a patch throws no spores; it clears its bit, so that the patch can be used again. A freezing hit does not set a plant off. (Proven, from the code)
+
+== Where ==
+
+{| class="wikitable"
+! Map !! Plants !! Patches !! Walls
+|-
+| 0x07 [[ThornTail Hollow]] || 7 || 6 || 6
+|-
+| 0x08 ThornTail Hollow, underground || 8 || 5 || &nbsp;
+|-
+| 0x17 [[Ice Mountain]] || 1 || 1 || &nbsp;
+|-
+| 0x32 [[Ocean Force Point]], top || &nbsp; || &nbsp; || 2
+|}
+
+The walls are <code>SH_BombWall</code> (656, DLL 0x171), one object with ten models (217 to 226). <code>SH_BombWallUnde</code> (658) is in no map.
+
+The [[ThornTail Store]] sells single spores for 20 scarabs.
+
+== Unused ==
+
+<code>ARWSporeCollect</code> (1341) is a spore to collect in the [[Arwing levels]]. Nothing places or creates it. (No reference found) The older trailer in [[Films]] shows four counters during a flight, and one of them may be for spores. (Probable)
+
+== Dinosaur Planet ==
+
+The ROM of December 2000 calls the plant <code>SHrocketmushroo</code> and the spore <code>SHspore</code>. The unused text file <code>GAMETEXT.bin</code> still has an entry that nobody finished: "PLANT SPORE| ?".
+
+== Sources ==
+
+* Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>GAMETEXT.bin</code>; code of DLLs 0x1D4 to 0x1D6 in <code>main.dol</code>
+* Object names in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Items]]

@@ -61,9 +61,9 @@ Prices in the shop texts (messages 0x271F and 0x274F to 0x2765):
 | Firefly | 15 | Maps | 10 to 35 |
 | White DocTub Fungus | 20 | | |
 
-These are the prices in the text. What the shop code charges was not checked.
+These are the prices in the text. For six items the code takes less, see [ThornTail Store](ThornTail-Store.md).
 
-- The shopkeeper also offers a bet: he throws the chosen number of scarabs into the cave, and the player has to collect them (messages 0x2ED to 0x2F2). The object is `SPScarab` (938, DLL 0x2CF).
+- The [shopkeeper](Shopkeeper.md) also offers a bet: he throws the chosen number of scarabs into the cave, and the player has to collect them (messages 0x2ED to 0x2F2). The object is `SPScarab` (938, DLL 0x2CF).
 - The way into Cape Claw costs 60 (message 0x312).
 
 ## Internal names

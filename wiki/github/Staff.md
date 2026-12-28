@@ -31,7 +31,7 @@ Names from the texts of the magic caves and of the menu:
 | Super Ground Quake | 0x3AB | Only a name in the list of the menu |
 | Staff Hit Booster | 0x4A0 | More damage. Sold in the shop, `SPStaffHitBoost` (959) |
 
-The caves are map 0x36, with six `MCUpgrade` objects and nine `MCStaffEffect` (1191, DLL 0x307). The upgrades use staff energy, which comes from gems (0x248) and from Magic Plants (0x98).
+The caves are map 0x36, with six `MCUpgrade` objects and nine `MCStaffEffect` (1191, DLL 0x307). The upgrades use staff energy, which comes from gems (0x248) and from [Magic Plants](Magic-Plant.md) (0x98).
 
 ## What it works on
 

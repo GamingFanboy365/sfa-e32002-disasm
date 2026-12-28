@@ -2,7 +2,7 @@
 
 | Krazoa Palace | |
 | --- | --- |
-| Role | Place where the Krazoa Spirits are returned |
+| Role | Place where the [Krazoa Spirits](Krazoa-Spirit.md) are returned |
 | Map | 0x0B "Krazoa Palace", 12 x 16 blocks, 455 placements |
 | Folder | `warlock` (`mod16`) |
 | Text set | `Warlock` |
@@ -70,8 +70,8 @@ The palace had another name in *Dinosaur Planet*, and the files keep it. (Proven
 
 | Map | Name | Placements | Notes |
 | --- | --- | --- | --- |
-| 0x03 | "ZNot Used - Krazoa Palace" | 51 | The older place with this name. The landscape is missing. Warps 0x5D and 0x5E lead here, and nothing was found that uses them |
-| 0x14 | "ZNot Used - Krazoa Shrine" | 46 | 10 `Krazcol` |
+| 0x03 | "ZNot Used - Krazoa Palace" | 51 | The older place with this name. The landscape is missing. Warps 0x5D and 0x5E lead here; only two [warp pads](WarpPad.md) inside this map use them |
+| 0x14 | "ZNot Used - Krazoa Shrine", see [shrines](Krazoa-Shrines.md) | 46 | 10 `Krazcol` |
 | 0x16 | "krazchamber" | 1 | |
 | 0x2D | "ZNot Used - WMinsert" | 4 | `WM` is the prefix of this palace |
 

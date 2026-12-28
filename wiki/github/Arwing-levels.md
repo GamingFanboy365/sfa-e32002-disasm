@@ -3,7 +3,7 @@
 | Arwing levels | |
 | --- | --- |
 | Role | Flights between the planet and its floating pieces |
-| Maps | 0x3A to 0x3E, and 0x26 for the fight with Andross |
+| Maps | 0x3A to 0x3E, and 0x26 for the fight with [Andross](Andross.md) |
 | Object prefix | `ARW` |
 | Control object | `ARWLevelControl` (1350, DLL 0x2F1) |
 | Text set | `Arwing` |

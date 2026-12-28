@@ -1,0 +1,89 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | LightFoot Village
+|-
+! scope="row" style="text-align: left;" | Role
+| Level
+|-
+! scope="row" style="text-align: left;" | Map
+| 0x0E "LightFoot Village", 7 x 5 blocks, 871 placements
+|-
+! scope="row" style="text-align: left;" | Folder
+| <code>lightfoot</code> (<code>mod22</code>)
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>LightFoot</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>SC_</code>, for SwapStone Circle
+|-
+! scope="row" style="text-align: left;" | Older name
+| SwapStone Circle
+|}
+
+'''LightFoot Village''' is the home of the [[LightFoot]]: "Misty swamps and ancient trees create a mysterious home for this reclusive dinosaur tribe" (message 0x3EC). It lies between [[ThornTail Hollow]] and [[Cape Claw]], and it hides the entrance to a [[Krazoa Shrines|Krazoa shrine]].
+
+== In this build ==
+
+All 32 landscape blocks are on the disc.
+
+{| class="wikitable"
+! Objects !! Number !! Note
+|-
+| <code>SC_babylightfoo</code> (713) || 20 || &nbsp;
+|-
+| <code>SC_lightfoot</code> (712) || 6 || &nbsp;
+|-
+| <code>SC_musclelightf</code> (717), <code>SC_chieflightfo</code> (711) || 1 each || Musclefoot and the Chief
+|-
+| <code>SC_totempole</code> (731) || 6 || Tall pole with carved heads and a winged figure on top
+|-
+| <code>SC_totempuzzle</code> (732) || 6 || Log pieces
+|-
+| <code>SC_totembond</code> (733), <code>SC_totemstrengt</code> (739) || 1 each || The pole where Fox is tied up, and the test of strength
+|-
+| <code>SC_throne</code> (740) || 1 || Seat of the Chief, with three coloured feathers
+|-
+| <code>SC_paypoint</code> (724), <code>SC_capeclawdoor</code> (723) || 1 each || The toll and its door
+|-
+| <code>SC_blockplace</code> || 3 || For the triangle, square and circle blocks (727 to 729)
+|}
+
+Passages: 0x47 "LinkG - hollow to lightfoot" and 0x48 "LinkH - lightfoot to capecl".
+
+== What happens here ==
+
+# '''The trap.''' A whimpering LightFoot turns out to be a lure (0xB8). The Chief takes Fox for a thief who gave their treasure to the SharpClaw, and ties him to a pole (0xB9). Tricky has to help with the Flame command.
+# '''Totem Pole Test.''' All four poles have to be activated, faster than Musclefoot's record of "4m 30secs" (0x2F8). The code starts a timer of 270 seconds, which is just that. (Proven)
+# '''Strength test.''' A pushing match against the muscular LightFoot. The player presses A again and again; the opponent gets stronger with time. (Proven from the code at 0x801D49D8, not played)
+# '''The totem puzzle.''' Six log pieces have to be turned right to open the way to the shrine: "Can you see the image within the sections of the Totem Pole?" (task text 0x15F). The code sets bit 0x639 when all six fit. (Proven)
+# '''The lost babies.''' A mother asks for her young, in three groups of three: in the trees, in the forest and underground (0x448 and following).
+
+=== The toll ===
+
+The door to Cape Claw costs 60 [[Scarab|scarabs]]: "Pay 60 Scarabs to Enter CapeClaw" (0x312). The price is not in the code but in the placement of <code>SC_paypoint</code>, and it is 60 there too. Paying sets bit 0x92E, for which the door beside it waits. (Proven)
+
+== From SwapStone Circle to LightFoot Village ==
+
+{| class="wikitable"
+! Where !! What it says
+|-
+| ''Dinosaur Planet'' ROM of December 2000, map 0x0E || "SwapStone Circle", 6 x 5 blocks, 445 objects
+|-
+| <code>LEVELNAMES.bin</code> || "SwapStone Circle"
+|-
+| Folder <code>swapcircle</code> || An older landscape file <code>mod22.bin</code> with the same block number; its name is in neither executable
+|-
+| Unused <code>GAMETEXT.bin</code> || Two signs: "SWAPSTONE CIRCLE / Land of the trespassing lightfoots" and "LIGHTFOOT / VILLAGE"
+|}
+
+<code>GAMETEXT.bin</code> holds the [[Text files|2001 script]]. So the renaming is recorded in one file. That file also has the scene at the pole in its older form, with [[Krystal]] and [[Kyte]] in the places of Fox and Tricky. Task text 0x15B of this build kept a piece of it: "Use the Cloudrunner's flame power to help you", though Tricky, an [[EarthWalker]], makes the flame now.
+
+<code>SC_CloudrunnerA</code> (742, DLL 0x1E5), a CloudRunner with a flame, is still in the object list and in no map. (Not placed: Proven; left from that scene: Probable)
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>LEVELNAMES.bin</code>, <code>GAMETEXT.bin</code>, <code>gametext</code>, models of the folder <code>lightfoot</code>, code of DLLs 0x1E1 to 0x1E9 in <code>main.dol</code>
+* Map names in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]
+[[Category:Dinosaur Planet leftovers]]

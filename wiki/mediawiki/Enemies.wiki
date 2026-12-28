@@ -1,0 +1,164 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Enemies
+|-
+! scope="row" style="text-align: left;" | Common module
+| DLL 0x0CC, objects 46 to 65 and 91 to 98
+|-
+! scope="row" style="text-align: left;" | Most frequent
+| [[SharpClaw]] (124 placed), <code>WB</code> (38)
+|-
+! scope="row" style="text-align: left;" | Bosses
+| [[Galdon]], [[Drakor]], the king of the [[RedEye]], [[General Scales]], [[Andross]]
+|}
+
+This page lists the common enemies of the build: what they are called on the disc, where they stand and how much they take. The names are those of the object file. The game itself almost never names them. The SharpClaw have [[SharpClaw|their own page]].
+
+Object names are cut to 15 characters. "In no map" does not mean unused, because code can create objects as well.
+
+== Enemies of DLL 0x0CC ==
+
+One module runs most enemies. At the start it looks at the type of the object and sets it up as one of its kinds. (Proven)
+
+{| class="wikitable"
+! Object !! Name !! Type !! Model !! Placed
+|-
+| 46 || <code>GuardClaw</code> || 0x0D8 || 26 || [[SnowHorn Wastes]] 1, map 0x0F 1
+|-
+| 47 || <code>GCRobotPatrol</code> || 0x613 || 27 || [[CloudRunner Fortress]] 13
+|-
+| 48 || <code>Vambat</code> || 0x3FE || 59 || [[ThornTail Hollow]] 3, CloudRunner Fortress 1, DarkIce Mines - Top 1, Magic Cave 1
+|-
+| 49 || <code>Firebat</code> || 0x7C6 || 59 || [[LightFoot Village]] 1
+|-
+| 50 || <code>HagabonMK2</code> || 0x7C8 || 45 || [[Krazoa Palace]] 12, [[Ocean Force Point]] 5, Test Of Skill 2
+|-
+| 51 || <code>Mikaladon</code> || 0x642 || 47, missing || &nbsp;
+|-
+| 52 || <code>SpittingEba</code> || 0x457 || 51 || [[Dragon Rock]] 1
+|-
+| 53 || <code>MutatedEba</code> || 0x458 || 54 || "ThornTail Hollow - Undergro" 4
+|-
+| 54 || <code>Rachnop</code> || 0x25D || 34 || &nbsp;
+|-
+| 55 || <code>PinPon</code> || 0x251 || 43 || Ocean Force Point 6, CloudRunner Fortress 4, LightFoot Village 4
+|-
+| 56 || <code>WB</code> || 0x4D7 || 48 || ThornTail Hollow 20, [[Volcano Force Point]] 5, [[Moon Mountain Pass]] 5, and 8 in four other maps
+|-
+| 57 || <code>Weevil</code> || 0x369 || 49, missing || &nbsp;
+|-
+| 58 || <code>BattleDroid</code> || 0x427 || 63 || &nbsp;
+|-
+| 59 || <code>Kooshy</code> || 0x58B || 41, missing || &nbsp;
+|-
+| 61 || <code>HoodedZyck</code> || 0x4AC || 40 || Dragon Rock 5
+|-
+| 62 || <code>FireCrawler</code> || 0x6A2 || 61 || Dragon Rock 1
+|-
+| 63 || <code>RedEye</code> || 0x6A3 || 60 || [[Walled City]] 4
+|-
+| 64 || <code>ShadowHunter</code> || 0x6A4 || 62, missing || &nbsp;
+|-
+| 65 || <code>SwampStrider</code> || 0x6A5 || 64, missing || &nbsp;
+|}
+
+"Missing" means that no <code>MODELS.bin</code> on the disc has the model. (Proven)
+
+What some of them look like:
+
+* <code>GuardClaw</code> is a blue SharpClaw with a big two-horned staff. It guards a way, and "GuardClaws cannot resist" a distraction (message 0x2713).
+* <code>GCRobotPatrol</code> is a flying robot like a saucer.
+* <code>Vambat</code> and <code>Firebat</code> are the same black bat.
+* <code>HagabonMK2</code> is a green and purple jellyfish.
+* <code>WB</code> is a green flying creature, like a small dragon.
+* <code>HoodedZyck</code> is a green beetle.
+* <code>FireCrawler</code> is green and spiked, like an ankylosaur.
+* <code>Rachnop</code> is a scorpion with black and white stripes. Its model is only in the level folder <code>insidegal</code>, of a map that the game does not use.
+
+== Enemies with their own module ==
+
+{| class="wikitable"
+! Object !! Name !! Type !! DLL !! Model !! Placed
+|-
+| 37 || <code>ChukChuk</code> || 0x2CA || 0x0CF || 50 || SnowHorn Wastes 5, DarkIce Mines - Top 3
+|-
+| 38 || <code>Kaldachom</code> || 0x337 || 0x0D8 || 46 || Moon Mountain Pass 14
+|-
+| 39 || <code>Grimble</code> || 0x2B9 || 0x0D3 || 42, missing || &nbsp;
+|-
+| 40 || <code>Snipluck</code> || 0x306 || 0x0D1 || 32 || SnowHorn Wastes 2, DarkIce Mines - Top 1
+|-
+| 41 || <code>Snaplack</code> || 0x1DA || 0x0CD || 30 || DarkIce Mines - Top 3
+|-
+| 43 to 45 || <code>TumbleWeedBush2</code> to <code>4</code> || 0x3FD, 0x4B9, 0x4BE || 0x0D4 || 55, 56 || SnowHorn Wastes 1, ThornTail Hollow 2
+|-
+| 66 || <code>Hagabon</code> || 0x59D || 0x0E1 || 44, missing || &nbsp;
+|-
+| 67 || <code>SwarmBaddie</code> || 0x5A3 || 0x0E2 || none || &nbsp;
+|-
+| 68 || <code>WispBaddie</code> || 0x5A6 || 0x0E3 || none || &nbsp;
+|-
+| 97 || <code>CannonClaw</code> || 0x2FC || 0x0D2 || 20 || DarkIce Mines 2, [[Cape Claw]] 1
+|-
+| 1044 || <code>DBstealerworm</code> || 0x539 || 0x287 || 33 || ThornTail Hollow 1
+|}
+
+<code>Kaldachom</code> looks like a blue-green stump with claws, and <code>Snaplack</code> is a worm. <code>CannonClaw</code> uses the model of the Snowclaw.
+
+The Skeetlas of [[Dragon Rock]] are one of the few enemies that the text names: "Skeetlas! Fox, look!" (0xD7). Their objects are <code>DR_BigSkeetla</code> (1082, model 37) and <code>DR_SmallSkeetla</code> (1083, model 38), both with DLL 0x23D. Neither is placed in a map.
+
+== Life ==
+
+Every placed enemy has a byte for its life in the map file. If it is 0, the game uses 6. DLL 0x0CC reads this byte too, but then replaces it for many kinds. (Proven)
+
+{| class="wikitable"
+! Kind !! Life set by the code
+|-
+| General Scales, as a boss || 160
+|-
+| SharpClaw Assassin || 60
+|-
+| SharpClaw Soldier, Commander || 50
+|-
+| <code>FireCrawler</code> || 50
+|-
+| SharpClaw Snowclaw, Grunt || 40
+|-
+| <code>RedEye</code> || 30
+|-
+| <code>ShadowHunter</code> || 15
+|-
+| <code>MutatedEba</code> || 10
+|-
+| <code>sharpclawShadow</code> || 1
+|}
+
+So the numbers that the designers gave to single SharpClaw, such as 12 for two Grunts in ThornTail Hollow, have no effect. (Probable) They are perhaps from a time before the code set the life.
+
+For some kinds the life does not matter, because every hit that counts kills them: <code>HagabonMK2</code>, <code>HoodedZyck</code>, <code>Mikaladon</code>, <code>PinPon</code>, <code>Rachnop</code>, <code>Vambat</code>, <code>WB</code> and <code>Weevil</code>. (Proven) The files for <code>GuardClaw</code> and <code>GCRobotPatrol</code> never take life away, so no hit kills these two. (Proven for these files)
+
+Of the enemies with their own module, <code>Snaplack</code> has 4, <code>Snipluck</code> has 2 and <code>Kaldachom</code> has 1. <code>ChukChuk</code> has 1 or 2 in SnowHorn Wastes.
+
+== Weapons ==
+
+The weapon of a SharpClaw is an object of its own, <code>SCweaponT1</code> to <code>SCweaponT4</code>. Snowclaw, Grunt and Shadow carry the first, Soldier the second, Commander the third and Assassin the fourth. They get it only if a byte of their place in the map says so. (Proven)
+
+== Not used ==
+
+* <code>Grimble</code> is in no map and has no model, but its whole behaviour is still in the code (<code>rope_baddie.c</code> in the debug executable). (Proven)
+* <code>BattleDroid</code> has its own model, in the level folder <code>desert</code>. The code gives it only the default behaviour, a file of empty functions. (Proven) Put into a map as a test, it unfolds and stands up.
+* <code>KooshyHill</code> (60) has lost its code. (Proven)
+* <code>Kooshy</code>, <code>Mikaladon</code>, <code>Weevil</code> and <code>ShadowHunter</code> still have their own code, but no model on the disc and no place in a map. (Proven)
+* Type 0x281 is handled like a <code>GuardClaw</code>, but no object has this type. (Proven)
+
+See [[Unused content]] for what <code>BattleDroid</code>, <code>SwarmBaddie</code> and <code>WispBaddie</code> look like in the game.
+
+== Compared with *Dinosaur Planet* ==
+
+The ROM of December 2000 has <code>GuardClaw</code>, <code>RobotPatrol</code>, <code>PinPonBaddie</code>, <code>SwarmBaddie</code>, <code>WispBaddie</code>, <code>SkeetlaWall</code> and <code>DBstealerworm</code>. The names <code>Vambat</code>, <code>Hagabon</code>, <code>Mikaladon</code>, <code>Rachnop</code>, <code>Weevil</code>, <code>Kooshy</code>, <code>HoodedZyck</code>, <code>FireCrawler</code> and <code>RedEye</code> are not in it.
+
+== Sources ==
+
+# Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>MODELS.bin</code>, <code>gametext</code>; code of <code>main.dol</code>; file names of the debug executable
+# Object names of the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Enemies]]

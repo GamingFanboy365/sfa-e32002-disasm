@@ -28,7 +28,7 @@ The film text explains the choices, and the code has a condition for each of the
 - Four game bits stand for the Spirits: 0xBFD, 0x0FF, 0xC6E and 0xC85.
 - It cannot send dinosaurs, so [Tricky](Tricky.md) stays behind (message 0x2B9).
 
-The WarpStone likes sweets. The shop sells a "very tasty, sweet rock" (0x49C) for 10 [scarabs](Scarab.md) (0x2762). A ThornTail complains that its snoring keeps everybody awake (0x88).
+The WarpStone likes sweets. The [shop](ThornTail-Store.md) sells a "very tasty, sweet rock" (0x49C) for 10 [scarabs](Scarab.md) (0x2762). A ThornTail complains that its snoring keeps everybody awake (0x88).
 
 ## From SwapStone to WarpStone
 

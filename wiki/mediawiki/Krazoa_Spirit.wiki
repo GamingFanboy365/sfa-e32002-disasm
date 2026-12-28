@@ -1,0 +1,86 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Krazoa Spirit
+|-
+! scope="row" style="text-align: left;" | Role
+| Reward of the shrines
+|-
+! scope="row" style="text-align: left;" | Model
+| 635, a blue head with long trailing spikes
+|-
+! scope="row" style="text-align: left;" | Prize objects
+| <code>DFSH_SpiritPriz</code> (980) and one for each other shrine
+|-
+! scope="row" style="text-align: left;" | DLL
+| 0x1A0
+|-
+! scope="row" style="text-align: left;" | Place of release
+| <code>WM_spiritplace</code> (924) in the [[Krazoa Palace]]
+|}
+
+The '''Krazoa Spirits''' hold "great powers". Scales attacked the palace to capture them, and they were hidden all over the planet (message 0x4F). Fox wins them in the [[Krazoa Shrines|Krazoa shrines]], carries them in his body and releases them in the palace.
+
+== The order ==
+
+The text of each shrine says which spirit it holds. (Proven)
+
+{| class="wikitable"
+! No. !! Shrine !! Message
+|-
+| 1 || Test Of Skill || 0xD2
+|-
+| 2 || Test Of Combat || 0x3AD
+|-
+| 3 || Test Of Fear || 0x461
+|-
+| 4 || Test Of Strength || 0x463
+|-
+| 5 || Test Of Knowledge || 0x465
+|-
+| 6 || none || none
+|}
+
+"There are 6 Spirits to find", says message 0x285. For the sixth the disc has only its name in a list, and six places in the palace. The task list stops at "Released 5th Krazoa Spirit" (0x1A3). There is no map or text for a sixth test. (No reference found)
+
+== Prize objects ==
+
+Seven shrines have a prize object of their own, all with the same model and code:
+
+{| class="wikitable"
+! Prefix !! Object !! Shrine on this disc
+|-
+| <code>EC</code> || 995 || Test Of Skill
+|-
+| <code>DF</code> || 980 || Test Of Combat
+|-
+| <code>MM</code> || 990 || Test Of Fear
+|-
+| <code>DB</code> || 1030 || Test Of Strength
+|-
+| <code>GP</code> || 1010 || Test Of Knowledge
+|-
+| <code>WG</code> || 1140 || Map 0x2A "ZNot Used - WGShrine"
+|-
+| <code>CC</code> || 1036 || None; map 0x29, once CCShrine, is the [[World Map]]
+|}
+
+None is placed; cutscenes create them. The last two belong to shrines of ''Dinosaur Planet'' that were dropped.
+
+== Placeholder text ==
+
+Messages 0x3C3 to 0x3C9 were meant to describe each spirit. They were never written. The first one reads: "Collected on DarkIce Mines. (Or maybe not, I don't know. I'm just making this up as I go along.)"
+
+== Not to be confused ==
+
+* Without a spirit the [[WarpStone]] refuses the way to the palace: "You cannot go to Krazoa Palace until you have a Spirit!" (0x2A)
+* The small spirits on a life-force door (<code>SpiritDoorLock</code>, 1303, and <code>SpiritDoorSpiri</code>, 1304) are a counter: they "tell you how many bad guys you must defeat before the door will open" (0x4B5).
+
+== Dinosaur Planet ==
+
+The ROM of December 2000 has eight shrines. <code>GAMETEXT.bin</code> on the disc, which is not used, still counts that way after the first spirit: "There are 7 more that must be returned to Warlock Mountain!" Warlock Mountain was the older name of the Krazoa Palace.
+
+== Sources ==
+
+* Disc: <code>OBJECTS.bin</code>, <code>MAPS.bin</code>, <code>gametext</code>, <code>GAMETEXT.bin</code>; code of DLLs 0x1A0 and 0x238 in <code>main.dol</code>
+* Maps and text in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Items]]

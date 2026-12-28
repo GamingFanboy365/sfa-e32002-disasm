@@ -27,6 +27,8 @@ For its own date, `main.dol` has the string `dino_np_internalUTD_090502_1900`, w
 
 ## The mission menu
 
+For the menu of the developers, see [Development menu](Development-menu.md).
+
 `default.dol` has menu text that `main.dol` lacks. (Proven) It offers four missions, each with a message from a member of the team:
 
 | Mission | Speaker |

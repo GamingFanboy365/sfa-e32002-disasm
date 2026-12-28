@@ -1,0 +1,69 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Great Fox
+|-
+! scope="row" style="text-align: left;" | Role
+| Ship of the Star Fox team; a stage for cutscenes
+|-
+! scope="row" style="text-align: left;" | Map
+| 0x41 "Great Fox", 4 x 6 blocks, 51 placements
+|-
+! scope="row" style="text-align: left;" | Folder
+| <code>greatfox</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>GF_</code>
+|-
+! scope="row" style="text-align: left;" | Warp
+| 0x7F
+|}
+
+The '''Great Fox''' is the ship of the Star Fox team. It has a map of its own on this disc, but that is not a level: it is the stage for the scene in which [[Fox McCloud|Fox]] gets his mission.
+
+== The scene ==
+
+The control object <code>GF_LevelControl</code> (583, DLL 0x309) puts up "Meanwhile in a lost corner of the Lylat System ..." (message 0x476). The scene itself is message 0x92 in the text set of the cutscenes. ROB has just been repaired, Peppy cannot work on his maps because of the music, Slippy has to turn it down, and then General Pepper calls about Dinosaur Planet, "an ancient world on the edge of the Lylat system". See [[Peppy Slippy and ROB|Peppy, Slippy and ROB]].
+
+== In the map ==
+
+{| class="wikitable"
+! Object !! Number placed !! Note
+|-
+| <code>LGTPointLight</code> || 16 || Lamps
+|-
+| Dust motes || 13 || &nbsp;
+|-
+| <code>GF_Pilotseat</code> (587) || 1 || &nbsp;
+|-
+| <code>GF_JukeBox</code> (591) || 1 || Fits the quarrel about the music
+|-
+| <code>GF_DoorLeft</code> (592) || 2 || &nbsp;
+|-
+| <code>ARWArwing</code> || 1 || The [[Arwing]] in flight form, with its booster
+|}
+
+Only 7 of the 14 landscape blocks that the grid asks for are in the folder.
+
+== Two bridges ==
+
+The [[Game Front]], map 0x3F, shows the same ship behind the menus. It has the same size of 4 x 6 blocks and also uses <code>GF_JukeBox</code> and <code>GF_DoorLeft</code>, but it has its own folder. So the disc has the bridge twice, once as a menu and once as a stage.
+
+== Not in any map ==
+
+{| class="wikitable"
+! Object !! Number !! Note
+|-
+| <code>GF_PepperHead</code> || 581 || By its name General Pepper's head for the call. Run by the cutscene DLL 0x0C9, so not being placed is normal
+|-
+| <code>GF_planet</code> || 582 || The same
+|-
+| <code>GF_DoorRight</code> || 593 || Both placed doors are <code>GF_DoorLeft</code>
+|}
+
+The ''Dinosaur Planet'' ROM of December 2000 has no objects with this prefix.
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>WARPTAB.bin</code>, <code>gametext</code>, code of DLL 0x309 in <code>main.dol</code>
+* Object names in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]

@@ -9,14 +9,14 @@
 | DLLs | 0x33 (Rareware logo), 0x34 (title), 0x35 (saves and chapters), 0x36 (name), 0x37 (options); 0x30D for the characters |
 | Warp | 0x12 |
 
-The **Game Front** is the map behind the title screen. It shows the bridge of the Great Fox with the crew, and the menus are drawn over it. In this kiosk build it ends in a list of chapters.
+The **Game Front** is the map behind the title screen. It shows the bridge of the [Great Fox](Great-Fox.md) with the crew, and the menus are drawn over it. In this kiosk build it ends in a list of chapters.
 
 ## From power-on to a chapter
 
 Seen in emulator runs (Proven):
 
 1. The Rareware logo.
-2. The film `starfox.thp`, on a green screen inside the ship.
+2. The [film](Films.md) `starfox.thp`, on a green screen inside the ship.
 3. START opens the title: the logo "STARFOX ADVENTURES", Fox in his seat with his chin on his hand, a golden robot behind him. Left and right on the stick change between START, with Fox, and OPTIONS, with Peppy.
 4. START leads to the save slots, and an empty slot asks for a name of three letters.
 5. CHAPTER SELECT (message 0x450).
@@ -38,7 +38,7 @@ The reason for the fifth entry is in the other languages. The same five messages
 | Message | English | French | Japanese (translated) |
 | --- | --- | --- | --- |
 | 0x451 | Play Full Game | Play the whole game | Chapter 1: Krystal, the mysterious beauty |
-| 0x452 | Ice Mountain | Arwing to Walled City | Chapter 2: The SnowHorn tribe in danger |
+| 0x452 | Ice Mountain | Arwing to [Walled City](Walled-City.md) | Chapter 2: The SnowHorn tribe in danger |
 | 0x453 | ArWing | CloudRunner race | Chapter 3: Fortress in the sky |
 | 0x454 | ThornTail Hollow | Walled City | Chapter 4: RedEye, the meat-eating dinosaur |
 | 0x455 | (empty) | (missing) | Chapter 5: The Krazoa awaken! |

@@ -1,0 +1,93 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Ocean Force Point
+|-
+! scope="row" style="text-align: left;" | Role
+| Temple for the Water SpellStones
+|-
+! scope="row" style="text-align: left;" | Maps
+| 0x32 (upper part), 0x15 (lower part)
+|-
+! scope="row" style="text-align: left;" | Folders
+| <code>dfptop</code>, <code>desert</code> (<code>mod17</code>)
+|-
+! scope="row" style="text-align: left;" | Text set
+| <code>DFPTop</code>
+|-
+! scope="row" style="text-align: left;" | Object prefix
+| <code>DFP_</code>, for Desert Force Point
+|-
+! scope="row" style="text-align: left;" | Older name
+| Desert Force Point
+|}
+
+The '''Ocean Force Point''' is one of the two temples that hold Dinosaur Planet together; the other is the [[Volcano Force Point]]. "The Water SpellStones must be returned to this waterlogged temple" (message 0x3F0). It lies behind [[Cape Claw]], and the last of the [[SpellStone|SpellStones]] belongs here too.
+
+== In this build ==
+
+{| class="wikitable"
+! Map !! Size !! Placements !! Landscape blocks !! Main contents
+|-
+| 0x32 || 2 x 5 || 319 || 10 of 10 || 9 <code>DFP_floorbar</code>, 9 <code>DFP_wallbar</code>, a puzzle pad, a lift, 2 <code>sharpclawComman</code>, 2 <code>sharpclawGrunt</code>
+|-
+| 0x15 || 5 x 5, below the first || 428 || 17 of 17 || 13 <code>DFP_blockwall</code>, 8 statues, 7 round doors, 4 <code>DFP_SpellPlace</code>, 4 <code>DFP_ForceAway</code>
+|}
+
+Peppy explains the plan of the temple: "the SpellStone holders are hidden within the lower chambers" (0x23A). The player comes twice:
+
+{| class="wikitable"
+! Visit !! SpellStone !! Task texts !! Game bit that the holder takes
+|-
+| First || From [[CloudRunner Fortress]] || 0x152 to 0x157 || 0x2E8
+|-
+| Second || From [[Dragon Rock]] || 0x192 to 0x195 || 0x83C, set when [[Drakor]] is beaten
+|}
+
+* "Shoot the block with projectile to shut down energy" (0x156) is the main puzzle. The code makes up a random order for it, so there is no solution to learn by heart. (Proven from the code, not played)
+* <code>DFP_ForceAway</code> (846) pushes the player back and hurts him, unless the right spell is in use. (Proven from the code)
+* Placing the fourth stone ends the search: "Fox, that's the final SpellStone!" (0x195)
+
+== From desert to ocean ==
+
+The temple stood in a desert in ''Dinosaur Planet'', and the files never changed. (Proven)
+
+{| class="wikitable"
+! Where !! What it says
+|-
+| ''Dinosaur Planet'' ROM of December 2000, map names || "Desert Force Point Top" and "Desert Force Point Bottom"
+|-
+| The ROM's text, sign || "DESERT FORCE POINT TEMPLE"
+|-
+| Unused <code>GAMETEXT.bin</code>, the same sign || "OCEAN FORCE POINT TEMPLE"
+|-
+| This disc || Folder <code>desert</code>, prefix <code>DFP_</code>
+|}
+
+<code>GAMETEXT.bin</code> holds the [[Text files|2001 script]]. So the temple had changed its name by then. In the ROM the way to it went through Golden Plains, a place that is gone; now it is Cape Claw, whose link map has the shortened name "LinkJ - capeclaw 2 ocean fo".
+
+== Leftovers ==
+
+Sixteen of the 43 objects with the prefix <code>DFP_</code> are in no map, among them:
+
+{| class="wikitable"
+! Object !! Number !! Note
+|-
+| <code>DFP_PerchSwitch</code>, <code>DFP_PerchBase</code> || 836, 837 || A switch with a perch, so one for a flying partner such as [[Kyte]] (Probable)
+|-
+| <code>DFP_translator</code> || 829 || &nbsp;
+|-
+| <code>DFP_LaserBeam</code> || 832 || &nbsp;
+|-
+| <code>DFP_WaterHit</code>, <code>DFP_FireHit</code> || &nbsp; || &nbsp;
+|-
+| <code>DFP_SpellDoor</code>, <code>DFP_SpellDoorB</code> || 855, 856 || &nbsp;
+|}
+
+The folder <code>dfptop</code> also holds an old file <code>mod28.bin</code>, meant for map 0x14 "ZNot Used - Krazoa Shrine". It has no shrine in it, only a copy of the [[Test maps|test map]] Animtest. (Proven)
+
+== Sources ==
+
+* Disc: <code>MAPINFO.bin</code>, <code>MAPS.bin</code>, <code>OBJECTS.bin</code>, <code>GAMETEXT.bin</code>, <code>gametext</code>, code of the <code>DFP_</code> objects in <code>main.dol</code>
+* Map names and text in the ''Dinosaur Planet'' ROM of December 2000
+
+[[Category:Places]]
+[[Category:Dinosaur Planet leftovers]]
