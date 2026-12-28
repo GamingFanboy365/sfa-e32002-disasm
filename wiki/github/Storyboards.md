@@ -42,7 +42,7 @@ princess is safe and tells them that General Scales has come to the fortress wit
 **Scene 3, a passage.** Krystal sees something move at the far end of a tunnel: "Something strange is going on Kyte."
 
 **Scene 4, the courtyard.** From behind a fallen arch the two watch Scales and a SharpClaw stand over the wounded [Queen CloudRunner](Queen-CloudRunner.md). He wants to know where the SpellStone is kept. She calls him a coward and says that he will never get it. Then she
-is beaten, and asked again; "You will never know." is her answer. Kyte cannot hold back and flies to her mother. With her last words the queen tells Krystal that her time has come and that she must "revive the Krazoa". "She's dead!" cries Kyte. SharpClaw catch her in a net, a hovering robot stuns Krystal, and Scales has both taken away.
+is beaten, and asked again; "You will never know." is her answer. Kyte cannot hold back and flies to her mother. With her last words the queen tells Krystal that her time has come and that she must "revive the Krazoa", and adds "remember the Krazoa". "She's dead!" cries Kyte. SharpClaw catch her in a net, a hovering robot stuns Krystal, and Scales has both taken away.
 
 **Scene 5, the cell.** Krystal wakes up on a bench behind bars, rubs her head and sits up.
 
