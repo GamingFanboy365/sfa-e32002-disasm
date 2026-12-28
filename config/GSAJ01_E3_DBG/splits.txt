@@ -543,6 +543,9 @@ actions.c:
 audio.c:
 	.text       start:0x80067484 end:0x80068DFC
 
+mainproc.c:
+	.text       start:0x80068DFC end:0x80068E00
+
 camera.c:
 	.text       start:0x80068E00 end:0x8006B9DC
 
@@ -649,7 +652,7 @@ lightmap.c:
 	.text       start:0x800A32DC end:0x800A46F8
 
 tex_dolphin.c:
-	.text       start:0x800A46F8 end:0x800A58BC
+	.text       start:0x800A46F8 end:0x800A58D0
 
 dyntex.c:
 	.text       start:0x800A58D0 end:0x800A6770
@@ -695,6 +698,9 @@ tevmodes.c:
 
 savecard.c:
 	.text       start:0x800C6B6C end:0x800C8504
+
+n64stubs.c:
+	.text       start:0x800C8504 end:0x800C8510
 
 timer.c:
 	.text       start:0x800C8510 end:0x800C8760
@@ -1317,6 +1323,9 @@ dimenu.c:
 listcode.c:
 	.text       start:0x8017BFFC end:0x8017C358
 
+debugview.c:
+	.text       start:0x8017C358 end:0x8017C3A4
+
 dimenuitems.c:
 	.text       start:0x8017C3A4 end:0x8017FAC8
 
@@ -1347,14 +1356,23 @@ memoryviewer.c:
 debugkeys.c:
 	.text       start:0x8018EE44 end:0x8018F2F8
 
+diprofframe.c:
+	.text       start:0x8018F2F8 end:0x8018F42C
+
 perform_viewer.c:
 	.text       start:0x8018F42C end:0x8018F8DC
 
 gamemonitor.c:
 	.text       start:0x8018F8DC end:0x8018FBB8
 
+assert.c:
+	.text       start:0x8018FBB8 end:0x8018FBFC
+
 debugtext.c:
 	.text       start:0x8018FBFC end:0x80190F7C
+
+debugprintnull.c:
+	.text       start:0x80190F7C end:0x80191018
 
 crashscreen.c:
 	.text       start:0x80191018 end:0x80191E3C

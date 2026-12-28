@@ -23,6 +23,7 @@ Visitors found a "bit limited" demo that ran less than smoothly: "odd and distra
 | Top left | A portrait of [Fox](Fox-McCloud.md) in a frame with the word "status", three round emblems for his health, two numbered bars |
 | Top right | A T-shaped panel with three pictures, for left, down and right on the C-stick |
 | Bottom right | Number of [Scarabs](Scarab.md), three digits; a square window with the word "active" for the item in use |
+| Top right, list open | A tall blue panel with the things of one kind, the chosen one between four corners. A blue window tells its name and use: "HOLOGRAM PROJECTOR / Transforms your spectral image. / PRESS A" |
 | Bottom left | A flat yellow map |
 | Message | A blue panel with the name in capitals, a short line and "PRESS" with the A button |
 
@@ -39,6 +40,8 @@ The target was held with the Y button [3]. ROB's message in the [debug executabl
 | Older landscapes of ThornTail Hollow | `Copy of swaphol/mod13.bin` is the closest | Probable: near to that of the show, not the same |
 | Pictures of the mission menu, slanted letters | An unused bank, `cloudtreasure/TEX0` | Proven: the same as in the trailer |
 | Trigger of the queen's scene | Map 0x0C, in a gap of the wall; switched off | Probable: the scene begins there in the recordings |
+
+The names of all items of this version are in the [old item list](Old-item-list.md).
 
 The script still calls the first area SwapHollow: a [ThornTail](ThornTail.md) is one of the "Inhabitants Of SwapHollow". The kiosk build says [ThornTail Hollow](ThornTail-Hollow.md).
 

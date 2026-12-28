@@ -11,7 +11,9 @@ Disassembly, in bytes:
   code        of the code sections: decoded to instructions (zero words between functions are padding and count)
   data        of the data sections: with a known type (pointer, string, float, sized by the code that reads it, jump
               table, exception table) or a record layout in symbols/<version>/structs.tsv, not plain hexadecimal. Filler (an object of 256 bytes or more, named <something>Fill, that is
-              one byte value all through) holds nothing to type, so it is left out of both the count and the total
+              one byte value all through) holds nothing to type, so it is left out of both the count and the total.
+              Bytes that no code reads cannot be given a type either. They are left out in the same way, but only with a row
+              in symbols/<version>/unread.tsv that says how that was found out, and the tables show how many they are
   source      of the code sections: assigned to a named source file in config/<version>/splits.txt
 Disassembly progress is the mean of the three.
 
@@ -133,6 +135,18 @@ def struct_tables(version):
     return out
 
 
+def unread_data(version):
+    """name -> bytes of the object that no code reads, from unread.tsv."""
+    path, out = ROOT / "symbols" / version / "unread.tsv", {}
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                if not (r["content"] or "").strip() or len((r["evidence"] or "").strip()) < 20:
+                    raise SystemExit(f"unread.tsv: {r['symbol']}: say what is there and how it is known that nothing reads it")
+                out[r["symbol"]] = out.get(r["symbol"], 0) + int(r["size"], 0)
+    return out
+
+
 LOCAL = re.compile(r"(.+)_[0-9A-F]{8}$")
 STRING_ESCAPE = re.compile(r'\\(?:[0-7]{1,3}|.)')
 
@@ -173,7 +187,8 @@ def measure_disassembly(version):
     objects = [Path(u["object"]).relative_to(Path("build") / version / "obj") for u in units]
     files = [build / "asm" / o.with_suffix(".s") for o in objects]
     kinds, structs, ranges = object_kinds(version), struct_tables(version), split_ranges(version)
-    c = dict.fromkeys(("code", "code_done", "data", "data_done", "source", "filler"), 0)
+    unread, left = unread_data(version), set(unread_data(version))
+    c = dict.fromkeys(("code", "code_done", "data", "data_done", "source", "filler", "unread"), 0)
     c["source"] = sum(b - a for a, b in ranges)
     text = CODE_TEXT.get(version, ())
     code_line = re.compile(r"^/\* ([0-9A-F]{8}) [0-9A-F]{8}  ((?:[0-9A-F]{2} ){4})\*/\t(\S+)")
@@ -192,10 +207,12 @@ def measure_disassembly(version):
                 name, entries, values = line[5:].rsplit(",", 1)[0].strip().strip('"'), [], set()
                 if name not in kinds and name not in structs:       # dtk adds the address to local names: Type_8031DF24
                     local = LOCAL.match(name)
-                    name = local[1] if local and local[1] in kinds else name
+                    name = local[1] if local and (local[1] in kinds or local[1] in structs) else name
             elif line.startswith(".endobj") and name is not None:
                 size = sum(n for n, _ in entries)
-                known = name in kinds or name.startswith(("jumptable_", "@etb_", "@eti_", "gap_"))
+                # A record layout with unknown fields says more than the kind of number in the symbol list.
+                open_fields = name in structs and structs[name][1] < structs[name][0]
+                known = name in kinds and not open_fields or name.startswith(("jumptable_", "@etb_", "@eti_", "gap_", "pad_"))
                 if name.endswith("Fill") and size >= 256 and is_filler(values):
                     c["filler"] += size
                 elif not bss:
@@ -205,16 +222,25 @@ def measure_disassembly(version):
                         if abs(structs[name][0] - size) > 7:        # the assembly rounds the end of an object
                             raise SystemExit(f"structs.tsv: {name} has {size:#x} bytes, not {structs[name][0]:#x}")
                         done = max(done, min(size, structs[name][1]))
-                    c["data_done"] += size if known else done
+                    done = size if known else done
+                    c["data_done"] += done
+                    if name in unread:
+                        left.discard(name)
+                        if unread[name] > size - done:
+                            raise SystemExit(f"unread.tsv: {name}: {unread[name]} bytes are listed, but only {size - done} have no type")
+                        c["data"] -= unread[name]
+                        c["unread"] += unread[name]
                 name = None
             elif name is not None and line.startswith("\t."):
                 entries.append(directive_size(line))
                 values.add(line.strip())
+    if left:
+        raise SystemExit(f"unread.tsv: no such object: {', '.join(sorted(left))}")
     code, data = dol_sizes(version)
     # Alignment between units is not in the assembly, so the counts are slightly below the sections, never above.
     # Objects in .init count as data here, so only the sum can be compared.
-    if not 0.99 * (code + data) < c["code"] + c["data"] + c["filler"] <= code + data:
-        raise SystemExit(f"{version}: counted {c['code']}+{c['data'] + c['filler']} bytes, but the executable has {code}+{data}")
+    if not 0.99 * (code + data) < c["code"] + c["data"] + c["unread"] + c["filler"] <= code + data:
+        raise SystemExit(f"{version}: counted {c['code']}+{c['data'] + c['unread'] + c['filler']} bytes, but the executable has {code}+{data}")
     return c
 
 
@@ -240,15 +266,17 @@ def bar(value):
 
 
 def disassembly_tables(data):
-    head = ["| Version | Disassembly progress | DOL match | Code disassembled | Data typed | Code split into source files |",
-            "|---|---|---|---|---|---|"]
-    detail = ["| Version | Code bytes disassembled | Data bytes typed | Code bytes split into source files |", "|---|---|---|---|"]
+    head = ["| Version | Disassembly progress | DOL match | Code disassembled | Data typed | Code split into source files | Data that nothing reads |",
+            "|---|---|---|---|---|---|---|"]
+    detail = ["| Version | Code bytes disassembled | Data bytes typed | Code bytes split into source files | Data bytes that nothing reads | Filler bytes |",
+              "|---|---|---|---|---|---|"]
     for v, c in data.items():
         parts = (c["code_done"] / c["code"], c["data_done"] / c["data"], c["source"] / c["code"])
         total = int(1000 * sum(parts) / 3) / 10
         head.append(f"| {VERSIONS[v]} | `{bar(total)}` **{total}%** | {'100%' if dol_match(v) else 'no'} | {pct(c['code_done'], c['code'])}% "
-                    f"| {pct(c['data_done'], c['data'])}% | {pct(c['source'], c['code'])}% |")
-        detail.append(f"| `{v}` | {c['code_done']:,} / {c['code']:,} | {c['data_done']:,} / {c['data']:,} | {c['source']:,} / {c['code']:,} |")
+                    f"| {pct(c['data_done'], c['data'])}% | {pct(c['source'], c['code'])}% | {c['unread']:,} bytes |")
+        detail.append(f"| `{v}` | {c['code_done']:,} / {c['code']:,} | {c['data_done']:,} / {c['data']:,} | {c['source']:,} / {c['code']:,} "
+                      f"| {c['unread']:,} | {c['filler']:,} |")
     return "\n".join(head), "\n".join(detail)
 
 
@@ -297,8 +325,12 @@ Generated by `python3 tools/progress.py --write`; do not edit by hand.
 - **DOL match**: the disassembly links back to the original executable, byte for byte (`ninja` checks the SHA-1).
 - **Code disassembled**: bytes of the code sections decoded to instructions. What is left is data inside code.
 - **Data typed**: bytes of the data sections known to be a pointer, string, number or table, instead of plain hexadecimal.
+  The total leaves out what the next line counts.
+- **Data that nothing reads**: bytes for which a look through the code found no reader, such as a field that the program never loads. Nothing shows
+  what they mean, so they cannot be typed. Every one is listed with its content and the evidence in `symbols/<version>/unread.tsv`.
+- **Filler bytes**: blocks of one repeated byte between parts of the executable; also left out of the total.
 - **Code split into source files**: bytes of code assigned to a named source file in `config/<version>/splits.txt`.
-- **Disassembly progress**: the mean of the last three.
+- **Disassembly progress**: the mean of code disassembled, data typed and code split into source files.
 
 {dis_detail}
 

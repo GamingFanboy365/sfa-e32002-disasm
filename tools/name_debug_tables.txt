@@ -4384,6 +4384,13 @@ lfxload.c 80065224 80065354 ours
 animdecode.c 80065354 8006719C ours
 seqtoggle.c 8006719C 800671CC ours
 actions.c 800671CC 80067484 ours
+mainproc.c 80068DFC 80068E00 ours
+assert.c 8018FBB8 8018FBFC ours
+# These four lie between two files, and nothing proves that they are files of their own: see "Code in no proven file" in docs/source_files.md
+n64stubs.c 800C8504 800C8510 ours
+debugview.c 8017C358 8017C3A4 ours
+diprofframe.c 8018F2F8 8018F42C ours
+debugprintnull.c 80190F7C 80191018 ours
 camera.c 80068E00 8006B9DC ours
 curve.c 8006B9DC 8006D0E8 ours
 voxmaps.c 8006D0E8 800702AC ours
@@ -4443,7 +4450,7 @@ pi_dolphin.c 8009942C 8009E320
 rcp_dolphin.c 8009E320 8009FE9C
 shader.c 800A11D4 800A32DC
 lightmap.c 800A32DC 800A46F8
-tex_dolphin.c 800A46F8 800A58BC
+tex_dolphin.c 800A46F8 800A58D0
 track.c 800A6770 800A7B44
 maketex.c 800BEF64 800BF0E4
 anim.c 800C8760 800D17D0

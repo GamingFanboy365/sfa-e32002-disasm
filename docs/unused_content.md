@@ -313,6 +313,20 @@ the game, but no object that needs them was found.
 44 commands of trigger objects are still in `MAPS.bin` but are set to run "never" (Proven). The clearest one stands in a gap of the wall in CloudRunner Fortress (placement 198753) and would start [the queen's scene](e3_2001.md#where-the-queens-scene-starts), as in the recordings of E3 2001.
 How a command is built: [formats.md](formats.md#commands-of-trigger-objects).
 
+### The sealed prison cell
+
+The cell in the prison of CloudRunner Fortress (map 0x10) has a working door, but nothing opens it, and two walls stay in the doorway when it is open. Behind it are the corridor and the hall with four cages, levers and a guard. Details: [reconstruction.md](reconstruction.md#the-way-out-of-the-prison) (Proven).
+
+### Move sets of the SharpClaw
+
+`main.dol` has three complete lists of moves for enemies that nothing uses: `0x8030D11C`, `0x8030D40C` and `0x8030D6CC`. Each lies in front of the damage table of the third, fourth or fifth kind of SharpClaw, but those kinds use the list of the first one (Proven).
+They are probably their own moves (Probable). See [structs_main.md](data/structs_main.md).
+
+### Data without a reader
+
+What the two programs carry but never read is listed with its content in `symbols/GSAJ01_E3/unread.tsv` and `symbols/GSAJ01_E3_DBG/unread.tsv`. In `default.dol` this includes a box of 12 triangles, a half transparent white square, four defaults of the object
+editor that its table does not name, and two colours for each of the performance display's bars "ENV DRAW", "OBJHITS", "TRACK DRAW", "METER TIME", "ANIM" and "UNUSED".
+
 ## Text
 
 Ids are those of the text files.

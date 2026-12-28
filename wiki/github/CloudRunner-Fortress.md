@@ -34,6 +34,7 @@ Map names are cut to 27 characters. `LEVELNAMES.bin` has "CloudRunner Fortress -
 - 0x0F still has objects: `CFTreasureChest`, `CFMagicWall`, `CFExplodeTunnel`, a `GuardClaw` and 16 effect emitters.
 - 0x11 holds a single start point.
 - A trigger in a gap of the courtyard wall of map 0x0C is switched off. It would start the [queen's](Queen-CloudRunner.md) scene, as in the [E3 2001 version](E3-2001-version.md). (Trigger: Proven; version: Probable)
+- The cell of the dungeon (map 0x10) cannot be left in the kiosk build. Nothing opens its door, and when the door is opened by force, two invisible walls still close the doorway. (Proven, tested in an emulator)
 - The folder `cloudtreasure` is still named in `main.dol`, so the marking does not prove that nothing loads it.
 
 ## Kyte's mother

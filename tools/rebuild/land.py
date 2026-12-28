@@ -632,6 +632,20 @@ def turn_weights(block):
 HIT_LINE = struct.Struct(">6h8s")
 
 
+def number_lines(disc, data, block, places, number):
+    """HITS.bin `data` in which the lines of a block at `places` (x1, x2, z1, z2) have a number, by which the game switches lines."""
+    start, end = struct.unpack_from(">2I", disc.read("HITS.tab"), 4 * block)
+    data, left = bytearray(data), set(places)
+    for p in range(start, end - 19, 20):
+        x1, x2, _, _, z1, z2 = struct.unpack_from(">6h", data, p)
+        if (x1, x2, z1, z2) in left:
+            left.discard((x1, x2, z1, z2))
+            struct.pack_into(">h", data, p + 16, number)
+    if left:
+        raise ValueError(f"HITS.bin: no lines at {left} in block {block}")
+    return bytes(data)
+
+
 def fit_lines(lines, first, blocks, later, reach=12):
     """HITS.bin with only those lines (walls that stop the player) of `blocks` at whose ends the ground is as high as in the `later`
     version, for which they were made. The old lines are not on the disc. lines: (HITS.tab, HITS.bin); first: number of the first

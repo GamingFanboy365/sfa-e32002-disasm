@@ -1,0 +1,293 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Old item list
+|-
+! scope="row" style="text-align: left;" | Role
+| Names and descriptions of 112 things
+|-
+! scope="row" style="text-align: left;" | File
+| <code>GAMETEXT.bin</code>, text 3
+|-
+! scope="row" style="text-align: left;" | Shown
+| In recordings of the [[E3 2001 version]], not in this demo
+|}
+
+The '''old item list''' is a set of short texts that the game showed in a blue window in 2001. The kiosk build never shows them [1]. It still points to them, though: every item, staff power and command in its lists carries the number of its old text [2].
+
+Many of the things are from the Nintendo 64 game ''Dinosaur Planet'', such as the food bags and the keys of the Northern Wastes. The list also knows [[Staff|Fox's staff]], so it was kept up to date after the change to ''Star Fox Adventures''.
+
+The last column is the command that the kiosk build shows for an item with this number. No entry there means that no item of the kiosk build uses the number. It does not prove that the thing was removed. Newer items were sometimes given the number of an older one: the Horn has that of the Forcefield Spell. (Proven)
+
+== Tricky's commands ==
+
+{| class="wikitable"
+! No. !! Name !! Description !! Kiosk build
+|-
+| 0 || HEEL || Calls Tricky back to you || Use Silver Tooth, Use Gold Tooth, Call Tricky
+|-
+| 1 || FIND || Uncover the things only Sidekicks can || Find Secret
+|-
+| 2 || FLAME || Set fire to stuff || Use Flame
+|-
+| 3 || DISTRACT || GuardClaws cannot resist this || &nbsp;
+|-
+| 4 || GUARD || Stops baddies nicking stuff || Tricky Stay!
+|-
+| 5 || RIDE || &nbsp; || &nbsp;
+|-
+| 6 || PLAY || Throw the ball and Tricky will chase it || Throw Ball
+|}
+
+== Staff and spells ==
+
+{| class="wikitable"
+! No. !! Name !! Description !! Kiosk build
+|-
+| 13 || PROJECTILE || Shoot stuff || Fire Blaster, Ground Quake
+|-
+| 14 || SHARPCLAW ILLUSION || Have the looks and power of a SharpClaw. || SharpClaw Disguise
+|-
+| 20 || SHIELD || Protect yourself || &nbsp;
+|-
+| 21 || FIRE SPELL || &nbsp; || &nbsp;
+|-
+| 29 || Forcefield Spell || Cape Claw || Blow Horn, Place Fire Gem
+|-
+| 59 || DISRUPTER DEVICE || Opens Spatial Walkways || Open Portal
+|-
+| 60 || ICE BLAST || Fires a Column of Ice || Freeze Blast
+|-
+| 62 || MINDREAD SPELL || Reads Only Small Minds || Staff Booster
+|-
+| 107 || WARP PODIUM || &nbsp; || &nbsp;
+|-
+| 108 || FOX'S STAFF || Ultimate in Weapon Technology || &nbsp;
+|-
+| 110 || RAPID FIRE || Shoot more stuff || Shoot Laser
+|}
+
+== Keys and things for one place ==
+
+{| class="wikitable"
+! No. !! Name !! Description !! Kiosk build
+|-
+| 7 || PRISON KEY || CloudRunner Fortress || Use Prison Key, Use Moon Key
+|-
+| 8 || POWER ROOM KEY || CloudRunner Fortress || Use Power Key
+|-
+| 9 || POWER CRYSTAL || CloudRunner Fortress || Place Crystal
+|-
+| 10 || GATE KEY || Northern Wastes || &nbsp;
+|-
+| 16 || WARP ACTIVATOR || &nbsp; || &nbsp;
+|-
+| 17 || SNOWBIKE KEY || Ice Mountain || &nbsp;
+|-
+| 18 || DECK DOOR || The door is locked || &nbsp;
+|-
+| 19 || MINE KEY || Northern wastes || Use Shackle Key
+|-
+| 25 || CELL KEY || Dark Ice Mines 2 || Use Gold Key, Use Silver Key
+|-
+| 26 || HORN OF TRUTH || Summon The SnowHorn || &nbsp;
+|-
+| 27 || SUN STONE || Walled City || Use Sun Stone
+|-
+| 28 || MOON STONE || Walled City || Use Moon Stone
+|-
+| 30 || Cell door key || Cape Claw || &nbsp;
+|-
+| 32 || BOMB PLANT || Collect the Spores. || &nbsp;
+|-
+| 61 || FIREFLY LANTERN || Uses Fire Flies to Light the Way || Use Lantern
+|-
+| 91 || KRAZOA TABLET || Cape Claw || &nbsp;
+|-
+| 92 || SILVER TREX TOOTH || Walled City || &nbsp;
+|-
+| 93 || GOLD TREX TOOTH || Walled City || &nbsp;
+|-
+| 94 || POINTBACK EGG || A dinosaur treasure || &nbsp;
+|-
+| 95 || BAY DIAMOND || The famous diamond of diamond bay || &nbsp;
+|-
+| 96 || SPELLSTONE || DarkIce Mines || Use SpellStone
+|-
+| 97 || SPELLSTONE ACTIVATED || DarkIce Mines || Use SpellStone, Give Gift
+|-
+| 98 || MOON SEEDS || Grow Moon Seeds || Plant MoonSeed
+|-
+| 99 || TREASURE CHEST KEY || &nbsp; || &nbsp;
+|-
+| 100 || CONSTRUCTION ENGINEER'S KEY || &nbsp; || Use Silver Key, Use Fuel Cells
+|-
+| 101 || LARGE BASKET || Smash to open || &nbsp;
+|-
+| 102 || LARGE CRATE || Smash to open || &nbsp;
+|-
+| 103 || SMALL BASKET || Throw or smash to open || &nbsp;
+|-
+| 104 || SMALL CRATE || Throw or smash to open || &nbsp;
+|-
+| 106 || STONE BLOCK || &nbsp; || &nbsp;
+|-
+| 109 || CLOUDRUNNER CALL || A cloudrunner baby's toy || Blow Flute
+|-
+| 111 || TREASURE CHEST || &nbsp; || &nbsp;
+|}
+
+== Food and bags ==
+
+{| class="wikitable"
+! No. !! Name !! Description !! Kiosk build
+|-
+| 11 || ALPINE ROOT || SnowHorn Food || Feed Alpine Root, Place Cog, Give Gift
+|-
+| 12 || BLUE MUSHROOM || Earthwalker Food || Feed To Tricky
+|-
+| 22 || SMALL FOOD BAG || &nbsp; || &nbsp;
+|-
+| 23 || MEDIUM FOOD BAG || &nbsp; || &nbsp;
+|-
+| 24 || LARGE FOOD BAG || &nbsp; || &nbsp;
+|-
+| 33 || Give food from foodbag || &nbsp; || &nbsp;
+|-
+| 34 || GREEN APPLE || &nbsp; || &nbsp;
+|-
+| 35 || RED APPLE || &nbsp; || &nbsp;
+|-
+| 36 || BROWN APPLE || &nbsp; || &nbsp;
+|-
+| 37 || FISH || &nbsp; || &nbsp;
+|-
+| 38 || SMOKED FISH || &nbsp; || &nbsp;
+|-
+| 39 || DINO EGG || Restores your energy || &nbsp;
+|-
+| 40 || MOLDY MEAT || &nbsp; || &nbsp;
+|-
+| 41 || BALL || A Toy For Tricky || &nbsp;
+|-
+| 42 || BLUE GRUB || Cloudrunner Food || &nbsp;
+|-
+| 43 || RED GRUB || Cloudrunner Food || &nbsp;
+|-
+| 44 || OLD GRUB || Cloudrunner Food || &nbsp;
+|-
+| 45 || RED MUSHROOM || Flame Fuel || &nbsp;
+|-
+| 46 || OLD MUSHROOM || Earthwalker Food || &nbsp;
+|-
+| 47 || SMALL GRUB BAG || &nbsp; || &nbsp;
+|-
+| 48 || MEDIUM GRUB BAG || &nbsp; || &nbsp;
+|-
+| 49 || LARGE GRUB BAG || &nbsp; || &nbsp;
+|-
+| 50 || SMALL MUSHROOM BAG || &nbsp; || &nbsp;
+|-
+| 51 || MEDIUM MUSHROOM BAG || &nbsp; || &nbsp;
+|-
+| 52 || LARGE MUSHROOM BAG || &nbsp; || &nbsp;
+|-
+| 53 || GREEN BEAN || &nbsp; || &nbsp;
+|-
+| 54 || RED BEAN || &nbsp; || &nbsp;
+|-
+| 55 || BROWN BEAN || &nbsp; || &nbsp;
+|-
+| 56 || BLUE BEAN || &nbsp; || &nbsp;
+|-
+| 57 || TAKE ALL FOOD || &nbsp; || &nbsp;
+|-
+| 58 || EAT FIRST || &nbsp; || &nbsp;
+|-
+| 63 || Fruit || &nbsp; || &nbsp;
+|-
+| 64 || Meat || &nbsp; || &nbsp;
+|-
+| 65 || Red Mushroom || &nbsp; || &nbsp;
+|-
+| 66 || Red Maggot || &nbsp; || &nbsp;
+|-
+| 72 || Small Sidekick Foodbag || &nbsp; || &nbsp;
+|-
+| 73 || Medium Sidekick Foodbag || &nbsp; || &nbsp;
+|-
+| 76 || Small Player Foodbag || &nbsp; || &nbsp;
+|-
+| 77 || Medium Player Foodbag || &nbsp; || &nbsp;
+|-
+| 78 || Large Player Foodbag || &nbsp; || &nbsp;
+|-
+| 86 || WHITE MUSHROOM || Earthwalker Medicine || Feed To Queen
+|}
+
+== Shop goods and maps ==
+
+{| class="wikitable"
+! No. !! Name !! Description !! Kiosk build
+|-
+| 67 || Green Magic || &nbsp; || &nbsp;
+|-
+| 68 || Blue Magic || &nbsp; || &nbsp;
+|-
+| 69 || Fishing Net || &nbsp; || &nbsp;
+|-
+| 70 || Firefly Lantern || &nbsp; || &nbsp;
+|-
+| 71 || Translator || &nbsp; || &nbsp;
+|-
+| 74 || Medium Magic Chest || &nbsp; || &nbsp;
+|-
+| 75 || Large Magic Chest || &nbsp; || &nbsp;
+|-
+| 79 || Dark Ice Mines Map || &nbsp; || &nbsp;
+|-
+| 80 || Dragon Rock Map || &nbsp; || &nbsp;
+|-
+| 81 || Swapstone Circle Map || &nbsp; || &nbsp;
+|-
+| 82 || Moon Mountain Map || &nbsp; || &nbsp;
+|-
+| 83 || Warlock Replay Disk || &nbsp; || &nbsp;
+|-
+| 84 || Ice Mountain Replay Disk || &nbsp; || &nbsp;
+|-
+| 85 || Ice Mountain Map || &nbsp; || &nbsp;
+|}
+
+== Characters and plants ==
+
+{| class="wikitable"
+! No. !! Name !! Description !! Kiosk build
+|-
+| 15 || WIZARD RANDORN || Sabre's father || &nbsp;
+|-
+| 31 || QUEEN EARTHWALKER || Queen Of The Earthwalkers || &nbsp;
+|-
+| 87 || PLANT SPORE || ? || Plant Bomb Spore
+|-
+| 88 || THORNTAIL || Inhabitants Of SwapHollow || &nbsp;
+|-
+| 89 || MAGIC PLANT || Grows Magic Energy || &nbsp;
+|-
+| 90 || SOIL || Plant Something Here || &nbsp;
+|-
+| 105 || EARTHWALKER || Soldier of Earthwalker tribe || &nbsp;
+|}
+
+== Notes ==
+
+* Number 14 was shown at E3 2001 as "HOLOGRAM PROJECTOR", and 13 as "PROJECTILE SPELL" [3]. The file has the names from before or after.
+* Number 109 has the picture of a shell. The kiosk build says "Blow Flute" for it.
+* Number 15 calls [[Randorn]] "Sabre's father". [[Sabre]] is the hero that Fox replaced.
+* Number 88 says "SwapHollow", the older name of [[ThornTail Hollow]].
+
+== Sources ==
+
+# Disc: <code>GAMETEXT.bin</code>
+# <code>sys/main.dol</code>, lists at <code>0x80309FC0</code>, <code>0x8030A320</code> and <code>0x8030A3B0</code>
+# Recordings from E3 2001
+
+[[Category:Unused content]]

@@ -29,5 +29,11 @@ class Directives(unittest.TestCase):
         self.assertFalse(progress.is_filler({".4byte 0xABABABAC"}))
 
 
+class Unread(unittest.TestCase):
+    def test_every_row_has_content_and_evidence(self):
+        for version in progress.VERSIONS:
+            self.assertTrue(all(size > 0 for size in progress.unread_data(version).values()))
+
+
 if __name__ == "__main__":
     unittest.main()

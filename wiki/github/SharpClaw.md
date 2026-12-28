@@ -44,6 +44,7 @@ These use a SharpClaw model with other code: `CFPrisonGuard` (170), `CannonClaw`
 ## In the text
 
 - Fox can disguise himself: "Put on this disguise and you'll look like a SharpClaw." (0x3B4). See the note on `krystalIsClaw` in [Krystal](Krystal.md).
+- In the [E3 2001 version](E3-2001-version.md) the disguise was a "HOLOGRAM PROJECTOR", sent down by [Slippy](Peppy-Slippy-and-ROB.md): "They are pretty ugly so you might not notice the difference!" The older item list calls it "SHARPCLAW ILLUSION". (Proven)
 - The army breeds PukPuk birds for their eggs (0x249), and General Scales powers it with fuel barrels (0x378).
 - The spelling varies: "SharpClaw", "Sharpclaw", "SharpClaws".
 

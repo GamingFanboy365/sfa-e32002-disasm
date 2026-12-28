@@ -29,6 +29,7 @@ address	name	size	stride	layout	evidence
 0x802EDF10	lbl_802EDF10	0x40	0x10	s16 x; s16 y; s16 z; u16 flag; s16 s; s16 t; u8 r; u8 g; u8 b; u8 a	objprint_func0A_80095CD4 loads 4 vertices with a display list command
 0x802EDF50	lbl_802EDF50	0xA0	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	objprint_func0A_80095CD4, fn_800A6D88
 0x802EDFF0	lbl_802EDFF0	0x80	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	objprint_func0A_80095CD4, fn_800A6D88
+0x802EE098	lbl_802EE098	0xC0	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	Probable: no code refers to it; all 12 records fit the triangle lists around it that fn_800A6D88 reads (flags 0x40, corners 0 to 7: a box)
 0x802EE158	lbl_802EE158	0x140	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	objprint_func07_80095844, objprint_func08_80095AEC, fn_800A6D88
 0x802EE298	lbl_802EE298	0x20	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	objprint_func0D_800964D4, fn_800A6D88
 0x802EE2B8	lbl_802EE2B8	0x100	0x10	s16 x; s16 y; s16 z; pad pad06[2]; s16 s; s16 t; u8 r; u8 g; u8 b; u8 a	objprint_func07_80095844, objprint_func08_80095AEC, objprint_func0D_800964D4 load them with display list commands
@@ -36,6 +37,7 @@ address	name	size	stride	layout	evidence
 0x802EEBC0	lbl_802EEBC0	0xC0	0x10	s16 x; s16 y; s16 z; pad pad06[2]; s16 s; s16 t; u8 r; u8 g; u8 b; u8 a	objprint_dolphin_func10_80098A00, fn_800A6E50
 0x802F5CB0	lbl_802F5CB0	0x140	0x10	s16 x; s16 y; s16 z; pad pad06[2]; s16 s; s16 t; u8 r; u8 g; u8 b; u8 a	modelfx_init
 0x802F5DF0	lbl_802F5DF0	0x200	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	modelfx_func06_800EA3D8, fn_800A6E50
+0x802F5FF0	lbl_802F5FF0	0xA0	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	Probable: no code refers to it, nor to the same bytes in Dinosaur Planet; all 10 records fit the list before it that fn_800A6E50 reads (corners 0 to 19, the file has 20 vertices)
 0x802F93DC	lbl_802F93DC	0x18	0x8	u32 unk00; s16 unk04; pad pad06[2]	dll_014_func15_8011FC94, dll_014_func16_8011FCFC
 0x80302AE0	lbl_80302AE0	0x21C	0x3C	ptr text; s16 textX; s16 textY; u16 textWidth; s16 x; s16 y; pad pad0E[2]; s32 textureId; u16 width; u16 flags; u8 font; u8 font2; s8 up; s8 down; s8 left; s8 right; s8 child; s8 glyphs[25]; s8 redraw; pad pad39[3]	picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there
 0x80302D38	lbl_80302D38	0x12C	0x3C	ptr text; s16 textX; s16 textY; u16 textWidth; s16 x; s16 y; pad pad0E[2]; s32 textureId; u16 width; u16 flags; u8 font; u8 font2; s8 up; s8 down; s8 left; s8 right; s8 child; s8 glyphs[25]; s8 redraw; pad pad39[3]	picmenu_func02_80173B18 copies the items to a work array; picmenu_func04_80173E80, picmenu_func05_801743F0, picmenu_func0F_80174980 and picmenu_func12_80174C58 read the fields there
@@ -126,12 +128,15 @@ address	name	size	stride	layout	evidence
 0x8030D4BC	lbl_8030D4BC	0x38	0x1C	u8 type; pad pad01[1]; u16 x; s16 y; pad pad06[2]; u32 colour; ptr text; ptr action; ptr callback; u8 state; pad pad19[3]	diMenu, fn_8017B384, fn_8017BA10, diMenuStringInit
 0x8030D4F8	lbl_8030D4F8	0x38	0x1C	u8 type; pad pad01[1]; u16 x; s16 y; pad pad06[2]; u32 colour; ptr text; ptr action; ptr callback; u8 state; pad pad19[3]	diMenu, fn_8017B384, fn_8017BA10, diMenuStringInit
 0x8030D68C	lbl_8030D68C	0x8C	0x1C	u8 type; pad pad01[1]; u16 x; s16 y; pad pad06[2]; u32 colour; ptr text; ptr action; ptr callback; u8 state; pad pad19[3]	diMenu, fn_8017B384, fn_8017BA10, diMenuStringInit
+0x8030D7A8	lbl_8030D7A8	0x40	0x10	s16 x; s16 y; s16 z; pad pad06[2]; s16 s; s16 t; u8 r; u8 g; u8 b; u8 a	Probable: no code refers to it; all 4 records fit the vertices of dll_18F_draw (corners of a square of 256 units, white, half transparent)
+0x8030D7E8	lbl_8030D7E8	0x20	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	Probable: no code refers to it; both records fit the triangle lists of fn_800A6D88 (corners 0 to 3 of the vertices before it)
 0x8030D818	lbl_8030D818	0x38	0x1C	u8 type; pad pad01[1]; u16 x; s16 y; pad pad06[2]; u32 colour; ptr text; ptr action; ptr callback; u8 state; pad pad19[3]	diMenu, fn_8017B384, fn_8017BA10, diMenuStringInit
 0x8030DB04	lbl_8030DB04	0x38	0x1C	u8 type; pad pad01[1]; u16 x; s16 y; pad pad06[2]; u32 colour; ptr text; ptr action; ptr callback; u8 state; pad pad19[3]	diMenu, fn_8017B384, fn_8017BA10, diMenuStringInit
+0x8030DDC0	lbl_8030DDC0	0x48	0xC	raw colours[8]; ptr name	no code refers to it; name is an address of a text in all 6 records
 0x8030E710	lbl_8030E710	0x180	0x40	s16 unk00; s16 unk02; s16 unk04; pad pad06[2]; u32 unk08; u8 unk0C; u8 unk0D; pad pad0E[2]; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; f32 unk28; f32 unk2C; u16 unk30; raw unk32[2]; u8 unk34; pad pad35[3]; u32 unk38; u32 unk3C	Probable: fox_func7B_801A4344, fox_func87_801A5620, fox_func00_80191E5C, fox_func04_80192FD4
 0x8030FD68	lbl_8030FD68	0x210	0x10	u8 anim; pad pad01[3]; f32 speed; u32 mask; pad pad0C[4]	sharpClaw_func01_801B63CC, sharpClaw_func04_801B69E4
 0x8030FFA0	lbl_8030FFA0	0x80	0x10	u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; u8 unk0D; pad pad0E[2]	fn_801B6BB4
-0x80310078	lbl_80310078	0xB0	0x10	u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; raw unk0D[3]	mutatedeba_func02_801B85D4, mutatedeba_func01_801B8530
+0x80310078	lbl_80310078	0xB0	0x10	u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; raw unk0D[1]; pad pad0E[2]	mutatedeba_func02_801B85D4, mutatedeba_func01_801B8530
 0x80311740	lbl_80311740	0xC0	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	dll_0FF_draw, fn_800A6D88
 0x80311F0C	lbl_80311F0C	0x78	0xA	u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId	dll_035_func02_8012E700, dll_035_func05_8012EB04, dll_035_func06_8012EC1C, dll_035_func07_8012ED14, dll_035_func0A_8012EEFC, foodbag_func10_801DD8DC
 0x80312048	lbl_80312048	0x78	0xA	u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId	dll_035_func02_8012E700, dll_035_func05_8012EB04, dll_035_func06_8012EC1C, dll_035_func07_8012ED14, dll_035_func0A_8012EEFC
@@ -141,7 +146,7 @@ address	name	size	stride	layout	evidence
 0x80314DE8	lbl_80314DE8	0x80	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	laser_161_draw, fn_800A6D88
 0x803153A0	lbl_803153A0	0xC0	0x10	u32 unk00; u32 unk04; u32 unk08; u8 unk0C; pad pad0D[3]	CFexploder_func0A_8020DF00
 0x803159B4	lbl_803159B4	0x18	0x8	u32 unk00; s16 unk04; u8 unk06; pad pad07[1]	dll_17B_func0D_80212B78
-0x803159CC	lbl_803159CC	0x64	0x14	u32 placementId; raw unk04[4]; u32 unk08; raw unk0C[6]; u8 unk12; pad pad13[1]	Dinosaur Planet (N64, same engine, same values): CFLevelControl_savePositions (5 records)
+0x803159CC	lbl_803159CC	0x64	0x14	u32 placementId; f32 distance; u32 mapId; s16 gameBit0C; u8 group; u8 loaded; s16 enableGameBit; u8 unk12; pad pad13[1]	Dinosaur Planet (N64, same engine, same values): CFLevelControl_updateGroupsByDistance and CFLevelControl_savePositions (5 records); no code of this build refers to it
 0x80315A30	lbl_80315A30	0x48	0xC	u8 unk00; u8 unk01; u8 unk02; pad pad03[1]; ptr unk04; u32 unk08	dll_17B_func0A_80212744, dll_17B_func0B_80212974
 0x80315FB8	lbl_80315FB8	0x20	0x10	u8 flags; u8 v0; u8 v1; u8 v2; pad pad04[12]	robotpatrol_1A0_func15_8021815C, fn_800A6D88
 0x80318D78	lbl_80318D78	0xC0	0x8	f32 unk00; u16 unk04; pad pad06[2]	DIMboss_func0D_8022F934

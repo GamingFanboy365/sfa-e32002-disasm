@@ -245,6 +245,14 @@ def own_pictures():
         d = ((x - 8) ** 2 + (y - 8) ** 2) ** .5
         return (*(WHITE if d < 4.6 else BLUE), 255 if d < 6 else 0)
 
+    head = [(5, 4), (18, 9), (70, 9), (83, 4), (75, 34), (80, 66), (8, 66), (13, 34)]
+    foot = [(3, 4), (85, 4), (81, 13), (44, 20), (7, 13)]
+
+    def mark(x, y):
+        near_x, near_y = min(x, 60 - x), min(y, 52 - y)
+        inside = (near_x < 3 and near_y < 12) or (near_y < 3 and near_x < 12)
+        return (*WHITE, 230 if inside else 0)
+
     bar = [(3, 3), (68, 3), (73, 8), (73, 11), (68, 16), (3, 16)]
     return {
         "tframe": paint(112, 80, framed(tee, 3)), "pframe": paint(88, 62, portrait), "pip": paint(20, 20, pip),
@@ -252,7 +260,8 @@ def own_pictures():
         "active": paint(76, 60, framed(rectangle(6, 6, 64, 48), 3)), "cell": paint(64, 8, cell),
         "arrowh": paint(9, 11, arrow([(0, 5.5), (5, 0), (5, 3), (9, 3), (9, 8), (5, 8), (5, 11)])),
         "arrowv": paint(11, 9, arrow([(5.5, 9), (0, 4), (3, 4), (3, 0), (8, 0), (8, 4), (11, 4)])),
-        "knob": paint(16, 16, knob),
+        "knob": paint(16, 16, knob), "lhead": paint(88, 72, framed(head, 1.5, 3)),
+        "lfoot": paint(88, 24, framed(foot, 1.5, 3)), "lmark": paint(60, 52, mark),
     }
 
 
@@ -267,7 +276,7 @@ TEXTURES = [
     ("scarab", "", 22, "TEXPRE"), ("badge", "Copy of swaphol", 901), ("mask", OLD, 524),
     ("fox", "frontend", 527), ("snow", "frontend", 544), ("tricky", "", 33, "TEXPRE"), ("pack", "", 37, "TEXPRE"),
     ("staff", "", 38, "TEXPRE"), ("cstick", "", 62, "TEXPRE"),
-    "tframe", "pframe", "pip", "bar", "ribbon", "active", "arrowh", "arrowv", "knob", "cell",
+    "tframe", "pframe", "pip", "bar", "ribbon", "active", "arrowh", "arrowv", "knob", "cell", "lhead", "lfoot", "lmark",
     ("map", "Copy of swaphol", 802),
     # display before E3: stars from empty to full, bar, maps of SwapStone Hollow, CloudRunner Fortress, Northern Wastes
     *((f"early{n}", "frontend", n) for n in (540, 541, 542, 543, 544, 513, 514, 918, 913, 906)),
@@ -359,6 +368,10 @@ EFFECT = 0x2000  # with this, the number of a sky or fog of ENVFXACT.bin
 # two staff powers, or the C-stick has nothing to show (which ones Fox had is not known), and the permission to open the
 # list, which the shipped game only gives later in the story
 POWERS = [(0x2D, 1), (0x40, 1), (0xA7B, 1)]
+# In the recording of the prison, "CLOUDRUNNER CALL" is in the list of items: bit 0x953 is the thing that has this description.
+PRISON = [(0x953, 1)]
+# Descriptions that the show had in other words than GAMETEXT.bin ("PROJECTILE", "SHARPCLAW ILLUSION"), read from the recordings
+SHOWN = {13: "PROJECTILE SPELL\nShoot stuff", 14: "HOLOGRAM PROJECTOR\nTransforms your spectral\nimage."}
 # map, number of the setuppoint, speaker of the briefing, game bits to set
 START = {
     # 4E4 and 4E5: Tricky is there and follows; sky and fog as the level control of the map starts them
@@ -376,7 +389,7 @@ class Assets:
     """The data block of the added program."""
 
     def __init__(self):
-        self.data = bytearray(16 + 16 * 4 + 128 * 8 + 5 * 28 + 96 * 4)
+        self.data = bytearray(16 + 16 * 4 + 128 * 8 + 5 * 28 + 96 * 4 + 112 * 4 + 4)
 
     def put(self, data, align=4):
         self.data += bytes(-len(self.data) % align)
@@ -403,7 +416,7 @@ def make_assets(disc, parts):
                                           (32, "debug"), (64, "earlyhud")) if name in parts)
     block.set(0, "4I", MAGIC, options, len(order), 0)
     words = [prompts["copyright"], prompts["play"], prompts["return"], prompts["quit"], "status", "scarabs", "PRESS",
-             "active", "Paused"]
+             "active", "Paused", "magic", "inventory", "tricky", "cancel"]
     for i, text in enumerate(words):
         block.set(16 + 4 * i, "I", block.string(text))
     for c, (strip, left, width, step) in places.items():
@@ -417,6 +430,10 @@ def make_assets(disc, parts):
                   face, 3 if face >= 0 else 0, flags)
     for i, picture in enumerate(listed + strips):
         block.set(1244 + 4 * i, "I", block.put(picture, 32) if picture else 0)
+    for i, strings in enumerate(old_texts(disc)[3]):
+        text = SHOWN.get(i) or "\n".join(part.strip() for part in strings.split("|") if part.strip())
+        block.set(1628 + 4 * i, "I", block.string(text))
+    block.set(1628 + 4 * 112, "I", block.put(struct.pack(f">{2 * len(PRISON) + 1}H", *(v for b in PRISON for v in b), 0xFFFF)))
     return bytes(block.data), order
 
 
@@ -539,6 +556,9 @@ def feature_levels(work):
     work.dol.write(parent, struct.pack(">h", 34))
 
 
+# The two walls in the doorway of the cell where Fox wakes up: block of the terrain, (x1, x2, z1, z2) of the lines, number to give
+# them, so that the added program can switch them off (CELL_WALLS). In 2002 they have none and stay shut behind the open door.
+CELL_DOORWAY = 632, ((98, 143, 204, 204), (143, 98, 220, 220)), 0x2001
 KEEP = set()  # objects that stay although the old ground does not fit
 REMOVE = {7: {294916}}  # map -> objects; the gate of the cave that did not exist yet
 BURIED = -30000.0
@@ -557,6 +577,7 @@ def feature_land(work):
         moves[number].update({uid: BURIED for _, uid, _ in lost if uid not in KEEP})
         moves[number].update({uid: BURIED for uid in REMOVE.get(number, ())})
         if number == 12:
+            new["HITS.bin"] = land.number_lines(disc, new["HITS.bin"], *CELL_DOORWAY)
             new["HITS.bin"] = land.fit_lines((disc.read("HITS.tab"), new["HITS.bin"]), land.first_block(disc, 19),
                                              old, later)[0]
         print(f"land: map {number}, {len(moves[number])} objects put at a new height, {len(lost)} of them out of sight")
@@ -628,6 +649,9 @@ QUEEN_TRIGGERS = {12: {198753: [(0x18, bytes.fromhex("00124042"), bytes.fromhex(
 # get the same flags.
 CRATES = [294969, 294970, 294971, 305405, 305408, 305412, 305413, 305417, 305418, 305419, 305421, 305422, 305423, 305424,
           305425, 305474]
+# When Fox leaves the cell in the prison, the camera of a side room is switched on (command 6, 0x18D). In 2002 he cannot get out, so
+# nobody saw it. Here the normal camera comes back (0x3D), as at the other doors.
+QUEEN_TRIGGERS[16] = {294328: [(0x1C, bytes.fromhex("0a06018d"), bytes.fromhex("0a06003d"))]}
 QUEEN_TRIGGERS[12].update({uid: [(4, b"\x10", b"\x04"), (6, None, b"\x63")] for uid in CRATES})
 
 

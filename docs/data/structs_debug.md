@@ -15,7 +15,7 @@ An array whose end is not set by a count in the code is taken to run up to the n
 
 Layout notation: `type name` or `type name[count]`, separated by `;`. `pad` bytes are zero in every record and not seen read. `raw` bytes are not zero in some record, but no read was found. Names such as `unk0C` only say the offset; other names describe what the code does with the field.
 
-In all: 176 tables, 40,230 bytes, of which 611 bytes are `raw`.
+In all: 181 tables, 40,750 bytes, of which 587 bytes are `raw`.
 
 ## Triangle list (N64 style)
 
@@ -36,11 +36,14 @@ Lists for two draw functions: `fn_800A6D88` turns pairs of entries into display 
 | `0x802EDEE0` | 2 | objprint_func0E_800966B4, fn_800A6D88 |
 | `0x802EDF50` | 10 | objprint_func0A_80095CD4, fn_800A6D88 |
 | `0x802EDFF0` | 8 | objprint_func0A_80095CD4, fn_800A6D88 |
+| `0x802EE098` | 12 | **Probable**: no code refers to it; a box, all records fit (corners 0 to 7) |
 | `0x802EE158` | 20 | objprint_func07_80095844, objprint_func08_80095AEC, fn_800A6D88 |
 | `0x802EE298` | 2 | objprint_func0D_800964D4, fn_800A6D88 |
 | `0x802EEA80` | 20 | objprint_dolphin_func10_80098A00, fn_800A6E50 |
 | `0x802F5DF0` | 32 | modelfx_func06_800EA3D8, fn_800A6E50 |
+| `0x802F5FF0` | 10 | **Probable**: no code refers to it; all records fit the 20 vertices of the list before it |
 | `0x8030CE18` | 8 | fn_80185A14, fn_800A6D88 |
+| `0x8030D7E8` | 2 | **Probable**: no code refers to it; a square with the four vertices at `0x8030D7A8` |
 | `0x80311740` | 12 | dll_0FF_draw, fn_800A6D88 |
 | `0x80313A58` | 12 | newtrigger_func1A_802007CC, fn_800A6D88 |
 | `0x80314DE8` | 8 | laser_161_draw, fn_800A6D88 |
@@ -65,6 +68,7 @@ Lists for two draw functions: `fn_800A6D88` turns pairs of entries into display 
 | `0x802EEBC0` | 12 | objprint_dolphin_func10_80098A00, fn_800A6E50 |
 | `0x802F5CB0` | 20 | modelfx_init |
 | `0x8030CE98` | 8 | fn_80185A14 |
+| `0x8030D7A8` | 4 | **Probable**: no code refers to it; a square of 256 units, all records fit |
 | `0x80321488` | 4 | dll_274_drawIcon loads them with a display list command |
 | `0x803214C8` | 5 | dll_274_drawIcon loads them with a display list command |
 
@@ -261,14 +265,14 @@ Records that `objReactToHit` reads.
 | `0x8030E710` |  | 0x40 | 6 | `s16 unk00; s16 unk02; s16 unk04; pad pad06[2]; u32 unk08; u8 unk0C; u8 unk0D; pad pad0E[2]; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; f32 unk28; f32 unk2C; u16 unk30; raw unk32[2]; u8 unk34; pad pad35[3]; u32 unk38; u32 unk3C` | Probable: fox_func7B_801A4344, fox_func87_801A5620, fox_func00_80191E5C, player_free |
 | `0x8030FD68` |  | 0x10 | 33 | `u8 anim; pad pad01[3]; f32 speed; u32 mask; pad pad0C[4]` | sharpClaw_func01_801B63CC, sharpClaw_func04_801B69E4 |
 | `0x8030FFA0` |  | 0x10 | 8 | `u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; u8 unk0D; pad pad0E[2]` | fn_801B6BB4 |
-| `0x80310078` |  | 0x10 | 11 | `u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; raw unk0D[3]` | mutatedeba_func02_801B85D4, mutatedeba_func01_801B8530 |
+| `0x80310078` |  | 0x10 | 11 | `u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; raw unk0D[1]; pad pad0E[2]` | mutatedeba_func02_801B85D4, mutatedeba_func01_801B8530 |
 | `0x80311F0C` |  | 0xA | 12 | `u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId` | dll_035_func02_8012E700, dll_035_func05_8012EB04, dll_035_func06_8012EC1C, dll_035_func07_8012ED14, dll_035_func0A_8012EEFC, foodbag_eat |
 | `0x80312048` |  | 0xA | 12 | `u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId` | dll_035_func02_8012E700, dll_035_func05_8012EB04, dll_035_func06_8012EC1C, dll_035_func07_8012ED14, dll_035_func0A_8012EEFC |
 | `0x80313298` |  | 0x24 | 1 | `raw unk00[24]; s8 unk18; u8 unk19; s16 sound; s16 unk1C; s16 unk1E; ptr table` | screenoverlay_setup |
 | `0x8031472C` |  | 0x8 | 3 | `s16 id; pad pad02[1]; s8 unk03; raw unk04[4]` | dll_15A_countGuards; id -1 ends the list |
 | `0x803153A0` |  | 0x10 | 12 | `u32 unk00; u32 unk04; u32 unk08; u8 unk0C; pad pad0D[3]` | CFexploder_func0A_8020DF00 |
 | `0x803159B4` |  | 0x8 | 3 | `u32 unk00; s16 unk04; u8 unk06; pad pad07[1]` | dll_17B_func0D_80212B78 |
-| `0x803159CC` |  | 0x14 | 5 | `u32 placementId; raw unk04[4]; u32 unk08; raw unk0C[6]; u8 unk12; pad pad13[1]` | Dinosaur Planet (N64, same engine, same values): CFLevelControl_savePositions (5 records) |
+| `0x803159CC` |  | 0x14 | 5 | `u32 placementId; f32 distance; u32 mapId; s16 gameBit0C; u8 group; u8 loaded; s16 enableGameBit; u8 unk12; pad pad13[1]` | Dinosaur Planet (N64, same engine, same values): CFLevelControl_updateGroupsByDistance and CFLevelControl_savePositions (5 records); no code of this build refers to it |
 | `0x80315A30` |  | 0xC | 6 | `u8 unk00; u8 unk01; u8 unk02; pad pad03[1]; ptr unk04; u32 unk08` | dll_17B_func0A_80212744, dll_17B_func0B_80212974 |
 | `0x80318D78` |  | 0x8 | 24 | `f32 unk00; u16 unk04; pad pad06[2]` | DIMboss_fight |
 | `0x8031A8C0` |  | 0xC | 5 | `s16 unk00; pad pad02[2]; f32 unk04; u8 unk08; pad pad09[3]` | SHrocketmushroom_control |
@@ -316,43 +320,68 @@ The enemy tables near `0x803101B0` come in pairs. Assert texts of the build name
 
 ## No reader found
 
-36 places, 1,800 bytes. Some of them are initialised copies or leading zero blocks of a source file. This is not proof that they are unused: a pointer that is computed in an unusual way would be missed.
+25 places of 996 bytes, and 587 bytes in single fields of the tables above. For each one the check was: no word of the executable points into it, and no
+function reaches it with a constant address, a pool base plus an offset, or an index. Fields: the pointer was followed through every function that gets the table, and none loads that offset.
+`symbols/GSAJ01_E3_DBG/unread.tsv` has the evidence for each row.
+
+Two copies that are never read have a known type: `0x802CF788` (24 bytes, modgfx_func08) and `0x802D0BC0` (16 bytes, DBpointmum_setup) are copied to the stack.
 
 | Address | Bytes | What it looks like |
 |---|---|---|
-| `0x802CEAC0` | 8 | two floats 2.0; copied as a pair, the read was not found |
-| `0x802CF788` | 24 | copied to the stack by modgfx_func08, the copy is never read |
-| `0x802D0BC0` | 16 | copied to the stack by DBpointmum_setup, the copy is never read |
-| `0x802EE070` | 40 | floats: 128.0 and 255.0 among zeros |
-| `0x802EE098` | 192 | 12 triangles of a box, same layout as the lists around it |
-| `0x802F5820` | 40 | 8 index triples and 5 byte triples (the code reads from +0x28 on) |
-| `0x802F5FF0` | 160 | 10 more triangles of the same layout |
-| `0x80301F08` | 24 | 12 halfwords 0xF9..0x109 |
-| `0x80308718` | 52 | zero bytes |
-| `0x803095D8` | 24 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030980C` | 172 | bytes behind the part that the size byte of the placement default covers |
-| `0x803099DC` | 92 | bytes behind the part that the size byte of the placement default covers |
-| `0x80309D18` | 28 | bytes behind the part that the size byte of the placement default covers |
-| `0x80309E74` | 36 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030A4DC` | 80 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030A57C` | 80 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030A61C` | 80 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030A6BC` | 80 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030A75C` | 80 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030A8EC` | 32 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030AC54` | 28 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030BCF8` | 24 | bytes behind the part that the size byte of the placement default covers |
-| `0x8030D7A8` | 96 | 4 vertices and 2 triangles (a quad) |
-| `0x8030DDC0` | 72 | records of 2 colours and a pointer |
-| `0x8030E440` | 60 | 15 floats, most of them 1.0 |
-| `0x8030EE50` | 16 | zero bytes between two tables |
-| `0x80310E58` | 12 | zero bytes at the start of the file pool |
-| `0x80312650` | 24 | zero bytes at the start of the file pool |
-| `0x803126B0` | 24 | zero bytes at the start of the file pool |
-| `0x80315B78` | 16 | 4 ids |
-| `0x8031CF94` | 24 | 6 floats before the float tables that DRcloudrunner_stateFly reads |
-| `0x80321584` | 8 | zero bytes between two tables |
-| `0x803225A0` | 24 | zero bytes after 3 records |
-| `0x80323258` | 24 | zero bytes at the start of the file pool |
-| `0x803973C0` | 4 | passed to an empty function |
-| `0x803973C4` | 4 | passed to an empty function |
+| `0x802EE070` | 40 | floats 128.0, 255.0 and 255.0 among zeros |
+| `0x802F5820` | 40 | 8 index triples (bytes), then 5 colour triples and one zero byte |
+| `0x80301F08` | 24 | 12 halfwords 0xF9 to 0x109 |
+| `0x80304070` | 12 | three zero words between two menu item arrays |
+| `0x80308718` | 52 | zero bytes between two debug menus |
+| `0x803095D8` | 24 | second half of an object editor default, almost empty |
+| `0x803099DC` | 92 | second half of an object editor default, almost empty |
+| `0x80309E74` | 36 | second half of an object editor default, almost empty |
+| `0x8030A4DC` | 80 | second half of an object editor default, almost empty |
+| `0x8030A57C` | 80 | second half of an object editor default, almost empty |
+| `0x8030A61C` | 80 | second half of an object editor default, almost empty |
+| `0x8030A6BC` | 80 | second half of an object editor default, almost empty |
+| `0x8030A75C` | 80 | second half of an object editor default, almost empty |
+| `0x8030A8EC` | 32 | second half of an object editor default, almost empty |
+| `0x8030AC54` | 28 | second half of an object editor default, almost empty |
+| `0x8030BCF8` | 24 | second half of an object editor default, almost empty |
+| `0x8030E440` | 60 | 15 floats 1.0, 3.0 and -1.0 |
+| `0x80310E58` | 12 | zero bytes at the start of a pool |
+| `0x80312650` | 24 | zero bytes at the start of a pool |
+| `0x803126B0` | 24 | zero bytes at the start of a pool |
+| `0x80315B78` | 16 | 4 placement ids, the same as in the table 0x803159CC |
+| `0x803225A0` | 24 | zero bytes, the size of a fourth record of the table 0x80322558 |
+| `0x80323258` | 24 | zero bytes at the start of a pool |
+| `0x803973C0` | 4 | word 5 |
+| `0x803973C4` | 4 | word 4 |
+
+### Fields that no function loads
+
+| Table | Field | Bytes in all | Values |
+|---|---|---|---|
+| `0x802ECA98` | +0x18 of every 0x20 | 1 | byte 0xFF |
+| `0x803031E8` | +0xB of every 0xC | 8 | byte 2 |
+| `0x803040F4` | +0xB of every 0x10 | 9 | bytes 3 to 5 |
+| `0x803063D8` | +0x4 of every 0x8 | 4 | halfwords 0x5A1 and 0x5A3 |
+| `0x8030DDC0` | +0x0 of every 0xC | 48 | two RGBA colours in front of each of the six names ENV DRAW, OBJHITS, TRACK DRAW, METER TIME, ANIM, UNUSED |
+| `0x8030E710` | +0x32 of every 0x40 | 12 | halfword 1 |
+| `0x8030FFA0` | +0x8 of every 0x10 | 32 | words 0 or 1 |
+| `0x80310078` | +0x8 of every 0x10 | 44 | words 0 to 4 |
+| `0x80310078` | +0xD of every 0x10 | 11 | bytes 0 to 9 |
+| `0x80313298` | +0x0 of every 0x24 | 24 | three pairs of words (0, 32), (1, 32), (3, 32) |
+| `0x8031472C` | +0x4 of every 0x8 | 12 | floats 1.0, 1.0 and 0.0 |
+| `0x8031A298` | +0x6 of every 0x14 | 56 | halfwords 0x30 or -1 |
+| `0x8031A298` | +0x10 of every 0x14 | 112 | floats 0.005 or 0.0 |
+| `0x8031AAC0` | +0x6 of every 0x14 | 100 | halfword -1 |
+| `0x8031CCF8` | +0x4 of every 0x6 | 4 | halfwords 0x49C and 0x77F |
+| `0x8031D190` | +0x6 of every 0x14 | 56 | halfwords 0 or -1 |
+| `0x8031D518` | +0x6 of every 0x14 | 22 | halfword -1 |
+| `0x80321BE0` | +0xC of every 0x1C | 16 | a halfword, a zero halfword and a float (-12.0 or -0.125) |
+| `0x80321D20` | +0xC of every 0x18 | 16 | two floats (1.0, then 1.0 or -12.0) |
+
+### Typed, but not used
+
+No code refers to these either, but their layout is the one of tables beside them that are read. All are **Probable**.
+
+- The box, the ten extra triangles and the square in the triangle and vertex lists above.
+- Four object editor defaults that are missing from `sEditorObjectTable`: `0x8030980C`, `0x80309844`, `0x80309880` and `0x80309D18`. Their length byte (words) gives exactly their size, as in the defaults around them.
+- `0x8031CF94`: 6 floats, two more triples before the five that DRcloudrunner_stateFly reads.

@@ -2,7 +2,7 @@
  * It draws the level select, the status display and the message window of the May 2001 build, and
  * starts the missions. Pictures, texts and settings stand in the asset block that the script writes.
  *
- * clang --target=powerpc-unknown-eabi -mcpu=750 -O2 -ffreestanding -fno-builtin -fno-pic \
+ * clang --target=powerpc-unknown-eabi -mcpu=750 -Os -ffreestanding -fno-builtin -fno-pic \
  *       -fno-zero-initialized-in-bss -fno-jump-tables -c payload_2001.c -o payload.o
  * ld.lld -T payload_2001.ld payload.o -o payload.elf && llvm-objcopy -O binary payload.elf payload.bin */
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
@@ -19,16 +19,19 @@ typedef struct {
     Glyph glyph[128];
     Mission mission[5];
     void *tex[96];
+    const char *help[112];  /* name and description of every item, by the number that the item lists of 2002 still have */
+    const u16 *prison;  /* what Fox has when he wakes up in the prison */
 } Assets;
 enum { O_HUD = 1, O_LETTERBOX = 2, O_WINDOW = 8, O_MENU = 16, O_DEBUG = 32, O_EARLY = 64 };
-enum { S_COPYRIGHT, S_PLAY, S_RETURN, S_QUIT, S_STATUS, S_SCARABS, S_PRESS, S_ACTIVE, S_PAUSED };
+enum { S_COPYRIGHT, S_PLAY, S_RETURN, S_QUIT, S_STATUS, S_SCARABS, S_PRESS, S_ACTIVE, S_PAUSED, S_MAGIC, S_ITEMS, S_TRICKY, S_CANCEL };
 /* numbers of the pictures, the same order as TEXTURES in the script */
 enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL, T_PLATER, T_WINGR, T_PLATEM,
        T_BIGTL, T_BIGTR, T_BIGBL, T_BIGBR, T_FACE0, T_FACE1, T_FACE2, T_A, T_B, T_SCARAB, T_BADGE, T_MASK,
        T_FOX, T_SNOW, T_TRICKY, T_PACK, T_STAFF, T_CSTICK,
-       T_TFRAME, T_PFRAME, T_PIP, T_BAR, T_RIBBON, T_ACTIVE, T_ARROWH, T_ARROWV, T_KNOB, T_CELL, T_MAP,
+       T_TFRAME, T_PFRAME, T_PIP, T_BAR, T_RIBBON, T_ACTIVE, T_ARROWH, T_ARROWV, T_KNOB, T_CELL, T_LHEAD, T_LFOOT, T_LMARK, T_MAP,
        T_STAR0, T_STAR4 = T_STAR0 + 4, T_LINE, T_LINEFULL, T_MAPHOLLOW, T_MAPFORT, T_MAPWASTES, T_FONT };
 
+#define CELL_WALLS 0x2001  /* the number that the script gives to the walls in the doorway of the cell */
 #define mainGetBits FN(0x80021AD4, u32, u32)
 #define mainSetBits FN(0x80021BEC, void, u32, u32)
 #define padGetPressed FN(0x800147CC, u32, u32)
@@ -41,7 +44,7 @@ enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL
 #define timeStopKeepsDisplay FN(0x80021FEC, void, s32)
 #define sfxPlay FN(0x8000BB28, u32, void *, u32)
 
-static struct { s32 ready, mission, paused, frames, shown, over, won, bars, status, first; s32 last[4]; u32 rnd; } st = { 0, -1, 0, 0, 0, 0, 0, 0, 0, 1, { 0, 0, 0, 0 }, 12345 };
+static struct { s32 ready, mission, paused, frames, shown, over, won, bars, status, first, cell; s32 last[4]; u32 rnd; } st = { 0, -1, 0, 0, 0, 0, 0, 0, 0, 1, 0, { 0, 0, 0, 0 }, 12345 };
 
 /* ---------------------------------------------------------------- drawing */
 static void texInit(u8 *t) {
@@ -59,7 +62,7 @@ static void setup(void) {
 }
 
 /* A rectangle in screen pixels with a part of a texture (u0 to v1 in texels), or in one colour. */
-static void quad(void *tex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1, u32 rgba, f32 skew) {
+static __attribute__((noinline)) void quad(void *tex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1, u32 rgba, f32 skew) {
     volatile u8 *f8 = (u8 *)0xCC008000; volatile s16 *f16 = (s16 *)0xCC008000; volatile f32 *ff = (f32 *)0xCC008000;
     u32 colour = rgba; int i;
     f32 tw = 1, th = 1;
@@ -109,19 +112,19 @@ static void quad(void *tex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, 
 static void *T(int n) { return ASSETS->tex[n]; }
 static int tw(int n) { return T(n) ? *(u16 *)((u8 *)T(n) + 10) : 0; }
 static int th(int n) { return T(n) ? *(u16 *)((u8 *)T(n) + 12) : 0; }
-static void pic(int n, f32 x, f32 y, f32 w, f32 h, int alpha) {
+static __attribute__((noinline)) void pic(int n, f32 x, f32 y, f32 w, f32 h, int alpha) {
     if (T(n)) quad(T(n), x, y, w, h, 0, 0, tw(n), th(n), 0xFFFFFF00 | (alpha & 255), 0);
 }
-static void pic1(int n, f32 x, f32 y, int alpha) { pic(n, x, y, tw(n), th(n), alpha); }
-static void box(f32 x, f32 y, f32 w, f32 h, u32 rgba) { quad(0, x, y, w, h, 0, 0, 0, 0, rgba, 0); }
+static __attribute__((noinline)) void pic1(int n, f32 x, f32 y, int alpha) { pic(n, x, y, tw(n), th(n), alpha); }
+static __attribute__((noinline)) void box(f32 x, f32 y, f32 w, f32 h, u32 rgba) { quad(0, x, y, w, h, 0, 0, 0, 0, rgba, 0); }
 
-static f32 textWidth(const char *s, f32 size, int count) {
+static __attribute__((noinline)) f32 textWidth(const char *s, f32 size, int count) {
     f32 w = 0;
     for (; *s && *s != '\n' && count; s++, count--) w += ASSETS->glyph[*s & 127].adv * size;
     return w;
 }
 /* The slanted font of 2001: 16 texels high. count: letters to show, -1 = all. Returns the letters drawn. */
-static int text(const char *s, f32 x, f32 y, f32 size, u32 rgba, int count) {
+static __attribute__((noinline)) int text(const char *s, f32 x, f32 y, f32 size, u32 rgba, int count) {
     f32 left = x; int n = 0;
     for (; *s && n != count; s++, n++) {
         const Glyph *g = &ASSETS->glyph[*s & 127];
@@ -131,11 +134,11 @@ static int text(const char *s, f32 x, f32 y, f32 size, u32 rgba, int count) {
     }
     return n;
 }
-static void textMid(const char *s, f32 x, f32 y, f32 size, u32 rgba) {
+static __attribute__((noinline)) void textMid(const char *s, f32 x, f32 y, f32 size, u32 rgba) {
     text(s, x - textWidth(s, size, -1) * .5f, y, size, rgba, -1);
 }
 /* Lines in the middle of a window; count as in text(). */
-static void lines(const char *s, f32 x, f32 y, f32 size, f32 step, u32 rgba, int count) {
+static __attribute__((noinline)) void lines(const char *s, f32 x, f32 y, f32 size, f32 step, u32 rgba, int count) {
     while (*s && count) {
         const char *end = s;
         int n = 0;
@@ -162,13 +165,13 @@ static void plate(const char *name, f32 cx, f32 y, f32 w) {
     textMid(name, cx, y + 21, 1.f, 0xFFFFFFFF);
 }
 /* The window with white and blue lines; the message window has a knob at every corner. */
-static void frame(f32 x, f32 y, f32 w, f32 h, int a) {
+static __attribute__((noinline)) void frame(f32 x, f32 y, f32 w, f32 h, int a) {
     box(x - 5, y - 5, w + 10, 5, 0x1860C000 | a); box(x - 5, y + h, w + 10, 5, 0x1860C000 | a);
     box(x - 5, y, 5, h, 0x1860C000 | a); box(x + w, y, 5, h, 0x1860C000 | a);
     box(x - 4, y - 4, w + 8, 3, 0xE8F4FF00 | a); box(x - 4, y + h + 1, w + 8, 3, 0xE8F4FF00 | a);
     box(x - 4, y - 1, 3, h + 2, 0xE8F4FF00 | a); box(x + w + 1, y - 1, 3, h + 2, 0xE8F4FF00 | a);
 }
-static void window(f32 x, f32 y, f32 w, f32 h, int a) {
+static __attribute__((noinline)) void window(f32 x, f32 y, f32 w, f32 h, int a) {
     int i;
     for (i = 0; i < 4; i++) box(x, y + h * i / 4, w, h / 4, (0x18508C00 + 0x00080C00 * (3 - i)) | (a * 190 / 255));
     frame(x, y, w, h, a);
@@ -190,7 +193,7 @@ static void state(int map, const u16 *bits, int later) {
 }
 static void toMenu(void) {
     u32 bit;
-    st.mission = -1; st.paused = 0; st.frames = 0;
+    st.mission = -1; st.paused = 0; st.frames = 0; st.cell = 0;
     mainStartMap(41, 0, 1, -1);
     for (bit = 0xA63; bit <= 0xA67; bit++) mainSetBits(bit, 1);
 }
@@ -218,8 +221,10 @@ void hookWarp(int place, int fade) {
     if (map >= 0 && (place == 0x12 || (map == 28 && !cave))) st.over = 1;
     else if (map == 12 && place == 0x0C) {
         const u16 *bits = ASSETS->mission[st.mission].bits;
+        st.cell = 1;
         mainStartMap(16, 0, 1, -1);  /* this is a new game: the powers have to be given again */
         for (; bits && bits[0] != 0xFFFF; bits += 2) if (!(bits[0] & 0xE000)) mainSetBits(bits[0], bits[1]);
+        for (bits = ASSETS->prison; bits && bits[0] != 0xFFFF; bits += 2) mainSetBits(bits[0], bits[1]);
     }
     else FN(0x800558EC, void, int, int)(place, fade);
 }
@@ -332,6 +337,58 @@ static void sticks(int a) {
     pic1(T_ARROWV, 554, 64, a);
 }
 /* The item that is ready to be used: the game keeps its picture for the Y button. */
+/* A picture between two heights of the screen; what lies above or below is cut off. */
+static __attribute__((noinline)) void clipped(void *tex, f32 x, f32 y, f32 w, f32 h, f32 top, f32 low, int a) {
+    f32 tw = *(u16 *)((u8 *)tex + 10), th = *(u16 *)((u8 *)tex + 12), y0 = y < top ? top : y, y1 = y + h > low ? low : y + h;
+    if (y1 > y0) quad(tex, x, y0, w, y1 - y0, 0, (y0 - y) * th / h, tw, (y1 - y) * th / h, 0xFFFFFF00 | a, 0);
+}
+/* The open list of the C-stick: three places, the chosen thing in the middle, and a window that tells what it is.
+ * 2002 keeps the things in tables of 64: picture, number of the description, can it be used, how many. */
+static void list(int a, int count) {
+    int full = G(s16, 0x803C5426), i, id, page = S_ITEMS;
+    int chosen = G(s16, 0x803C73F4), move = G(s16, 0x803C72E4);
+    f32 top = 82, low = top + 170.f * (full > 0 ? G(s16, 0x803C7416) : 1) / (full > 0 ? full : 1);
+    void **icon = (void **)(0x80392368 + 0x9BC);
+    const s16 *help = (s16 *)(0x80392368 + 0x5BC), *name = (s16 *)(0x80392368 + 0x53C);
+    const u8 *usable = (u8 *)(0x80392368 + 0x47C), *many = (u8 *)(0x80392368 + 0x43C);
+    char buffer[8];
+    if (name[0] >= 0x3FD && name[0] <= 0x403) page = S_MAGIC;
+    if (name[0] >= 0x3F7 && name[0] <= 0x3FC) page = S_TRICKY;
+    pic1(T_RIBBON, 454, 24, a); text(ASSETS->str[page], 458, 23, .85f, 0xFFFFFF00 | a, -1);
+    quad(T(T_ARROWH), 489, 45, 9, 11, 0, 0, 9, 11, 0xFFFFFF00 | a, 0);
+    pic(T_CSTICK, 500, 42, 17, 17, a);
+    quad(T(T_ARROWH), 519, 45, 9, 11, 9, 0, 0, 11, 0xFFFFFF00 | a, 0);
+    box(548, top, 68, low - top, 0x2848A000 | (a * 180 / 255));
+    box(544, top, 4, low - top, 0xE8F4FF00 | a); box(616, top, 4, low - top, 0xE8F4FF00 | a);
+    box(549, top, 1, low - top, 0x1860C000 | a); box(614, top, 1, low - top, 0x1860C000 | a);
+    pic1(T_LHEAD, 538, 16, a); pic1(T_LFOOT, 538, low - 4, a);
+    pic(page == S_MAGIC ? T_STAFF : page == S_TRICKY ? T_TRICKY : T_PACK, 566, 30, 32, 36, a);
+    if (count <= 0 || G(s32, 0x803C73F0) <= 0) return;
+    for (i = -2; i <= 2; i++) {
+        int n = chosen + i, all = G(s32, 0x803C73F0);
+        f32 y = top + 63 + (i * 50 + move) * 1.1f;
+        while (n < 0) n += all;
+        while (n >= all) n -= all;
+        if (n >= count || n > 63 || !icon[n] || (all <= 3 && (i == 2 || i == -2) && !move)) continue;
+        clipped(icon[n], 560, y, 44, 44, top, low, usable[n] ? a : a * 110 / 255);
+        if (many[n] > 1 && y > top && y + 44 < low) text(number(buffer + 6, many[n], many[n] > 9 ? 2 : 1), 598, y + 28, .85f, 0xFFFFFF00 | a, -1);
+    }
+    if (low < top + 116) return;
+    pic1(T_LMARK, 552, top + 59, a);
+    pic(T_CSTICK, 526, top + 76, 17, 17, a);
+    quad(T(T_ARROWV), 529, top + 66, 11, 9, 0, 9, 11, 0, 0xFFFFFF00 | a, 0); pic1(T_ARROWV, 529, top + 94, a);
+    if (chosen < 0 || chosen >= count) return;
+    id = help[chosen];
+    if (id >= 0 && id < 112 && ASSETS->help[id]) {
+        const char *s = ASSETS->help[id];
+        int rows = 1;
+        for (i = 0; s[i]; i++) rows += s[i] == '\n';
+        window(125, 410 - 18 * rows - 34, 390, 18 * rows + 34, a);
+        lines(s, 320, 418 - 18 * rows - 34, 1.f, 18, 0xFFFFFF00 | a, -1);
+        text(ASSETS->str[S_PRESS], 307 - textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, 386, 1.f, 0xFFFFFF00 | a, -1);
+        pic(T_A, 313 + textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, 384, 20, 20, a);
+    }
+}
 static void active(int a) {
     void *icon = (void *)G(u32, 0x803C73B0);
     if (G(s16, 0x803C73B6) <= 0 || !icon) return;
@@ -383,12 +440,24 @@ static void walk(void) {
     v[0] += 2.2f * dx / d; v[2] += 2.2f * dz / d;
 }
 #endif
+/* The door of the cell in the prison. Nothing in the files of 2002 opens it, and two walls in the doorway stay shut even when
+ * it is open. Here it opens when Fox comes to it in the shape of a SharpClaw, and the walls go with it. This is a guess:
+ * the recording shows him inside as a SharpClaw and later outside, but not how he got there. */
+static void cell(void) {
+    u8 *fox = objGetPlayer();
+    f32 *v = (f32 *)(fox + 12), dx, dz;
+    if (!fox) return;
+    dx = v[0] - 760.f; dz = v[2] + 16429.f;
+    if (dx * dx + dz * dz < 60.f * 60.f && FN(0x802940B0, s32, void *)(fox) == 0x40) mainSetBits(0x47, 1);
+    FN(0x800656F0, void, s32, void *, s32)(CELL_WALLS, 0, !mainGetBits(0x259));
+}
 void hookHud(void *a, void *b, void *c) {
-    int alpha = (int)G(f32, 0x803C7380), i, fight, mode;
+    int alpha = (int)G(f32, 0x803C7380), i, fight, mode, open, items;
     s32 *now = (s32 *)0x80392EC0;
     static const u8 watched[4] = { 0, 2, 3, 7 };
     setup();
     st.frames++;
+    if (st.cell && st.mission >= 0) cell();
 #ifdef WALK
     walk();
 #endif
@@ -408,7 +477,14 @@ void hookHud(void *a, void *b, void *c) {
     if ((ASSETS->options & O_LETTERBOX) && st.bars) {
         box(0, 0, 640, st.bars, 0x000000FF); box(0, 480 - st.bars, 640, st.bars, 0x000000FF);
     }
+    open = G(s16, 0x803C72E6);
+    items = G(s32, 0x803C73F0);
+    if (ASSETS->options & O_HUD) G(s16, 0x803C72E6) = 0;  /* 2002 does not draw its list */
     FN(0x8011F570, void, void *, void *, void *)(a, b, c);
+    if (ASSETS->options & O_HUD) {
+        G(s16, 0x803C72E6) = open;
+        if (open && items < 3) G(s32, 0x803C73F0) = 3;  /* 2002 fills short lists up while it draws them */
+    }
     if (G(u8, 0x803C72CE)) return;
     if ((ASSETS->options & O_EARLY) && alpha > 0) {
         if (st.status) statusEarly(alpha * st.status / 255);
@@ -416,8 +492,13 @@ void hookHud(void *a, void *b, void *c) {
     }
     if ((ASSETS->options & O_HUD) && alpha > 0) {
         if (st.status) status(alpha * st.status / 255);
-        sticks(alpha);
+        if (open < 255) sticks(alpha * (255 - open) / 255);
+        if (open) list(alpha * open / 255, items);
         active(alpha);
+        if (objGetPlayer() && FN(0x802940B0, s32, void *)(objGetPlayer()) == 0x40 && !open) {  /* Fox as a SharpClaw */
+            pic(T_B, 412, 46, 18, 18, alpha);
+            text(ASSETS->str[S_CANCEL], 434, 48, .9f, 0xFFFFFF00 | alpha, -1);
+        }
         if (st.mission >= 0 && ASSETS->mission[st.mission].map == 7) pic1(T_MAP, 18, 368, alpha);
     }
     if ((ASSETS->options & O_WINDOW) && G(u16, 0x803C5430) != 0xFFFF && G(s16, 0x803C7410)) {
@@ -425,9 +506,9 @@ void hookHud(void *a, void *b, void *c) {
         int k = G(s16, 0x803C7410);
         if (k > 255) k = 255;
         window(*(s16 *)(w + 0x14) - 14, *(s16 *)(w + 0x16) - 10, *(u16 *)(w + 2) + 28, *(u16 *)(w + 10) + 44, k);
-        text(ASSETS->str[S_PRESS], *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 - 40, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 10,
+        text(ASSETS->str[S_PRESS], *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 - 13 - textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 10,
              1.f, 0xFFFFFF00 | k, -1);
-        pic(T_A, *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 + 24, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 8, 20, 20, k);
+        pic(T_A, *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 - 7 + textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 8, 20, 20, k);
     }
     if (ASSETS->options & O_DEBUG) {
         if (st.mission >= 0 && padGetPressed(0) & 0x10)

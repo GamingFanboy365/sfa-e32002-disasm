@@ -143,6 +143,8 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 |-
 | [[Storyboards]] || 92 drawn sheets from March 1999
 |-
+| [[Old item list]] || 112 names and descriptions of things, as shown in 2001
+|-
 | [[Old maps]] || 133 yellow maps of the world of ''Dinosaur Planet''
 |-
 | [[Title cards]] || "Sabre's Adventure" and "Krystal's Adventure"

@@ -4,7 +4,7 @@ The debug executable (`files/default.dol`, see [debug_build.md](debug_build.md))
 sound and allocation calls. Together with the order of the linker, that is enough to cut nearly all of its code back into source files. The cuts are in
 `config/GSAJ01_E3_DBG/splits.txt`; `tools/name_debug.py` makes them from the DOL.
 
-- 997 files cover 2,923,992 of 2,924,636 bytes of code. 393 have their **original name**; the other 604 are marked *(ours)*.
+- 1,003 files cover all 2,924,636 bytes of code. 393 have their **original name**; the other 610 are marked *(ours)*.
 - An *(ours)* name of a DLL is only its number (`dll_144.c`). An *(ours)* name of an engine file says what its functions do.
   An *(ours)* name of a library file is the one that its functions suggest. No string confirms any of them.
 - The directories in `splits.txt` (`dll/<number>/`, `dolphin/`, `musyx/`, `metrotrk/`, `msl/`, `runtime/`) are ours. The executable
@@ -40,19 +40,24 @@ Limits:
 - The limits of `libultra.c`, of the MetroTRK files and of the C library files are **Probable**. They rest on the order and the calls
   of the functions, not on a file name.
 
-### Code in no file
+### Code in no proven file
 
-These 644 bytes lie between two files, and nothing proves which one they belong to:
+These 552 bytes lie between two files, and nothing proves which one they belong to. They stand in four small files *(ours)*, so that all code has a place. In the original
+each of them may have been a part of one of its neighbours:
 
-| Code | Size | What it is | Why it is open |
-|---|---|---|---|
-| 0x80068DFC-0x80068E00 | 4 | empty function that the main loop calls after each frame | Not `camera.c` by the limits in *Dinosaur Planet*; probably the start-up file, but no other code of that file is here |
-| 0x800A58BC-0x800A58D0 | 20 | writes three zeros for the texture cache display | `tex_dolphin.c` or `dyntex.c`; no data of its own |
-| 0x800C8504-0x800C8510 | 12 | three empty stand-ins, two of them for Nintendo 64 functions | Between `savecard.c` and `timer.c`; no data |
-| 0x8017C358-0x8017C3A4 | 76 | two small functions for the picture area | Not `dimenuitems.c` by the alignment of its variables; `listcode.c` or a file of its own |
-| 0x8018F2F8-0x8018F42C | 308 | end of frame for the performance meter | Uses only variables of `diprof.c`, which lies elsewhere |
-| 0x8018FBB8-0x8018FBFC | 68 | one debug function | Not `gamemonitor.c` by the alignment of its text; `debugtext.c` or a file of its own |
-| 0x80190F7C-0x80191018 | 156 | debug print function without output | `debugtext.c`, `crashscreen.c` or a file of its own |
+| File (ours) | Code | Size | What it is | Why it is open |
+|---|---|---|---|---|
+| `n64stubs.c` | 0x800C8504-0x800C8510 | 12 | three empty stand-ins, two of them for Nintendo 64 functions | Between `savecard.c` and `timer.c`; no data |
+| `debugview.c` | 0x8017C358-0x8017C3A4 | 76 | two small functions for the picture area | Not `dimenuitems.c` by the alignment of its variables; `listcode.c` or a file of its own |
+| `diprofframe.c` | 0x8018F2F8-0x8018F42C | 308 | end of frame for the performance meter | Uses only variables of `diprof.c`, which lies elsewhere |
+| `debugprintnull.c` | 0x80190F7C-0x80191018 | 156 | debug print function without output | `debugtext.c`, `crashscreen.c` or a file of its own |
+
+Three small pieces have a place that is **Probable**, not proven:
+
+- `mainproc.c` (ours) is one empty function, `mainCountFrame`. In *Dinosaur Planet* it is in the object file of the main loop, before the camera file.
+- `texGetCacheUsage` is the last function of `tex_dolphin.c`: it reports the texture cache, and `dyntex.c` only holds picture effects.
+- `assert.c` (ours) is one function, `debugAssertPrint`. Its text does not have the alignment of a text inside `gamemonitor.c`, and it lies before the tables of `debugtext.c`,
+  while tables come before texts in 109 of 115 files that have both.
 
 ## Counterparts in the shipped build
 
@@ -120,6 +125,7 @@ Confidence: **No reference found**. A renamed and rewritten object would look th
 | `seqtoggle.c` (ours) | 0x8006719C-0x800671CC | 48 |  |
 | `actions.c` (ours) | 0x800671CC-0x80067484 | 696 |  |
 | `audio.c` | 0x80067484-0x80068DFC | 6,520 |  |
+| `mainproc.c` (ours) | 0x80068DFC-0x80068E00 | 4 |  |
 | `camera.c` (ours) | 0x80068E00-0x8006B9DC | 11,228 |  |
 | `curve.c` (ours) | 0x8006B9DC-0x8006D0E8 | 5,900 |  |
 | `voxmaps.c` (ours) | 0x8006D0E8-0x800702AC | 12,740 |  |
@@ -155,7 +161,7 @@ Confidence: **No reference found**. A renamed and rewritten object would look th
 | `zlib.c` (ours) | 0x800A0C5C-0x800A11D4 | 1,400 |  |
 | `shader.c` | 0x800A11D4-0x800A32DC | 8,456 | 260-1543 |
 | `lightmap.c` | 0x800A32DC-0x800A46F8 | 5,148 | 157-644 |
-| `tex_dolphin.c` | 0x800A46F8-0x800A58BC | 4,548 | 198-201 |
+| `tex_dolphin.c` | 0x800A46F8-0x800A58D0 | 4,568 | 198-201 |
 | `dyntex.c` (ours) | 0x800A58D0-0x800A6770 | 3,744 |  |
 | `track.c` with `track_dolphin.c` | 0x800A6770-0x800B2394 | 48,164 | 6072-6072 |
 | `newshadows.c` | 0x800B2394-0x800B4BEC | 10,328 |  |
@@ -171,10 +177,12 @@ Confidence: **No reference found**. A renamed and rewritten object would look th
 | `libultra.c` (ours) | 0x800BFBF0-0x800BFC98 | 168 |  |
 | `tevmodes.c` (ours) | 0x800BFC98-0x800C6B6C | 28,372 |  |
 | `savecard.c` (ours) | 0x800C6B6C-0x800C8504 | 6,552 |  |
+| `n64stubs.c` (ours) | 0x800C8504-0x800C8510 | 12 |  |
 | `timer.c` | 0x800C8510-0x800C8760 | 592 | 38-118 |
 | `diprof.c` (ours) | 0x80179B60-0x8017A870 | 3,344 |  |
 | `dimenu.c` (ours) | 0x8017A870-0x8017BFFC | 6,028 |  |
 | `listcode.c` | 0x8017BFFC-0x8017C358 | 860 | 90-90 |
+| `debugview.c` (ours) | 0x8017C358-0x8017C3A4 | 76 |  |
 | `dimenuitems.c` (ours) | 0x8017C3A4-0x8017FAC8 | 14,116 |  |
 | `objecteditor.c` (ours) | 0x8017FAC8-0x80184B0C | 20,548 |  |
 | `mapeditor.c` (ours) | 0x80184B0C-0x80186D74 | 8,808 |  |
@@ -185,9 +193,12 @@ Confidence: **No reference found**. A renamed and rewritten object would look th
 | `modelviewer.c` (ours) | 0x8018CA68-0x8018E3F8 | 6,544 |  |
 | `memoryviewer.c` (ours) | 0x8018E3F8-0x8018EE44 | 2,636 |  |
 | `debugkeys.c` (ours) | 0x8018EE44-0x8018F2F8 | 1,204 |  |
+| `diprofframe.c` (ours) | 0x8018F2F8-0x8018F42C | 308 |  |
 | `perform_viewer.c` | 0x8018F42C-0x8018F8DC | 1,200 | 135-135 |
 | `gamemonitor.c` (ours) | 0x8018F8DC-0x8018FBB8 | 732 |  |
+| `assert.c` (ours) | 0x8018FBB8-0x8018FBFC | 68 |  |
 | `debugtext.c` (ours) | 0x8018FBFC-0x80190F7C | 4,992 |  |
+| `debugprintnull.c` (ours) | 0x80190F7C-0x80191018 | 156 |  |
 | `crashscreen.c` (ours) | 0x80191018-0x80191E3C | 3,620 |  |
 | `fox.c` | 0x80191E3C-0x801A9128 | 94,956 | 3326-17223 |
 | `template.c` | 0x801B61A4-0x801B6294 | 240 | 226-226 |

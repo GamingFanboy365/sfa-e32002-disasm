@@ -86,6 +86,7 @@ The text of this wiki is [CC0 1.0](https://github.com/GamingFanboy365/sfa-e32002
 | [Game Front](Game-Front.md) | Title screen, options and chapter list |
 | [Unused content](Unused-content.md) | Short overview with links to the detailed documents |
 | [Storyboards](Storyboards.md) | 92 drawn sheets from March 1999 |
+| [Old item list](Old-item-list.md) | 112 names and descriptions of things, as shown in 2001 |
 | [Old maps](Old-maps.md) | 133 yellow maps of the world of *Dinosaur Planet* |
 | [Title cards](Title-cards.md) | "Sabre's Adventure" and "Krystal's Adventure" |
 | [E3 2001 version](E3-2001-version.md) | What visitors saw a year earlier, and what is left of it on this disc |
