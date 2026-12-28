@@ -10,7 +10,8 @@ Documentation progress only needs the files in the repository.
 Disassembly, in bytes:
   code        of the code sections: decoded to instructions (zero words between functions are padding and count)
   data        of the data sections: with a known type (pointer, string, float, sized by the code that reads it, jump
-              table, exception table), not plain hexadecimal
+              table, exception table), not plain hexadecimal. Filler (an object of 256 bytes or more, named <something>Fill, that is
+              one byte value all through) holds nothing to type, so it is left out of both the count and the total
   source      of the code sections: assigned to a named source file in config/<version>/splits.txt
 Disassembly progress is the mean of the three.
 
@@ -117,6 +118,13 @@ def directive_size(line):
     return 0, False
 
 
+def is_filler(directives):
+    """True if a set of data directives holds a single byte value."""
+    digits = "".join(v.partition(" ")[2] for v in directives)
+    found = re.findall(r"0x([0-9A-Fa-f]+)", digits)
+    return bool(found) and len({b for v in found for b in re.findall("..", v)}) == 1
+
+
 def measure_disassembly(version):
     """Byte counts from the generated assembly, or None if this version has not been built."""
     build = ROOT / "build" / version
@@ -127,33 +135,38 @@ def measure_disassembly(version):
     objects = [Path(u["object"]).relative_to(Path("build") / version / "obj") for u in units]
     files = [build / "asm" / o.with_suffix(".s") for o in objects]
     kinds, ranges = object_kinds(version), split_ranges(version)
-    c = dict.fromkeys(("code", "code_done", "data", "data_done", "source"), 0)
+    c = dict.fromkeys(("code", "code_done", "data", "data_done", "source", "filler"), 0)
     c["source"] = sum(b - a for a, b in ranges)
     code_line = re.compile(r"^/\* [0-9A-F]{8} [0-9A-F]{8}  ((?:[0-9A-F]{2} ){4})\*/\t(\S+)")
     for path in files:
-        bss, name, size, entries = False, None, 0, []
+        bss, name, size, entries, values = False, None, 0, [], set()
         for line in path.read_text(encoding="utf-8").splitlines():
             m = code_line.match(line)
             if m:
                 c["code"] += 4
-                c["code_done"] += 4 * (m[2] != ".4byte" or m[1] == "00 00 00 00 ")
+                # "illegal: lmw" is decoded: the debugger stub uses a form of it that the assembler refuses to write.
+                c["code_done"] += 4 * (m[2] != ".4byte" or m[1] == "00 00 00 00 " or "/* illegal: lmw " in line)
             elif line.startswith((".section", ".text", ".data", ".rodata", ".bss")):
                 bss = "nobits" in line or line.startswith(".bss")
             elif line.startswith(".obj "):
-                name, entries = line[5:].rsplit(",", 1)[0].strip().strip('"'), []
+                name, entries, values = line[5:].rsplit(",", 1)[0].strip().strip('"'), [], set()
             elif line.startswith(".endobj") and name is not None:
                 size = sum(n for n, _ in entries)
                 known = name in kinds or name.startswith(("jumptable_", "@etb_", "@eti_", "gap_"))
-                if not bss:
+                if name.endswith("Fill") and size >= 256 and is_filler(values):
+                    c["filler"] += size
+                elif not bss:
                     c["data"] += size
                     c["data_done"] += size if known else sum(n for n, typed in entries if typed)
                 name = None
             elif name is not None and line.startswith("\t."):
                 entries.append(directive_size(line))
+                values.add(line.strip())
     code, data = dol_sizes(version)
     # Alignment between units is not in the assembly, so the counts are slightly below the sections, never above.
-    if not 0.99 * code < c["code"] <= code or not 0.99 * data < c["data"] <= data:
-        raise SystemExit(f"{version}: counted {c['code']}+{c['data']} bytes, but the executable has {code}+{data}")
+    # Objects in .init count as data here, so only the sum can be compared.
+    if not 0.99 * (code + data) < c["code"] + c["data"] + c["filler"] <= code + data:
+        raise SystemExit(f"{version}: counted {c['code']}+{c['data'] + c['filler']} bytes, but the executable has {code}+{data}")
     return c
 
 
