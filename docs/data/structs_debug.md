@@ -27,11 +27,11 @@ Lists for two draw functions: `fn_800A6D88` turns pairs of entries into display 
 |---|---|---|
 | `0x802CFC90` | 12 | fox_func28_8019719C, fn_800A6D88 |
 | `0x802CFE88` | 12 | tricky_drawWarpTube, fn_800A6D88 |
-| `0x802D0500` | 12 | dll_20B_drawBurning, fn_800A6D88 |
-| `0x802D0650` | 6 | dll_18A_draw, fn_800A6D88 |
+| `0x802D0500` | 12 | dll_210_drawBurning, fn_800A6D88 |
+| `0x802D0650` | 6 | dll_18F_draw, fn_800A6D88 |
 | `0x802D0790` | 12 | scalesanim_drawBeam, fn_800A6D88 |
 | `0x802D0940` | 12 | WMgeneralscales_drawBeam, fn_800A6D88 |
-| `0x802D0A88` | 12 | dll_251_drawBeam, fn_800A6D88 |
+| `0x802D0A88` | 12 | dll_256_drawBeam, fn_800A6D88 |
 | `0x802EDDE0` | 12 | objprint_func06_800953E8, objprint_func0F_800968B8, fn_800A6D88 |
 | `0x802EDEE0` | 2 | objprint_func0E_800966B4, fn_800A6D88 |
 | `0x802EDF50` | 10 | objprint_func0A_80095CD4, fn_800A6D88 |
@@ -41,16 +41,16 @@ Lists for two draw functions: `fn_800A6D88` turns pairs of entries into display 
 | `0x802EEA80` | 20 | objprint_dolphin_func10_80098A00, fn_800A6E50 |
 | `0x802F5DF0` | 32 | modelfx_func06_800EA3D8, fn_800A6E50 |
 | `0x8030CE18` | 8 | fn_80185A14, fn_800A6D88 |
-| `0x80311740` | 12 | dll_0FA_draw, fn_800A6D88 |
+| `0x80311740` | 12 | dll_0FF_draw, fn_800A6D88 |
 | `0x80313A58` | 12 | newtrigger_func1A_802007CC, fn_800A6D88 |
-| `0x80314DE8` | 8 | laser_15C_draw, fn_800A6D88 |
-| `0x80315FB8` | 2 | robotpatrol_19B_drawLaser, fn_800A6D88 |
-| `0x80319738` | 2 | laser_19A_draw, fn_800A6D88 |
+| `0x80314DE8` | 8 | laser_161_draw, fn_800A6D88 |
+| `0x80315FB8` | 2 | robotpatrol_1A0_drawLaser, fn_800A6D88 |
+| `0x80319738` | 2 | laser_19F_draw, fn_800A6D88 |
 | `0x8031C978` | 12 | Dinosaur Planet (N64, same engine, same values): DBFireBall_drawTrail passes the same 12 triangles to DBFireBall_drawRibbon |
-| `0x8031D408` | 2 | laser_239_draw, fn_800A6E50 |
-| `0x80321340` | 12 | dll_26E_drawTrail, dll_26E_drawRibbon, fn_800A6D88 |
-| `0x80321448` | 2 | dll_26F_drawIcon, fn_800A6D88 |
-| `0x80321468` | 2 | dll_26F_drawIcon, fn_800A6D88 |
+| `0x8031D408` | 2 | laser_23E_draw, fn_800A6E50 |
+| `0x80321340` | 12 | dll_273_drawTrail, dll_273_drawRibbon, fn_800A6D88 |
+| `0x80321448` | 2 | dll_274_drawIcon, fn_800A6D88 |
+| `0x80321468` | 2 | dll_274_drawIcon, fn_800A6D88 |
 
 ## Vertex (N64 style)
 
@@ -60,13 +60,13 @@ Lists for two draw functions: `fn_800A6D88` turns pairs of entries into display 
 
 | Address | Records | Read by |
 |---|---|---|
-| `0x802D06B0` | 6 | dll_18A_draw copies them, then loads them with a display list command |
+| `0x802D06B0` | 6 | dll_18F_draw copies them, then loads them with a display list command |
 | `0x802EE2B8` | 16 | objprint_func07_80095844, objprint_func08_80095AEC, objprint_func0D_800964D4 load them with display list commands |
 | `0x802EEBC0` | 12 | objprint_dolphin_func10_80098A00, fn_800A6E50 |
 | `0x802F5CB0` | 20 | modelfx_init |
 | `0x8030CE98` | 8 | fn_80185A14 |
-| `0x80321488` | 4 | dll_26F_drawIcon loads them with a display list command |
-| `0x803214C8` | 5 | dll_26F_drawIcon loads them with a display list command |
+| `0x80321488` | 4 | dll_274_drawIcon loads them with a display list command |
+| `0x803214C8` | 5 | dll_274_drawIcon loads them with a display list command |
 
 `s16 x; s16 y; s16 z; u16 flag; s16 s; s16 t; u8 r; u8 g; u8 b; u8 a` (0x10 bytes)
 
@@ -228,7 +228,7 @@ Records that `objReactToHit` reads.
 
 | Address | Name | Record | Records | Layout | Read by |
 |---|---|---|---|---|---|
-| `0x802CFFB8` |  | 0x14 | 32 | `char name[20]` | dll_0CF_func13_801B2D54 copies the table and prints name[i] for i below 32 |
+| `0x802CFFB8` |  | 0x14 | 32 | `char name[20]` | dll_0D4_func13_801B2D54 copies the table and prints name[i] for i below 32 |
 | `0x802D67E0` | `sViTiming` | 0x26 | 7 | `u8 unk00; pad pad01[1]; u16 unk02; u16 unk04; u16 unk06; u16 unk08; u16 unk0A; u8 unk0C[4]; u16 unk10[4]; u16 unk18; u16 unk1A; u8 unk1C; u8 unk1D; u8 unk1E; u8 unk1F; u16 unk20; u8 unk22; pad pad23[1]; u16 unk24` | VI video timing: __VIInit, VIConfigure, setBBIntervalRegs, VISetBlack |
 | `0x802D6E90` |  | 0x2 | 24 | `u8 line; u8 count` | PADSetSamplingRate (lbzx): 12 records for NTSC, 12 for PAL; passed to SISetXY |
 | `0x802E5004` | `gTRKExceptionStatus` | 0x10 | 1 | `u32 unk00; u32 unk04; u16 unk08; pad pad0A[2]; u8 unk0C; u8 unk0D; pad pad0E[2]` | TRKExceptionHandler, TRKInterruptHandler, fn_8005E890 |
@@ -238,38 +238,38 @@ Records that `objReactToHit` reads.
 | `0x802E7FA4` |  | 0x8 | 21 | `u16 id; u8 unk02; pad pad03[1]; ptr name` | audio_func04, audio_func09, audioPlayStream |
 | `0x802E8440` |  | 0x34 | 4 | `u32 area[4]; u32 posX; u32 posY; u32 width; u32 height; u32 askedArea[4]; u32 flags` | fn_80069690, fn_800698B4, fn_800695C8, fn_8006962C; 0x10 to 0x1C: Dinosaur Planet (N64, same engine, same values): camSetViewportProperties writes them |
 | `0x802E8510` |  | 0x10 | 20 | `s16 vscale[4]; s16 vtrans[4]` | fn_80069FA0 writes them and issues the N64 viewport command, fn_8006A440 reads them |
-| `0x802ECA98` |  | 0x20 | 1 | `pad pad00[8]; f32 x; f32 y; f32 z; pad pad14[4]; raw unk18[1]; u8 unk19; u16 unk1A; u16 unk1C; u8 unk1E; u8 unk1F` | objSpawnPlayer fills it and hands it with its size 0x20 to camcontrol_func0B_801539F0; camera DLL 0x50 reads the rest in dll_04A_normalStart |
-| `0x802ED010` |  | 0x1C | 1 | `s16 objectId; u8 lengthWords; u8 unk03; u8 flags; u8 unk05; u8 unk06; u8 unk07; f32 x; f32 y; f32 z; u32 placementId; u8 unk18; u8 unk19; pad pad1A[2]` | objects_func28_80085448 fills it and objCreate takes it as a placement record; the common part is read by mapShouldRemove (4 to 7), dll_213_control (3) and dll_117_control (0x14) |
-| `0x802F93DC` |  | 0x8 | 3 | `u32 unk00; s16 unk04; pad pad06[2]` | dll_00F_getObjectText, dll_00F_setObjectText |
-| `0x803031E8` |  | 0xC | 8 | `ptr unk00; ptr unk04; u8 unk08; u8 unk09; u8 unk0A; raw unk0B[1]` | dll_035_gameselectOpenCopyTo, dll_035_gameselectSetTexts, dll_035_gameselectDraw, dll_035_gameselectOpenSlots |
+| `0x802ECA98` |  | 0x20 | 1 | `pad pad00[8]; f32 x; f32 y; f32 z; pad pad14[4]; raw unk18[1]; u8 unk19; u16 unk1A; u16 unk1C; u8 unk1E; u8 unk1F` | objSpawnPlayer fills it and hands it with its size 0x20 to camcontrol_func08_801539F0; camera DLL 0x50 reads the rest in dll_04F_normalStart |
+| `0x802ED010` |  | 0x1C | 1 | `s16 objectId; u8 lengthWords; u8 unk03; u8 flags; u8 unk05; u8 unk06; u8 unk07; f32 x; f32 y; f32 z; u32 placementId; u8 unk18; u8 unk19; pad pad1A[2]` | objects_func28_80085448 fills it and objCreate takes it as a placement record; the common part is read by mapShouldRemove (4 to 7), dll_218_control (3) and dll_11C_control (0x14) |
+| `0x802F93DC` |  | 0x8 | 3 | `u32 unk00; s16 unk04; pad pad06[2]` | dll_014_getObjectText, dll_014_setObjectText |
+| `0x803031E8` |  | 0xC | 8 | `ptr unk00; ptr unk04; u8 unk08; u8 unk09; u8 unk0A; raw unk0B[1]` | dll_03A_gameselectOpenCopyTo, dll_03A_gameselectSetTexts, dll_03A_gameselectDraw, dll_03A_gameselectOpenSlots |
 | `0x803040F4` |  | 0x10 | 9 | `ptr items; ptr extra; u8 unk08; u8 unk09; u8 unk0A; raw unk0B[1]; u8 unk0C; u8 unk0D; pad pad0E[2]` | n_options_setTexts, n_options_openCheats, n_options_cheatsChanged |
 | `0x8030455C` |  | 0x3C | 7 | `char name[60]` | commandmenu file; fn_800738A4 (lbz) |
-| `0x80304C04` |  | 0x8 | 4 | `ptr unk00; u8 unk04; pad pad05[1]; s16 unk06` | commandmenu_func21_8016EDFC, commandmenu_func20_8016EC74 |
-| `0x80304C24` |  | 0xC | 53 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; u8 unk0A; u8 unk0B` | commandmenu_func2B_80170DB8, commandmenu_func2D_80171300, commandmenu_func3F_80172AD8, commandmenu_func2E_80171424 |
-| `0x80304EA0` |  | 0xC | 5 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; u8 unk0A; u8 unk0B` | commandmenu_func2B_80170DB8, commandmenu_func2D_80171300, commandmenu_func3F_80172AD8, commandmenu_func2E_80171424 |
-| `0x80304EDC` |  | 0xC | 7 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; u8 unk0A; u8 unk0B` | commandmenu_func2B_80170DB8, commandmenu_func2D_80171300, commandmenu_func3F_80172AD8, commandmenu_func2E_80171424 |
-| `0x80304F30` |  | 0x10 | 4 | `ptr items; s16 unk04; pad pad06[2]; u32 unk08; u32 unk0C` | commandmenu_func0B_8016D2F0, commandmenu_func13_8016DE18, commandmenu_func1A_8016E230 |
-| `0x80305030` |  | 0x8 | 7 | `u8 unk00; pad pad01[3]; ptr unk04` | commandmenu_func34_80171670 |
+| `0x80304C04` |  | 0x8 | 4 | `ptr unk00; u8 unk04; pad pad05[1]; s16 unk06` | commandmenu_func1C_8016EDFC, commandmenu_func1B_8016EC74 |
+| `0x80304C24` |  | 0xC | 53 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; u8 unk0A; u8 unk0B` | commandmenu_func26_80170DB8, commandmenu_func28_80171300, commandmenu_func3A_80172AD8, commandmenu_func29_80171424 |
+| `0x80304EA0` |  | 0xC | 5 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; u8 unk0A; u8 unk0B` | commandmenu_func26_80170DB8, commandmenu_func28_80171300, commandmenu_func3A_80172AD8, commandmenu_func29_80171424 |
+| `0x80304EDC` |  | 0xC | 7 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; u8 unk0A; u8 unk0B` | commandmenu_func26_80170DB8, commandmenu_func28_80171300, commandmenu_func3A_80172AD8, commandmenu_func29_80171424 |
+| `0x80304F30` |  | 0x10 | 4 | `ptr items; s16 unk04; pad pad06[2]; u32 unk08; u32 unk0C` | commandmenu_func06_8016D2F0, commandmenu_func0E_8016DE18, commandmenu_func15_8016E230 |
+| `0x80305030` |  | 0x8 | 7 | `u8 unk00; pad pad01[3]; ptr unk04` | commandmenu_func2F_80171670 |
 | `0x80305374` |  | 0x8 | 6 | `u32 unk00; s16 unk04; u8 unk06; pad pad07[1]` | picmenu_func12_80174C58, picmenu_draw, picmenu_init, picmenu_growBounds |
-| `0x80305510` |  | 0xC | 7 | `u32 unk00; u32 unk04; s16 unk08; s16 unk0A` | fn_8009ED78, dll_03E_init, dll_03E_release |
-| `0x80305870` |  | 0x14 | 22 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; s16 unk0A; u16 unk0C; u8 unk0E; u8 unk0F; u16 unk10; u8 unk12; pad pad13[1]` | dll_031_func04_80177C24 |
-| `0x80305A28` |  | 0x14 | 6 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; s16 unk0A; u16 unk0C; u8 unk0E; u8 unk0F; u16 unk10; u8 unk12; pad pad13[1]` | dll_031_func04_80177C24 |
-| `0x80305AA0` |  | 0x14 | 118 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; s16 unk0A; u16 unk0C; u8 unk0E; u8 unk0F; u16 unk10; u8 unk12; pad pad13[1]` | dll_031_func04_80177C24 |
-| `0x803063D8` |  | 0x8 | 2 | `ptr unk00; raw unk04[2]; u8 unk06; u8 unk07` | dll_031_func04_80177C24 |
-| `0x80306438` |  | 0x98 | 10 | `u16 start0; u16 fadeInEnd0; u16 fadeOutStart0; u16 end0; s8 text0; s8 line0; s8 colour0; u8 alpha0; f32 scale0; u16 start1; u16 fadeInEnd1; u16 fadeOutStart1; u16 end1; s8 text1; s8 line1; s8 colour1; u8 alpha1; f32 scale1; u16 start2; u16 fadeInEnd2; u16 fadeOutStart2; u16 end2; s8 text2; s8 line2; s8 colour2; u8 alpha2; f32 scale2; u16 start3; u16 fadeInEnd3; u16 fadeOutStart3; u16 end3; s8 text3; s8 line3; s8 colour3; u8 alpha3; f32 scale3; u16 start4; u16 fadeInEnd4; u16 fadeOutStart4; u16 end4; s8 text4; s8 line4; s8 colour4; u8 alpha4; f32 scale4; u16 start5; u16 fadeInEnd5; u16 fadeOutStart5; u16 end5; s8 text5; s8 line5; s8 colour5; u8 alpha5; f32 scale5; u16 start6; u16 fadeInEnd6; u16 fadeOutStart6; u16 end6; s8 text6; s8 line6; s8 colour6; u8 alpha6; f32 scale6; u16 start7; u16 fadeInEnd7; u16 fadeOutStart7; u16 end7; s8 text7; s8 line7; s8 colour7; u8 alpha7; f32 scale7; u16 start8; u16 fadeInEnd8; u16 fadeOutStart8; u16 end8; s8 text8; s8 line8; s8 colour8; u8 alpha8; f32 scale8; u16 end; u16 duration; u8 count; pad pad95[3]` | dll_044_func02_801787C0, dll_044_creditsDraw (index below count) |
+| `0x80305510` |  | 0xC | 7 | `u32 unk00; u32 unk04; s16 unk08; s16 unk0A` | fn_8009ED78, dll_043_init, dll_043_release |
+| `0x80305870` |  | 0x14 | 22 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; s16 unk0A; u16 unk0C; u8 unk0E; u8 unk0F; u16 unk10; u8 unk12; pad pad13[1]` | dll_036_func04_80177C24 |
+| `0x80305A28` |  | 0x14 | 6 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; s16 unk0A; u16 unk0C; u8 unk0E; u8 unk0F; u16 unk10; u8 unk12; pad pad13[1]` | dll_036_func04_80177C24 |
+| `0x80305AA0` |  | 0x14 | 118 | `s16 unk00; s16 unk02; s16 unk04; s16 unk06; s16 unk08; s16 unk0A; u16 unk0C; u8 unk0E; u8 unk0F; u16 unk10; u8 unk12; pad pad13[1]` | dll_036_func04_80177C24 |
+| `0x803063D8` |  | 0x8 | 2 | `ptr unk00; raw unk04[2]; u8 unk06; u8 unk07` | dll_036_func04_80177C24 |
+| `0x80306438` |  | 0x98 | 10 | `u16 start0; u16 fadeInEnd0; u16 fadeOutStart0; u16 end0; s8 text0; s8 line0; s8 colour0; u8 alpha0; f32 scale0; u16 start1; u16 fadeInEnd1; u16 fadeOutStart1; u16 end1; s8 text1; s8 line1; s8 colour1; u8 alpha1; f32 scale1; u16 start2; u16 fadeInEnd2; u16 fadeOutStart2; u16 end2; s8 text2; s8 line2; s8 colour2; u8 alpha2; f32 scale2; u16 start3; u16 fadeInEnd3; u16 fadeOutStart3; u16 end3; s8 text3; s8 line3; s8 colour3; u8 alpha3; f32 scale3; u16 start4; u16 fadeInEnd4; u16 fadeOutStart4; u16 end4; s8 text4; s8 line4; s8 colour4; u8 alpha4; f32 scale4; u16 start5; u16 fadeInEnd5; u16 fadeOutStart5; u16 end5; s8 text5; s8 line5; s8 colour5; u8 alpha5; f32 scale5; u16 start6; u16 fadeInEnd6; u16 fadeOutStart6; u16 end6; s8 text6; s8 line6; s8 colour6; u8 alpha6; f32 scale6; u16 start7; u16 fadeInEnd7; u16 fadeOutStart7; u16 end7; s8 text7; s8 line7; s8 colour7; u8 alpha7; f32 scale7; u16 start8; u16 fadeInEnd8; u16 fadeOutStart8; u16 end8; s8 text8; s8 line8; s8 colour8; u8 alpha8; f32 scale8; u16 end; u16 duration; u8 count; pad pad95[3]` | dll_049_func02_801787C0, dll_049_creditsDraw (index below count) |
 | `0x80306F20` |  | 0x8 | 4 | `u32 mask; u8 r; u8 g; u8 b; pad pad07[1]` | fn_8017B10C |
 | `0x8030E710` |  | 0x40 | 6 | `s16 unk00; s16 unk02; s16 unk04; pad pad06[2]; u32 unk08; u8 unk0C; u8 unk0D; pad pad0E[2]; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; f32 unk28; f32 unk2C; u16 unk30; raw unk32[2]; u8 unk34; pad pad35[3]; u32 unk38; u32 unk3C` | Probable: fox_func7B_801A4344, fox_func87_801A5620, fox_func00_80191E5C, player_free |
 | `0x8030FD68` |  | 0x10 | 33 | `u8 anim; pad pad01[3]; f32 speed; u32 mask; pad pad0C[4]` | sharpClaw_func01_801B63CC, sharpClaw_func04_801B69E4 |
 | `0x8030FFA0` |  | 0x10 | 8 | `u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; u8 unk0D; pad pad0E[2]` | fn_801B6BB4 |
 | `0x80310078` |  | 0x10 | 11 | `u8 unk00; pad pad01[3]; f32 unk04; raw unk08[4]; u8 unk0C; raw unk0D[3]` | mutatedeba_func02_801B85D4, mutatedeba_func01_801B8530 |
-| `0x80311F0C` |  | 0xA | 12 | `u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId` | dll_030_func02_8012E700, dll_030_func05_8012EB04, dll_030_func06_8012EC1C, dll_030_func07_8012ED14, dll_030_func0A_8012EEFC, foodbag_eat |
-| `0x80312048` |  | 0xA | 12 | `u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId` | dll_030_func02_8012E700, dll_030_func05_8012EB04, dll_030_func06_8012EC1C, dll_030_func07_8012ED14, dll_030_func0A_8012EEFC |
+| `0x80311F0C` |  | 0xA | 12 | `u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId` | dll_035_func02_8012E700, dll_035_func05_8012EB04, dll_035_func06_8012EC1C, dll_035_func07_8012ED14, dll_035_func0A_8012EEFC, foodbag_eat |
+| `0x80312048` |  | 0xA | 12 | `u16 time; u8 cost; u8 slots; u16 result; s16 gameBit; s16 objectId` | dll_035_func02_8012E700, dll_035_func05_8012EB04, dll_035_func06_8012EC1C, dll_035_func07_8012ED14, dll_035_func0A_8012EEFC |
 | `0x80313298` |  | 0x24 | 1 | `raw unk00[24]; s8 unk18; u8 unk19; s16 sound; s16 unk1C; s16 unk1E; ptr table` | screenoverlay_setup |
-| `0x8031472C` |  | 0x8 | 3 | `s16 id; pad pad02[1]; s8 unk03; raw unk04[4]` | dll_155_countGuards; id -1 ends the list |
+| `0x8031472C` |  | 0x8 | 3 | `s16 id; pad pad02[1]; s8 unk03; raw unk04[4]` | dll_15A_countGuards; id -1 ends the list |
 | `0x803153A0` |  | 0x10 | 12 | `u32 unk00; u32 unk04; u32 unk08; u8 unk0C; pad pad0D[3]` | CFexploder_func0A_8020DF00 |
-| `0x803159B4` |  | 0x8 | 3 | `u32 unk00; s16 unk04; u8 unk06; pad pad07[1]` | dll_176_func0D_80212B78 |
+| `0x803159B4` |  | 0x8 | 3 | `u32 unk00; s16 unk04; u8 unk06; pad pad07[1]` | dll_17B_func0D_80212B78 |
 | `0x803159CC` |  | 0x14 | 5 | `u32 placementId; raw unk04[4]; u32 unk08; raw unk0C[6]; u8 unk12; pad pad13[1]` | Dinosaur Planet (N64, same engine, same values): CFLevelControl_savePositions (5 records) |
-| `0x80315A30` |  | 0xC | 6 | `u8 unk00; u8 unk01; u8 unk02; pad pad03[1]; ptr unk04; u32 unk08` | dll_176_func0A_80212744, dll_176_func0B_80212974 |
+| `0x80315A30` |  | 0xC | 6 | `u8 unk00; u8 unk01; u8 unk02; pad pad03[1]; ptr unk04; u32 unk08` | dll_17B_func0A_80212744, dll_17B_func0B_80212974 |
 | `0x80318D78` |  | 0x8 | 24 | `f32 unk00; u16 unk04; pad pad06[2]` | DIMboss_fight |
 | `0x8031A8C0` |  | 0xC | 5 | `s16 unk00; pad pad02[2]; f32 unk04; u8 unk08; pad pad09[3]` | SHrocketmushroom_control |
 | `0x8031CCF8` |  | 0x6 | 2 | `s16 unk00; s16 unk02; raw unk04[2]` | Probable: CRsnowbike_control |
@@ -281,9 +281,9 @@ Records that `objReactToHit` reads.
 | `0x80320CC4` |  | 0x8 | 2 | `s16 unk00; pad pad02[2]; ptr unk04` | DBrockfall_setup |
 | `0x80320D98` |  | 0x8 | 2 | `u32 unk00; f32 unk04` | DBpointmum_stepLieDown |
 | `0x80320E0C` |  | 0x10 | 13 | `u32 unk00; s16 unk04; s16 unk06; s16 unk08; pad pad0A[2]; u32 unk0C` | DBpointmum_setup, DBpointmum_seqCallback, DBpointmum_updateSteps |
-| `0x80321518` |  | 0x24 | 3 | `u32 unk00; u32 unk04; u8 unk08; pad pad09[3]; u32 unk0C; u32 unk10; ptr triangles; u32 numTriangles; ptr vertices; u32 numVertices` | dll_26F_setup, dll_26F_drawMap, dll_26F_free |
+| `0x80321518` |  | 0x24 | 3 | `u32 unk00; u32 unk04; u8 unk08; pad pad09[3]; u32 unk0C; u32 unk10; ptr triangles; u32 numTriangles; ptr vertices; u32 numVertices` | dll_274_setup, dll_274_drawMap, dll_274_free |
 | `0x80321BE0` |  | 0x1C | 2 | `f32 unk00; f32 unk04; f32 unk08; raw unk0C[8]; u32 unk14; u8 unk18; pad pad19[3]` | DBwaterflow_control |
-| `0x80321D20` |  | 0x18 | 2 | `f32 unk00; f32 unk04; f32 unk08; raw unk0C[8]; u32 unk14` | dll_278_control |
+| `0x80321D20` |  | 0x18 | 2 | `f32 unk00; f32 unk04; f32 unk08; raw unk0C[8]; u32 unk14` | dll_27D_control |
 | `0x8032236C` |  | 0x8 | 6 | `ptr steps; s16 count; pad pad06[2]` | DBstealerworm_setup, DBstealerworm_func32_802A4F60 |
 | `0x8032239C` |  | 0xF | 16 | `char name[15]` | Probable: names of the state functions of this file, 15 characters each; no code was found that reads them |
 | `0x80322558` |  | 0x18 | 3 | `u32 group[3]; f32 distance[3]` | DBstealerworm_func13_802A2250, DBstealerworm_func14_802A24D8; callers pass the address of each half and the count 3 |

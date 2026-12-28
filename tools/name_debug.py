@@ -15,7 +15,7 @@ How a function gets a source file (nothing is assigned when these do not decide 
               literal is one source file
   dll         it is an entry of the same DLL descriptor (tables of init, release and exports)
   local       it lies after the last export of a DLL and before the first function of the next one, and is only called from
-              that DLL. All 753 DLLs start with their first descriptor entry, so it cannot belong to the next file
+              that DLL. Nearly all DLLs start with their first descriptor entry, so it cannot belong to the next file
   library     hand-made ranges of the Dolphin SDK, from the order of its functions and the names in their messages
 An existing name in symbols.txt is never changed unless it is automatic (fn_, lbl_) or was made by this script earlier.
 """
@@ -33,9 +33,9 @@ VERSION = "GSAJ01_E3_DBG"
 CONFIG = ROOT / "config" / VERSION
 TSV = ROOT / "symbols" / VERSION / "functions.tsv"
 TABLES = Path(__file__).with_name("name_debug_tables.txt")
-DLL_TABLE, DLL_COUNT = 0x802E8B74, 759
+DLL_TABLE, DLL_COUNT = 0x802E8B60, 764
 R13, R2 = 0x8039E700, 0x803A21A0
-FIRST_OBJECT_DLL = 203
+FIRST_OBJECT_DLL = 208
 TEXT_START = 0x80006CC0  # code below this address is in .init
 KEPT = "signature or hand name"  # evidence of the names that this script did not choose
 AUTO = re.compile(r"^(fn|lbl)_[0-9A-F]{8}$")

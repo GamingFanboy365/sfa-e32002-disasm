@@ -25,7 +25,7 @@
 |-
 | "Failed assertion" messages || Yes || None found
 |-
-| Code modules (DLL table) || 759 entries || 782 entries
+| Code modules (DLL table) || 764 entries || 782 entries
 |-
 | Folder names || No <code>shipbattle</code> || <code>shipbattle</code>
 |-

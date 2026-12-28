@@ -16,7 +16,7 @@ valuable: assertions and error messages in it name hundreds of source files.
 | --- | --- | --- |
 | Source file names | Hundreds, such as `krystal.c`, `tricky.c` and `scarab.c` | Few, such as `SHthorntail.c` |
 | "Failed assertion" messages | Yes | None found |
-| Code modules (DLL table) | 759 entries | 782 entries |
+| Code modules (DLL table) | 764 entries | 782 entries |
 | Folder names | No `shipbattle` | `shipbattle` |
 | Library dates | 22 and 23 May 2001 | 17 December 2001 |
 | Sound files | `/audio/starfox.*` | `/audio/starfoxm.*` and `starfoxs.*` |

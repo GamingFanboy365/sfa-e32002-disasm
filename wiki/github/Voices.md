@@ -53,6 +53,8 @@ The shopkeeper's 17 lines are on the disc twice: as `SSS/ss01a_sk` and as `SK/sh
 
 `MPEG.bin` is the speech bank of *Dinosaur Planet*, with 1,037 clips. 1,033 of them are in the ROM of December 2000. The other four, 669, 670, 748 and 749, are only here. Nothing in the kiosk game plays the bank. (No reference found)
 
+Some of these recordings are still in use, though, as copies in `streams`. ThornTails (`sh06a_tl`, `sh06e_tl`), the [Shopkeeper](Shopkeeper.md) (`ss01a_sk`, `ss01l_sk`, `ss02f_sk`) and a CloudRunner (`cf07g_cr`) speak with the same takes as in the ROM, and so do the files `dm05a_sa`, `dr01c_sa` and `dr03g_sa`. (Proven) So parts of the speech are older than the change to a Star Fox game.
+
 ## Sources
 
 - Disc: `streams`, `audio/data/Streams.bin`, `gametext`, `MPEG.bin`

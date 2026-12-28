@@ -61,6 +61,19 @@ the same. The files with the most agreement are those the kiosk program does not
 `MPEG.bin` holds the recorded speech of the Nintendo 64 version. Every one of the ROM's 1033 clips is on the disc, byte for byte. Clips 669, 670, 748 and 749 are only on the disc. What
 is said in them has not been written down yet.
 
+**Some of it is still heard in the kiosk game.** The recordings in `streams` were compared with the clips of the ROM by the shape of the sound. The number is the agreement, 1 being
+identical; clips that do not belong reach 0.2 at most.
+
+| Clip | Stream | Agreement | | Clip | Stream | Agreement |
+| --- | --- | --- | --- | --- | --- | --- |
+| 711 | `SSH/sh06a_tl` | 0.92 | | 186 | `DIM/dm05a_sa` | 0.56 |
+| 715 | `SSH/sh06e_tl` | 0.93 | | 313 | `DR/dr01c_sa` | 0.95 |
+| 746 | `SSS/ss01a_sk` | 0.62 | | 329 | `DR/dr03g_sa` | 0.94 |
+| 757 | `SSS/ss01l_sk` | 0.63 | | 147 | `CRF/cf07g_cr` | 0.94 |
+| 779 | `SSS/ss02f_sk` | 0.97 | | 204 | `IM/winrace`, mixed with music | 0.80 |
+
+Proven for these ten. A comparison of all files in the `dplanet-disasm` project lists 51 clips in 60 streams; the rest of that list was not checked here.
+
 ### Program modules
 
 `DLLS.bin` contains the game's code for the Nintendo 64 processor in separate modules, one for each kind of object, menu or effect. The GameCube cannot run it.
@@ -151,5 +164,4 @@ The older program `default.dol` has a conversation between Krystal and Randorn s
 ## Not checked yet
 
 - How many pictures, models and animations show the same thing before and after the conversion.
-- Whether the voice clips of the Nintendo 64 return in the `streams` folder.
 - Lines and names in the other languages of the ROM.
