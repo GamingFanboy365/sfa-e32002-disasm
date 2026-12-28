@@ -77,6 +77,8 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 |-
 | [[E3 2001 version]] || What visitors saw a year earlier, and what is left of it on this disc
 |-
+| [[Space World 2001 version]] || The version of August 2001 and what is left of it
+|-
 | [[Debug executable]] || The older program left on the disc as <code>default.dol</code>
 |}
 

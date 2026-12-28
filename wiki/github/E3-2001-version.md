@@ -44,7 +44,7 @@ The scene that changed most visibly is that of [Queen CloudRunner](Queen-CloudRu
 
 ## Not from E3 2001
 
-The silent trailer `crap starfox.h4m` on the disc has the same title but another display, without the portrait and the T-shaped panel. It is probably younger. (Probable)
+The silent trailer `crap starfox.h4m` on the disc has the same title but another display, without the portrait and the T-shaped panel. That display belongs to the [Space World 2001 version](Space-World-2001-version.md). (Probable)
 
 ## More
 

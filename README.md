@@ -67,7 +67,7 @@ Nothing is made smaller or compressed again on the way. What it cannot convert, 
 * [Unused content](docs/unused_content.md), with separate pages for the leftovers of
   [Dinosaur Planet](docs/leftovers_dinosaur_planet.md) and [Diddy Kong Racing](docs/leftovers_diddy_kong_racing.md)
 * [Code map of the shipped executable](docs/code_map.md) and its [DLL modules](docs/data/dlls.md)
-* [The E3 2001 version](docs/e3_2001.md): what the show a year earlier had, and what of it is still on this disc
+* Earlier versions of the game: [E3 2001](docs/e3_2001.md) and [Space World 2001](docs/spaceworld_2001.md), what they had and what of it is still on this disc, and the plan to [rebuild them from it](docs/reconstruction.md)
 * [The debug executable](docs/debug_build.md) and its [recovered source files](docs/source_files.md)
 * Layouts of the data tables in the [E3 build](docs/data/structs_main.md) and the [debug build](docs/data/structs_debug.md), each with a list of what is still unknown
 * Tables: [objects](docs/data/objects.md), [maps](docs/data/maps.md), [text](docs/data/text.md), [audio](docs/data/audio.md)

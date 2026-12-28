@@ -1,0 +1,59 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | Space World 2001 version
+|-
+! scope="row" style="text-align: left;" | Title
+| ''Star Fox Adventures: Dinosaur Planet''
+|-
+! scope="row" style="text-align: left;" | Shown
+| Space World, Makuhari Messe near Tokyo, August 2001
+|-
+! scope="row" style="text-align: left;" | Playable
+| ThornTail Hollow, an Arwing flight, the chase by the Tyrannosaurus
+|-
+! scope="row" style="text-align: left;" | On this disc
+| Voices of Krystal's message; probably the trailer <code>crap starfox.h4m</code>
+|}
+
+The '''Space World 2001 version''' came three months after the [[E3 2001 version]]. The public could play it on 25 and 26 August 2001 [1]. It is not on the disc, but a few parts of it are.
+
+== The three parts ==
+
+A report of 23 August names a forest stage, a "new space level" and the "T-Rex attack" [2]. A recording from the show floor has all three:
+
+* '''[[ThornTail Hollow]].''' The [[Arwing]] lands on the grass. [[Fox McCloud|Fox]] finds the [[Staff|staff]] and hears the message of [[Krystal]]. Then he meets the sick queen of the EarthWalkers. She speaks the dinosaurs' own language, and he understands only "Ice Mountain".
+* '''An Arwing flight''', see [[Arwing levels]].
+* '''The Tyrannosaurus''' runs after Fox through a corridor with walls of energy.
+
+They were chosen in the mission menu that E3 had seen, now in Japanese. General Pepper has a new briefing: find the queen first.
+
+== Display ==
+
+The portrait of Fox is gone. Health is a row of round emblems, with a star-shaped emblem and a bar for the staff below. The T-shaped panel became a round one with a large A button. The yellow map and the counter for [[Scarab|Scarabs]] stayed.
+
+== What is left of it ==
+
+{| class="wikitable"
+! Part !! Where on the disc !! Certainty
+|-
+| Krystal's message, spoken || <code>streams/TTH/th01g_kr</code> to <code>th01k_kr</code> || Proven: heard in the recording, in this order
+|-
+| The English text of the message || <code>GAMETEXT.bin</code> || Probable: one line is the same as the Japanese subtitle
+|-
+| A silent trailer with the same display || <code>crap starfox.h4m</code> || Probable
+|-
+| The Japanese subtitles || - || No reference found; the disc has newer Japanese texts
+|}
+
+== More ==
+
+* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/spaceworld_2001.md The Space World 2001 version, in detail]
+* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/reconstruction.md The plan to rebuild the earlier versions]
+
+== Sources ==
+
+# Event page, [https://www.nintendoworldreport.com/event/573/space-world-2001 Nintendo World Report]
+# Joe Fletcher, 23 August 2001, [https://nintendoworldreport.com/hands-on-preview/2668/star-fox-adventures-gamecube Nintendo World Report]
+# Disc: <code>crap starfox.h4m</code>, <code>GAMETEXT.bin</code>, <code>streams/TTH</code>, <code>gametext</code>
+# A recording from the show floor and the CD-ROM trailer of 2001
+
+[[Category:The build]]

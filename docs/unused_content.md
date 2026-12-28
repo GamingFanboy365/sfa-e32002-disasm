@@ -157,7 +157,7 @@ What it shows (Proven, seen in the decoded film):
   still to go are at the top.
 
 No date is in the file. The long title and the older display suggest that it was made before the kiosk build (Probable). It is younger than the trailer of E3 2001, which has
-another display again (Probable), see [e3_2001.md](e3_2001.md).
+another display again. The one of this film was at Space World in August 2001 (Probable), see [spaceworld_2001.md](spaceworld_2001.md).
 
 ## The older program
 
