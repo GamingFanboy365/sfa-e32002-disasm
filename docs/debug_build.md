@@ -36,9 +36,11 @@ Confidence is one of:
 
 ## Can it run from this disc?
 
-**Unknown; probably not as it is.** `sys/main.dol` does not contain the name `default.dol`, so the game does not start it.
+**No, not as it is.** `sys/main.dol` does not contain the name `default.dol`, so the game does not start it.
 It also asks for files that are not on the disc: the sound bank `/audio/starfox.poo`, `.pro`, `.sdi` and `.sam`. The disc has two banks,
-`starfoxm` and `starfoxs`, instead. The other data files have the same names but changed in the year between, and no test was made.
+`starfoxm` and `starfoxs`, instead. The other data files have the same names but changed in the year between.
+Started in an emulator from a changed disc image, it prints its set-up messages and then stops on a failed check, before it shows a picture:
+see [debugging.md](debugging.md).
 
 ## Demo front end
 

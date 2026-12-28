@@ -53,6 +53,11 @@ python3 tools/assets.py all
 
 `disc.py` lists and extracts the files of your disc image. `assets.py` decodes objects, maps, text, textures, terrain blocks and sound lists to `assets/`, which git ignores.
 
+## Running it
+
+`tools/emu.py` runs the disc in Dolphin without a screen, plays input scripts, and saves screenshots, the files the game reads and the text it prints. See
+[Running and debugging the game](docs/debugging.md).
+
 ## Documentation
 
 * [Disc layout](docs/disc_layout.md) and [file formats](docs/formats.md)
