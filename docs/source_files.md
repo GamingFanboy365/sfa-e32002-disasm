@@ -1,14 +1,14 @@
 # Source files of the debug executable
 
 The debug executable (`files/default.dol`, see [debug_build.md](debug_build.md)) still passes its source file names to assert,
-sound and allocation calls. That is enough to cut most of its code back into source files. The cuts are in
+sound and allocation calls. Together with the order of the linker, that is enough to cut nearly all of its code back into source files. The cuts are in
 `config/GSAJ01_E3_DBG/splits.txt`; `tools/name_debug.py` makes them from the DOL.
 
-- 876 files cover 2,505,968 bytes of code. 393 have their **original name**; the other 483 are marked *(ours)*.
-- An *(ours)* name of a DLL is only its number (`dll_144.c`). An *(ours)* name of a library file is the one that its functions
-  suggest; no string confirms it.
-- The directories in `splits.txt` (`dll/<number>/`, `dolphin/`, `musyx/`) are ours. The executable gives `track/`, `game/` and
-  `objects/` in a few messages, but not for every file.
+- 993 files cover 2,923,992 of 2,924,636 bytes of code. 393 have their **original name**; the other 600 are marked *(ours)*.
+- An *(ours)* name of a DLL is only its number (`dll_144.c`). An *(ours)* name of an engine file says what its functions do.
+  An *(ours)* name of a library file is the one that its functions suggest. No string confirms any of them.
+- The directories in `splits.txt` (`dll/<number>/`, `dolphin/`, `musyx/`, `metrotrk/`, `msl/`, `runtime/`) are ours. The executable
+  gives `track/`, `game/` and `objects/` in a few messages, but not for every file.
 - Spelling is as in the executable (`DRcollpieace.c`, `mutatedeba.c`).
 
 ## How the limits of a file were found
@@ -18,15 +18,18 @@ sound and allocation calls. That is enough to cut most of its code back into sou
 | A file name in an assert, sound or allocation call | The function is in that file |
 | A shared floating point or text literal | The compiler writes one literal pool per file and the linker keeps the pools in order, so all code between two users of one literal is one file |
 | The table of DLLs at `0x802E8B74` | The init, release and export functions of one DLL are in one file |
-| A function after the last export of a DLL, called only from that DLL | It is a local function of that file: all DLL files start with their first table entry, so the next file has not begun |
+| A function after the last export of a DLL | It belongs to that DLL. All DLL files start with their first table entry (742 of 754), and of the functions between two DLLs that other evidence ties to one side, 624 belong to the first DLL and 1 to the second (`0x80276EDC`) |
+| Turned order in the shipped build | Both builds link the files in the same order, but the shipped one has the functions **inside** a file in reverse. Where the debug address jumps up again, a new file starts |
+| Alignment of the data | The variables of a file start at a multiple of 8 (564 of 567 file changes in `.data`), text inside a file only at a multiple of 4 |
+| The Nintendo 64 game *Dinosaur Planet* | Its engine has the same functions in the same order. Its linker fills every object file up to 16 bytes, which shows the limits there |
 
-Two tests could have proved the method wrong, and did not. No file range contains two different file names (one known case is
-below), and inside every game file the assert line numbers rise from function to function.
+Tests that could have proved the method wrong, and did not:
+
+- No file range contains two different file names (one known case is below).
+- Inside every game file the assert line numbers rise from function to function.
 
 Limits:
 
-- A range covers what is proven. Functions between two ranges that nothing ties to either side are left out
-  (687,272 bytes of code are in no file). An engine file may therefore be a little longer than shown.
 - `.text` (and the exception tables, where a file has them) is split. Data is not: its limits are less certain.
 - `track.c` and `track_dolphin.c` are **one object**. The function at `0x800ACE18` names itself `track.c`, line 6072, and
   those from `0x800B04DC` on name `track_dolphin.c`, from line 222, yet both parts use the same literal pool. One file must include the other; which one
@@ -34,6 +37,22 @@ Limits:
 - For `audio.c`, `curves.c`, `gameplay.c`, `newshadows.c`, `intersect.c`, `anim.c`, `expgfx.c` and `objects.c` some or all of the
   evidence is a message that starts with the file name, not an assert.
 - Messages such as "SEQOBJ.c" and "USEOBJ.c" were not used. The same text is in several DLLs, so it was copied with the code.
+- The limits of `libultra.c`, of the MetroTRK files and of the C library files are **Probable**. They rest on the order and the calls
+  of the functions, not on a file name.
+
+### Code in no file
+
+These 644 bytes lie between two files, and nothing proves which one they belong to:
+
+| Code | Size | What it is | Why it is open |
+|---|---|---|---|
+| 0x80068DFC-0x80068E00 | 4 | empty function that the main loop calls after each frame | Not `camera.c` by the limits in *Dinosaur Planet*; probably the start-up file, but no other code of that file is here |
+| 0x800A58BC-0x800A58D0 | 20 | writes three zeros for the texture cache display | `tex_dolphin.c` or `dyntex.c`; no data of its own |
+| 0x800C8504-0x800C8510 | 12 | three empty stand-ins, two of them for Nintendo 64 functions | Between `savecard.c` and `timer.c`; no data |
+| 0x8017C358-0x8017C3A4 | 76 | two small functions for the picture area | Not `dimenuitems.c` by the alignment of its variables; `listcode.c` or a file of its own |
+| 0x8018F2F8-0x8018F42C | 308 | end of frame for the performance meter | Uses only variables of `diprof.c`, which lies elsewhere |
+| 0x8018FBB8-0x8018FBFC | 68 | one debug function | Not `gamemonitor.c` by the alignment of its text; `debugtext.c` or a file of its own |
+| 0x80190F7C-0x80191018 | 156 | debug print function without output | `debugtext.c`, `crashscreen.c` or a file of its own |
 
 ## Counterparts in the shipped build
 
@@ -49,6 +68,10 @@ and the name of the first object in `OBJECTS.bin` that uses it.
 
 The names were not used to match the code, so their agreement checks the match: `DIMlavasmash.c` falls on `DIMLavaSmash`,
 `WCfloortile.c` on `WCFloorTile`, `DRshackle.c` on `DR_Shackle`.
+
+For the DLLs without a file name, the last column of their table gives the DLL number and name in the Nintendo 64 game *Dinosaur Planet*
+(names from the `dplanet-disasm` project). Both games have their DLLs in nearly the same order; numbers of exports, constants,
+strings and calls were compared, and only clear matches are listed. All these pairs are **Probable**.
 
 ### Files that may have been cut
 
@@ -86,42 +109,94 @@ Confidence: **No reference found**. A renamed and rewritten object would look th
 
 | File | Code | Size | Assert lines |
 |---|---|---|---|
-| `audio.c` | 0x80067770-0x80068D3C | 5,580 |  |
+| `AmcExi2Comm.c` (ours) | 0x8005AE10-0x8005B46C | 1,628 |  |
+| `__init_cpp_exceptions.cpp` (ours) | 0x8005BCA4-0x8005BD20 | 124 |  |
+| `fastmath_area.c` (ours) | 0x80063E94-0x80065224 | 5,008 |  |
+| `lfxload.c` (ours) | 0x80065224-0x80065354 | 304 |  |
+| `animdecode.c` (ours) | 0x80065354-0x8006719C | 7,752 |  |
+| `seqtoggle.c` (ours) | 0x8006719C-0x800671CC | 48 |  |
+| `actions.c` (ours) | 0x800671CC-0x80067484 | 696 |  |
+| `audio.c` | 0x80067484-0x80068DFC | 6,520 |  |
+| `camera.c` (ours) | 0x80068E00-0x8006B9DC | 11,228 |  |
+| `curve.c` (ours) | 0x8006B9DC-0x8006D0E8 | 5,900 |  |
+| `voxmaps.c` (ours) | 0x8006D0E8-0x800702AC | 12,740 |  |
+| `stack.c` (ours) | 0x800702AC-0x800704F0 | 580 |  |
+| `bitstream.c` (ours) | 0x800704F0-0x800705D8 | 232 |  |
+| `list.c` (ours) | 0x800705D8-0x800706E8 | 272 |  |
 | `sparsearray.c` | 0x800706E8-0x80070B18 | 1,072 | 43-228 |
-| `front.c` | 0x80073928-0x8007410C | 2,020 | 300-355 |
+| `dll.c` (ours) | 0x80070B18-0x80070FD8 | 1,216 |  |
+| `fonts.c` (ours) | 0x80070FD8-0x80073928 | 10,576 |  |
+| `front.c` | 0x80073928-0x80074278 | 2,384 | 300-355 |
+| `pad.c` (ours) | 0x80074278-0x80074ED8 | 3,168 |  |
+| `dvdfile.c` (ours) | 0x80074ED8-0x800750AC | 468 |  |
 | `light.c` | 0x800750AC-0x800777D8 | 10,028 | 124-1853 |
-| `main.c` | 0x800781D4-0x80079C40 | 6,764 | 937-937 |
-| `mm_dolphin.c` | 0x8007B3A4-0x8007B580 | 476 | 322-322 |
-| `models_dolphin.c` | 0x8007C5B4-0x800816B4 | 20,736 | 164-3643 |
-| `SKNControl.c` | 0x800816B4-0x80081994 | 736 | 135-252 |
-| `objects.c` | 0x80082854-0x8008607C | 14,376 | 1202-3487 |
-| `objanim.c` | 0x800860E0-0x8008820C | 8,492 | 131-936 |
+| `loader.c` (ours) | 0x800777D8-0x80077CA8 | 1,232 |  |
+| `main.c` | 0x80077CA8-0x80079E58 | 8,624 | 937-937 |
+| `maths.c` (ours) | 0x80079E58-0x8007B0FC | 4,772 |  |
+| `vector.c` (ours) | 0x8007B0FC-0x8007B3A4 | 680 |  |
+| `mm_dolphin.c` | 0x8007B3A4-0x8007C57C | 4,568 | 322-322 |
+| `models_dolphin.c` | 0x8007C57C-0x800816B4 | 20,792 | 164-3643 |
+| `SKNControl.c` | 0x800816B4-0x80081DB4 | 1,792 | 135-252 |
+| `objects.c` | 0x80081DB4-0x800860E0 | 17,196 | 1202-3487 |
+| `objanim.c` | 0x800860E0-0x80088230 | 8,528 | 131-936 |
 | `objhits.c` | 0x80088230-0x8009063C | 33,804 | 692-4939 |
+| `objtypes.c` (ours) | 0x8009063C-0x80090DA8 | 1,900 |  |
+| `objmsg.c` (ours) | 0x80090DA8-0x80091264 | 1,212 |  |
 | `objlib.c` | 0x80091264-0x800927D4 | 5,488 | 43-833 |
-| `expr.c` | 0x800927D4-0x800946C4 | 7,920 | 1025-1072 |
-| `objprint.c` | 0x8009471C-0x80096AFC | 9,184 | 599-2014 |
-| `objprint_dolphin.c` | 0x80096B30-0x800993E0 | 10,416 | 262-1750 |
-| `pi_dolphin.c` | 0x80099548-0x8009E088 | 19,264 | 1084-3549 |
-| `rcp_dolphin.c` | 0x8009FC44-0x8009FE30 | 492 | 1337-1369 |
-| `shader.c` | 0x800A138C-0x800A3270 | 7,908 | 260-1543 |
-| `lightmap.c` | 0x800A32DC-0x800A427C | 4,000 | 157-644 |
-| `tex_dolphin.c` | 0x800A47FC-0x800A48EC | 240 | 198-201 |
-| `track.c` with `track_dolphin.c` | 0x800A7B44-0x800B2394 | 43,088 | 6072-6072 |
+| `expr.c` | 0x800927D4-0x8009471C | 8,008 | 1025-1072 |
+| `objprint.c` | 0x8009471C-0x80096B30 | 9,236 | 599-2014 |
+| `objprint_dolphin.c` | 0x80096B30-0x8009942C | 10,492 | 262-1750 |
+| `pi_dolphin.c` | 0x8009942C-0x8009E320 | 20,212 | 1084-3549 |
+| `rcp_dolphin.c` | 0x8009E320-0x8009FE9C | 7,036 | 1337-1369 |
+| `route.c` (ours) | 0x8009FE9C-0x800A0C5C | 3,520 |  |
+| `zlib.c` (ours) | 0x800A0C5C-0x800A11D4 | 1,400 |  |
+| `shader.c` | 0x800A11D4-0x800A32DC | 8,456 | 260-1543 |
+| `lightmap.c` | 0x800A32DC-0x800A46F8 | 5,148 | 157-644 |
+| `tex_dolphin.c` | 0x800A46F8-0x800A58BC | 4,548 | 198-201 |
+| `dyntex.c` (ours) | 0x800A58D0-0x800A6770 | 3,744 |  |
+| `track.c` with `track_dolphin.c` | 0x800A6770-0x800B2394 | 48,164 | 6072-6072 |
 | `newshadows.c` | 0x800B2394-0x800B4BEC | 10,328 |  |
+| `pixelblend.c` (ours) | 0x800B4BEC-0x800B4BF0 | 4 |  |
 | `intersect.c` | 0x800B4BF0-0x800BD2C4 | 34,516 | 2545-3272 |
-| `maketex.c` | 0x800BD2C4-0x800BEF64 | 7,328 | 521-1117 |
+| `maketex.c` | 0x800BD2C4-0x800BF0E4 | 7,712 | 521-1117 |
+| `footprints.c` (ours) | 0x800BF0E4-0x800BF4AC | 968 |  |
+| `screenmode.c` (ours) | 0x800BF4AC-0x800BF5B4 | 264 |  |
+| `perspective.c` (ours) | 0x800BF5B4-0x800BF7B8 | 516 |  |
+| `ortho.c` (ours) | 0x800BF7B8-0x800BF920 | 360 |  |
+| `normalize.c` (ours) | 0x800BF920-0x800BF9AC | 140 |  |
+| `mtxutil.c` (ours) | 0x800BF9AC-0x800BFBF0 | 580 |  |
+| `libultra.c` (ours) | 0x800BFBF0-0x800BFC98 | 168 |  |
+| `tevmodes.c` (ours) | 0x800BFC98-0x800C6B6C | 28,372 |  |
+| `savecard.c` (ours) | 0x800C6B6C-0x800C8504 | 6,552 |  |
 | `timer.c` | 0x800C8510-0x800C8760 | 592 | 38-118 |
-| `anim.c` | 0x800C87BC-0x800D138C | 35,792 | 702-4045 |
-| `listcode.c` | 0x8017BFFC-0x8017C278 | 636 | 90-90 |
-| `perform_viewer.c` | 0x8018F42C-0x8018F494 | 104 | 135-135 |
-| `fox.c` | 0x80191E5C-0x801A8904 | 92,840 | 3326-17223 |
+| `anim.c` | 0x800C8760-0x800D17D0 | 36,976 | 702-4045 |
+| `diprof.c` (ours) | 0x80179B60-0x8017A870 | 3,344 |  |
+| `dimenu.c` (ours) | 0x8017A870-0x8017BFFC | 6,028 |  |
+| `listcode.c` | 0x8017BFFC-0x8017C358 | 860 | 90-90 |
+| `dimenuitems.c` (ours) | 0x8017C3A4-0x8017FAC8 | 14,116 |  |
+| `objecteditor.c` (ours) | 0x8017FAC8-0x80184B0C | 20,548 |  |
+| `mapeditor.c` (ours) | 0x80184B0C-0x80186D74 | 8,808 |  |
+| `hiteditor.c` (ours) | 0x80186D74-0x8018A9E0 | 15,468 |  |
+| `objseqeditor.c` (ours) | 0x8018A9E0-0x8018BCC4 | 4,836 |  |
+| `trackviewer.c` (ours) | 0x8018BCC4-0x8018BE0C | 328 |  |
+| `textureviewer.c` (ours) | 0x8018BE0C-0x8018CA68 | 3,164 |  |
+| `modelviewer.c` (ours) | 0x8018CA68-0x8018E3F8 | 6,544 |  |
+| `memoryviewer.c` (ours) | 0x8018E3F8-0x8018EE44 | 2,636 |  |
+| `debugkeys.c` (ours) | 0x8018EE44-0x8018F2F8 | 1,204 |  |
+| `perform_viewer.c` | 0x8018F42C-0x8018F8DC | 1,200 | 135-135 |
+| `gamemonitor.c` (ours) | 0x8018F8DC-0x8018FBB8 | 732 |  |
+| `debugtext.c` (ours) | 0x8018FBFC-0x80190F7C | 4,992 |  |
+| `crashscreen.c` (ours) | 0x80191018-0x80191E3C | 3,620 |  |
+| `fox.c` | 0x80191E3C-0x801A9128 | 94,956 | 3326-17223 |
 | `template.c` | 0x801B61A4-0x801B6294 | 240 | 226-226 |
 | `sharpClaw.c` | 0x801B6294-0x801B6B1C | 2,184 | 513-514 |
+| `guardClaw.c` (ours) | 0x801B6B1C-0x801B6FA4 | 1,160 |  |
 | `robotPatrol.c` | 0x801B6FA4-0x801B7550 | 1,452 | 321-321 |
 | `mikadalon.c` | 0x801B7550-0x801B7EF8 | 2,472 | 382-382 |
+| `wb.c` (ours) | 0x801B7EF8-0x801B84C4 | 1,484 |  |
 | `mutatedeba.c` | 0x801B84C4-0x801B87D4 | 784 | 279-291 |
 
-`fox.c` is the player object. Its asserts reach line 17223, the highest of any file here. `template.c`, `sharpClaw.c`, `robotPatrol.c`, `mikadalon.c` and `mutatedeba.c` are enemy types that share DLL 0x0CF, which
+`fox.c` is the player object. Its asserts reach line 17223, the highest of any file here. `template.c`, `sharpClaw.c`, `guardClaw.c`, `robotPatrol.c`, `mikadalon.c`, `wb.c` and `mutatedeba.c` are enemy types that share DLL 0x0CF, which
 chooses one of them when the object is created.
 
 ## DLLs with their original file name
@@ -140,14 +215,14 @@ chooses one of them when the object is created.
 | 0x02E | `pickup.c` | 0x8012F578-0x8012FB7C | 1,540 | 137-137 | 0x02F |
 | 0x060 | `modanimeflash1.c` | 0x8012FB7C-0x8012FF9C | 1,056 | 83-83 | 0x05C |
 | 0x081 | `modcloudrunner2.c` | 0x8013B838-0x8013BD50 | 1,304 | 84-84 | 0x07D |
-| 0x0C9 | `camcontrol.c` | 0x80152FF4-0x801553BC | 9,160 | 740-787 | no counterpart identified |
+| 0x0C9 | `camcontrol.c` | 0x80152FF4-0x801553C4 | 9,168 | 740-787 | no counterpart identified |
 | 0x04B | `attention.c` | 0x80157AA4-0x80158B68 | 4,292 | 296-296 | 0x046 |
 | 0x04C | `firstperson.c` | 0x8015912C-0x8015A6AC | 5,504 | 202-202 | 0x047 |
 | 0x019 | `baddieControl.c` | 0x80161DA8-0x80163F04 | 8,540 | 1155-1472 | 0x019 |
 | 0x032 | `n_POST.c` | 0x801660E4-0x80166634 | 1,360 |  | no counterpart identified |
 | 0x037 | `n_options.c` | 0x80169150-0x8016B948 | 10,232 | 672-695 | no counterpart identified |
 | 0x038 | `n_pausemenu.c` | 0x8016B948-0x8016C2B4 | 2,412 | 157-162 | no counterpart identified |
-| 0x03B | `commandmenu.c` | 0x8016CDB0-0x80173438 | 26,248 | 1786-4707 | no counterpart identified |
+| 0x03B | `commandmenu.c` | 0x8016CDB0-0x80173484 | 26,324 | 1786-4707 | no counterpart identified |
 | 0x040 | `picmenu.c` | 0x80173A5C-0x80174D74 | 4,888 | 266-314 | no counterpart identified |
 | 0x041 | `control.c` | 0x80174D74-0x801758CC | 2,904 | 254-272 | no counterpart identified |
 | 0x047 | `swaphollow.c` | 0x80179668-0x80179A48 | 992 | 65-114 | no counterpart identified |
@@ -326,7 +401,7 @@ chooses one of them when the object is created.
 | 0x187 | `DFlog.c` | 0x80270724-0x802725A8 | 7,812 | 844-861 | 0x18E `DFlog` |
 | 0x29B | `DRearthwalk.c` | 0x802725A8-0x80274ECC | 10,532 | 485-1108 | no counterpart identified |
 | 0x2E0 | `BWlog.c` | 0x80274ECC-0x80276EDC | 8,208 | 634-1020 | no counterpart identified |
-| 0x2A3 | `CRsnowbike.c` | 0x80276F88-0x8027AB4C | 15,300 | 425-2099 | 0x29D `CRSnowBike` (by name) |
+| 0x2A3 | `CRsnowbike.c` | 0x80276EDC-0x8027AB4C | 15,472 | 425-2099 | 0x29D `CRSnowBike` (by name) |
 | 0x29C | `DRcloudrunner.c` | 0x8027AB4C-0x8027D968 | 11,804 | 405-1641 | 0x2A0 `DR_CloudRunner` (by name) |
 | 0x238 | `deaddino.c` | 0x8027F0F0-0x8027F844 | 1,876 | 201-264 | 0x227 (by position) |
 | 0x239 | `laser.c` | 0x8027F844-0x802805E4 | 3,488 | 146-298 | 0x228 `WM_LaserBeam` |
@@ -412,484 +487,508 @@ chooses one of them when the object is created.
 
 ## DLLs without a file name
 
-| DLL | Code | Size | Shipped build |
-|---|---|---|---|
-| 0x002 | 0x800D5BB0-0x800D8180 | 9,680 | 0x006 |
-| 0x003 | 0x800D8180-0x800D8370 | 496 | 0x007 (by position) |
-| 0x004 | 0x800D8370-0x800D9638 | 4,808 | 0x008 (by position) |
-| 0x005 | 0x800D9638-0x800D99A8 | 880 | 0x009 (by position) |
-| 0x011 | 0x800D99A8-0x800DB40C | 6,756 | no counterpart identified |
-| 0x008 | 0x800E5F70-0x800E9FB4 | 16,452 | 0x00C (by position) |
-| 0x009 | 0x800E9FB4-0x800E9FCC | 24 | 0x00D |
-| 0x00A | 0x800EAD44-0x800F7ED0 | 53,644 | 0x00E |
-| 0x01A | 0x800F7ED0-0x800FBB28 | 15,448 | 0x01A |
-| 0x01B | 0x800FBB28-0x800FFED0 | 17,320 | 0x01B |
-| 0x01D | 0x801022A0-0x801057C0 | 13,600 | 0x01D |
-| 0x01E | 0x801057C0-0x80106B30 | 4,976 | 0x01E |
-| 0x01F | 0x80106B30-0x80107DBC | 4,748 | 0x01F |
-| 0x020 | 0x80107DBC-0x8010A14C | 9,104 | 0x020 |
-| 0x021 | 0x8010A14C-0x8010BB64 | 6,680 | 0x021 |
-| 0x022 | 0x8010BB64-0x8010D490 | 6,444 | 0x022 |
-| 0x023 | 0x8010D490-0x8010F768 | 8,920 | 0x023 |
-| 0x024 | 0x8010F768-0x8011071C | 4,020 | 0x024 |
-| 0x025 | 0x8011071C-0x801116C0 | 4,004 | 0x025 |
-| 0x027 | 0x801116C0-0x80112F90 | 6,352 | 0x027 |
-| 0x029 | 0x80112F90-0x80114288 | 4,856 | 0x029 |
-| 0x028 | 0x80114288-0x801154FC | 4,724 | 0x028 |
-| 0x02A | 0x80115B60-0x801169B4 | 3,668 | 0x02A |
-| 0x02B | 0x801169B4-0x801184FC | 6,984 | 0x02B |
-| 0x02C | 0x801184FC-0x8011AF34 | 10,808 | 0x02C |
-| 0x015 | 0x8011AF34-0x8011BD20 | 3,564 | 0x016 |
-| 0x00C | 0x8011DBFC-0x8011DCC8 | 204 | no counterpart identified |
-| 0x00E | 0x8011DCC8-0x8011E200 | 1,336 | no counterpart identified |
-| 0x00F | 0x8011E200-0x8011FD74 | 7,028 | no counterpart identified |
-| 0x010 | 0x8011FD74-0x8011FDA8 | 52 | no counterpart identified |
-| 0x012 | 0x8011FDA8-0x8012436C | 17,860 | no counterpart identified |
-| 0x014 | 0x8012AB08-0x8012CF08 | 9,216 | 0x015 |
-| 0x030 | 0x8012E6F8-0x8012F00C | 2,324 | no counterpart identified |
-| 0x017 | 0x8012F00C-0x8012F3A4 | 920 | no counterpart identified |
-| 0x00D | 0x8012F3A4-0x8012F578 | 468 | no counterpart identified |
-| 0x061 | 0x8012FF9C-0x80130564 | 1,480 | 0x05D |
-| 0x062 | 0x80130564-0x801317B0 | 4,684 | 0x05E |
-| 0x063 | 0x801317B0-0x80131C38 | 1,160 | 0x05F |
-| 0x064 | 0x80131C38-0x801320C0 | 1,160 | 0x060 |
-| 0x065 | 0x801320C0-0x80132554 | 1,172 | 0x061 |
-| 0x066 | 0x80132554-0x80132A48 | 1,268 | 0x062 |
-| 0x067 | 0x80132A48-0x80132FF8 | 1,456 | 0x063 |
-| 0x068 | 0x80132FF8-0x801335D4 | 1,500 | 0x064 |
-| 0x069 | 0x801335D4-0x80133B5C | 1,416 | 0x065 |
-| 0x06A | 0x80133B5C-0x80134474 | 2,328 | 0x066 |
-| 0x06B | 0x80134474-0x801348B4 | 1,088 | 0x067 |
-| 0x06C | 0x801348B4-0x80134DEC | 1,336 | 0x068 |
-| 0x0AA | 0x80134DEC-0x8013534C | 1,376 | 0x0A6 |
-| 0x06D | 0x8013534C-0x801359D8 | 1,676 | 0x069 |
-| 0x06E | 0x801359D8-0x80135D5C | 900 | 0x06A |
-| 0x06F | 0x80135D5C-0x801361D0 | 1,140 | 0x06B |
-| 0x05F | 0x801361D0-0x801361F4 | 36 | no counterpart identified |
-| 0x070 | 0x801361F4-0x8013678C | 1,432 | 0x06C |
-| 0x071 | 0x8013678C-0x80136C34 | 1,192 | 0x06D |
-| 0x072 | 0x80136C34-0x80136F7C | 840 | 0x06E |
-| 0x073 | 0x80136F7C-0x80136FA0 | 36 | 0x06F |
-| 0x074 | 0x80136FA0-0x801372E8 | 840 | 0x070 |
-| 0x075 | 0x801372E8-0x80137630 | 840 | 0x071 |
-| 0x076 | 0x80137630-0x80137F20 | 2,288 | 0x072 |
-| 0x077 | 0x80137F20-0x80138758 | 2,104 | 0x073 |
-| 0x078 | 0x80138758-0x80138C94 | 1,340 | 0x074 |
-| 0x079 | 0x80138C94-0x801390E0 | 1,100 | 0x075 |
-| 0x07A | 0x801390E0-0x80139718 | 1,592 | 0x076 |
-| 0x07B | 0x80139718-0x80139CC4 | 1,452 | 0x077 |
-| 0x07C | 0x80139CC4-0x8013A194 | 1,232 | 0x078 |
-| 0x07D | 0x8013A194-0x8013A4F0 | 860 | 0x079 |
-| 0x07E | 0x8013A4F0-0x8013A84C | 860 | 0x07A |
-| 0x07F | 0x8013A84C-0x8013AE2C | 1,504 | 0x07B |
-| 0x080 | 0x8013AE2C-0x8013B838 | 2,572 | 0x07C |
-| 0x082 | 0x8013BD50-0x8013C3F4 | 1,700 | 0x07E |
-| 0x083 | 0x8013C3F4-0x8013CAEC | 1,784 | 0x07F |
-| 0x084 | 0x8013CAEC-0x8013CF84 | 1,176 | 0x080 |
-| 0x085 | 0x8013CF84-0x8013D394 | 1,040 | 0x081 |
-| 0x086 | 0x8013D394-0x8013D954 | 1,472 | 0x082 |
-| 0x087 | 0x8013D954-0x8013DCB8 | 868 | 0x083 |
-| 0x088 | 0x8013DCB8-0x8013E388 | 1,744 | 0x084 |
-| 0x089 | 0x8013E388-0x8013E934 | 1,452 | 0x085 |
-| 0x08A | 0x8013E934-0x8013EFDC | 1,704 | 0x086 |
-| 0x08B | 0x8013EFDC-0x8013F680 | 1,700 | 0x087 |
-| 0x08C | 0x8013F680-0x8013FDDC | 1,884 | 0x088 |
-| 0x08D | 0x8013FDDC-0x801401DC | 1,024 | 0x089 |
-| 0x08E | 0x801401DC-0x80140628 | 1,100 | 0x08A |
-| 0x08F | 0x80140628-0x80140A38 | 1,040 | 0x08B |
-| 0x090 | 0x80140A38-0x80140E84 | 1,100 | 0x08C |
-| 0x091 | 0x80140E84-0x801410B4 | 560 | 0x08D |
-| 0x092 | 0x801410B4-0x80141734 | 1,664 | 0x08E |
-| 0x093 | 0x80141734-0x80141E3C | 1,800 | 0x08F |
-| 0x094 | 0x80141E3C-0x8014298C | 2,896 | 0x090 |
-| 0x095 | 0x8014298C-0x8014312C | 1,952 | 0x091 |
-| 0x096 | 0x8014312C-0x80143574 | 1,096 | 0x092 |
-| 0x097 | 0x80143574-0x80143C54 | 1,760 | 0x093 |
-| 0x098 | 0x80143C54-0x801442BC | 1,640 | 0x094 |
-| 0x099 | 0x801442BC-0x801447B4 | 1,272 | 0x095 |
-| 0x09A | 0x801447B4-0x80144B40 | 908 | 0x096 |
-| 0x09B | 0x80144B40-0x80145038 | 1,272 | 0x097 |
-| 0x09C | 0x80145038-0x8014543C | 1,028 | 0x098 |
-| 0x09D | 0x8014543C-0x80145834 | 1,016 | 0x099 |
-| 0x09E | 0x80145834-0x80145D2C | 1,272 | 0x09A |
-| 0x09F | 0x80145D2C-0x801461F4 | 1,224 | 0x09B |
-| 0x0A0 | 0x801461F4-0x801466EC | 1,272 | 0x09C |
-| 0x0A1 | 0x801466EC-0x80147124 | 2,616 | 0x09D |
-| 0x0A2 | 0x80147124-0x80147660 | 1,340 | 0x09E |
-| 0x0A3 | 0x80147660-0x80147BAC | 1,356 | 0x09F |
-| 0x0A4 | 0x80147BAC-0x801480AC | 1,280 | 0x0A0 |
-| 0x0A5 | 0x801480AC-0x801485E8 | 1,340 | 0x0A1 |
-| 0x0A6 | 0x801485E8-0x80148BFC | 1,556 | 0x0A2 |
-| 0x0A7 | 0x80148BFC-0x8014908C | 1,168 | 0x0A3 |
-| 0x0A8 | 0x8014908C-0x801495C8 | 1,340 | 0x0A4 |
-| 0x0A9 | 0x801495C8-0x80149A8C | 1,220 | 0x0A5 |
-| 0x0AB | 0x80149A8C-0x80149A98 | 12 | 0x0A7 |
-| 0x0AC | 0x80149A98-0x8014A0FC | 1,636 | 0x0A8 |
-| 0x0AD | 0x8014A0FC-0x8014A858 | 1,884 | 0x0A9 |
-| 0x0AE | 0x8014A858-0x8014ADE0 | 1,416 | 0x0AA |
-| 0x0AF | 0x8014ADE0-0x8014B300 | 1,312 | 0x0AB |
-| 0x0B0 | 0x8014B300-0x8014B820 | 1,312 | 0x0AC |
-| 0x0B1 | 0x8014B820-0x8014BAA8 | 648 | 0x0AD |
-| 0x0B2 | 0x8014BAA8-0x8014BAB8 | 16 | no counterpart identified |
-| 0x0B3 | 0x8014BAB8-0x8014C038 | 1,408 | no counterpart identified |
-| 0x0B4 | 0x8014C038-0x8014C484 | 1,100 | no counterpart identified |
-| 0x0B5 | 0x8014C484-0x8014CDBC | 2,360 | no counterpart identified |
-| 0x0B6 | 0x8014CDBC-0x8014D2EC | 1,328 | no counterpart identified |
-| 0x0B7 | 0x8014D2EC-0x8014D7B8 | 1,228 | no counterpart identified |
-| 0x0B8 | 0x8014D7B8-0x8014DF38 | 1,920 | no counterpart identified |
-| 0x0BA | 0x8014DF38-0x8014E438 | 1,280 | no counterpart identified |
-| 0x0BF | 0x8014E438-0x8014E9F0 | 1,464 | no counterpart identified |
-| 0x0C0 | 0x8014E9F0-0x8014EF48 | 1,368 | no counterpart identified |
-| 0x0C1 | 0x8014EF48-0x8014F47C | 1,332 | no counterpart identified |
-| 0x0BB | 0x8014F47C-0x8014F7CC | 848 | no counterpart identified |
-| 0x0BC | 0x8014F7CC-0x8014FB90 | 964 | no counterpart identified |
-| 0x0B9 | 0x8014FB90-0x8014FFFC | 1,132 | no counterpart identified |
-| 0x0BD | 0x8014FFFC-0x80150434 | 1,080 | no counterpart identified |
-| 0x0BE | 0x80150434-0x80150748 | 788 | no counterpart identified |
-| 0x0C2 | 0x80150748-0x80150CE8 | 1,440 | no counterpart identified |
-| 0x0C3 | 0x80150CE8-0x801511CC | 1,252 | no counterpart identified |
-| 0x0C4 | 0x801511CC-0x80151BDC | 2,576 | no counterpart identified |
-| 0x0C5 | 0x80151BDC-0x8015257C | 2,464 | no counterpart identified |
-| 0x0C6 | 0x8015257C-0x801528B4 | 824 | no counterpart identified |
-| 0x0C7 | 0x801528B4-0x80152BFC | 840 | no counterpart identified |
-| 0x0C8 | 0x80152BFC-0x80152FF4 | 1,016 | no counterpart identified |
-| 0x04A | 0x801553C4-0x80157AA4 | 9,952 | 0x045 |
-| 0x04D | 0x80158B68-0x8015912C | 1,476 | 0x048 (by position) |
-| 0x04E | 0x8015A6AC-0x8015AA2C | 896 | 0x049 |
-| 0x050 | 0x8015AA2C-0x8015B5CC | 2,976 | 0x04B |
-| 0x04F | 0x8015B5CC-0x8015D7C8 | 8,700 | 0x04A |
-| 0x051 | 0x8015D7C8-0x8015E4C4 | 3,324 | 0x04C |
-| 0x052 | 0x8015E4C4-0x8015E9A0 | 1,244 | 0x04D |
-| 0x053 | 0x8015E9A0-0x8015F0B8 | 1,816 | 0x04E |
-| 0x054 | 0x8015F0B8-0x8015F124 | 108 | 0x04F |
-| 0x055 | 0x8015F124-0x8015F648 | 1,316 | 0x050 |
-| 0x056 | 0x8015F648-0x801603F0 | 3,496 | 0x051 |
-| 0x057 | 0x801603F0-0x80160630 | 576 | 0x052 |
-| 0x058 | 0x80160630-0x801607F8 | 456 | 0x053 |
-| 0x059 | 0x801607F8-0x801609EC | 500 | 0x054 |
-| 0x05A | 0x801609EC-0x80160E88 | 1,180 | 0x055 |
-| 0x05B | 0x80160E88-0x80161158 | 720 | 0x056 |
-| 0x05C | 0x80161158-0x8016171C | 1,476 | 0x057 |
-| 0x05D | 0x8016171C-0x801618BC | 416 | 0x058 |
-| 0x05E | 0x801618BC-0x80161DA8 | 1,260 | no counterpart identified |
-| 0x02D | 0x80163F04-0x80165A40 | 6,972 | no counterpart identified |
-| 0x02F | 0x80165A40-0x801660E4 | 1,700 | no counterpart identified |
-| 0x033 | 0x80166634-0x80166AB8 | 1,156 | no counterpart identified |
-| 0x034 | 0x80166AB8-0x801670D4 | 1,564 | no counterpart identified |
-| 0x035 | 0x801670D4-0x80168B3C | 6,760 | no counterpart identified |
-| 0x036 | 0x80168B3C-0x80169150 | 1,556 | no counterpart identified |
-| 0x039 | 0x8016C2B4-0x8016CDB0 | 2,812 | no counterpart identified |
-| 0x03F | 0x80173484-0x80173A5C | 1,496 | no counterpart identified |
-| 0x03E | 0x801758CC-0x801759EC | 288 | no counterpart identified |
-| 0x042 | 0x801759EC-0x80177AF4 | 8,456 | no counterpart identified |
-| 0x031 | 0x80177AF4-0x80178558 | 2,660 | no counterpart identified |
-| 0x043 | 0x80178558-0x80178740 | 488 | no counterpart identified |
-| 0x044 | 0x80178740-0x80178D10 | 1,488 | no counterpart identified |
-| 0x045 | 0x80178D10-0x80179650 | 2,368 | no counterpart identified |
-| 0x046 | 0x80179650-0x80179668 | 24 | no counterpart identified |
-| 0x049 | 0x80179A48-0x80179B08 | 192 | no counterpart identified |
-| 0x048 | 0x80179B08-0x80179B10 | 8 | no counterpart identified |
-| 0x0CF | 0x801B110C-0x801B4054 | 12,104 | no counterpart identified |
-| 0x0D5 | 0x801C1754-0x801C194C | 504 | 0x0D2 `CannonClaw` |
-| 0x0DA | 0x801C637C-0x801C687C | 1,280 | no counterpart identified |
-| 0x0DD | 0x801C88D4-0x801C8A8C | 440 | 0x0DF `GCbaddieShield` |
-| 0x0CC | 0x801C8A8C-0x801C8AC4 | 56 | no counterpart identified |
-| 0x0CE | 0x801C8E88-0x801C8FD8 | 336 | no counterpart identified |
-| 0x0E7 | 0x801CE9AC-0x801CF0FC | 1,872 | 0x0EA `icebeam` |
-| 0x12A | 0x801CF0FC-0x801D0F88 | 7,820 | no counterpart identified |
-| 0x0EB | 0x801D1DA8-0x801D20AC | 772 | 0x0EF `checkpoint4` |
-| 0x0FC | 0x801D20AC-0x801D246C | 960 | no counterpart identified |
-| 0x0ED | 0x801D25A8-0x801D26B4 | 268 | no counterpart identified |
-| 0x0EE | 0x801D26B4-0x801D2840 | 396 | no counterpart identified |
-| 0x0EC | 0x801D2840-0x801D296C | 300 | no counterpart identified |
-| 0x0EF | 0x801D296C-0x801D2998 | 44 | no counterpart identified |
-| 0x0F2 | 0x801D4ACC-0x801D4F3C | 1,136 | 0x0F5 `EffectBox` |
-| 0x0F4 | 0x801D6964-0x801D7110 | 1,964 | 0x0F7 `MMP_WarpPoint` |
-| 0x0F5 | 0x801D7110-0x801D79C0 | 2,224 | 0x0F8 `InvHit` |
-| 0x0F6 | 0x801D79C0-0x801D7C40 | 640 | 0x0F9 `iceblast` |
-| 0x0F8 | 0x801D7E68-0x801D8D34 | 3,788 | 0x0FB `CFCageDoor` |
-| 0x0FA | 0x801D9550-0x801D9948 | 1,016 | 0x0FD `Area` (by position) |
-| 0x0FD | 0x801D9948-0x801D9E34 | 1,260 | 0x0FF `LevelName` |
-| 0x0FF | 0x801DA250-0x801DA4C4 | 628 | 0x101 `InvisibleHitSwi` |
-| 0x113 | 0x801DB2E4-0x801DB8C0 | 1,500 | 0x115 `MMP_Bridge` (by position) |
-| 0x115 | 0x801DBA08-0x801DBEB8 | 1,200 | 0x117 `CFPowerLock` |
-| 0x116 | 0x801DBEB8-0x801DC334 | 1,148 | 0x118 `BossDrakor_sequ` |
-| 0x117 | 0x801DC334-0x801DC738 | 1,028 | 0x119 `CAMERAnewseqobj` |
-| 0x118 | 0x801DC738-0x801DCB28 | 1,008 | 0x11A `IMMultiSeq` |
-| 0x119 | 0x801DCB28-0x801DCF84 | 1,116 | 0x11B |
-| 0x11A | 0x801DCF84-0x801DD200 | 636 | 0x11C `WM_Column` |
-| 0x11C | 0x801DDB38-0x801DE030 | 1,272 | no counterpart identified |
-| 0x11E | 0x801DF71C-0x801E01A8 | 2,700 | no counterpart identified |
-| 0x11F | 0x801E01A8-0x801E222C | 8,324 | no counterpart identified |
-| 0x120 | 0x801E222C-0x801E2684 | 1,112 | no counterpart identified |
-| 0x101 | 0x801E2684-0x801E2A20 | 924 | 0x103 |
-| 0x102 | 0x801E2A20-0x801E2E00 | 992 | 0x104 |
-| 0x105 | 0x801E3AF0-0x801E3D20 | 560 | no counterpart identified |
-| 0x106 | 0x801E3D20-0x801E3F6C | 588 | no counterpart identified |
-| 0x107 | 0x801E4670-0x801E4E1C | 1,964 | 0x10A `CurveFish` |
-| 0x10C | 0x801E9A04-0x801E9A30 | 44 | no counterpart identified |
-| 0x10D | 0x801E9A30-0x801EA074 | 1,604 | no counterpart identified |
-| 0x112 | 0x801EA074-0x801EA574 | 1,280 | 0x114 `PortalSpellDoor` |
-| 0x110 | 0x801EB250-0x801EB560 | 784 | 0x112 `FireFlyLantern` |
-| 0x0E9 | 0x801EB560-0x801EB8FC | 924 | no counterpart identified |
-| 0x123 | 0x801EBFE4-0x801EC194 | 432 | 0x11F `coldWaterContro` |
-| 0x0F0 | 0x801ECA80-0x801ECED4 | 1,108 | 0x0F3 `InfoPoint` |
-| 0x126 | 0x801ED034-0x801ED174 | 320 | 0x120 `DRDebrisGirder` |
-| 0x12C | 0x801EE7AC-0x801EE960 | 436 | 0x12D |
-| 0x12F | 0x801EE960-0x801EEB3C | 476 | 0x130 |
-| 0x136 | 0x801EF10C-0x801EF2E8 | 476 | 0x137 |
-| 0x137 | 0x801EF2E8-0x801EF92C | 1,604 | 0x138 `Beacon` |
-| 0x12D | 0x801EF92C-0x801EFB8C | 608 | 0x12E `KT_Torch` |
-| 0x13A | 0x801F2BE0-0x801F3AC4 | 3,812 | 0x13B `AreaFXEmit` |
-| 0x13C | 0x801F3AC4-0x801F40D8 | 1,556 | 0x13D `LaserEmitter` |
-| 0x138 | 0x801F40D8-0x801F4738 | 1,632 | 0x139 `LFXEmitter` |
-| 0x133 | 0x801F4738-0x801F4A44 | 780 | 0x134 `EnvEmitter` |
-| 0x139 | 0x801F607C-0x801F619C | 288 | 0x13A `LaserTurretShie` |
-| 0x13B | 0x801F619C-0x801F643C | 672 | 0x13C `DoorOpen` |
-| 0x13D | 0x801F643C-0x801F6670 | 564 | 0x13E `CF_DoorLight` |
-| 0x140 | 0x801F6B80-0x801F6C04 | 132 | 0x144 `animator` |
-| 0x141 | 0x801F6C04-0x801F6F70 | 876 | 0x145 `texscroll2` |
-| 0x142 | 0x801F6F70-0x801F7098 | 296 | 0x146 `texscroll` |
-| 0x143 | 0x801F7098-0x801F781C | 1,924 | 0x147 `WaveAnimator` |
-| 0x146 | 0x801F8B80-0x801F8EB4 | 820 | 0x14A `CrackAnimator` |
-| 0x147 | 0x801F8EB4-0x801F91CC | 792 | 0x14B `HitAnimator` |
-| 0x148 | 0x801F91CC-0x801F9390 | 452 | 0x14C `VisAnimator` |
-| 0x149 | 0x801F9390-0x801F981C | 1,164 | 0x14D `WallAnimator` |
-| 0x14A | 0x801F981C-0x801FAFC4 | 6,056 | 0x14E `XYZAnimator` |
-| 0x14B | 0x801FAFC4-0x801FB290 | 716 | 0x14F `ExplodeAnimator` |
-| 0x14C | 0x801FB290-0x801FBFC4 | 3,380 | 0x150 `DIMBossIceSmash` |
-| 0x14D | 0x801FBFC4-0x801FC4EC | 1,320 | 0x151 |
-| 0x14E | 0x801FC4EC-0x801FD0FC | 3,088 | 0x152 `TDtextureCreato` |
-| 0x14F | 0x801FD0FC-0x801FD3D8 | 732 | 0x153 `TexFrameAnimato` |
-| 0x150 | 0x801FD3D8-0x801FD824 | 1,100 | 0x154 `PortalTexAnimat` |
-| 0x13F | 0x801FD824-0x801FDD40 | 1,308 | no counterpart identified |
-| 0x167 | 0x80200EA8-0x80200F80 | 216 | no counterpart identified |
-| 0x154 | 0x80200F80-0x8020133C | 956 | 0x159 `CloudPrisonCont` |
-| 0x155 | 0x8020133C-0x802020B0 | 3,444 | no counterpart identified |
-| 0x156 | 0x802020B0-0x802025D0 | 1,312 | no counterpart identified |
-| 0x159 | 0x802053B0-0x802057FC | 1,100 | 0x15E `CFPowerBase` |
-| 0x15E | 0x80208168-0x80208744 | 1,500 | 0x163 `CFPrisonUncle` |
-| 0x15F | 0x80208744-0x802087A4 | 96 | no counterpart identified |
-| 0x160 | 0x802087A4-0x80208820 | 124 | no counterpart identified |
-| 0x161 | 0x80208820-0x802088B8 | 152 | no counterpart identified |
-| 0x163 | 0x8020AD24-0x8020AEA8 | 388 | no counterpart identified |
-| 0x164 | 0x8020AEA8-0x8020AF78 | 208 | no counterpart identified |
-| 0x165 | 0x8020AF78-0x8020B098 | 288 | 0x16A `CFPerch` |
-| 0x166 | 0x8020B098-0x8020B3C8 | 816 | 0x16B `CFPrisonCage` |
-| 0x169 | 0x8020B72C-0x8020B96C | 576 | 0x16E `SpiritDoorSpiri` |
-| 0x16B | 0x8020D238-0x8020D6AC | 1,140 | 0x170 `CFBlastedRoof` |
-| 0x16D | 0x8020E424-0x8020E4E0 | 188 | no counterpart identified |
-| 0x16F | 0x8020F0D0-0x8020F464 | 916 | 0x174 `CFSlideDoor1` |
-| 0x170 | 0x8020F464-0x8020F824 | 960 | no counterpart identified |
-| 0x171 | 0x8020F824-0x8020FA50 | 556 | 0x176 `CFAttractor` |
-| 0x172 | 0x80211370-0x80211D84 | 2,580 | no counterpart identified |
-| 0x174 | 0x80211D84-0x80211F30 | 428 | 0x179 `CFMagicWall` |
-| 0x175 | 0x80211F30-0x80212368 | 1,080 | no counterpart identified |
-| 0x176 | 0x80212368-0x80212D48 | 2,528 | 0x17B `CFLevelControl` |
-| 0x17A | 0x80214D34-0x8021593C | 3,080 | 0x17F `CFbrokenGratepi` |
-| 0x17B | 0x8021593C-0x80215EA0 | 1,380 | no counterpart identified |
-| 0x17C | 0x80215EA0-0x80216064 | 452 | no counterpart identified |
-| 0x17D | 0x80216064-0x80216418 | 948 | no counterpart identified |
-| 0x19C | 0x80219D38-0x80219D64 | 44 | no counterpart identified |
-| 0x19D | 0x80219D64-0x80219E20 | 188 | no counterpart identified |
-| 0x1A0 | 0x8021A924-0x8021AC88 | 868 | 0x1A7 `MoonSeedBush` |
-| 0x1A2 | 0x8021BF40-0x8021C424 | 1,252 | 0x1A9 `MMP_trenchFX` |
-| 0x1A5 | 0x8021C5A4-0x8021CB7C | 1,496 | no counterpart identified |
-| 0x1A7 | 0x8021D6D4-0x8021D98C | 696 | no counterpart identified |
-| 0x1A8 | 0x8021D98C-0x8021DB50 | 452 | no counterpart identified |
-| 0x1A9 | 0x8021DB50-0x8021DE24 | 724 | no counterpart identified |
-| 0x1AB | 0x8021DE24-0x8021E03C | 536 | no counterpart identified |
-| 0x1AA | 0x8021E03C-0x8021E594 | 1,368 | no counterpart identified |
-| 0x1AC | 0x8021E594-0x8021E9F4 | 1,120 | no counterpart identified |
-| 0x1AE | 0x8021EF7C-0x8021F134 | 440 | no counterpart identified |
-| 0x1AF | 0x8021F134-0x8021FF60 | 3,628 | no counterpart identified |
-| 0x1B0 | 0x8021FF60-0x80220134 | 468 | no counterpart identified |
-| 0x1B1 | 0x80220134-0x80220508 | 980 | no counterpart identified |
-| 0x1B2 | 0x80220508-0x8022077C | 628 | no counterpart identified |
-| 0x1B4 | 0x80221B1C-0x80221DB8 | 668 | no counterpart identified |
-| 0x1B7 | 0x80221F70-0x80222020 | 176 | no counterpart identified |
-| 0x1B8 | 0x80222020-0x80222214 | 500 | no counterpart identified |
-| 0x17E | 0x8022297C-0x80223288 | 2,316 | 0x183 `IMIceMountain` |
-| 0x180 | 0x80223A44-0x80223FDC | 1,432 | 0x185 `DIMMagicLight` |
-| 0x181 | 0x80223FDC-0x8022492C | 2,384 | 0x186 |
-| 0x182 | 0x8022492C-0x802249B0 | 132 | 0x187 `IMIcePillar` |
-| 0x184 | 0x80224E58-0x80225320 | 1,224 | 0x189 `IMSpaceThruster` |
-| 0x185 | 0x80225320-0x802254E0 | 448 | 0x18A `IMSpaceRing` |
-| 0x186 | 0x802254E0-0x8022585C | 892 | 0x18B `IMSpaceRingGen` |
-| 0x1FC | 0x80226240-0x802266B8 | 1,144 | 0x1EB `DIMLavaBallGene` |
-| 0x1FF | 0x80227278-0x80227464 | 492 | 0x1EE `DIMSnowBallGene` |
-| 0x200 | 0x80227464-0x8022765C | 504 | 0x1EF `DIMGate` |
-| 0x201 | 0x8022765C-0x80227958 | 764 | no counterpart identified |
-| 0x205 | 0x80229714-0x80229A08 | 756 | 0x1F4 `DIMBridgeCogMai` |
-| 0x206 | 0x80229A08-0x80229CA4 | 668 | 0x1F5 `DIMDismountPoin` |
-| 0x20B | 0x8022A2F0-0x8022AB34 | 2,116 | 0x1FA |
-| 0x209 | 0x8022AB34-0x8022B100 | 1,484 | 0x1F8 `DIMMagicBridge` |
-| 0x20C | 0x8022B310-0x8022B408 | 248 | 0x1FB |
-| 0x213 | 0x8022C564-0x8022CA1C | 1,208 | 0x204 `DIM2PathGenerat` |
-| 0x214 | 0x8022CA1C-0x8022D080 | 1,636 | 0x205 `DIM2PrisonMammo` |
-| 0x217 | 0x8022DA0C-0x8022DE48 | 1,084 | 0x208 `DIM2IceFloe1` |
-| 0x219 | 0x8022E2DC-0x8022E60C | 816 | 0x20A `DIM2LavaControl` |
-| 0x21A | 0x8022E60C-0x8022EB78 | 1,388 | 0x20B |
-| 0x21C | 0x8023241C-0x80232538 | 284 | 0x20D `DIM_BossGut` |
-| 0x21E | 0x8023366C-0x8023403C | 2,512 | 0x20F `DIM_BossGutSpik` |
-| 0x21F | 0x80234730-0x80234948 | 536 | 0x210 `MAGICMaker` |
-| 0x221 | 0x80234948-0x80234B9C | 596 | 0x212 `DIMbosscrackpar` |
-| 0x222 | 0x80234B9C-0x80234F50 | 948 | 0x213 `DIMbossfiregrat` |
-| 0x188 | 0x80234F50-0x802351CC | 636 | 0x18F `CCriverflow` |
-| 0x189 | 0x802351CC-0x802353EC | 544 | no counterpart identified |
-| 0x18A | 0x802353EC-0x80237154 | 7,528 | 0x191 `DFropenode` |
-| 0x18F | 0x80238AC8-0x80238CA8 | 480 | no counterpart identified |
-| 0x190 | 0x80238CA8-0x80238DA8 | 256 | no counterpart identified |
-| 0x191 | 0x80238DA8-0x80239100 | 856 | no counterpart identified |
-| 0x193 | 0x8023A89C-0x8023AD6C | 1,232 | no counterpart identified |
-| 0x194 | 0x8023AD6C-0x8023AFD0 | 612 | 0x19B `DFSH_Door2Speci` |
-| 0x197 | 0x8023B704-0x8023C688 | 3,972 | 0x19E `DFSH_Shrine` |
-| 0x199 | 0x8023C688-0x8023CEA8 | 2,080 | 0x1A0 `DFSH_Spirit` (by position) |
-| 0x1C0 | 0x80240C7C-0x80241BB8 | 3,900 | 0x1BA `GPSH_Shrine` |
-| 0x1C5 | 0x802436A0-0x802444FC | 3,676 | 0x1BF `DBSH_Shrine` |
-| 0x1C7 | 0x8024503C-0x802453D4 | 920 | no counterpart identified |
-| 0x1CB | 0x80247000-0x8024744C | 1,100 | no counterpart identified |
-| 0x1CC | 0x8024744C-0x802476B4 | 616 | no counterpart identified |
-| 0x1CE | 0x80247C74-0x80248B64 | 3,824 | 0x1C3 `CCSH_Shrine` |
-| 0x1D0 | 0x80248E94-0x80249C28 | 3,476 | 0x1C5 `WGSH_Shrine` |
-| 0x1D6 | 0x8024B940-0x8024BB74 | 564 | 0x1CA `NW_tree` |
-| 0x1D7 | 0x8024BE34-0x8024BFD4 | 416 | 0x1CB `NW_geyser` |
-| 0x1DA | 0x8024E234-0x8024E2D8 | 164 | 0x1CE `NW_animice1` (by position) |
-| 0x1DB | 0x8024E2D8-0x8024E4BC | 484 | 0x1CF `NW_ice1` |
-| 0x1DC | 0x8024E4BC-0x8024E7A4 | 744 | 0x1D0 `NW_levcontrol` (by position) |
-| 0x1DD | 0x8024E7A4-0x8024E94C | 424 | 0x1D1 `SH_tricky` |
-| 0x1E2 | 0x80251CA0-0x80251DF4 | 340 | 0x1D6 `BombPlantingSpo` |
-| 0x1E5 | 0x80251DF4-0x802520AC | 696 | 0x1D9 `SH_waterlily` |
-| 0x1E3 | 0x802520AC-0x80252548 | 1,180 | 0x1D7 `SH_queenearthwa` (by position) |
-| 0x1E7 | 0x802543D0-0x802544DC | 268 | no counterpart identified |
-| 0x1EB | 0x802544DC-0x80254EE0 | 2,564 | no counterpart identified |
-| 0x1E9 | 0x80254EE0-0x80255010 | 304 | no counterpart identified |
-| 0x1E8 | 0x80255010-0x802551C8 | 440 | no counterpart identified |
-| 0x1EA | 0x802551C8-0x80255384 | 444 | no counterpart identified |
-| 0x1EC | 0x80255384-0x80255934 | 1,456 | no counterpart identified |
-| 0x1EE | 0x80257F2C-0x8025875C | 2,096 | no counterpart identified |
-| 0x1FA | 0x8025DFF0-0x8025E31C | 812 | 0x1E9 `SC_paypoint` |
-| 0x152 | 0x8025E31C-0x8025E7D8 | 1,212 | 0x157 `FEseqobject` |
-| 0x151 | 0x8025E7D8-0x8025E884 | 172 | 0x156 `FElevControl` |
-| 0x153 | 0x8025E884-0x8025E92C | 168 | 0x158 |
-| 0x227 | 0x80262E54-0x80262FE8 | 404 | 0x217 `SB_ShipMast` |
-| 0x229 | 0x80264310-0x80264774 | 1,124 | 0x219 `SB_FireBall` |
-| 0x22C | 0x80264DB4-0x8026555C | 1,960 | 0x21C `SB_KyteCage` |
-| 0x22D | 0x802657A0-0x8026588C | 236 | 0x21D `SB_SeqDoor` |
-| 0x22F | 0x8026588C-0x80265D18 | 1,164 | no counterpart identified |
-| 0x230 | 0x80265D18-0x8026616C | 1,108 | 0x21F `SB_MiniFire` |
-| 0x231 | 0x80266B98-0x80267134 | 1,436 | 0x220 `SB_Lamp` |
-| 0x233 | 0x80267134-0x80267254 | 288 | 0x222 `DIMFlag` |
-| 0x2C6 | 0x80269330-0x80269784 | 1,108 | no counterpart identified |
-| 0x2CB | 0x8026A0D0-0x8026A218 | 328 | 0x2D1 `SPitembeam` |
-| 0x29A | 0x8026DE1C-0x80270724 | 10,504 | no counterpart identified |
-| 0x29D | 0x8027D968-0x8027DAB0 | 328 | 0x2A2 `StaticCamera` |
-| 0x236 | 0x8027DAB0-0x8027E6D0 | 3,104 | 0x225 `WM_ObjCreator` |
-| 0x235 | 0x8027E6D0-0x8027EE40 | 1,904 | 0x224 `WM_Galleon` |
-| 0x237 | 0x8027EE40-0x8027F0F0 | 688 | 0x226 `WM_seqobject` |
-| 0x23C | 0x80280AA8-0x80280E78 | 976 | 0x22B |
-| 0x23A | 0x80280E78-0x80281048 | 464 | 0x229 `WM_LaserTarget` |
-| 0x23D | 0x80281048-0x80281EE8 | 3,744 | 0x22C |
-| 0x23F | 0x80282248-0x802824F4 | 684 | 0x22E `WM_podiumgem` |
-| 0x240 | 0x802824F4-0x80282870 | 892 | 0x22F `WM_podium` |
-| 0x242 | 0x80282DAC-0x802830D4 | 808 | 0x231 `WM_Vein` |
-| 0x244 | 0x802836EC-0x80283AE0 | 1,012 | 0x233 `WM_Worm` |
-| 0x245 | 0x80283AE0-0x80283F78 | 1,176 | 0x234 `WM_Wallpower` |
-| 0x248 | 0x802858E8-0x8028612C | 2,116 | 0x237 `FireFly` (by position) |
-| 0x249 | 0x8028612C-0x802865D4 | 1,192 | 0x238 `WM_spiritplace` |
-| 0x24A | 0x802865D4-0x802873D8 | 3,588 | 0x239 `WM_seqpoint` |
-| 0x24C | 0x80288BDC-0x80288CD8 | 252 | 0x23B `WM_SpiritSet` |
-| 0x24D | 0x80288CD8-0x80288FC8 | 752 | 0x23C `WM_PlanetsSun` |
-| 0x24F | 0x8028A484-0x8028AB04 | 1,664 | 0x23E |
-| 0x250 | 0x8028AB04-0x8028AB9C | 152 | 0x23F `WM_VConsole` |
-| 0x251 | 0x8028AB9C-0x8028AF98 | 1,020 | 0x240 `WM_TransTop` |
-| 0x253 | 0x8028B780-0x8028B898 | 280 | no counterpart identified |
-| 0x255 | 0x8028BE38-0x8028BFC8 | 400 | 0x245 |
-| 0x257 | 0x8028C5A4-0x8028C954 | 944 | 0x247 `VFP_Doorlock` |
-| 0x25D | 0x8028ED58-0x8028F1B4 | 1,116 | 0x24D `VFP_seqpoint` |
-| 0x25F | 0x8028FAA0-0x8028FC04 | 356 | 0x24F `VFP_coreplathol` |
-| 0x260 | 0x8028FC04-0x8028FFA0 | 924 | 0x250 `VFP_PodiumPoint` |
-| 0x261 | 0x8028FFA0-0x8029027C | 732 | no counterpart identified |
-| 0x263 | 0x80290750-0x80290A18 | 712 | 0x253 `VFP_lavastar` |
-| 0x266 | 0x802915FC-0x802918A4 | 680 | no counterpart identified |
-| 0x268 | 0x80293554-0x80293B20 | 1,484 | 0x256 `DFP_ObjCreator` |
-| 0x26A | 0x80293E6C-0x80294238 | 972 | no counterpart identified |
-| 0x26B | 0x80294238-0x80295B78 | 6,464 | no counterpart identified |
-| 0x26C | 0x80295B78-0x80295DF4 | 636 | no counterpart identified |
-| 0x26D | 0x80295DF4-0x802962E0 | 1,260 | no counterpart identified |
-| 0x26E | 0x802962E0-0x80297004 | 3,364 | no counterpart identified |
-| 0x26F | 0x80297004-0x80297D3C | 3,384 | no counterpart identified |
-| 0x270 | 0x80297D3C-0x802982EC | 1,456 | 0x259 `DFP_seqpoint` |
-| 0x271 | 0x802982EC-0x8029850C | 544 | 0x25B `DFP_floorbar` |
-| 0x272 | 0x8029850C-0x80299BA4 | 5,784 | no counterpart identified |
-| 0x273 | 0x80299BA4-0x80299CFC | 344 | no counterpart identified |
-| 0x274 | 0x80299CFC-0x8029A678 | 2,428 | no counterpart identified |
-| 0x276 | 0x8029AE0C-0x8029B398 | 1,420 | no counterpart identified |
-| 0x277 | 0x8029B398-0x8029B730 | 920 | no counterpart identified |
-| 0x278 | 0x8029B730-0x8029BEC8 | 1,944 | no counterpart identified |
-| 0x279 | 0x8029BEC8-0x8029C2E0 | 1,048 | no counterpart identified |
-| 0x27B | 0x8029CFB0-0x8029D358 | 936 | no counterpart identified |
-| 0x280 | 0x8029F634-0x8029F78C | 344 | no counterpart identified |
-| 0x284 | 0x802A0D74-0x802A0F64 | 496 | no counterpart identified |
-| 0x286 | 0x802A521C-0x802A57D0 | 1,460 | no counterpart identified |
-| 0x287 | 0x802A57D0-0x802A5FCC | 2,044 | no counterpart identified |
-| 0x288 | 0x802A5FCC-0x802A6150 | 388 | no counterpart identified |
-| 0x289 | 0x802A6150-0x802A6750 | 1,536 | 0x28B `DBHoleControl1` |
-| 0x28B | 0x802A6750-0x802A6948 | 504 | no counterpart identified |
-| 0x28C | 0x802A6948-0x802A6A34 | 236 | no counterpart identified |
-| 0x28A | 0x802A6A34-0x802A6B64 | 304 | no counterpart identified |
-| 0x28D | 0x802A6B64-0x802A6BC4 | 96 | no counterpart identified |
-| 0x28E | 0x802A6BC4-0x802A6D50 | 396 | no counterpart identified |
-| 0x28F | 0x802A6D50-0x802A742C | 1,756 | no counterpart identified |
-| 0x291 | 0x802A7A7C-0x802A7AC8 | 76 | no counterpart identified |
-| 0x292 | 0x802A7AC8-0x802A7EF0 | 1,064 | no counterpart identified |
-| 0x20E | 0x802A8F24-0x802A99AC | 2,696 | no counterpart identified |
-| 0x29F | 0x802AA818-0x802AABAC | 916 | 0x2A5 `CRCloudRace` |
-| 0x2A0 | 0x802AABAC-0x802AAE70 | 708 | 0x2A6 `DrakorSpellston` |
-| 0x295 | 0x802AF044-0x802AF85C | 2,072 | 0x299 `KT_RexFloorSwit` |
-| 0x297 | 0x802AFDF4-0x802AFF20 | 300 | 0x29B `KT_Lazerlight` |
-| 0x298 | 0x802AFF20-0x802B0104 | 484 | 0x29C `KT_Fallingrocks` |
-| 0x2AF | 0x802B68B0-0x802B6DAC | 1,276 | no counterpart identified |
-| 0x2B9 | 0x802BC128-0x802BC4D4 | 940 | no counterpart identified |
-| 0x2BC | 0x802BD064-0x802BD38C | 808 | no counterpart identified |
-| 0x2BD | 0x802BD38C-0x802BD69C | 784 | no counterpart identified |
-| 0x2BF | 0x802BDED8-0x802BE160 | 648 | no counterpart identified |
-| 0x2C0 | 0x802BE160-0x802BE6B4 | 1,364 | no counterpart identified |
-| 0x2C1 | 0x802BE6B4-0x802BE814 | 352 | no counterpart identified |
-| 0x2C3 | 0x802BECEC-0x802BEFA0 | 692 | 0x2C8 `DR_CloudPerch` |
-| 0x2C4 | 0x802BEFA0-0x802BF1C8 | 552 | no counterpart identified |
-| 0x2E1 | 0x802BF4DC-0x802BF6D8 | 508 | no counterpart identified |
-| 0x2E2 | 0x802BF6D8-0x802BF7AC | 212 | no counterpart identified |
-| 0x2CC | 0x802BF7AC-0x802BFC24 | 1,144 | 0x2D2 `WCQueenEarthWal` |
-| 0x2CD | 0x802BFC24-0x802BFF40 | 796 | 0x2D3 `WCKingEarthWalk` (by position) |
-| 0x2CE | 0x802BFF40-0x802C07D8 | 2,200 | 0x2D4 |
-| 0x2CF | 0x802C07D8-0x802C0A70 | 664 | 0x2D5 `WCBouncyCrate` |
-| 0x2D0 | 0x802C187C-0x802C1900 | 132 | 0x2D6 |
-| 0x2D1 | 0x802C1900-0x802C1984 | 132 | 0x2D7 `WCSabreChase` |
-| 0x2D6 | 0x802C34B4-0x802C399C | 1,256 | 0x2DC `WCTile` |
-| 0x2D7 | 0x802C40BC-0x802C4368 | 684 | 0x2DD `WCTrexStatue` |
-| 0x2D8 | 0x802C4368-0x802C49F8 | 1,680 | 0x2DE `WCInvUseObj` |
-| 0x2D9 | 0x802C49F8-0x802C4C40 | 584 | 0x2DF `WCMoonTempleLif` |
-| 0x2DF | 0x802C4C40-0x802C4F10 | 720 | 0x2E5 |
-| 0x2DA | 0x802C4F10-0x802C5578 | 1,640 | 0x2E0 `WCApertureSymbo` |
-| 0x2DD | 0x802C62C8-0x802C68F0 | 1,576 | 0x2E3 `WCTempleBridge` |
-| 0x2E3 | 0x802C6D38-0x802C6ECC | 404 | no counterpart identified |
-| 0x2E4 | 0x802C6ECC-0x802C9B64 | 11,416 | no counterpart identified |
-| 0x2E5 | 0x802C9B64-0x802C9DF4 | 656 | 0x2EC `ARWArwingBomb` |
-| 0x2E6 | 0x802C9DF4-0x802CA274 | 1,152 | no counterpart identified |
-| 0x2E8 | 0x802CA654-0x802CA680 | 44 | 0x2EE |
-| 0x2E9 | 0x802CA680-0x802CA6F4 | 116 | 0x2EF `ARWBombCollect` (by position) |
-| 0x2EA | 0x802CA6F4-0x802CA768 | 116 | 0x2F0 `WCSunRing` (by position) |
-| 0x2EB | 0x802CA768-0x802CA990 | 552 | 0x2F1 `ARWLevelControl` |
-| 0x2EC | 0x802CA990-0x802CAC38 | 680 | 0x2F2 `ARWSpeedStreak` |
-| 0x2ED | 0x802CAC54-0x802CAFF4 | 928 | 0x2F3 |
-| 0x2EE | 0x802CAFF4-0x802CB308 | 788 | 0x2F4 |
-| 0x2EF | 0x802CB308-0x802CB828 | 1,312 | 0x2F5 `ARWGenerator` |
-| 0x2F4 | 0x802CD620-0x802CD7C8 | 424 | 0x2FD `LINKSnowGrass` |
+| DLL | Code | Size | Shipped build | Dinosaur Planet (N64) |
+|---|---|---|---|---|
+| 0x002 | 0x800D5BB0-0x800D8180 | 9,680 | 0x006 | 8 `newfog` |
+| 0x003 | 0x800D8180-0x800D8370 | 496 | 0x007 (by position) |  |
+| 0x004 | 0x800D8370-0x800D9638 | 4,808 | 0x008 (by position) | 10 `newstars` |
+| 0x005 | 0x800D9638-0x800D99A8 | 880 | 0x009 (by position) |  |
+| 0x011 | 0x800D99A8-0x800DB40C | 6,756 | no counterpart identified | 24 `waterfx` |
+| 0x008 | 0x800E5F70-0x800E9FB4 | 16,452 | 0x00C (by position) | 15 `projgfx` |
+| 0x009 | 0x800E9FB4-0x800E9FCC | 24 | 0x00D |  |
+| 0x00A | 0x800EAD44-0x800F7ED0 | 53,644 | 0x00E | 17 `partfx` |
+| 0x01A | 0x800F7ED0-0x800FBB28 | 15,448 | 0x01A | 34 `partfx_1500` |
+| 0x01B | 0x800FBB28-0x800FFED0 | 17,320 | 0x01B | 35 `partfx_600` |
+| 0x01D | 0x801022A0-0x801057C0 | 13,600 | 0x01D | 37 `partfx_400` |
+| 0x01E | 0x801057C0-0x80106B30 | 4,976 | 0x01E | 38 `partfx_200` |
+| 0x01F | 0x80106B30-0x80107DBC | 4,748 | 0x01F | 39 `partfx_1050` |
+| 0x020 | 0x80107DBC-0x8010A14C | 9,104 | 0x020 | 40 `partfx_138` |
+| 0x021 | 0x8010A14C-0x8010BB64 | 6,680 | 0x021 | 41 `partfx_850` |
+| 0x022 | 0x8010BB64-0x8010D490 | 6,444 | 0x022 | 42 `partfx_950` |
+| 0x023 | 0x8010D490-0x8010F768 | 8,920 | 0x023 | 43 `partfx_810` |
+| 0x024 | 0x8010F768-0x8011071C | 4,020 | 0x024 | 44 `partfx_300` |
+| 0x025 | 0x8011071C-0x801116C0 | 4,004 | 0x025 | 45 `partfx_1150` |
+| 0x027 | 0x801116C0-0x80112F90 | 6,352 | 0x027 | 47 `partfx_1200` |
+| 0x029 | 0x80112F90-0x80114288 | 4,856 | 0x029 | 49 `partfx_1751` |
+| 0x028 | 0x80114288-0x801154FC | 4,724 | 0x028 | 48 `partfx_1000` |
+| 0x02A | 0x80115B60-0x801169B4 | 3,668 | 0x02A | 50 `partfx_1850` |
+| 0x02B | 0x801169B4-0x801184FC | 6,984 | 0x02B | 51 `partfx_1800` |
+| 0x02C | 0x801184FC-0x8011AF34 | 10,808 | 0x02C |  |
+| 0x015 | 0x8011AF34-0x8011BD20 | 3,564 | 0x016 | 28 `screenfade` |
+| 0x00C | 0x8011DBFC-0x8011DCC8 | 204 | no counterpart identified | 19 `instruments` |
+| 0x00E | 0x8011DCC8-0x8011E200 | 1,336 | no counterpart identified |  |
+| 0x00F | 0x8011E200-0x8011FD74 | 7,028 | no counterpart identified |  |
+| 0x010 | 0x8011FD74-0x8011FDA8 | 52 | no counterpart identified |  |
+| 0x012 | 0x8011FDA8-0x8012436C | 17,860 | no counterpart identified | 25 `walkgroups` |
+| 0x014 | 0x8012AB08-0x8012CF08 | 9,216 | 0x015 | 27 `objcollide` |
+| 0x030 | 0x8012E6F8-0x8012F00C | 2,324 | no counterpart identified |  |
+| 0x017 | 0x8012F00C-0x8012F3A4 | 920 | no counterpart identified | 30 `tasktext` |
+| 0x00D | 0x8012F3A4-0x8012F578 | 468 | no counterpart identified |  |
+| 0x061 | 0x8012FF9C-0x80130564 | 1,480 | 0x05D | 106 `modgfx02` |
+| 0x062 | 0x80130564-0x801317B0 | 4,684 | 0x05E | 107 `modgfx03` |
+| 0x063 | 0x801317B0-0x80131C38 | 1,160 | 0x05F | 108 `modgfx04` |
+| 0x064 | 0x80131C38-0x801320C0 | 1,160 | 0x060 | 109 `modgfx05` |
+| 0x065 | 0x801320C0-0x80132554 | 1,172 | 0x061 | 110 `modgfx06` |
+| 0x066 | 0x80132554-0x80132A48 | 1,268 | 0x062 | 111 `modgfx07` |
+| 0x067 | 0x80132A48-0x80132FF8 | 1,456 | 0x063 |  |
+| 0x068 | 0x80132FF8-0x801335D4 | 1,500 | 0x064 | 113 `modgfx09` |
+| 0x069 | 0x801335D4-0x80133B5C | 1,416 | 0x065 |  |
+| 0x06A | 0x80133B5C-0x80134474 | 2,328 | 0x066 |  |
+| 0x06B | 0x80134474-0x801348B4 | 1,088 | 0x067 | 116 `modgfx12` |
+| 0x06C | 0x801348B4-0x80134DEC | 1,336 | 0x068 |  |
+| 0x0AA | 0x80134DEC-0x8013534C | 1,376 | 0x0A6 |  |
+| 0x06D | 0x8013534C-0x801359D8 | 1,676 | 0x069 | 118 `modgfx14` |
+| 0x06E | 0x801359D8-0x80135D5C | 900 | 0x06A | 119 `modgfx15` |
+| 0x06F | 0x80135D5C-0x801361D0 | 1,140 | 0x06B | 120 `modgfx16` |
+| 0x05F | 0x801361D0-0x801361F4 | 36 | no counterpart identified |  |
+| 0x070 | 0x801361F4-0x8013678C | 1,432 | 0x06C | 121 `modgfx17` |
+| 0x071 | 0x8013678C-0x80136C34 | 1,192 | 0x06D |  |
+| 0x072 | 0x80136C34-0x80136F7C | 840 | 0x06E | 123 `modgfx19` |
+| 0x073 | 0x80136F7C-0x80136FA0 | 36 | 0x06F |  |
+| 0x074 | 0x80136FA0-0x801372E8 | 840 | 0x070 | 125 `modgfx21` |
+| 0x075 | 0x801372E8-0x80137630 | 840 | 0x071 | 126 `modgfx22` |
+| 0x076 | 0x80137630-0x80137F20 | 2,288 | 0x072 | 127 `modgfx23` |
+| 0x077 | 0x80137F20-0x80138758 | 2,104 | 0x073 | 128 `modgfx24` |
+| 0x078 | 0x80138758-0x80138C94 | 1,340 | 0x074 | 129 `modgfx25` |
+| 0x079 | 0x80138C94-0x801390E0 | 1,100 | 0x075 | 130 `modgfx26` |
+| 0x07A | 0x801390E0-0x80139718 | 1,592 | 0x076 | 131 `modgfx27` |
+| 0x07B | 0x80139718-0x80139CC4 | 1,452 | 0x077 | 132 `modgfx28` |
+| 0x07C | 0x80139CC4-0x8013A194 | 1,232 | 0x078 | 133 `modgfx29` |
+| 0x07D | 0x8013A194-0x8013A4F0 | 860 | 0x079 | 134 `modgfx30` |
+| 0x07E | 0x8013A4F0-0x8013A84C | 860 | 0x07A | 135 `modgfx31` |
+| 0x07F | 0x8013A84C-0x8013AE2C | 1,504 | 0x07B | 136 `modgfx32` |
+| 0x080 | 0x8013AE2C-0x8013B838 | 2,572 | 0x07C | 137 `modgfx33` |
+| 0x082 | 0x8013BD50-0x8013C3F4 | 1,700 | 0x07E | 139 `modgfx35` |
+| 0x083 | 0x8013C3F4-0x8013CAEC | 1,784 | 0x07F | 140 `modgfx36` |
+| 0x084 | 0x8013CAEC-0x8013CF84 | 1,176 | 0x080 | 141 `modgfx37` |
+| 0x085 | 0x8013CF84-0x8013D394 | 1,040 | 0x081 | 142 `modgfx38` |
+| 0x086 | 0x8013D394-0x8013D954 | 1,472 | 0x082 | 143 `modgfx39` |
+| 0x087 | 0x8013D954-0x8013DCB8 | 868 | 0x083 |  |
+| 0x088 | 0x8013DCB8-0x8013E388 | 1,744 | 0x084 | 145 `modgfx41` |
+| 0x089 | 0x8013E388-0x8013E934 | 1,452 | 0x085 | 146 `modgfx42` |
+| 0x08A | 0x8013E934-0x8013EFDC | 1,704 | 0x086 | 147 `modgfx43` |
+| 0x08B | 0x8013EFDC-0x8013F680 | 1,700 | 0x087 | 148 `modgfx44` |
+| 0x08C | 0x8013F680-0x8013FDDC | 1,884 | 0x088 | 149 `modgfx45` |
+| 0x08D | 0x8013FDDC-0x801401DC | 1,024 | 0x089 | 150 `modgfx46` |
+| 0x08E | 0x801401DC-0x80140628 | 1,100 | 0x08A | 151 `modgfx47` |
+| 0x08F | 0x80140628-0x80140A38 | 1,040 | 0x08B | 152 `modgfx48` |
+| 0x090 | 0x80140A38-0x80140E84 | 1,100 | 0x08C | 153 `modgfx49` |
+| 0x091 | 0x80140E84-0x801410B4 | 560 | 0x08D | 154 `modgfx50` |
+| 0x092 | 0x801410B4-0x80141734 | 1,664 | 0x08E |  |
+| 0x093 | 0x80141734-0x80141E3C | 1,800 | 0x08F |  |
+| 0x094 | 0x80141E3C-0x8014298C | 2,896 | 0x090 | 157 `modgfx53` |
+| 0x095 | 0x8014298C-0x8014312C | 1,952 | 0x091 | 158 `modgfx54` |
+| 0x096 | 0x8014312C-0x80143574 | 1,096 | 0x092 | 159 `modgfx55` |
+| 0x097 | 0x80143574-0x80143C54 | 1,760 | 0x093 | 160 `modgfx56` |
+| 0x098 | 0x80143C54-0x801442BC | 1,640 | 0x094 | 161 `modgfx57` |
+| 0x099 | 0x801442BC-0x801447B4 | 1,272 | 0x095 |  |
+| 0x09A | 0x801447B4-0x80144B40 | 908 | 0x096 | 163 `modgfx59` |
+| 0x09B | 0x80144B40-0x80145038 | 1,272 | 0x097 | 164 `modgfx60` |
+| 0x09C | 0x80145038-0x8014543C | 1,028 | 0x098 | 165 `modgfx61` |
+| 0x09D | 0x8014543C-0x80145834 | 1,016 | 0x099 | 166 `modgfx62` |
+| 0x09E | 0x80145834-0x80145D2C | 1,272 | 0x09A | 167 `modgfx63` |
+| 0x09F | 0x80145D2C-0x801461F4 | 1,224 | 0x09B | 168 `modgfx64` |
+| 0x0A0 | 0x801461F4-0x801466EC | 1,272 | 0x09C | 169 `modgfx65` |
+| 0x0A1 | 0x801466EC-0x80147124 | 2,616 | 0x09D | 170 `modgfx66` |
+| 0x0A2 | 0x80147124-0x80147660 | 1,340 | 0x09E | 171 `modgfx67` |
+| 0x0A3 | 0x80147660-0x80147BAC | 1,356 | 0x09F | 172 `modgfx68` |
+| 0x0A4 | 0x80147BAC-0x801480AC | 1,280 | 0x0A0 | 173 `modgfx69` |
+| 0x0A5 | 0x801480AC-0x801485E8 | 1,340 | 0x0A1 | 174 `modgfx70` |
+| 0x0A6 | 0x801485E8-0x80148BFC | 1,556 | 0x0A2 | 175 `modgfx71` |
+| 0x0A7 | 0x80148BFC-0x8014908C | 1,168 | 0x0A3 |  |
+| 0x0A8 | 0x8014908C-0x801495C8 | 1,340 | 0x0A4 | 177 `modgfx73` |
+| 0x0A9 | 0x801495C8-0x80149A8C | 1,220 | 0x0A5 | 178 `modgfx74` |
+| 0x0AB | 0x80149A8C-0x80149A98 | 12 | 0x0A7 |  |
+| 0x0AC | 0x80149A98-0x8014A0FC | 1,636 | 0x0A8 |  |
+| 0x0AD | 0x8014A0FC-0x8014A858 | 1,884 | 0x0A9 | 182 `modgfx78` |
+| 0x0AE | 0x8014A858-0x8014ADE0 | 1,416 | 0x0AA | 183 `modgfx79` |
+| 0x0AF | 0x8014ADE0-0x8014B300 | 1,312 | 0x0AB |  |
+| 0x0B0 | 0x8014B300-0x8014B820 | 1,312 | 0x0AC |  |
+| 0x0B1 | 0x8014B820-0x8014BAA8 | 648 | 0x0AD |  |
+| 0x0B2 | 0x8014BAA8-0x8014BAB8 | 16 | no counterpart identified |  |
+| 0x0B3 | 0x8014BAB8-0x8014C038 | 1,408 | no counterpart identified | 187 `projgfx01` |
+| 0x0B4 | 0x8014C038-0x8014C484 | 1,100 | no counterpart identified | 188 `projgfx02` |
+| 0x0B5 | 0x8014C484-0x8014CDBC | 2,360 | no counterpart identified | 189 `projgfx03` |
+| 0x0B6 | 0x8014CDBC-0x8014D2EC | 1,328 | no counterpart identified | 190 `projgfx04` |
+| 0x0B7 | 0x8014D2EC-0x8014D7B8 | 1,228 | no counterpart identified | 191 `projgfx05` |
+| 0x0B8 | 0x8014D7B8-0x8014DF38 | 1,920 | no counterpart identified | 192 `projgfx06` |
+| 0x0BA | 0x8014DF38-0x8014E438 | 1,280 | no counterpart identified | 194 `projgfx08` |
+| 0x0BF | 0x8014E438-0x8014E9F0 | 1,464 | no counterpart identified | 199 `projgfx13` |
+| 0x0C0 | 0x8014E9F0-0x8014EF48 | 1,368 | no counterpart identified | 200 `projgfx14` |
+| 0x0C1 | 0x8014EF48-0x8014F47C | 1,332 | no counterpart identified | 201 `projgfx15` |
+| 0x0BB | 0x8014F47C-0x8014F7CC | 848 | no counterpart identified | 195 `projgfx09` |
+| 0x0BC | 0x8014F7CC-0x8014FB90 | 964 | no counterpart identified | 196 `projgfx10` |
+| 0x0B9 | 0x8014FB90-0x8014FFFC | 1,132 | no counterpart identified | 193 `projgfx07` |
+| 0x0BD | 0x8014FFFC-0x80150434 | 1,080 | no counterpart identified | 197 `projgfx11` |
+| 0x0BE | 0x80150434-0x80150748 | 788 | no counterpart identified | 198 `projgfx12` |
+| 0x0C2 | 0x80150748-0x80150CE8 | 1,440 | no counterpart identified | 202 `projgfx16` |
+| 0x0C3 | 0x80150CE8-0x801511CC | 1,252 | no counterpart identified | 203 `projgfx17` |
+| 0x0C4 | 0x801511CC-0x80151BDC | 2,576 | no counterpart identified | 204 `projgfx18` |
+| 0x0C5 | 0x80151BDC-0x8015257C | 2,464 | no counterpart identified | 205 `projgfx19` |
+| 0x0C6 | 0x8015257C-0x801528B4 | 824 | no counterpart identified |  |
+| 0x0C7 | 0x801528B4-0x80152BFC | 840 | no counterpart identified | 207 `projgfx21` |
+| 0x0C8 | 0x80152BFC-0x80152FF4 | 1,016 | no counterpart identified | 208 `projgfx22` |
+| 0x04A | 0x801553C4-0x80157AA4 | 9,952 | 0x045 | 84 `cam_normal` |
+| 0x04D | 0x80158B68-0x8015912C | 1,476 | 0x048 (by position) | 87 |
+| 0x04E | 0x8015A6AC-0x8015AA2C | 896 | 0x049 |  |
+| 0x050 | 0x8015AA2C-0x8015B5CC | 2,976 | 0x04B | 90 `camstatic` |
+| 0x04F | 0x8015B5CC-0x8015D7C8 | 8,700 | 0x04A | 89 `cam_path` |
+| 0x051 | 0x8015D7C8-0x8015E4C4 | 3,324 | 0x04C | 91 `camtarget` |
+| 0x052 | 0x8015E4C4-0x8015E9A0 | 1,244 | 0x04D | 92 |
+| 0x053 | 0x8015E9A0-0x8015F0B8 | 1,816 | 0x04E | 93 |
+| 0x054 | 0x8015F0B8-0x8015F124 | 108 | 0x04F | 94 `camcopy` |
+| 0x055 | 0x8015F124-0x8015F648 | 1,316 | 0x050 | 95 `camtalk` |
+| 0x056 | 0x8015F648-0x801603F0 | 3,496 | 0x051 |  |
+| 0x057 | 0x801603F0-0x80160630 | 576 | 0x052 | 97 |
+| 0x058 | 0x80160630-0x801607F8 | 456 | 0x053 | 98 |
+| 0x059 | 0x801607F8-0x801609EC | 500 | 0x054 | 99 |
+| 0x05A | 0x801609EC-0x80160E88 | 1,180 | 0x055 | 100 |
+| 0x05B | 0x80160E88-0x80161158 | 720 | 0x056 | 101 `camfront` |
+| 0x05C | 0x80161158-0x8016171C | 1,476 | 0x057 | 102 |
+| 0x05D | 0x8016171C-0x801618BC | 416 | 0x058 | 103 |
+| 0x05E | 0x801618BC-0x80161DA8 | 1,260 | no counterpart identified |  |
+| 0x02D | 0x80163F04-0x80165A40 | 6,972 | no counterpart identified | 53 `movelib` |
+| 0x02F | 0x80165A40-0x801660E4 | 1,700 | no counterpart identified |  |
+| 0x033 | 0x80166634-0x80166AB8 | 1,156 | no counterpart identified | 61 |
+| 0x034 | 0x80166AB8-0x801670D4 | 1,564 | no counterpart identified | 62 `menu_startpage` |
+| 0x035 | 0x801670D4-0x80168B3C | 6,760 | no counterpart identified | 63 `menu_gameselect` |
+| 0x036 | 0x80168B3C-0x80169150 | 1,556 | no counterpart identified | 64 `menu_charselect` |
+| 0x039 | 0x8016C2B4-0x8016CDB0 | 2,812 | no counterpart identified | 67 `menu_gameover` |
+| 0x03F | 0x80173484-0x80173A5C | 1,496 | no counterpart identified | 73 `textlist` |
+| 0x03E | 0x801758CC-0x801759EC | 288 | no counterpart identified | 72 |
+| 0x042 | 0x801759EC-0x80177AF4 | 8,456 | no counterpart identified | 76 `wavepic` |
+| 0x031 | 0x80177AF4-0x80178558 | 2,660 | no counterpart identified | 59 `minimap` |
+| 0x043 | 0x80178558-0x80178740 | 488 | no counterpart identified | 77 |
+| 0x044 | 0x80178740-0x80178D10 | 1,488 | no counterpart identified | 78 `menu_credits` |
+| 0x045 | 0x80178D10-0x80179650 | 2,368 | no counterpart identified | 79 `menu_warp` |
+| 0x046 | 0x80179650-0x80179668 | 24 | no counterpart identified |  |
+| 0x049 | 0x80179A48-0x80179B08 | 192 | no counterpart identified | 83 |
+| 0x048 | 0x80179B08-0x80179B60 | 88 | no counterpart identified |  |
+| 0x0CF | 0x801B110C-0x801B4054 | 12,104 | no counterpart identified |  |
+| 0x0D5 | 0x801C1754-0x801C194C | 504 | 0x0D2 `CannonClaw` | 223 `CannonClaw` |
+| 0x0DA | 0x801C637C-0x801C687C | 1,280 | no counterpart identified | 241 `SkeetlaWall` |
+| 0x0DD | 0x801C88D4-0x801C8A8C | 440 | 0x0DF `GCbaddieShield` |  |
+| 0x0CC | 0x801C8A8C-0x801C8AC4 | 56 | no counterpart identified | 213 |
+| 0x0CE | 0x801C8E88-0x801C8FD8 | 336 | no counterpart identified |  |
+| 0x0E7 | 0x801CE9AC-0x801CF0FC | 1,872 | 0x0EA `icebeam` | 259 `icebeam` |
+| 0x12A | 0x801CF0FC-0x801D0F88 | 7,820 | no counterpart identified |  |
+| 0x0EB | 0x801D1DA8-0x801D20AC | 772 | 0x0EF `checkpoint4` | 267 `checkpoint4` |
+| 0x0FC | 0x801D20AC-0x801D25A8 | 1,276 | no counterpart identified | 283 `KrazoaText` |
+| 0x0ED | 0x801D25A8-0x801D26B4 | 268 | no counterpart identified | 269 `sideload` |
+| 0x0EE | 0x801D26B4-0x801D2840 | 396 | no counterpart identified |  |
+| 0x0EC | 0x801D2840-0x801D296C | 300 | no counterpart identified | 268 `setuppoint` |
+| 0x0EF | 0x801D296C-0x801D2998 | 44 | no counterpart identified |  |
+| 0x0F2 | 0x801D4ACC-0x801D4F3C | 1,136 | 0x0F5 `EffectBox` |  |
+| 0x0F4 | 0x801D6964-0x801D7110 | 1,964 | 0x0F7 `MMP_WarpPoint` | 275 `SC_warppoint` |
+| 0x0F5 | 0x801D7110-0x801D79C0 | 2,224 | 0x0F8 `InvHit` | 276 `InvHit` |
+| 0x0F6 | 0x801D79C0-0x801D7C40 | 640 | 0x0F9 `iceblast` | 277 `iceblast` |
+| 0x0F8 | 0x801D7E68-0x801D8D34 | 3,788 | 0x0FB `CFCageDoor` | 279 `CFCageDoor` |
+| 0x0FA | 0x801D9550-0x801D9948 | 1,016 | 0x0FD `Area` (by position) |  |
+| 0x0FD | 0x801D9948-0x801D9E34 | 1,260 | 0x0FF `LevelName` | 284 `LevelName` |
+| 0x0FF | 0x801DA250-0x801DA4C4 | 628 | 0x101 `InvisibleHitSwi` | 286 `BlownUpTarget` |
+| 0x113 | 0x801DB2E4-0x801DBA08 | 1,828 | 0x115 `MMP_Bridge` (by position) | 306 `MMP_Bridge` |
+| 0x115 | 0x801DBA08-0x801DBEB8 | 1,200 | 0x117 `CFPowerLock` | 308 `CFPrisonLock` |
+| 0x116 | 0x801DBEB8-0x801DC334 | 1,148 | 0x118 `BossDrakor_sequ` | 309 `KD_Sequences` |
+| 0x117 | 0x801DC334-0x801DC738 | 1,028 | 0x119 `CAMERAnewseqobj` |  |
+| 0x118 | 0x801DC738-0x801DCB28 | 1,008 | 0x11A `IMMultiSeq` | 311 `IMMultiSeq` |
+| 0x119 | 0x801DCB28-0x801DCF84 | 1,116 | 0x11B | 312 `NWMultiSeq` |
+| 0x11A | 0x801DCF84-0x801DD200 | 636 | 0x11C `WM_Column` |  |
+| 0x11C | 0x801DDB38-0x801DE030 | 1,272 | no counterpart identified | 315 `sidefoodbagGene` |
+| 0x11E | 0x801DF71C-0x801E01A8 | 2,700 | no counterpart identified | 317 `DB_fruittree` |
+| 0x11F | 0x801E01A8-0x801E222C | 8,324 | no counterpart identified | 318 `fish` |
+| 0x120 | 0x801E222C-0x801E2684 | 1,112 | no counterpart identified | 319 `fishingnet` |
+| 0x101 | 0x801E2684-0x801E2A20 | 924 | 0x103 | 288 |
+| 0x102 | 0x801E2A20-0x801E2E1C | 1,020 | 0x104 | 289 `CClogpush` |
+| 0x105 | 0x801E3AF0-0x801E3D20 | 560 | no counterpart identified | 292 `TrickyWarp` |
+| 0x106 | 0x801E3D20-0x801E3F6C | 588 | no counterpart identified | 293 `TrickyGuard` |
+| 0x107 | 0x801E4670-0x801E4E1C | 1,964 | 0x10A `CurveFish` |  |
+| 0x10C | 0x801E9A04-0x801E9A30 | 44 | no counterpart identified |  |
+| 0x10D | 0x801E9A30-0x801EA074 | 1,604 | no counterpart identified | 300 `foodbag` |
+| 0x112 | 0x801EA074-0x801EA574 | 1,280 | 0x114 `PortalSpellDoor` | 305 `PortalSpellDoor` |
+| 0x110 | 0x801EB250-0x801EB560 | 784 | 0x112 `FireFlyLantern` | 303 `FireFlyLantern` |
+| 0x0E9 | 0x801EB560-0x801EB8FC | 924 | no counterpart identified | 265 `SHvines` |
+| 0x123 | 0x801EBFE4-0x801EC194 | 432 | 0x11F `coldWaterContro` | 322 `coldWaterContro` |
+| 0x0F0 | 0x801ECA80-0x801ED034 | 1,460 | 0x0F3 `InfoPoint` |  |
+| 0x126 | 0x801ED034-0x801ED174 | 320 | 0x120 `DRDebrisGirder` |  |
+| 0x12C | 0x801EE7AC-0x801EE960 | 436 | 0x12D | 326 |
+| 0x12F | 0x801EE960-0x801EEB3C | 476 | 0x130 |  |
+| 0x136 | 0x801EF10C-0x801EF2E8 | 476 | 0x137 | 336 `FirePole` |
+| 0x137 | 0x801EF2E8-0x801EF92C | 1,604 | 0x138 `Beacon` |  |
+| 0x12D | 0x801EF92C-0x801EFB8C | 608 | 0x12E `KT_Torch` | 327 `KT_Torch` |
+| 0x13A | 0x801F2BE0-0x801F3AC4 | 3,812 | 0x13B `AreaFXEmit` | 340 `AreaFXEmit` |
+| 0x13C | 0x801F3AC4-0x801F40D8 | 1,556 | 0x13D `LaserEmitter` | 342 `LaserEmitter` |
+| 0x138 | 0x801F40D8-0x801F4738 | 1,632 | 0x139 `LFXEmitter` | 338 `LFXEmitter` |
+| 0x133 | 0x801F4738-0x801F4A44 | 780 | 0x134 `EnvEmitter` | 333 `EnvEmitter` |
+| 0x139 | 0x801F607C-0x801F619C | 288 | 0x13A `LaserTurretShie` | 339 `CFProjectileFra` |
+| 0x13B | 0x801F619C-0x801F643C | 672 | 0x13C `DoorOpen` | 341 `DoorOpen` |
+| 0x13D | 0x801F643C-0x801F6670 | 564 | 0x13E `CF_DoorLight` | 343 `CF_DoorLight` |
+| 0x140 | 0x801F6B80-0x801F6C04 | 132 | 0x144 `animator` | 346 `animator` |
+| 0x141 | 0x801F6C04-0x801F6F70 | 876 | 0x145 `texscroll2` |  |
+| 0x142 | 0x801F6F70-0x801F7098 | 296 | 0x146 `texscroll` |  |
+| 0x143 | 0x801F7098-0x801F781C | 1,924 | 0x147 `WaveAnimator` |  |
+| 0x146 | 0x801F8B80-0x801F8EB4 | 820 | 0x14A `CrackAnimator` |  |
+| 0x147 | 0x801F8EB4-0x801F91CC | 792 | 0x14B `HitAnimator` | 353 `HitAnimator` |
+| 0x148 | 0x801F91CC-0x801F9390 | 452 | 0x14C `VisAnimator` | 354 `VisAnimator` |
+| 0x149 | 0x801F9390-0x801F981C | 1,164 | 0x14D `WallAnimator` |  |
+| 0x14A | 0x801F981C-0x801FAFC4 | 6,056 | 0x14E `XYZAnimator` | 356 `XYZAnimator` |
+| 0x14B | 0x801FAFC4-0x801FB290 | 716 | 0x14F `ExplodeAnimator` | 357 `ExplodeAnimator` |
+| 0x14C | 0x801FB290-0x801FBFC4 | 3,380 | 0x150 `DIMBossIceSmash` | 358 `DIMBossIceSmash` |
+| 0x14D | 0x801FBFC4-0x801FC4EC | 1,320 | 0x151 | 359 |
+| 0x14E | 0x801FC4EC-0x801FD0FC | 3,088 | 0x152 `TDtextureCreato` | 360 `TDtextureCreato` |
+| 0x14F | 0x801FD0FC-0x801FD3D8 | 732 | 0x153 `TexFrameAnimato` | 361 `TexFrameAnimato` |
+| 0x150 | 0x801FD3D8-0x801FD824 | 1,100 | 0x154 `PortalTexAnimat` |  |
+| 0x13F | 0x801FD824-0x801FDD40 | 1,308 | no counterpart identified | 345 `WaterFallSpray` |
+| 0x167 | 0x80200EA8-0x80200F80 | 216 | no counterpart identified | 385 |
+| 0x154 | 0x80200F80-0x8020133C | 956 | 0x159 `CloudPrisonCont` |  |
+| 0x155 | 0x8020133C-0x802020B0 | 3,444 | no counterpart identified |  |
+| 0x156 | 0x802020B0-0x802025D0 | 1,312 | no counterpart identified | 368 |
+| 0x159 | 0x802053B0-0x802057FC | 1,100 | 0x15E `CFPowerBase` | 371 `CFPowerBase` |
+| 0x15E | 0x80208168-0x80208744 | 1,500 | 0x163 `CFPrisonUncle` | 376 `CFPrisonUncle` |
+| 0x15F | 0x80208744-0x802087A4 | 96 | no counterpart identified |  |
+| 0x160 | 0x802087A4-0x80208820 | 124 | no counterpart identified | 378 `CFScalesGalleon` |
+| 0x161 | 0x80208820-0x802088B8 | 152 | no counterpart identified | 379 `CF_ObjCreator` |
+| 0x163 | 0x8020AD24-0x8020AEA8 | 388 | no counterpart identified |  |
+| 0x164 | 0x8020AEA8-0x8020AF78 | 208 | no counterpart identified |  |
+| 0x165 | 0x8020AF78-0x8020B098 | 288 | 0x16A `CFPerch` | 383 `CFPerch` |
+| 0x166 | 0x8020B098-0x8020B3C8 | 816 | 0x16B `CFPrisonCage` | 384 `CFPrisonCage` |
+| 0x169 | 0x8020B72C-0x8020B96C | 576 | 0x16E `SpiritDoorSpiri` | 387 `CFBigDoorSwitch` |
+| 0x16B | 0x8020D238-0x8020D6AC | 1,140 | 0x170 `CFBlastedRoof` |  |
+| 0x16D | 0x8020E424-0x8020E4E0 | 188 | no counterpart identified |  |
+| 0x16F | 0x8020F0D0-0x8020F464 | 916 | 0x174 `CFSlideDoor1` | 393 `CFSlideDoor1` |
+| 0x170 | 0x8020F464-0x8020F824 | 960 | no counterpart identified | 394 `CFTreasureDoor` |
+| 0x171 | 0x8020F824-0x8020FA50 | 556 | 0x176 `CFAttractor` | 395 `CFAttractor` |
+| 0x172 | 0x80211370-0x80211D84 | 2,580 | no counterpart identified |  |
+| 0x174 | 0x80211D84-0x80211F30 | 428 | 0x179 `CFMagicWall` | 398 `CFMagicWall` |
+| 0x175 | 0x80211F30-0x80212368 | 1,080 | no counterpart identified | 399 `CFTreasureChest` |
+| 0x176 | 0x80212368-0x80212D48 | 2,528 | 0x17B `CFLevelControl` |  |
+| 0x17A | 0x80214D34-0x8021593C | 3,080 | 0x17F `CFbrokenGratepi` | 404 `CFWallPieaces` |
+| 0x17B | 0x8021593C-0x80215EA0 | 1,380 | no counterpart identified | 405 `CF_Lamp` |
+| 0x17C | 0x80215EA0-0x80216064 | 452 | no counterpart identified |  |
+| 0x17D | 0x80216064-0x80216418 | 948 | no counterpart identified |  |
+| 0x19C | 0x80219D38-0x80219D64 | 44 | no counterpart identified |  |
+| 0x19D | 0x80219D64-0x80219E20 | 188 | no counterpart identified |  |
+| 0x1A0 | 0x8021A924-0x8021AC88 | 868 | 0x1A7 `MoonSeedBush` | 442 `MMP_moonseedbus` |
+| 0x1A2 | 0x8021BF40-0x8021C424 | 1,252 | 0x1A9 `MMP_trenchFX` | 444 `MMP_trenchFX` |
+| 0x1A5 | 0x8021C5A4-0x8021CB7C | 1,496 | no counterpart identified | 447 `CCguardgiving` |
+| 0x1A7 | 0x8021D6D4-0x8021D98C | 696 | no counterpart identified | 449 `CClightfoot` |
+| 0x1A8 | 0x8021D98C-0x8021DB50 | 452 | no counterpart identified | 450 `CCspellpage` |
+| 0x1A9 | 0x8021DB50-0x8021DE24 | 724 | no counterpart identified | 451 `CCbeacon` |
+| 0x1AB | 0x8021DE24-0x8021E03C | 536 | no counterpart identified | 453 `CCfirecrystalin` |
+| 0x1AA | 0x8021E03C-0x8021E594 | 1,368 | no counterpart identified | 452 `CCfirecrystal` |
+| 0x1AC | 0x8021E594-0x8021E9F4 | 1,120 | no counterpart identified |  |
+| 0x1AE | 0x8021EF7C-0x8021F134 | 440 | no counterpart identified | 456 `CCfloor` |
+| 0x1AF | 0x8021F134-0x8021FF60 | 3,628 | no counterpart identified | 457 `CCkrazoabright` |
+| 0x1B0 | 0x8021FF60-0x80220134 | 468 | no counterpart identified | 458 `CCkrazoaBits` |
+| 0x1B1 | 0x80220134-0x80220508 | 980 | no counterpart identified | 459 `CCkrazoaTablet` |
+| 0x1B2 | 0x80220508-0x8022077C | 628 | no counterpart identified | 460 `CClevcontrol` |
+| 0x1B4 | 0x80221B1C-0x80221DB8 | 668 | no counterpart identified | 462 `CCcannonSwitch` |
+| 0x1B7 | 0x80221F70-0x80222020 | 176 | no counterpart identified | 465 `CCdockdoor1` |
+| 0x1B8 | 0x80222020-0x80222214 | 500 | no counterpart identified |  |
+| 0x17E | 0x8022297C-0x80223288 | 2,316 | 0x183 `IMIceMountain` | 408 `IMIceMountain` |
+| 0x180 | 0x80223A44-0x80223FDC | 1,432 | 0x185 `DIMMagicLight` | 410 `DIMMagicLight` |
+| 0x181 | 0x80223FDC-0x8022492C | 2,384 | 0x186 | 411 `GPSharpClaw` |
+| 0x182 | 0x8022492C-0x802249B0 | 132 | 0x187 `IMIcePillar` |  |
+| 0x184 | 0x80224E58-0x80225320 | 1,224 | 0x189 `IMSpaceThruster` | 414 `IMSpaceThruster` |
+| 0x185 | 0x80225320-0x802254E0 | 448 | 0x18A `IMSpaceRing` | 415 `IMSpaceRing` |
+| 0x186 | 0x802254E0-0x8022585C | 892 | 0x18B `IMSpaceRingGen` | 416 `IMSpaceRingGen` |
+| 0x1FC | 0x80226240-0x802266B8 | 1,144 | 0x1EB `DIMLavaBallGene` | 530 `DIMLavaBallGene` |
+| 0x1FF | 0x80227278-0x80227464 | 492 | 0x1EE `DIMSnowBallGene` | 533 `DIMSnowBallGene` |
+| 0x200 | 0x80227464-0x8022765C | 504 | 0x1EF `DIMGate` | 534 `DIMGate` |
+| 0x201 | 0x8022765C-0x80227958 | 764 | no counterpart identified | 535 `DIMIceWall` |
+| 0x205 | 0x80229714-0x80229A08 | 756 | 0x1F4 `DIMBridgeCogMai` | 539 `DIMBridgeCogMai` |
+| 0x206 | 0x80229A08-0x80229CA4 | 668 | 0x1F5 `DIMDismountPoin` | 540 `DIMDismountPoin` |
+| 0x20B | 0x8022A2F0-0x8022AB34 | 2,116 | 0x1FA | 545 `DIMTent` |
+| 0x209 | 0x8022AB34-0x8022B100 | 1,484 | 0x1F8 `DIMMagicBridge` | 543 `DIMMagicBridge` |
+| 0x20C | 0x8022B310-0x8022B408 | 248 | 0x1FB |  |
+| 0x213 | 0x8022C564-0x8022CA1C | 1,208 | 0x204 `DIM2PathGenerat` | 557 `DIM2PathGenerat` |
+| 0x214 | 0x8022CA1C-0x8022D080 | 1,636 | 0x205 `DIM2PrisonMammo` | 558 `DIM2PrisonMammo` |
+| 0x217 | 0x8022DA0C-0x8022DE48 | 1,084 | 0x208 `DIM2IceFloe1` | 561 `DIM2IceFloe` |
+| 0x219 | 0x8022E2DC-0x8022E60C | 816 | 0x20A `DIM2LavaControl` | 563 `DIM2LavaControl` |
+| 0x21A | 0x8022E60C-0x8022EB78 | 1,388 | 0x20B | 564 `DIM2Crystal` |
+| 0x21C | 0x8023241C-0x80232538 | 284 | 0x20D `DIM_BossGut` |  |
+| 0x21E | 0x8023366C-0x8023403C | 2,512 | 0x20F `DIM_BossGutSpik` | 568 `DIM_BossGutSpik` |
+| 0x21F | 0x80234730-0x80234948 | 536 | 0x210 `MAGICMaker` | 569 `MAGICMaker` |
+| 0x221 | 0x80234948-0x80234B9C | 596 | 0x212 `DIMbosscrackpar` | 571 `DIMbosscrackpar` |
+| 0x222 | 0x80234B9C-0x80234F50 | 948 | 0x213 `DIMbossfiregrat` |  |
+| 0x188 | 0x80234F50-0x802351CC | 636 | 0x18F `CCriverflow` | 418 `DFriverflow` |
+| 0x189 | 0x802351CC-0x802353EC | 544 | no counterpart identified | 419 `DFdockpoint` |
+| 0x18A | 0x802353EC-0x80237154 | 7,528 | 0x191 `DFropenode` | 420 `DFropenode` |
+| 0x18F | 0x80238AC8-0x80238CA8 | 480 | no counterpart identified | 425 `DFbarrelcreator` |
+| 0x190 | 0x80238CA8-0x80238DA8 | 256 | no counterpart identified | 426 `DFcavedoor` |
+| 0x191 | 0x80238DA8-0x80239100 | 856 | no counterpart identified | 427 `DFlevelcontrol` |
+| 0x193 | 0x8023A89C-0x8023AD6C | 1,232 | no counterpart identified | 429 `DFSH_Door1Speci` |
+| 0x194 | 0x8023AD6C-0x8023AFD0 | 612 | 0x19B `DFSH_Door2Speci` | 430 `DFSH_Door` |
+| 0x197 | 0x8023B704-0x8023C688 | 3,972 | 0x19E `DFSH_Shrine` | 433 `DFSH_Shrine` |
+| 0x199 | 0x8023C688-0x8023CEA8 | 2,080 | 0x1A0 `DFSH_Spirit` (by position) | 435 `DFSH_Spirit` |
+| 0x1C0 | 0x80240C7C-0x80241BB8 | 3,900 | 0x1BA `GPSH_Shrine` | 472 `GPSH_Shrine` |
+| 0x1C5 | 0x802436A0-0x802444FC | 3,676 | 0x1BF `DBSH_Shrine` | 477 `DBSH_Shrine` |
+| 0x1C7 | 0x8024503C-0x802453D4 | 920 | no counterpart identified | 479 `DBSH_Force` |
+| 0x1CB | 0x80247000-0x8024744C | 1,100 | no counterpart identified | 483 `NWSH_Fire` |
+| 0x1CC | 0x8024744C-0x802476B4 | 616 | no counterpart identified | 484 `NWSH_Sacrifice` |
+| 0x1CE | 0x80247C74-0x80248B64 | 3,824 | 0x1C3 `CCSH_Shrine` | 486 `CCSH_Shrine` |
+| 0x1D0 | 0x80248E94-0x80249C28 | 3,476 | 0x1C5 `WGSH_Shrine` | 488 `WGSH_Shrine` |
+| 0x1D6 | 0x8024B940-0x8024BE34 | 1,268 | 0x1CA `NW_tree` | 494 `NWtree` |
+| 0x1D7 | 0x8024BE34-0x8024BFD4 | 416 | 0x1CB `NW_geyser` | 495 `NWgeyser` |
+| 0x1DA | 0x8024E234-0x8024E2D8 | 164 | 0x1CE `NW_animice1` (by position) |  |
+| 0x1DB | 0x8024E2D8-0x8024E4BC | 484 | 0x1CF `NW_ice1` | 499 `NWice` |
+| 0x1DC | 0x8024E4BC-0x8024E7A4 | 744 | 0x1D0 `NW_levcontrol` (by position) |  |
+| 0x1DD | 0x8024E7A4-0x8024E94C | 424 | 0x1D1 `SH_tricky` | 501 `SHtricky` |
+| 0x1E2 | 0x80251CA0-0x80251DF4 | 340 | 0x1D6 `BombPlantingSpo` | 506 `SHplantspore` |
+| 0x1E5 | 0x80251DF4-0x802520AC | 696 | 0x1D9 `SH_waterlily` | 509 `SHwaterlily` |
+| 0x1E3 | 0x802520AC-0x80252548 | 1,180 | 0x1D7 `SH_queenearthwa` (by position) | 507 `SHqueenearthwal` |
+| 0x1E7 | 0x802543D0-0x802544DC | 268 | no counterpart identified | 511 `SHboulder` |
+| 0x1EB | 0x802544DC-0x80254EE0 | 2,564 | no counterpart identified | 515 `SHswapstone` |
+| 0x1E9 | 0x80254EE0-0x80255010 | 304 | no counterpart identified | 513 `SHredflower` |
+| 0x1E8 | 0x80255010-0x802551C8 | 440 | no counterpart identified | 512 `SHLevelControl` |
+| 0x1EA | 0x802551C8-0x80255384 | 444 | no counterpart identified | 514 `SHswaplift` |
+| 0x1EC | 0x80255384-0x80255934 | 1,456 | no counterpart identified |  |
+| 0x1EE | 0x80257F2C-0x8025875C | 2,096 | no counterpart identified | 517 `SC_babylightfoo` |
+| 0x1FA | 0x8025DFF0-0x8025E31C | 812 | 0x1E9 `SC_paypoint` |  |
+| 0x152 | 0x8025E31C-0x8025E7D8 | 1,212 | 0x157 `FEseqobject` | 364 `FEseqobject` |
+| 0x151 | 0x8025E7D8-0x8025E884 | 172 | 0x156 `FElevControl` |  |
+| 0x153 | 0x8025E884-0x8025E92C | 168 | 0x158 |  |
+| 0x227 | 0x80262E54-0x80262FE8 | 404 | 0x217 `SB_ShipMast` | 576 `SB_ShipMast` |
+| 0x229 | 0x80264310-0x80264774 | 1,124 | 0x219 `SB_FireBall` | 578 `SB_FireBall` |
+| 0x22C | 0x80264DB4-0x8026555C | 1,960 | 0x21C `SB_KyteCage` | 581 `SB_KyteCage` |
+| 0x22D | 0x802657A0-0x8026588C | 236 | 0x21D `SB_SeqDoor` | 582 `SB_SeqDoor` |
+| 0x22F | 0x8026588C-0x80265D18 | 1,164 | no counterpart identified | 584 `SB_Debris` |
+| 0x230 | 0x80265D18-0x8026616C | 1,108 | 0x21F `SB_MiniFire` | 585 `SB_MiniFire` |
+| 0x231 | 0x80266B98-0x80267134 | 1,436 | 0x220 `SB_Lamp` | 586 `SB_Lamp` |
+| 0x233 | 0x80267134-0x80267254 | 288 | 0x222 `DIMFlag` |  |
+| 0x2C6 | 0x80269330-0x80269784 | 1,108 | no counterpart identified | 767 `SPFruit` |
+| 0x2CB | 0x8026A0D0-0x8026A218 | 328 | 0x2D1 `SPitembeam` | 772 `SPitembeam` |
+| 0x29A | 0x8026DE1C-0x80270724 | 10,504 | no counterpart identified | 712 `DIMSnowHorn1` |
+| 0x29D | 0x8027D968-0x8027DAB0 | 328 | 0x2A2 `StaticCamera` | 715 `StaticCamera` |
+| 0x236 | 0x8027DAB0-0x8027E6D0 | 3,104 | 0x225 `WM_ObjCreator` | 591 `WM_ObjCreator` |
+| 0x235 | 0x8027E6D0-0x8027EE40 | 1,904 | 0x224 `WM_Galleon` | 590 `SB_ShipShadow` |
+| 0x237 | 0x8027EE40-0x8027F0F0 | 688 | 0x226 `WM_seqobject` | 592 `WLseqobject` |
+| 0x23C | 0x80280AA8-0x80280E78 | 976 | 0x22B | 597 |
+| 0x23A | 0x80280E78-0x80281048 | 464 | 0x229 `WM_LaserTarget` | 595 `WL_LaserTarget` |
+| 0x23D | 0x80281048-0x80281EE8 | 3,744 | 0x22C | 598 `WM_Wizard` |
+| 0x23F | 0x80282248-0x802824F4 | 684 | 0x22E `WM_podiumgem` | 600 `WL_podiumgem` |
+| 0x240 | 0x802824F4-0x80282870 | 892 | 0x22F `WM_podium` | 601 `WL_podium` |
+| 0x242 | 0x80282DAC-0x802830D4 | 808 | 0x231 `WM_Vein` | 603 `WL_Vein` |
+| 0x244 | 0x802836EC-0x80283AE0 | 1,012 | 0x233 `WM_Worm` | 605 `WL_Worm` |
+| 0x245 | 0x80283AE0-0x80283F78 | 1,176 | 0x234 `WM_Wallpower` | 606 `WL_Wallpower` |
+| 0x248 | 0x802858E8-0x8028612C | 2,116 | 0x237 `FireFly` (by position) | 609 `WLFireFly` |
+| 0x249 | 0x8028612C-0x802865D4 | 1,192 | 0x238 `WM_spiritplace` | 610 `WL_spiritplace` |
+| 0x24A | 0x802865D4-0x802873D8 | 3,588 | 0x239 `WM_seqpoint` | 611 `WL_seqpoint` |
+| 0x24C | 0x80288BDC-0x80288CD8 | 252 | 0x23B `WM_SpiritSet` | 613 `WL_SpiritSet` |
+| 0x24D | 0x80288CD8-0x80288FC8 | 752 | 0x23C `WM_PlanetsSun` | 614 `WM_PlanetsSun` |
+| 0x24F | 0x8028A484-0x8028AB04 | 1,664 | 0x23E | 616 `WM_MovePlatform` |
+| 0x250 | 0x8028AB04-0x8028AB9C | 152 | 0x23F `WM_VConsole` | 617 `WL_VConsole` |
+| 0x251 | 0x8028AB9C-0x8028AF98 | 1,020 | 0x240 `WM_TransTop` | 618 `WM_TransTop` |
+| 0x253 | 0x8028B780-0x8028B898 | 280 | no counterpart identified |  |
+| 0x255 | 0x8028BE38-0x8028BFC8 | 400 | 0x245 | 622 `VFP_statue` |
+| 0x257 | 0x8028C5A4-0x8028C954 | 944 | 0x247 `VFP_Doorlock` | 624 `VFP_Doorlock` |
+| 0x25D | 0x8028ED58-0x8028F1B4 | 1,116 | 0x24D `VFP_seqpoint` | 630 `VFP_seqpoint` |
+| 0x25F | 0x8028FAA0-0x8028FC04 | 356 | 0x24F `VFP_coreplathol` | 632 `VFP_coreplathol` |
+| 0x260 | 0x8028FC04-0x8028FFA0 | 924 | 0x250 `VFP_PodiumPoint` | 633 `VFP_PodiumPoint` |
+| 0x261 | 0x8028FFA0-0x8029027C | 732 | no counterpart identified | 634 `VFP_flamepoint` |
+| 0x263 | 0x80290750-0x80290A18 | 712 | 0x253 `VFP_lavastar` | 636 `VFP_lavastar` |
+| 0x266 | 0x802915FC-0x802918A4 | 680 | no counterpart identified | 657 `DB_RockFallgen` |
+| 0x268 | 0x80293554-0x80293B20 | 1,484 | 0x256 `DFP_ObjCreator` |  |
+| 0x26A | 0x80293E6C-0x80294238 | 972 | no counterpart identified | 661 `DBPlaceHolder` |
+| 0x26B | 0x80294238-0x80295B78 | 6,464 | no counterpart identified |  |
+| 0x26C | 0x80295B78-0x80295DF4 | 636 | no counterpart identified | 663 `DBlevelControl` |
+| 0x26D | 0x80295DF4-0x802962E0 | 1,260 | no counterpart identified | 664 `DBFire` |
+| 0x26E | 0x802962E0-0x80297004 | 3,364 | no counterpart identified | 665 `DBFireBall` |
+| 0x26F | 0x80297004-0x80297D3C | 3,384 | no counterpart identified |  |
+| 0x270 | 0x80297D3C-0x802982EC | 1,456 | 0x259 `DFP_seqpoint` | 667 `DBMagicBridge` |
+| 0x271 | 0x802982EC-0x8029850C | 544 | 0x25B `DFP_floorbar` | 668 `DBDiamond` |
+| 0x272 | 0x8029850C-0x80299BA4 | 5,784 | no counterpart identified | 669 `DBExpWall` |
+| 0x273 | 0x80299BA4-0x80299CFC | 344 | no counterpart identified | 670 `DBExpbit` |
+| 0x274 | 0x80299CFC-0x8029A678 | 2,428 | no counterpart identified | 671 |
+| 0x276 | 0x8029AE0C-0x8029B398 | 1,420 | no counterpart identified | 673 `DBbignest` |
+| 0x277 | 0x8029B398-0x8029B730 | 920 | no counterpart identified | 674 `DBwaterplant` |
+| 0x278 | 0x8029B730-0x8029BEC8 | 1,944 | no counterpart identified | 675 `DBWaterCurve` |
+| 0x279 | 0x8029BEC8-0x8029C2E0 | 1,048 | no counterpart identified | 676 `DBplatform` |
+| 0x27B | 0x8029CFB0-0x8029D358 | 936 | no counterpart identified |  |
+| 0x280 | 0x8029F634-0x8029F78C | 344 | no counterpart identified | 683 `DBSupShield` |
+| 0x284 | 0x802A0D74-0x802A0F64 | 496 | no counterpart identified |  |
+| 0x286 | 0x802A521C-0x802A57D0 | 1,460 | no counterpart identified | 689 `DB_FlameSwitch` |
+| 0x287 | 0x802A57D0-0x802A5FCC | 2,044 | no counterpart identified |  |
+| 0x288 | 0x802A5FCC-0x802A6150 | 388 | no counterpart identified | 691 `DB_FakeHorizon` |
+| 0x289 | 0x802A6150-0x802A6750 | 1,536 | 0x28B `DBHoleControl1` |  |
+| 0x28B | 0x802A6750-0x802A6948 | 504 | no counterpart identified |  |
+| 0x28C | 0x802A6948-0x802A6A34 | 236 | no counterpart identified |  |
+| 0x28A | 0x802A6A34-0x802A6B64 | 304 | no counterpart identified |  |
+| 0x28D | 0x802A6B64-0x802A6BC4 | 96 | no counterpart identified |  |
+| 0x28E | 0x802A6BC4-0x802A6D50 | 396 | no counterpart identified | 696 `BossDrakorFlatR` |
+| 0x28F | 0x802A6D50-0x802A742C | 1,756 | no counterpart identified | 697 `BossDrakor` |
+| 0x291 | 0x802A7A7C-0x802A7AC8 | 76 | no counterpart identified |  |
+| 0x292 | 0x802A7AC8-0x802A7EF0 | 1,064 | no counterpart identified |  |
+| 0x20E | 0x802A8F24-0x802A99AC | 2,696 | no counterpart identified |  |
+| 0x29F | 0x802AA818-0x802AABAC | 916 | 0x2A5 `CRCloudRace` | 729 `CRCloudRace` |
+| 0x2A0 | 0x802AABAC-0x802AAE70 | 708 | 0x2A6 `DrakorSpellston` |  |
+| 0x295 | 0x802AF044-0x802AF85C | 2,072 | 0x299 `KT_RexFloorSwit` | 703 `KT_RexFloorSwit` |
+| 0x297 | 0x802AFDF4-0x802AFF20 | 300 | 0x29B `KT_Lazerlight` |  |
+| 0x298 | 0x802AFF20-0x802B0104 | 484 | 0x29C `KT_Fallingrocks` | 706 `KT_Fallingrocks` |
+| 0x2AF | 0x802B68B0-0x802B6DAC | 1,276 | no counterpart identified | 744 `DR_Chimmey` |
+| 0x2B9 | 0x802BC128-0x802BC4D4 | 940 | no counterpart identified | 754 `DR_SupPortal` |
+| 0x2BC | 0x802BD064-0x802BD38C | 808 | no counterpart identified |  |
+| 0x2BD | 0x802BD38C-0x802BD69C | 784 | no counterpart identified | 758 `DR_CollapseCont` |
+| 0x2BF | 0x802BDED8-0x802BE160 | 648 | no counterpart identified | 760 `DR_LightBeam` |
+| 0x2C0 | 0x802BE160-0x802BE6B4 | 1,364 | no counterpart identified | 761 `DR_Platform` |
+| 0x2C1 | 0x802BE6B4-0x802BE814 | 352 | no counterpart identified | 762 `DRSpecialLoader` |
+| 0x2C3 | 0x802BECEC-0x802BEFA0 | 692 | 0x2C8 `DR_CloudPerch` | 764 `DR_CloudPerch` |
+| 0x2C4 | 0x802BEFA0-0x802BF1C8 | 552 | no counterpart identified |  |
+| 0x2E1 | 0x802BF4DC-0x802BF6D8 | 508 | no counterpart identified |  |
+| 0x2E2 | 0x802BF6D8-0x802BF7AC | 212 | no counterpart identified |  |
+| 0x2CC | 0x802BF7AC-0x802BFC24 | 1,144 | 0x2D2 `WCQueenEarthWal` | 773 `WCQueenEarthWal` |
+| 0x2CD | 0x802BFC24-0x802BFF40 | 796 | 0x2D3 `WCKingEarthWalk` (by position) | 774 `WCKingEarthWalk` |
+| 0x2CE | 0x802BFF40-0x802C07D8 | 2,200 | 0x2D4 | 775 `WCTrex` |
+| 0x2CF | 0x802C07D8-0x802C0A70 | 664 | 0x2D5 `WCBouncyCrate` | 776 `WCBouncyCrate` |
+| 0x2D0 | 0x802C187C-0x802C1900 | 132 | 0x2D6 |  |
+| 0x2D1 | 0x802C1900-0x802C1984 | 132 | 0x2D7 `WCSabreChase` |  |
+| 0x2D6 | 0x802C34B4-0x802C399C | 1,256 | 0x2DC `WCTile` | 783 `WCTile` |
+| 0x2D7 | 0x802C40BC-0x802C4368 | 684 | 0x2DD `WCTrexStatue` | 784 `WCTrexStatue` |
+| 0x2D8 | 0x802C4368-0x802C49F8 | 1,680 | 0x2DE `WCInvUseObj` | 785 `WCInvUseObj` |
+| 0x2D9 | 0x802C49F8-0x802C4C40 | 584 | 0x2DF `WCMoonTempleLif` | 786 `WCMoonTempleLif` |
+| 0x2DF | 0x802C4C40-0x802C4F10 | 720 | 0x2E5 | 792 |
+| 0x2DA | 0x802C4F10-0x802C5578 | 1,640 | 0x2E0 `WCApertureSymbo` | 787 `WCApertureSymbo` |
+| 0x2DD | 0x802C62C8-0x802C68F0 | 1,576 | 0x2E3 `WCTempleBridge` | 790 `WCTempleBridge` |
+| 0x2E3 | 0x802C6D38-0x802C6ECC | 404 | no counterpart identified | 796 `AMLevelControl` |
+| 0x2E4 | 0x802C6ECC-0x802C9B64 | 11,416 | no counterpart identified |  |
+| 0x2E5 | 0x802C9B64-0x802C9DF4 | 656 | 0x2EC `ARWArwingBomb` |  |
+| 0x2E6 | 0x802C9DF4-0x802CA274 | 1,152 | no counterpart identified |  |
+| 0x2E8 | 0x802CA654-0x802CA680 | 44 | 0x2EE |  |
+| 0x2E9 | 0x802CA680-0x802CA6F4 | 116 | 0x2EF `ARWBombCollect` (by position) |  |
+| 0x2EA | 0x802CA6F4-0x802CA768 | 116 | 0x2F0 `WCSunRing` (by position) |  |
+| 0x2EB | 0x802CA768-0x802CA990 | 552 | 0x2F1 `ARWLevelControl` |  |
+| 0x2EC | 0x802CA990-0x802CAC54 | 708 | 0x2F2 `ARWSpeedStreak` |  |
+| 0x2ED | 0x802CAC54-0x802CAFF4 | 928 | 0x2F3 |  |
+| 0x2EE | 0x802CAFF4-0x802CB308 | 788 | 0x2F4 |  |
+| 0x2EF | 0x802CB308-0x802CB828 | 1,312 | 0x2F5 `ARWGenerator` |  |
+| 0x2F4 | 0x802CD620-0x802CD7C8 | 424 | 0x2FD `LINKSnowGrass` |  |
 
 ## Libraries
 
-Dolphin SDK (`dolphin/` in the splits):
+MetroTRK, the debugger monitor (`metrotrk/`):
+
+| File | Code | Size | Assert lines |
+|---|---|---|---|
+| `init_area.c` (ours) | 0x800034BC-0x80005434 | 8,056 |  |
+| `mainloop.c` (ours) | 0x8005BD20-0x8005BE88 | 360 |  |
+| `nubevent.c` (ours) | 0x8005BE88-0x8005C0E4 | 604 |  |
+| `nubinit.c` (ours) | 0x8005C0E4-0x8005C278 | 404 |  |
+| `msg.c` (ours) | 0x8005C278-0x8005C2A0 | 40 |  |
+| `msgbuf.c` (ours) | 0x8005C2A0-0x8005CAE8 | 2,120 |  |
+| `serpoll.c` (ours) | 0x8005CAE8-0x8005CCB0 | 456 |  |
+| `usr_put.c` (ours) | 0x8005CCB0-0x8005CCB4 | 4 |  |
+| `dispatch.c` (ours) | 0x8005CCB4-0x8005CD4C | 152 |  |
+| `msghndlr.c` (ours) | 0x8005CD4C-0x8005DFB8 | 4,716 |  |
+| `support.c` (ours) | 0x8005DFB8-0x8005E434 | 1,148 |  |
+| `mutex_TRK.c` (ours) | 0x8005E434-0x8005E44C | 24 |  |
+| `notify.c` (ours) | 0x8005E44C-0x8005E524 | 216 |  |
+| `targimpl.c` (ours) | 0x8005E524-0x8005FB38 | 5,652 |  |
+| `dolphin_trk.c` (ours) | 0x8005FB38-0x8005FD2C | 500 |  |
+| `mpc_7xx_603e.c` (ours) | 0x8005FD2C-0x8006009C | 880 |  |
+| `main_TRK.c` (ours) | 0x8006009C-0x800600EC | 80 |  |
+| `dolphin_trk_glue.c` (ours) | 0x800600EC-0x80060444 | 856 |  |
+| `targcont.c` (ours) | 0x80060444-0x80060478 | 52 |  |
+
+Dolphin SDK (`dolphin/`):
 
 | File | Code | Size | Assert lines |
 |---|---|---|---|
@@ -928,7 +1027,10 @@ Dolphin SDK (`dolphin/` in the splits):
 | `dvdqueue.c` | 0x80013F4C-0x80014258 | 780 | 84-84 |
 | `fstload.c` (ours) | 0x80014258-0x800144C4 | 620 |  |
 | `vi.c` | 0x800144C4-0x80016230 | 7,532 | 698-2061 |
-| `Pad.c` | 0x80016E8C-0x8001885C | 6,608 | 452-1420 |
+| `initphilips.c` (ours) | 0x80016230-0x80016610 | 992 |  |
+| `i2c.c` (ours) | 0x80016610-0x80016AD0 | 1,216 |  |
+| `Padclamp.c` (ours) | 0x80016AD0-0x80016CE4 | 532 |  |
+| `Pad.c` | 0x80016CE4-0x8001885C | 7,032 | 452-1420 |
 | `ai.c` | 0x8001885C-0x80019448 | 3,052 | 302-1092 |
 | `ar.c` | 0x80019448-0x80019F20 | 2,776 | 328-946 |
 | `arq.c` | 0x80019F20-0x8001A3D0 | 1,200 | 425-430 |
@@ -946,10 +1048,17 @@ Dolphin SDK (`dolphin/` in the splits):
 | `GXTev.c` | 0x80028FAC-0x8002A9E0 | 6,708 | 114-820 |
 | `GXPixel.c` | 0x8002A9E0-0x8002BC90 | 4,784 | 110-538 |
 | `GXDraw.c` | 0x8002BC90-0x8002C490 | 2,048 | 316-316 |
+| `GXStubs.c` (ours) | 0x8002C490-0x8002C494 | 4 |  |
 | `GXDisplayList.c` | 0x8002C494-0x8002C7F0 | 860 | 124-239 |
+| `GXVert.c` (ours) | 0x8002C7F0-0x8002C8C4 | 212 |  |
 | `GXTransform.c` | 0x8002C8C4-0x80030114 | 14,416 | 205-1051 |
-| `GXPerf.c` | 0x800379DC-0x80037B18 | 316 | 802-1161 |
-| `perf.c` | 0x80037E58-0x80038D34 | 3,804 | 331-874 |
+| `GXVerify.c` (ours) | 0x80030114-0x80030274 | 352 |  |
+| `GXVerifXF.c` (ours) | 0x80030274-0x800333B8 | 12,612 |  |
+| `GXVerifRAS.c` (ours) | 0x800333B8-0x80036BB0 | 14,328 |  |
+| `GXSave.c` (ours) | 0x80036BB0-0x800379DC | 3,628 |  |
+| `GXPerf.c` | 0x800379DC-0x80037E58 | 1,148 | 802-1161 |
+| `perf.c` | 0x80037E58-0x80038E58 | 4,096 | 331-874 |
+| `perfdraw.c` (ours) | 0x80038E58-0x8003B08C | 8,756 |  |
 | `CARDBios.c` | 0x8003B08C-0x8003C6B4 | 5,672 | 182-1109 |
 | `CARDUnlock.c` | 0x8003C6B4-0x8003D088 | 2,516 | 209-532 |
 | `CARDRdwr.c` | 0x8003D088-0x8003D3E8 | 864 | 88-150 |
@@ -965,25 +1074,71 @@ Dolphin SDK (`dolphin/` in the splits):
 | `CARDDelete.c` | 0x80040A30-0x80040C98 | 616 | 120-121 |
 | `CARDStat.c` | 0x80040C98-0x80040F48 | 688 | 151-152 |
 | `CARDRename.c` | 0x80040F48-0x8004124C | 772 | 73-75 |
+| `amcnotstub.c` (ours) | 0x8004124C-0x80041254 | 8 |  |
+| `odemustubs.c` (ours) | 0x80041254-0x80041284 | 48 |  |
+| `seq.c` | 0x80041284-0x80043BB4 | 10,544 | 999-1151 |
+| `synth.c` | 0x80043BB4-0x80046CE4 | 12,592 | 2046-2046 |
+| `seq_api.c` | 0x80046CE4-0x80046F7C | 664 | 124-248 |
+| `snd_synthapi.c` | 0x80046F7C-0x800477E0 | 2,148 | 38-621 |
+| `stream.c` (ours) | 0x800477E0-0x80047FE8 | 2,056 |  |
+| `synthdata.c` | 0x80047FE8-0x800495A0 | 5,560 | 519-519 |
+| `synthmacros.c` | 0x800495A0-0x8004E008 | 19,048 | 3141-3318 |
 
-MusyX, the sound library (`musyx/`). Only the parts that a file name proves are split:
+MusyX, the sound library (`musyx/`):
 
 | File | Code | Size | Assert lines |
 |---|---|---|---|
-| `seq.c` | 0x80042434-0x80042BF4 | 1,984 | 999-1151 |
-| `synth.c` | 0x80045094-0x80046CE4 | 7,248 | 2046-2046 |
-| `seq_api.c` | 0x80046CE4-0x80046F5C | 632 | 124-248 |
-| `snd_synthapi.c` | 0x80046F7C-0x800477E0 | 2,148 | 38-621 |
-| `synthdata.c` | 0x80048A5C-0x80048B60 | 260 | 519-519 |
-| `synthmacros.c` | 0x8004D6FC-0x8004DCA8 | 1,452 | 3141-3318 |
-| `synthvoice.c` | 0x8004ECE4-0x8004EE08 | 292 | 628-628 |
-| `s_data.c` | 0x8004FF80-0x800502F4 | 884 | 367-463 |
-| `hw_dspctrl.c` | 0x80050340-0x80053108 | 11,720 | 1033-1566 |
-| `snd_init.c` | 0x800553D4-0x80055604 | 560 | 110-111 |
-| `snd_midictrl.c` | 0x800557A0-0x800558D8 | 312 | 67-77 |
-| `hardware.c` | 0x80058774-0x800587C8 | 84 | 924-924 |
-| `hw_aramdma.c` | 0x80058B18-0x80058E64 | 844 | 129-386 |
-| `hw_dolphin.c` | 0x80059180-0x80059204 | 132 | 321-321 |
-| `reverb_fx.c` | 0x800593C4-0x80059450 | 140 | 34-34 |
-| `chorus_fx.c` | 0x8005A41C-0x8005A66C | 592 | 973-973 |
-| `AmcExi.c` | 0x8005A8E4-0x8005ACBC | 984 | 140-392 |
+| `synthvoice.c` | 0x8004E008-0x8004F238 | 4,656 | 628-628 |
+| `synth_ac.c` (ours) | 0x8004F238-0x8004F394 | 348 |  |
+| `synth_adsr.c` (ours) | 0x8004F394-0x8004FAB4 | 1,824 |  |
+| `s_data.c` | 0x8004FAB4-0x80050340 | 2,188 | 367-463 |
+| `hw_dspctrl.c` | 0x80050340-0x800534F0 | 12,720 | 1033-1566 |
+| `hw_volconv.c` (ours) | 0x800534F0-0x80053C5C | 1,900 |  |
+| `snd3d.c` (ours) | 0x80053C5C-0x800553D4 | 6,008 |  |
+| `snd_init.c` | 0x800553D4-0x8005560C | 568 | 110-111 |
+| `snd_math.c` (ours) | 0x8005560C-0x80055744 | 312 |  |
+| `snd_midictrl.c` | 0x80055744-0x80057590 | 7,756 | 67-77 |
+| `snd_service.c` (ours) | 0x80057590-0x80057744 | 436 |  |
+| `hardware.c` | 0x80057744-0x80058944 | 4,608 | 924-924 |
+| `hw_aramdma.c` | 0x80058944-0x80058E64 | 1,312 | 129-386 |
+| `hw_dolphin.c` | 0x80058E64-0x80059360 | 1,276 | 321-321 |
+| `hw_memory.c` (ours) | 0x80059360-0x800593C4 | 100 |  |
+| `reverb_fx.c` | 0x800593C4-0x800594A0 | 220 | 34-34 |
+| `reverb.c` (ours) | 0x800594A0-0x8005A098 | 3,064 |  |
+| `chorus_fx.c` | 0x8005A098-0x8005A858 | 1,984 | 973-973 |
+| `AmcExi.c` | 0x8005A858-0x8005AE10 | 1,464 | 140-392 |
+
+Compiler runtime (`runtime/`):
+
+| File | Code | Size | Assert lines |
+|---|---|---|---|
+| `__start.c` (ours) | 0x80003100-0x80003378 | 632 |  |
+| `__mem.c` (ours) | 0x80003378-0x800034BC | 324 |  |
+| `__va_arg.c` (ours) | 0x8005B46C-0x8005B560 | 244 |  |
+| `global_destructor_chain.c` (ours) | 0x8005B560-0x8005B5A8 | 72 |  |
+| `NMWException.cp` (ours) | 0x8005B5A8-0x8005B618 | 112 |  |
+| `runtime.c` (ours) | 0x8005B618-0x8005BCA4 | 1,676 |  |
+
+C library (`msl/`):
+
+| File | Code | Size | Assert lines |
+|---|---|---|---|
+| `abort_exit.c` (ours) | 0x80060478-0x80060584 | 268 |  |
+| `ansi_fp.c` (ours) | 0x80060584-0x80060938 | 948 |  |
+| `buffer_io.c` (ours) | 0x80060938-0x80060A38 | 256 |  |
+| `critical_regions.ppc_eabi.c` (ours) | 0x80060A38-0x80060A3C | 4 |  |
+| `ctype.c` (ours) | 0x80060A3C-0x80060A64 | 40 |  |
+| `direct_io.c` (ours) | 0x80060A64-0x80060D40 | 732 |  |
+| `mbstring.c` (ours) | 0x80060D40-0x80060D7C | 60 |  |
+| `mem.c` (ours) | 0x80060D7C-0x80060DEC | 112 |  |
+| `mem_funcs.c` (ours) | 0x80060DEC-0x800611A4 | 952 |  |
+| `misc_io.c` (ours) | 0x800611A4-0x800611A8 | 4 |  |
+| `printf.c` (ours) | 0x800611A8-0x80062C78 | 6,864 |  |
+| `rand.c` (ours) | 0x80062C78-0x80062CA4 | 44 |  |
+| `string.c` (ours) | 0x80062CA4-0x80062FE8 | 836 |  |
+| `uart_console_io.c` (ours) | 0x80062FE8-0x80063168 | 384 |  |
+| `wchar_io.c` (ours) | 0x80063168-0x800631E8 | 128 |  |
+| `s_frexp.c` (ours) | 0x800631E8-0x80063284 | 156 |  |
+| `floorf.c` (ours) | 0x80063284-0x8006332C | 168 |  |
+| `trigf.c` (ours) | 0x8006332C-0x80063718 | 1,004 |  |
+| `powf.c` (ours) | 0x80063718-0x80063E94 | 1,916 |  |

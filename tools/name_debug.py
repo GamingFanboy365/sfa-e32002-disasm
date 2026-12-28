@@ -36,6 +36,7 @@ TABLES = Path(__file__).with_name("name_debug_tables.txt")
 DLL_TABLE, DLL_COUNT = 0x802E8B74, 759
 R13, R2 = 0x8039E700, 0x803A21A0
 FIRST_OBJECT_DLL = 203
+TEXT_START = 0x80006CC0  # code below this address is in .init
 KEPT = "signature or hand name"  # evidence of the names that this script did not choose
 AUTO = re.compile(r"^(fn|lbl)_[0-9A-F]{8}$")
 SYMBOL = re.compile(r"^(\S+) = (\S+?):0x([0-9A-F]+); // type:(\w+)(?: size:0x([0-9A-F]+))?(.*)$")
@@ -203,13 +204,13 @@ def scan(dol, start, size):
 
 class Unit:
     def __init__(self, first, last):
-        self.first, self.last = first, last
+        self.first, self.last, self.base = first, last, first
         self.file = None      # name of the source file
         self.original = False  # the name comes from the executable
         self.dll = None
         self.lines = []
         self.how = ""
-        self.path = self.prefix = None
+        self.path = self.prefix = self.given_path = None
         self.included = []
 
 
@@ -243,7 +244,7 @@ class Program:
         self.find_units()
 
     def read_tables(self):
-        self.library, self.known, self.aligned, self.merged = [], {}, {}, {}
+        self.library, self.known, self.aligned, self.merged, self.basis, self.wider = [], {}, {}, {}, {}, []
         section = None
         for line in TABLES.read_text(encoding="utf-8").splitlines():
             if not line or line.startswith("#"):
@@ -255,11 +256,16 @@ class Program:
                 self.library.append((p[1], int(p[2], 16), int(p[3], 16), len(p) < 5))
             elif section in ("library", "game"):
                 address, rest = line.split(" ", 1)
-                name, _, text = rest.partition("|")
+                name, text, basis = (rest.split("|") + ["", ""])[:3]
                 self.known[int(address, 16)] = (name, text, section)
+                if basis:
+                    self.basis[int(address, 16)] = basis
             elif section == "ranges":
                 p = line.split()
                 self.library.append((p[0], int(p[1], 16), int(p[2], 16), p[3] == "original"))
+            elif section == "extend":
+                p = line.split()
+                self.wider.append((p[0], int(p[1], 16), int(p[2], 16)))
             elif section == "objects":
                 p = line.split()
                 self.merged[int(p[0], 16)] = (int(p[1]), p[2], p[3])
@@ -350,10 +356,11 @@ class Program:
             a, b = self.index[start], bisect.bisect_left(self.functions, end) - 1
             inside = [u for u in units if u.last >= a and u.first <= b]
             assert inside[0].first >= a and inside[-1].last <= b, (name, hex(start))
+            path, name = name if "/" in name else None, name.rsplit("/", 1)[-1]
             assert all(u.file in (None, name) for u in inside), (name, [u.file for u in inside])
             assert not original or any(name in self.strings[i] for i in range(a, b + 1)), name
             new = Unit(a, b)
-            new.file, new.original, new.how = name, original, "library"
+            new.file, new.original, new.how, new.given_path = name, original, "library", path
             units = [u for u in units if u not in inside] + [new]
         units.sort(key=lambda u: u.first)
         # Two parts of one file with nothing known in between.
@@ -396,7 +403,19 @@ class Program:
             for v in units[k + 1:m]:
                 if v.first <= end:
                     v.first = max(v.first, end + 1)
-        self.units = [u for u in units if u.first <= u.last]
+        units = [u for u in units if u.first <= u.last]
+        # Hand-made wider limits of files found above. The numbers in the names of their functions still count from the old start.
+        for name, start, end in self.wider:
+            a, b = self.index[start], bisect.bisect_left(self.functions, end) - 1
+            u, = [u for u in units if u.last >= a - 1 and u.first <= b + 1 and name in (u.file, f"dll_{u.dll or 0:03X}.c")]
+            u.first, u.last = min(u.first, a), max(u.last, b)
+            for v in units[:]:
+                if v is not u and v.first <= u.last and v.last >= u.first:
+                    assert not v.file and v.dll is None, (name, v.file, v.dll)
+                    rest = [Unit(x, y) for x, y in ((v.first, u.first - 1), (u.last + 1, v.last)) if x <= y]
+                    k = units.index(v)
+                    units[k:k + 1] = rest
+        self.units = sorted(units, key=lambda u: u.first)
         counts = collections.Counter(u.file for u in self.units if u.file)
         for u in self.units:
             u.lines = [x for i in range(u.first, u.last + 1) if self.file_of.get(i) not in INCLUDED for x in self.assert_lines.get(i, ())]
@@ -414,7 +433,7 @@ class Program:
             elif u.file:
                 stem = u.file[:-2]
                 u.prefix = stem
-                u.path = ("dolphin/" if u.how == "library" and u.first < 1000 else "musyx/" if 1000 <= u.first < 1247 else "") + u.file
+                u.path = u.given_path or ("dolphin/" if u.how == "library" and u.first < 1000 else "musyx/" if 1000 <= u.first < 1247 else "") + u.file
         self.unit_of = {i: u for u in self.units if u.path for i in range(u.first, u.last + 1)}
 
     # Names and descriptions
@@ -503,7 +522,9 @@ class Program:
                 continue
             i = self.index[a]
             s = self.spelled(name)(i)
-            if s:
+            if a in self.basis:
+                proof = self.basis[a]
+            elif s:
                 proof = "string: " + s.strip()
             elif section == "library":
                 proof = "library code: behaviour and place in its source file"
@@ -532,7 +553,8 @@ class Program:
             if not u.path:
                 continue
             for i in range(u.first, u.last + 1):
-                put(i, f"{u.prefix}_func{i - u.first:02X}_{self.functions[i]:08X}", None, {
+                number = f"{i - u.base:02X}" if i >= u.base else ""
+                put(i, f"{u.prefix}_func{number}_{self.functions[i]:08X}", None, {
                     "library": f"in {u.file}"}.get(u.how, f"in {u.path}"))
         for i, a in enumerate(self.functions):
             t = self.trivial(i)
@@ -559,7 +581,7 @@ class Program:
             rows = {int(r["address"], 16): r["name"] for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
                     if r["evidence"] and not r["evidence"].startswith(KEPT) and not r["evidence"].startswith("whole function")}
         mine = {a for a, n in self.names.items() if rows.get(a) == n}
-        return mine | {a for a, n in self.names.items() if re.search(r"_func[0-9A-F]+_[0-9A-F]{8}$", n)}
+        return mine | {a for a, n in self.names.items() if re.search(r"_func[0-9A-F]*_[0-9A-F]{8}$", n)}
 
     # Data
 
@@ -720,7 +742,7 @@ class Program:
                 a, b = entries[0][1], entries[-1][1]
                 block.append(f"\textab       start:0x{a[1]:08X} end:0x{b[1] + b[2]:08X}")
                 block.append(f"\textabindex  start:0x{self.index_base + 12 * entries[0][0]:08X} end:0x{self.index_base + 12 * (entries[-1][0] + 1):08X}")
-            block.append(f"\t.text       start:0x{start:08X} end:0x{end:08X}")
+            block.append(f"\t{'.init' if start < TEXT_START else '.text'}       start:0x{start:08X} end:0x{end:08X}")
             parts.append("\n".join(block))
         (CONFIG / "splits.txt").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
