@@ -31,6 +31,8 @@ The game can be made to load any map with a changed copy of the disc image. What
 | The other 12 "ZNot Used" maps and 0x05 | Fox falls through empty space, or the game stops: their terrain is missing or in an older format |
 | 0x22 "Test Of Knowledge" | On the disc, but its block table is out of date and Fox falls through the floor. With a corrected table the shrine appears and can be explored |
 
+The landscape of Willow Grove still exists in `BLOCKS.bin`, in an old form that the game cannot use. The old files for Discovery Falls (0x06), Krazoa Shrine (0x14) and "krazchamber" (0x16) hold no lost area: all three are copies of Animtest. (Proven by comparing the triangles; the name Willow Grove comes from the same landscape in Dinosaur Planet)
+
 ## Names from Dinosaur Planet
 
 | Item | Article |

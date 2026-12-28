@@ -85,7 +85,7 @@ in `cloudjoin` the game asks for `mod56`, which only map 57 uses. So `linkb` for
 | 30 | ZNot Used - Inside Galleon | `insidegal/mod38`, only as old `.bin` | The game stops as with map 15 | Does not load |
 | 35 | ZNot Used - Diamond Bay | `mod49`, only as old `.bin` | Fox falls through blue (start position 1, the only one) | Does not load |
 | 36 | ZNot Used - EarthWalker Tem | `mod50`, not on the disc | Fox falls through blue | Does not load |
-| 37 | ZNot Used - Willow Grove | `mod1`, not on the disc | Fox falls through blue | Does not load |
+| 37 | ZNot Used - Willow Grove | `mod1`, only in `BLOCKS.bin` | Fox falls through blue | Does not load |
 | 42 | ZNot Used - WGShrine | `mod47`, not on the disc | Fox falls through blue | Does not load |
 | 53 | ZNot Used - BOSS Kamerian D | `mod0`, not on the disc | Fox falls through blue | Does not load |
 | 64 | LinkK - Nik Test | `linklevel/mod63`, only as old `.bin` | The game stops with an error in `dvdfs.c`: `TEX0.bin` and `TEX0.tab` in this folder are empty | Does not load |
@@ -124,7 +124,7 @@ were packed as ZLB, a new `mod<n>.tab` was written with the numbers from `TRKBLK
 | Old `mod38` in map 30 | 14,517 of these errors, then the game stops with a black picture |
 
 The old blocks have another layout. The name of the block is mostly at 0xA1 or 0xA2 instead of 0xA4, the counts before it are in other places, and
-in most of the files the parts stand in another order. So the kiosk program cannot use the old terrain (**Tested in game**). To see it, somebody would have to convert it. `mod49.bin`
+in most of the files the parts stand in another order. `mod12` and `mod28` would show no lost area anyway: they are [copies of Animtest](unused_content.md#unused-maps). So the kiosk program cannot use the old terrain (**Tested in game**). To see it, somebody would have to convert it. `mod49.bin`
 (Diamond Bay) is older still: it has no block headers with a size and a name.
 
 ## Objects that no map contains

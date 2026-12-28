@@ -209,18 +209,18 @@ What happens when the game is made to load these maps is in [unused_in_game.md](
 | 1 | ZNot Used - Front End2 | no | another map's, wrong folder | 1 |
 | 3 | ZNot Used - Krazoa Palace | yes | missing | 51 |
 | 5 | Rolling Demo - Just In Case | yes | other maps', wrong folder | 48 |
-| 6 | ZNot Used - Discovery Falls | yes | old: `mod12.bin` | 1 |
+| 6 | ZNot Used - Discovery Falls | yes | only a stand-in: `mod12.bin` is a copy of "Animtest" | 1 |
 | 15 | ZNot Used - CloudRunner - T(reasure) | no | old: `cloudtreasure/mod23.bin` | 63 |
 | 17 | ZNot Used - CloudRunner - T(rapRooms) | no | missing | 1 |
-| 20 | ZNot Used - Krazoa Shrine | no | old: `dfptop/mod28.bin` | 46 |
-| 22 | krazchamber | no | old: `frontend/mod30.bin` | 1 |
+| 20 | ZNot Used - Krazoa Shrine | no | only a stand-in: `dfptop/mod28.bin` is a copy of "Animtest" | 46 |
+| 22 | krazchamber | no | only a stand-in: `frontend/mod30.bin` is a copy of "Animtest" | 1 |
 | 24 | ZNot Used - Ice Mountain 2 | no | old: `mod32.bin` | 49 |
 | 25 | ZNot Used - Ice Mountain 3 | no | partly missing | 73 |
 | 30 | ZNot Used - Inside Galleon | no | old: `insidegal/mod38.bin` | 45 |
 | 35 | ZNot Used - Diamond Bay | yes | old: `mod49.bin`, 402656 bytes, only in the root folder | 1 |
 | 34 | Test Of Knowledge | yes | 13 of 17 blocks, but the table `gpshrine/mod43.tab` is out of date, so the game finds none of them | 126 |
 | 36 | ZNot Used - EarthWalker Tem(ple) | no | `mod50` missing | 1 |
-| 37 | ZNot Used - Willow Grove | yes | missing | 1 |
+| 37 | ZNot Used - Willow Grove | yes | oldest form: 13 blocks "mod1" in `BLOCKS.bin` | 1 |
 | 42 | ZNot Used - WGShrine | yes | missing | 58 |
 | 45 | ZNot Used - WMinsert | no | another map's, wrong folder | 4 |
 | 46, 47 | ZNot Used - DarkIce Mines - | no | another map's, wrong folder | 3, 1 |
@@ -232,9 +232,13 @@ What happens when the game is made to load these maps is in [unused_in_game.md](
 
 Names are cut off in the file; the parts in brackets come from the ROM's map list, except "Race". "Old" means that only the uncompressed `mod<n>.bin` is left. The kiosk
 program asks for `mod<n>.zlb.bin`; `default.dol` still asks for `mod<n>.bin`. Packing and renaming the old files is not enough: their blocks have another layout, and the game shows
-nothing of them ([tested](unused_in_game.md#the-old-terrain-files)). `mod49.bin` is older still and has no block headers. `mod12.bin` holds the same landscape as
-`mod5.bin`: 163 bytes differ, mostly the names of the blocks ("12.0" for "5.0"), and no map uses either. The other old files hold their own data (Proven). Whether they still show
-a complete area has not been looked at yet (Unknown).
+nothing of them ([tested](unused_in_game.md#the-old-terrain-files)). `mod49.bin` is older still and has no block headers.
+
+**Stand-ins.** Six numbers have no landscape of their own: `mod5`, `mod6`, `mod12`, `mod28`, `mod30` and `mod62` as `.bin` all hold the 22 blocks of the test map "Animtest". 99 % of their triangles are also in the
+`animtest/mod6.zlb.bin` that the game uses. In `BLOCKS.bin` 37 of the 55 groups are such stand-ins. The old files of maps 15, 24, 30 and 64 share no triangle with Animtest, so they are landscapes of their own (**Proven**, compared by triangles).
+
+**Willow Grove** is the 13 blocks named "mod1" in `BLOCKS.bin`, with 2,685 different triangles (**Proven** that they are there). That "mod1" is Willow Grove comes from the
+[Dinosaur Planet comparison](https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/kiosk_leftovers.md), which found the same landscape in the ROM. The extractor writes it as `terrain/BLOCKS/mod1.glb`.
 
 The folder of an unused map is mostly `animtest`, which seems to be the default. Two maps with ordinary names are test areas by name: 9 "MazeTest" and 26 "Animtest". Both are complete
 and work in the game. Map 56 "LinkB - Ice2Wastes" is in use by its data, but the table sends it to `animtest`, where it has no terrain; with `linkb`, the folder of map 57, it loads. The entries of maps
