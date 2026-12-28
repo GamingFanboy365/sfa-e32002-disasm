@@ -86,9 +86,31 @@ name `objHitReact.c` come from inside the range of `objhits.c`, so that file was
 - Original names come from messages in the shipped code, or from a matching function in the debug build. The `evidence` column
   of `functions.tsv` says which, and gives the debug address.
 - All other names are ours and describe what the code does. "Probable name" in the description marks a guess.
+- Names with "counterpart of ... in Dinosaur Planet" as evidence come from a comparison, see the next section.
 - `<owner>_func<nn>` is slot nn of a DLL, in **hexadecimal**. `<owner>_func00_<address>` is a function inside that
   file whose job is not known: only its owner is.
 - The debug build calls slot 1 of an object `setup` in some places. Here it is `init`, the word in the shipped messages.
+
+## Comparison with Dinosaur Planet
+
+The Nintendo 64 prototype *Dinosaur Planet* has the same engine and the same DLL system. Its functions have names in our
+[Dinosaur Planet disassembly](https://github.com/GamingFanboy365/dplanet-disasm), so 1,741 functions here got a name from the comparison.
+
+- **The slot tables are nearly the same.** Slot *n* here is export *n* - 1 there, and in nearly every DLL found in both the
+  tables have the same length and order. Exceptions: DLL 0 has one slot more from slot 0x16 on, DLL 1 has a new slot 0x13, and
+  DLLs 0x12B, 0x139, `DRpushcart` and `DRhightop` were changed.
+- **How functions were matched.** By slot first. The others by what they do, never by their bytes: calls to functions that were already
+  matched, constants, strings, offsets, size. Only pairs that are the best for both sides, with a clear distance to the second best,
+  were taken. Then the gaps between two matched functions were filled in order.
+- **Tests.** 48 matches picked at random among functions of more than 6 instructions were read on both sides, and none was wrong. Of 24
+  picked from the 223 weakest, one was not good enough. Five more wrong ones turned up in a check of suspicious pairs. All six
+  were taken out or corrected. State numbers, which the matching did not use, are equal in 140 of 141 cases outside the player; the
+  exception is a longer table. The player's table was renumbered, but the 17 compared states keep their order. Functions stand in turned order, as
+  against the debug build: 3,921 neighbouring pairs fit and 20 do not. This last test is weak, because the matching also used the order.
+- **What it means.** A name says that the function does the same work here. The details can differ. "Probable name" marks the weaker
+  ones, and a name without a description means that the details are not checked.
+- **Removed work.** 45 slots do real work in Dinosaur Planet and here nothing, or only return a fixed value, for example most of DLL 4 (music sequences) and slots of
+  DLL 9 and `projgfx`. The other code can still call them. Their names end with `Stub`. Slots that are empty in both are called `<owner>_emptySlot<nn>`.
 
 ## State functions
 
@@ -136,7 +158,8 @@ textures there, and `bootLogoDraw` (`0x80112848`) fades them in and out, Nintend
 
 ## Still open
 
-- For about 3,800 functions only the owner is known: most of the engine, the player's states and the inner functions of the DLLs.
+- For 2,050 functions only the owner is known: parts of the engine and the player, and inner functions of DLLs that Dinosaur Planet does
+  not have or where the code was rewritten.
 - The names in the libraries come from the order, the calls and the work of the functions. Pairs of equal functions could be swapped.
 - About half of `.data` has no type. The largest pieces are the 0xFF filler above, `0x80312A30`, `0x80320440` and `0x802B8BB0`.
 - Some removed DLLs left a stub that `dllLoad` would misread. Whether a map can still ask for one is **Unknown**.
