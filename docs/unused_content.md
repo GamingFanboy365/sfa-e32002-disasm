@@ -313,9 +313,9 @@ the game, but no object that needs them was found.
 44 commands of trigger objects are still in `MAPS.bin` but are set to run "never" (Proven). The clearest one stands in a gap of the wall in CloudRunner Fortress (placement 198753) and would start [the queen's scene](e3_2001.md#where-the-queens-scene-starts), as in the recordings of E3 2001.
 How a command is built: [formats.md](formats.md#commands-of-trigger-objects).
 
-### The sealed prison cell
+### Text numbers of the old item window
 
-The cell in the prison of CloudRunner Fortress (map 0x10) has a working door, but nothing opens it, and two walls stay in the doorway when it is open. Behind it are the corridor and the hall with four cages, levers and a guard. Details: [reconstruction.md](reconstruction.md#the-way-out-of-the-prison) (Proven).
+The definitions of 46 kinds of objects still hold a number of the [old item list](../wiki/github/Old-item-list.md), and the camera module still looks it up for the thing in front of Fox, but nothing draws a text with it (**Proven**). In the recordings of 2001 this was a blue window: "LARGE CRATE / Smash to open / PRESS A". Examples: `CFPickKrystalSt` 108 "FOX'S STAFF", `SH_thorntail` 88, `LargeBasket` 101, `LargeCrate` 102, `SmallBasket` 103. See [formats.md](formats.md#numbers-in-an-object-definition) and [reconstruction.md](reconstruction.md#the-window-for-things-nearby).
 
 ### Move sets of the SharpClaw
 

@@ -31,7 +31,6 @@ enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL
        T_TFRAME, T_PFRAME, T_PIP, T_BAR, T_RIBBON, T_ACTIVE, T_ARROWH, T_ARROWV, T_KNOB, T_CELL, T_LHEAD, T_LFOOT, T_LMARK, T_MAP,
        T_STAR0, T_STAR4 = T_STAR0 + 4, T_LINE, T_LINEFULL, T_MAPHOLLOW, T_MAPFORT, T_MAPWASTES, T_FONT };
 
-#define CELL_WALLS 0x2001  /* the number that the script gives to the walls in the doorway of the cell */
 #define mainGetBits FN(0x80021AD4, u32, u32)
 #define mainSetBits FN(0x80021BEC, void, u32, u32)
 #define padGetPressed FN(0x800147CC, u32, u32)
@@ -44,7 +43,7 @@ enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL
 #define timeStopKeepsDisplay FN(0x80021FEC, void, s32)
 #define sfxPlay FN(0x8000BB28, u32, void *, u32)
 
-static struct { s32 ready, mission, paused, frames, shown, over, won, bars, status, first, cell; s32 last[4]; u32 rnd; } st = { 0, -1, 0, 0, 0, 0, 0, 0, 0, 1, 0, { 0, 0, 0, 0 }, 12345 };
+static struct { s32 ready, mission, paused, frames, shown, over, won, bars, status, first, thing, grown; s32 last[4]; u32 rnd; } st = { 0, -1, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, { 0, 0, 0, 0 }, 12345 };
 
 /* ---------------------------------------------------------------- drawing */
 static void texInit(u8 *t) {
@@ -193,7 +192,7 @@ static void state(int map, const u16 *bits, int later) {
 }
 static void toMenu(void) {
     u32 bit;
-    st.mission = -1; st.paused = 0; st.frames = 0; st.cell = 0;
+    st.mission = -1; st.paused = 0; st.frames = 0;
     mainStartMap(41, 0, 1, -1);
     for (bit = 0xA63; bit <= 0xA67; bit++) mainSetBits(bit, 1);
 }
@@ -221,7 +220,6 @@ void hookWarp(int place, int fade) {
     if (map >= 0 && (place == 0x12 || (map == 28 && !cave))) st.over = 1;
     else if (map == 12 && place == 0x0C) {
         const u16 *bits = ASSETS->mission[st.mission].bits;
-        st.cell = 1;
         mainStartMap(16, 0, 1, -1);  /* this is a new game: the powers have to be given again */
         for (; bits && bits[0] != 0xFFFF; bits += 2) if (!(bits[0] & 0xE000)) mainSetBits(bits[0], bits[1]);
         for (bits = ASSETS->prison; bits && bits[0] != 0xFFFF; bits += 2) mainSetBits(bits[0], bits[1]);
@@ -389,16 +387,36 @@ static void list(int a, int count) {
         pic(T_A, 313 + textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, 384, 20, 20, a);
     }
 }
+static int step(int value, int to, int by) {
+    if (value < to) return value + by > to ? to : value + by;
+    return value - by < to ? to : value - by;
+}
+/* What Fox can use with A: the camera still looks up the number of the old text for the thing it has marked (s16 0x8C of the
+ * definition of an object), but nothing in 2002 asks for it. The window opens downwards and closes the same way. */
+static void offer(int a, int allowed) {
+    int id = allowed ? G(s16, 0x803C5358) : -1, i, rows = 1;
+    const f32 x = 138, y = 325, w = 368, full = 130;
+    const char *s;
+    if (id < 0 || id >= 112 || !ASSETS->help[id]) id = -1;
+    if (!st.grown) st.thing = id;
+    st.grown = step(st.grown, id >= 0 && id == st.thing ? (int)full : 0, 6);
+    if (st.thing < 0 || st.grown < 12) return;
+    s = ASSETS->help[st.thing];
+    for (i = 0; s[i]; i++) rows += s[i] == '\n';
+    window(x, y, w, st.grown, a);
+    /* as many rows as the window has room for */
+    for (i = 0, id = 0; s[i] && y + 14 + 18 * (id + 1) < y + st.grown; i++) id += s[i] == '\n';
+    if (st.grown > 34) lines(s, x + w * .5f, y + 14, 1.f, 18, 0xFFFFFF00 | a, i);
+    if (st.grown < 36 + 18 * rows) return;
+    text(ASSETS->str[S_PRESS], x + w * .5f - 13 - textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, y + 20 + 18 * rows, 1.f, 0xFFFFFF00 | a, -1);
+    pic(T_A, x + w * .5f - 7 + textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, y + 18 + 18 * rows, 20, 20, a);
+}
 static void active(int a) {
     void *icon = (void *)G(u32, 0x803C73B0);
     if (G(s16, 0x803C73B6) <= 0 || !icon) return;
     pic1(T_ACTIVE, 512, 350, a);
     quad(icon, 534, 358, 32, 32, 0, 0, *(u16 *)((u8 *)icon + 10), *(u16 *)((u8 *)icon + 12), 0xFFFFFF00 | a, 0);
     text(ASSETS->str[S_ACTIVE], 580 - textWidth(ASSETS->str[S_ACTIVE], .85f, -1), 389, .85f, 0xFFFFFF00 | a, -1);
-}
-static int step(int value, int to, int by) {
-    if (value < to) return value + by > to ? to : value + by;
-    return value - by < to ? to : value - by;
 }
 static int cameraMode(void) {
     u32 *table = *(u32 **)G(u32, 0x803C6580);
@@ -408,6 +426,24 @@ static int cameraMode(void) {
 void hookWarp(int place, int fade);
 /* for tests without pictures: pushes Fox along a list of points at the speed of a run (walls stop him as usual) and
  * leaves values that `tools/emu.py gc --watch` can read */
+#ifndef PROBE  /* the sixth value: health, most health */
+#define PROBE **(u32 **)(*(u8 **)(fox + 0xB8) + 0x358)
+#endif
+/* the nearest object with this number of an old text, x and z as two s16 (for PROBE) */
+#ifdef NEAR
+static u32 near(const u8 *fox, int id) {
+    s32 first, count; u32 best = 0; f32 least = 1e9f;
+    u8 **all = FN(0x8002FD20, u8 **, s32 *, s32 *)(&first, &count);
+    for (; first < count; first++) {
+        const u8 *o = all[first], *def = o ? *(u8 **)(o + 0x50) : 0;
+        f32 x, z;
+        if (!def || *(s16 *)(def + 0x8C) != id) continue;
+        x = *(f32 *)(o + 0xC) - *(f32 *)(fox + 0xC); z = *(f32 *)(o + 0x14) - *(f32 *)(fox + 0x14);
+        if (x * x + z * z < least) { least = x * x + z * z; best = (u32)(s32)*(f32 *)(o + 0xC) << 16 | ((s32)*(f32 *)(o + 0x14) & 0xFFFF); }
+    }
+    return best;
+}
+#endif
 static void walk(void) {
     static const s16 way[][2] = { WALK };
     static int at;
@@ -419,7 +455,7 @@ static void walk(void) {
     for (i = 0; i < 3; i++) out[i] = ((u32 *)v)[i];
     out[3] = st.mission << 24 | at << 16 | *(u16 *)(fox + 0xB0);
     out[4] = G(u8, 0x803C6B94) << 16 | cameraMode();
-    out[5] = **(u32 **)(*(u8 **)(fox + 0xB8) + 0x358);  /* health, most health */
+    out[5] = PROBE;
 #ifdef EVENTS  /* { frame of the mission, game bit } in order; bit 0 leaves one point of health */
     {
         static const u16 events[][2] = { EVENTS };
@@ -433,6 +469,7 @@ static void walk(void) {
     }
 #endif
     if (st.frames < 200 || at >= (int)(sizeof way / sizeof *way) || (*(u16 *)(fox + 0xB0) & 0x1000)) return;
+    if (way[at][0] == -1) { if (st.frames >= way[at][1]) at++; return; }  /* { -1, frame }: wait */
     dx = way[at][0] - v[0]; dz = way[at][1] - v[2];
     d = dx * dx + dz * dz;
     if (d < 400) { at++; return; }
@@ -440,24 +477,12 @@ static void walk(void) {
     v[0] += 2.2f * dx / d; v[2] += 2.2f * dz / d;
 }
 #endif
-/* The door of the cell in the prison. Nothing in the files of 2002 opens it, and two walls in the doorway stay shut even when
- * it is open. Here it opens when Fox comes to it in the shape of a SharpClaw, and the walls go with it. This is a guess:
- * the recording shows him inside as a SharpClaw and later outside, but not how he got there. */
-static void cell(void) {
-    u8 *fox = objGetPlayer();
-    f32 *v = (f32 *)(fox + 12), dx, dz;
-    if (!fox) return;
-    dx = v[0] - 760.f; dz = v[2] + 16429.f;
-    if (dx * dx + dz * dz < 60.f * 60.f && FN(0x802940B0, s32, void *)(fox) == 0x40) mainSetBits(0x47, 1);
-    FN(0x800656F0, void, s32, void *, s32)(CELL_WALLS, 0, !mainGetBits(0x259));
-}
 void hookHud(void *a, void *b, void *c) {
     int alpha = (int)G(f32, 0x803C7380), i, fight, mode, open, items;
     s32 *now = (s32 *)0x80392EC0;
     static const u8 watched[4] = { 0, 2, 3, 7 };
     setup();
     st.frames++;
-    if (st.cell && st.mission >= 0) cell();
 #ifdef WALK
     walk();
 #endif
@@ -494,6 +519,8 @@ void hookHud(void *a, void *b, void *c) {
         if (st.status) status(alpha * st.status / 255);
         if (open < 255) sticks(alpha * (255 - open) / 255);
         if (open) list(alpha * open / 255, items);
+        offer(alpha, !open && !fight && !st.paused && G(u16, 0x803C5430) == 0xFFFF && objGetPlayer()
+              && !(*(u16 *)((u8 *)objGetPlayer() + 0xB0) & 0x1000));  /* not in a scene */
         active(alpha);
         if (objGetPlayer() && FN(0x802940B0, s32, void *)(objGetPlayer()) == 0x40 && !open) {  /* Fox as a SharpClaw */
             pic(T_B, 412, 46, 18, 18, alpha);

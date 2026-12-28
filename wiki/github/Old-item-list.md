@@ -6,7 +6,7 @@
 | File | `GAMETEXT.bin`, text 3 |
 | Shown | In recordings of the [E3 2001 version](E3-2001-version.md), not in this demo |
 
-The **old item list** is a set of short texts that the game showed in a blue window in 2001. The kiosk build never shows them [1]. It still points to them, though: every item, staff power and command in its lists carries the number of its old text [2].
+The **old item list** is a set of short texts that the game showed in a blue window in 2001. The kiosk build never shows them [1]. It still points to them, though: every item, staff power and command in its lists carries the number of its old text [2]. So do 46 kinds of objects in the levels, such as [Fox's staff](Staff.md), the [ThornTail](ThornTail.md), and the crates and baskets: the kiosk build still looks the number up when Fox stands before one, and then does nothing with it. (Proven)
 
 Many of the things are from the Nintendo 64 game *Dinosaur Planet*, such as the food bags and the keys of the Northern Wastes. The list also knows [Fox's staff](Staff.md), so it was kept up to date after the change to *Star Fox Adventures*.
 

@@ -34,8 +34,20 @@ Map names are cut to 27 characters. `LEVELNAMES.bin` has "CloudRunner Fortress -
 - 0x0F still has objects: `CFTreasureChest`, `CFMagicWall`, `CFExplodeTunnel`, a `GuardClaw` and 16 effect emitters.
 - 0x11 holds a single start point.
 - A trigger in a gap of the courtyard wall of map 0x0C is switched off. It would start the [queen's](Queen-CloudRunner.md) scene, as in the [E3 2001 version](E3-2001-version.md). (Trigger: Proven; version: Probable)
-- The cell of the dungeon (map 0x10) cannot be left in the kiosk build. Nothing opens its door, and when the door is opened by force, two invisible walls still close the doorway. (Proven, tested in an emulator)
 - The folder `cloudtreasure` is still named in `main.dol`, so the marking does not prove that nothing loads it.
+
+## The way out of the dungeon
+
+[Fox](Fox-McCloud.md) is locked into a cell of the dungeon (map 0x10) without his [staff](Staff.md). Nothing opens the door; the way out is one stone of the wall that is a little paler than the others. It can be pushed into the next room by holding A before it and pushing the stick forward. The corridor behind it leads to another cell with a window high in the wall. (Proven, tested in an emulator)
+
+The kiosk build and the [E3 2001 version](E3-2001-version.md) differ from there on:
+
+| | E3 2001, seen in a recording | Kiosk build |
+| --- | --- | --- |
+| Window | Fox jumps up to it from the floor | A stone has to be pushed below it first |
+| Staff | On the floor of the locked cell behind the window | In the room of the guard |
+
+In the hall at the end of the corridor hang four cages. A CloudRunner in one of them talks to Fox, and levers in the wall move the cages; they need the staff.
 
 ## Kyte's mother
 

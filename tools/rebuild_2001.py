@@ -369,7 +369,7 @@ EFFECT = 0x2000  # with this, the number of a sky or fog of ENVFXACT.bin
 # list, which the shipped game only gives later in the story
 POWERS = [(0x2D, 1), (0x40, 1), (0xA7B, 1)]
 # In the recording of the prison, "CLOUDRUNNER CALL" is in the list of items: bit 0x953 is the thing that has this description.
-PRISON = [(0x953, 1)]
+PRISON = [(0x953, 1), (0x94E, 1)]
 # Descriptions that the show had in other words than GAMETEXT.bin ("PROJECTILE", "SHARPCLAW ILLUSION"), read from the recordings
 SHOWN = {13: "PROJECTILE SPELL\nShoot stuff", 14: "HOLOGRAM PROJECTOR\nTransforms your spectral\nimage."}
 # map, number of the setuppoint, speaker of the briefing, game bits to set
@@ -556,9 +556,10 @@ def feature_levels(work):
     work.dol.write(parent, struct.pack(">h", 34))
 
 
-# The two walls in the doorway of the cell where Fox wakes up: block of the terrain, (x1, x2, z1, z2) of the lines, number to give
-# them, so that the added program can switch them off (CELL_WALLS). In 2002 they have none and stay shut behind the open door.
-CELL_DOORWAY = 632, ((98, 143, 204, 204), (143, 98, 220, 220)), 0x2001
+# The window between two cells of the prison (block 632 of the terrain); its sill is 67 above the floor. In 2002 the line at which
+# Fox pulls himself up starts at 1341, the top of a stone that has to be pushed there first. In the recordings he jumps up to it
+# from the floor (1307). 63 is as high as such a line can be: from 64 on he does not try.
+WINDOW = 632, {(135, 136, 83, 46): struct.pack(">6h4B2h", 135, 136, 1307, 1307, 83, 46, 0, 63, 0x8E, 0x86, -1, 0)}
 KEEP = set()  # objects that stay although the old ground does not fit
 REMOVE = {7: {294916}}  # map -> objects; the gate of the cave that did not exist yet
 BURIED = -30000.0
@@ -577,7 +578,7 @@ def feature_land(work):
         moves[number].update({uid: BURIED for _, uid, _ in lost if uid not in KEEP})
         moves[number].update({uid: BURIED for uid in REMOVE.get(number, ())})
         if number == 12:
-            new["HITS.bin"] = land.number_lines(disc, new["HITS.bin"], *CELL_DOORWAY)
+            new["HITS.bin"] = land.edit_lines(disc, new["HITS.bin"], *WINDOW)
             new["HITS.bin"] = land.fit_lines((disc.read("HITS.tab"), new["HITS.bin"]), land.first_block(disc, 19),
                                              old, later)[0]
         print(f"land: map {number}, {len(moves[number])} objects put at a new height, {len(lost)} of them out of sight")
@@ -649,9 +650,6 @@ QUEEN_TRIGGERS = {12: {198753: [(0x18, bytes.fromhex("00124042"), bytes.fromhex(
 # get the same flags.
 CRATES = [294969, 294970, 294971, 305405, 305408, 305412, 305413, 305417, 305418, 305419, 305421, 305422, 305423, 305424,
           305425, 305474]
-# When Fox leaves the cell in the prison, the camera of a side room is switched on (command 6, 0x18D). In 2002 he cannot get out, so
-# nobody saw it. Here the normal camera comes back (0x3D), as at the other doors.
-QUEEN_TRIGGERS[16] = {294328: [(0x1C, bytes.fromhex("0a06018d"), bytes.fromhex("0a06003d"))]}
 QUEEN_TRIGGERS[12].update({uid: [(4, b"\x10", b"\x04"), (6, None, b"\x63")] for uid in CRATES})
 
 
@@ -686,7 +684,7 @@ def feature_scene(work):
     if not work.message("gametext/CRFort/English.bin").replace(SCENE_TEXT, strings):
         raise ValueError("the message of the queen's scene was not found")
     land = load(PARTS / "land.py")
-    work.files.update(land.edit_objects(work.disc, QUEEN_TRIGGERS, work.files))
+    work.files.update(land.edit_objects(work.disc, {**QUEEN_TRIGGERS, **STAFF}, work.files))
 
 
 SILENCE = bytes(32)
@@ -711,6 +709,9 @@ TIERS = {
                ["menu", "levels", "land", "hud", "window", "font", "texts", "scene"]),
     "spaceworld2001": ("build of the Space World show of August 2001", ["spaceworld"]),
 }
+# Fox's staff (CFPickKrystalSt) lies in the room of the guard in 2002, and only once bit 0x95 is set. In the recordings it lies on
+# the floor of the locked cell behind the window. The place is estimated from the picture.
+STAFF = {16: {274564: [(8, None, struct.pack(">3f", 870 - 1280, 1309, -16600 + 16640)), (0x24, b"\x00\x95", b"\xff\xff")]}}
 FEATURES = {name[8:]: function for name, function in list(globals().items()) if name.startswith("feature_")}
 
 

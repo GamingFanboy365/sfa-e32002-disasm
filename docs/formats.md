@@ -302,7 +302,8 @@ matching triangles agree. The .glb names the old number and the source of the pi
 
 ### `HITS.bin`, `MODLINES.bin`
 
-u32 offsets; 20 bytes per line: s16 x1, x2, y1, y2, z1, z2, u8 height at both ends, u8 x2 flags, s16 number or -1, s16 0. HITS has one list per block, numbered as in `TRKBLK.tab`: 16,743 lines in 817 blocks.
+u32 offsets; 20 bytes per line: s16 x1, x2, y1, y2, z1, z2, u8 height at both ends, u8 mask, u8 kind, s16 number or -1, s16 0.
+Mask: a group of things is stopped if it has a bit that is not in the mask; with 0x80 the two heights are one s16 (**Proven**). Kind, lower 6 bits: 1 plain wall, 6 and 16 an edge at which Fox pulls himself up, from 4.4 to 64 above the ground (**Proven**, changed and tested), 13 a stone can be pushed there (Probable). Kind with 0x80: not a wall, only an action (Probable). HITS has one list per block, numbered as in `TRKBLK.tab`: 16,743 lines in 817 blocks.
 **Proven**: 92 % lie inside the height of their block, 77 % if shifted by one. `MODLINES`: 44 lists, named by s16 0x6E of an object definition (**Proven**: pushable blocks, ice floes, lifts).
 
 ### `ANIM.BIN`, `PREANIM.BIN`, `MODANIM.BIN`, `AMAP.BIN`
@@ -689,6 +690,14 @@ deflate) or 8 (stored). The table of `insidegal` is empty; its grids follow each
 | 0x18, 0x20, 0x28 | u32 | The first and third repeat 0x14 and 0x24 in every grid, 0x20 does not repeat 0x1C | Unknown |
 
 A cell of 0 is not used by the search; what 1, 2 and 3 stand for is unknown.
+
+## Numbers in an object definition
+
+| Offset | Type | Meaning | Evidence |
+|---|---|---|---|
+| 0x88 | s16 | Map that belongs to the object (ships, lifts, stones), or -1 | Proven: opened when the object is set up |
+| 0x8A | s16 | Text shown when the thing is picked up for the first time or lies in the shop, or -1. 584 "You picked up a STAFF ENERGY GEM!" | Proven for the pick-ups, Probable for the shop |
+| 0x8C | s16[4] | Numbers of the old item list, or -1. Byte 0xE8 of the object chooses one | Proven. Only read, never shown |
 
 ## Data of object definitions: OBJEVENT, OBJHITS, WEAPONDA
 

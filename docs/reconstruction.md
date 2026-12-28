@@ -29,7 +29,7 @@ There is a second way to see the E3 2001 version: the disc also has an original 
 | `hud` | Scarab, badge and item pictures | Frames, pips, bars and arrows, drawn after the films. Fox's portrait is an older painted head of the disc; the films show a rendered one |
 | `window` | - | Blue message window with "PRESS A" |
 | in `hud`: the C-stick lists | Names and descriptions of the things, from `GAMETEXT.bin`, by the numbers that the lists of 2002 still have | Blue frame of the list, drawn after the recordings. "PROJECTILE SPELL" and "HOLOGRAM PROJECTOR / Transforms your spectral image." are read from the recordings; the file has "PROJECTILE" and "SHARPCLAW ILLUSION" |
-| in `scene`: the prison | Everything in the cell and the hall is that of 2002 | How Fox gets out, see [below](#the-way-out-of-the-prison) |
+| in `scene`: the prison | Fox's staff lies in the locked cell, and he can jump up to the window from the floor | See [below](#the-way-through-the-prison). The hall is that of 2002 |
 | `font` | Slanted letters from the unused bank | - |
 | `texts` | 160 messages with the words of `GAMETEXT.bin` | - |
 | `scene` | Nine speech files of the queen's scene and their texts; the trigger in the gap of the wall, which 2002 has switched off, see [e3_2001.md](e3_2001.md#where-the-queens-scene-starts) | Camera and movements are those of 2002. 16 floating crates are only loaded near Fox, because each keeps one of the 20 places for running scenes |
@@ -42,24 +42,37 @@ Options: `testoffear` (fourth mission; whether visitors could choose it is **Unk
 |---|---|
 | Level select, names and briefings | The heads of the briefings are those of 2002, except Slippy's |
 | ThornTail Hollow with Fox, Tricky, map and item window | The "PRESS A" window |
-| CloudRunner Fortress: walk to the gap in the wall, the queen's scene with the words of 2001, Fox wakes up in the prison, changes into a SharpClaw, and walks out to the hall with the cages | What can be done in the hall: levers, cages, guard, baskets |
+| CloudRunner Fortress: walk to the gap in the wall, the queen's scene with the words of 2001, Fox wakes up in the prison, pushes the stone out, climbs through the window, takes his staff, climbs back and goes to the hall, where the caged CloudRunner talks to him and two of the levers were pulled | The guard, the other two levers, and everything after the hall |
 | The three lists of the C-stick: staff powers, items, Tricky's commands. The list needs game bit 0xA7B, which 2002 gives later in the story | "CloudRunner Call" plays its scene in the prison, but nothing comes of it there. Other things of the lists were not used |
 | The boss: arrival, and the first blows with status display and Scarab counter as in the recording | The fight was not won by playing. Its later stages (swallowed, inside, out again, end) were started by setting their game bits. "Boss Galdon" appears at the start; it was not seen in the recording |
 | START and A, Fox's death and the end of the boss level lead back to the level select | The three options |
 
-The way to the queen was walked with control stick input from a file; nobody has played it with a controller in the hand yet. Behind the prison door a test program moved Fox.
+The way to the queen was walked with control stick input from a file; nobody has played it with a controller in the hand yet. In the prison the stone, the climbs, the staff and the levers were done with buttons and stick, the walks between them by a test program.
 
-### The way out of the prison
+### The way through the prison
 
-In the recording Fox opens the C-stick list in his cell, chooses the hologram projector, stands at the door as a SharpClaw and turns back. After a cut he is in the hall with the cages. How he got there is not shown (**Unknown**).
+An earlier version of this page said that the cell cannot be left in the files of 2002. **That was wrong.** The way out is there and works in the unchanged demo: one stone of the wall (`CFDungeonBlock`, placement 2665 of map 0x10, a little paler than the rest) can be pushed into the next room. Stand before it, **hold** A and push the stick forward.
 
-The files of 2002 give no answer, because the cell cannot be left at all in them (**Proven**, tested in the emulator):
+The recording shows this way, and the rebuilt version follows it:
 
-- The door (placement 9240 of map 0x10) opens when game bit 0x47 is set. No trigger, scene or code was found that sets it.
-- When it is set by hand the door slides open, but two walls in the doorway stay (`HITS.bin`, block 632, z 204 and 220). They have no number, so the game cannot switch them off. The other prison door has the same two walls.
-- The trigger around the cell then switches to the camera of a side room, from which Fox is not seen.
+| Step | In the files of 2002 | In the rebuilt version |
+|---|---|---|
+| Push the stone out, go through the hole and the open door to the corridor | The same | Not changed |
+| In the open cell at the end of the corridor, jump up to the window and pull yourself through | The line for pulling up starts at 1341, the top of a second stone (294161) that has to be pushed below the window first | The line starts at the floor (1307). The sill is 67 above it, and the line is 63 high, the most Fox can reach |
+| Take the staff from the floor of the locked cell behind it | The staff (274564) lies in the room of the guard, and only when game bit 0x95 is set | Moved to the cell; the exact place is estimated from the recording. Game bit 0x94E takes the staff from Fox at the start |
+| Back over the stone below the window | The same | Not changed |
+| Along the corridor to the hall: the CloudRunner in the cage talks to Fox, levers move the cages | The same. The levers need the staff (bit 0x94F) | Not changed |
 
-The rebuilt version opens the door when Fox stands at it as a SharpClaw, takes the walls away and brings back the normal camera. This is a guess, not a restoration.
+The recording cuts from the locked cell to the hall, so the way between them is the one that the level offers, not one that was seen.
+
+### The window for things nearby
+
+In the recordings a window opens when Fox stands before something he can use: "FOX'S STAFF / Ultimate in Weapon Technology / PRESS A", "LARGE BASKET / Smash to open", "THORNTAIL / Inhabitants Of SwapHollow". The demo of 2002 has no such window, but both halves of it are left (**Proven**):
+
+- the definitions of objects still hold the number of the text in the [old list](../wiki/github/Old-item-list.md), see [formats.md](formats.md#numbers-in-an-object-definition);
+- the camera module still looks this number up for the thing it marks (`camcontrolDrawMarker`, kept at 0x803C5358), and a function returns it (`camcontrolGetTargetText`). Nothing calls that function.
+
+The rebuilt version only draws the window. It therefore opens for everything that had a text in 2001, not just for the things in the recordings.
 
 The older Hollow is the closest one on the disc, not the exact one: the recordings have plain masonry where the file has carvings, so a similar picture is used there. Which Fortress was shown is **Unknown**; `mod19.bin` is the oldest that fits.
 
