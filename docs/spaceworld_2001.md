@@ -1,7 +1,7 @@
 # The Space World 2001 version
 
 Three months after [E3 2001](e3_2001.md), *Star Fox Adventures: Dinosaur Planet* was at Nintendo's show Space World, at the Makuhari Messe near Tokyo. The public days were
-[25 and 26 August 2001](https://www.nintendoworldreport.com/event/573/space-world-2001). This version is not on the disc either. Confidence is one of **Proven**, **Probable**, **No reference found** and **Unknown**, as in [unused_content.md](unused_content.md).
+[25 and 26 August 2001](https://www.nintendoworldreport.com/event/573/space-world-2001). This version is not on the disc either, but [a tool](reconstruction.md) makes something close to it from your own copy. Confidence is one of **Proven**, **Probable**, **No reference found** and **Unknown**, as in [unused_content.md](unused_content.md).
 
 ## Sources
 

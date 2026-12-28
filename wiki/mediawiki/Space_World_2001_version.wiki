@@ -44,10 +44,14 @@ The portrait of Fox is gone. Health is a row of round emblems, with a star-shape
 | The Japanese subtitles || - || No reference found; the disc has newer Japanese texts
 |}
 
+== Playing it again ==
+
+A script of this project makes a playable reconstruction from your own copy of the E3 2002 disc. It has the mission menu, the display and the older recording of Krystal's message. Two names, two subtitles and the places of the pictures on the screen are remade. The landscapes are those of 2002.
+
 == More ==
 
 * [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/spaceworld_2001.md The Space World 2001 version, in detail]
-* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/reconstruction.md The plan to rebuild the earlier versions]
+* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/reconstruction.md How to rebuild the earlier versions]
 
 == Sources ==
 

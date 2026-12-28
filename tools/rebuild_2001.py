@@ -642,6 +642,11 @@ def mark(code, *values):
     return chr(code).encode("utf-8") + struct.pack(f">{len(values)}H", *values)
 
 
+def feature_spaceworld(work):
+    """everything of August 2001: menu, display, scenes (not together with the others)"""
+    load(PARTS / "spaceworld.py").install(work, sys.modules[__name__])
+
+
 # ---------------------------------------------------------------------------------- versions
 
 TIERS = {
@@ -649,7 +654,7 @@ TIERS = {
     "early2001": ("build of the films from before the show", ["hud", "window", "font", "texts"]),
     "e32001": ("build that could be played at the E3 of May 2001",
                ["menu", "levels", "land", "hud", "window", "font", "texts", "scene"]),
-    "spaceworld2001": ("build of the Space World show of August 2001; nothing is written for it yet", []),
+    "spaceworld2001": ("build of the Space World show of August 2001", ["spaceworld"]),
 }
 FEATURES = {name[8:]: function for name, function in list(globals().items()) if name.startswith("feature_")}
 
@@ -679,7 +684,9 @@ def main():
     extra = names(options.extra, {**FEATURES, **EXTRAS}, parser)
     features += [f for f in FEATURES if f in extra and f not in features]
     if not features and not options.plugin:
-        parser.error(f"nothing to do: {options.tier} has no features yet; choose some with --with or --plugin")
+        parser.error("nothing to do: no feature is left")
+    if "spaceworld" in features and len(features) > 1:
+        parser.error("the feature spaceworld cannot be combined with other features")
     build(options.source, options.target, options.tier, features, extra & set(EXTRAS), options.plugin)
 
 
@@ -708,7 +715,8 @@ def build(source, target, tier, features, extras=(), plugins=()):
         sys.exit("source and target are the same file")
     check(source)
     work = Work(Disc(source), tier, features, extras)
-    add_program(work)
+    if "spaceworld" not in features:  # it brings its own program for the same place in memory
+        add_program(work)
     for name in features:
         FEATURES[name](work)
     for path, messages in work.messages.items():
