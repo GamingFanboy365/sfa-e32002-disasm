@@ -40,6 +40,7 @@ KINDS = {
     "text": ("world", "the text of all languages as JSON, font pictures as PNG"),
     "objects": ("world", "object definitions: JSON"),
     "maps": ("world", "maps with their objects, world map, warps, game bits: JSON"),
+    "data": ("gamedata", "all other tables: JSON"),
 }
 MAIN_DOL_SHA1 = "03ad768abf1dfb6cb207f70b4b4cbe8b70fa16b5"
 PACKED_IMAGES = {b"RVZ\x01": "RVZ", b"WIA\x01": "WIA", b"CISO": "CISO", b"\x01\xC0\x0B\xB1": "GCZ", b"7z\xBC\xAF": "7z", b"PK\x03\x04": "ZIP"}
