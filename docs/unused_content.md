@@ -248,6 +248,14 @@ and work in the game. Map 56 "LinkB - Ice2Wastes" is in use by its data, but the
 | 28 `mod<n>.lzo.bin`, packed with another method | Not one block is identical after unpacking, and most blocks are slightly larger: an earlier export of the same maps. `mod67` has 5 blocks instead of 11 |
 | `mod<n>.bin`, not packed; 59 more in the level folders (20.7 MB) | Not read by the kiosk program |
 
+### Older models
+
+Model 0 in the unused folder `frontend` is an older Fox (Proven, seen in the extracted model). Compared with the Fox of the game, his suit is a darker green, almost teal, the vest is yellowish instead of white,
+the toes of his boots are yellow, and the eyes are grey. Model 1 of `Copy of swaphol` and `cloudtreasure` already looks like the present Fox. `tools/extract.py --only models` writes all of them as glTF.
+
+The folders `frontend`, `swapcircle`, `Copy of swaphol`, `insidegal`, `linklevel` and `cloudtreasure` hold 485 models in three older formats, see [formats.md](formats.md#models-terrain-and-animations). Nine of them use
+textures that are not on the disc.
+
 ### Warp points
 
 `WARPTAB.bin` has 128 entries. For 49 of those with a position, no constant in the code and no warp object was found (No reference found; cutscenes can warp too). The odd ones:

@@ -63,6 +63,8 @@ Message 0x3C3 describes a Krazoa Spirit as "Collected on DarkIce Mines." and goe
 
 Of the 1526 object definitions, 802 are placed in at least one map. The other 724 are not all unused, because code and cutscenes create many of them. Examples are in the articles [SharpClaw](SharpClaw.md) (`sharpclawShadow`), [Scarab](Scarab.md) (`WM_MediumScarab`) and [Dark Ice Mines](Dark-Ice-Mines.md) (`DIM2SilverKey`).
 
+The unused level folder `frontend` holds an older model of [Fox McCloud](Fox-McCloud.md): a darker, almost teal suit, a yellowish vest and yellow toes on his boots. (Proven, seen in the extracted model)
+
 `BattleDroid` is an enemy that no map contains. Put into a map, it still works: a big dark machine, folded up like a beetle at first, that stands up on jointed legs and raises a segmented tail with two blades. `SwarmBaddie` (a swarm of black dots), `WispBaddie` (a cloud of small red lights) and `WM_dummyfox` (a second Fox, who stands still) work, too. (Proven, tested in the running game)
 
 ## Sources

@@ -3,7 +3,7 @@
 
     python3 tools/extract.py game.iso                         everything, to assets/
     python3 tools/extract.py game.iso --out folder            somewhere else
-    python3 tools/extract.py game.iso --only textures text    some kinds only
+    python3 tools/extract.py game.iso --only models textures  some kinds only
     python3 tools/extract.py game.iso --files "warlock/*"     only what comes from these disc files
     python3 tools/extract.py game.iso --unused                only what the finished game does not use
     python3 tools/extract.py game.iso --raw                   also an unchanged copy of every file, in raw/
@@ -40,6 +40,8 @@ KINDS = {
     "text": ("world", "the text of all languages as JSON, font pictures as PNG"),
     "objects": ("world", "object definitions: JSON"),
     "maps": ("world", "maps with their objects, world map, warps, game bits: JSON"),
+    "models": ("models", "characters and objects: glTF (.glb)"),
+    "terrain": ("models", "landscapes, by block and as whole maps: glTF (.glb)"),
     "streams": ("sound", "speech and music streams: WAV"),
     "sounds": ("sound", "sound effects and instruments: WAV, and lists: JSON"),
     "songs": ("sound", "sequenced music: MIDI"),

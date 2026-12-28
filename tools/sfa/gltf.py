@@ -2,8 +2,8 @@
 import json
 import struct
 
-FLOAT, U8, U16, U32 = 5126, 5121, 5123, 5125
-SIZES = {FLOAT: "f", U8: "B", U16: "H", U32: "I"}
+FLOAT, U8, S16, U16, U32 = 5126, 5121, 5122, 5123, 5125
+SIZES = {FLOAT: "f", U8: "B", S16: "h", U16: "H", U32: "I"}
 KINDS = {1: "SCALAR", 2: "VEC2", 3: "VEC3", 4: "VEC4", 16: "MAT4"}
 ARRAY_BUFFER, ELEMENT_BUFFER = 34962, 34963
 

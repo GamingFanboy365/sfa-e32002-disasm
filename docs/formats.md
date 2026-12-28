@@ -171,13 +171,8 @@ The block of a map that contains a position is `floor(x / 640) - world x + origi
 
 ### Terrain blocks
 
-`mod<N>.tab` has a u32 for every block of the whole game: `0x10000000` with the offset in the file when the block is in this file (**Proven**). A block, unpacked:
-
-| Offset | Type | Meaning | Evidence |
-|---|---|---|---|
-| 0x08 | u32 | Size | Proven |
-| 0x4C | u32[] | Offsets of its parts | Probable |
-| 0xA4 | char[] | Name, for example `mod16.0` | Proven |
+`mod<N>.tab` has a u32 for every block of the whole game: `0x10000000` with the offset in the file when the block is in this file (**Proven**). The blocks themselves are described under
+[Models, terrain and animations](#models-terrain-and-animations).
 
 ### BITTABLE.bin
 
@@ -201,6 +196,115 @@ Code can add 0x8000 to a number to get the opposite value. 0x95 is always 1 and 
 ### LEVELNAMES
 
 29 levels with four strings each (**Proven**). The first three are the same English name, the last is meant for Japanese (Probable).
+
+## Models, terrain and animations
+
+Read by `tools/sfa/models.py`, written as glTF by `tools/sfa/gltf.py`. Lengths are game units (Fox is 33 high, a terrain block is 640 wide);
+in Blender a scale of 0.05 is comfortable. All numbers are big-endian.
+
+### `MODELS.bin`, `MODELS.tab`, `MODELIND.bin`
+
+`.tab`: u32 for every model number; top byte 0x10 = in this file, low 24 bits = offset (**Proven**). An entry is `FACEFEED` (current) or `F0F0F0F0`
+(old folders), size of the packed data at 0x0C, and a ZLB or LZOn block at 0x24. 5,792 entries in 59 folders hold 1,341 different models.
+Objects use the numbers directly (**Proven** by Fox 1, Krystal 1252, Tricky 3). `MODELIND.bin` is an s16 list for loading by id; where it is used is **Unknown**.
+
+Four generations (**Proven**: the parts fit without overlap in all 1,341, all drawing commands and display lists read to their ends):
+
+| Field | current | old | debug | oldest |
+|---|---|---|---|---|
+| Where | all other folders | Copy of swaphol, insidegal, linklevel | cloudtreasure (the debug program's own) | frontend, swapcircle |
+| Models | 856 | 267 | 108 | 110 |
+| Size | 0C | 0C | 0C | 08 |
+| Textures, count | 20, F2 | 20, DA | 20, B6 | 1C, AA |
+| Positions s16 x3, count | 28, E4 | 28, CC | 28, A8 | 24, 9E |
+| Normals, count | 2C, E6 (s8) | 2C, CE (s8) | 2C, AA (s16) | 28, A0 (s16, always with binormals) |
+| Colours RGBA4, count | 30, E8 | 30, D0 | 30, AC | 2C, A2 |
+| Texture coordinates s16 x2, count | 34, EA | 34, D2 | 34, AE | 30, A4 |
+| Shaders, count, size | 38, F8, 0x44 | 38, DE, 0x40 | 38, BA, 0x40 | 34, AE, 0x38 |
+| Joints, count | 3C, F3 | 3C, DB | 3C, B7 | 38, AB |
+| Display lists, count, size | D0, F5, 0x1C | B8, DC, 0x34 | 94, B8, 0x34 | 88, AC, pointers; sizes at 8C |
+| Drawing commands, bytes | D4, D8 | BC, C0 | 98, 9C | 90, 94 |
+| Skinned groups, count, weights | A4, 8A, A8 | 8C, 72, 90 | 8C, 72, 90 | 80, 66, 84 |
+| Joint pairs, count | 54, F4 | - | - | - |
+| Extra texture matrices per vertex | FA | E0 | BC | B0 |
+
+Flag 8 in the byte after the texture pointer: every normal is followed by two binormals (**Proven**). Current only: collision triangles at 5C,
+count EE: u16 x3 positions, u16 unknown (**Proven** in 168 models). Four models have nothing else.
+
+- **Position fraction** by vertex format: 3 and 6: 8 bits, 7: 0, 5: 3 bits (current) or 0. Texture coordinates: format 0: 7, 5: 8, others 10 bits (**Proven**, GXSetVtxAttrFmt).
+- **Joint**, 28 bytes: s8 parent, f32 x3 from the parent at 4, f32 x3 rest position at 0x10 (**Proven**: rest = sum of the offsets in every model). No rest rotation.
+- **Vertices of one joint** are stored relative to it. Exception: the skinned oldest Fox (**Proven** by the renders).
+- **Joint pair**: joint a, joint b, weight of a in quarters. Its number is the number of joints + index (**Proven**).
+- **Skinned group**, 0x74 bytes: +60 byte offset of the first position, +64 offset of the weights, +6C joint a, +6D joint b, +70 u16 count; weights u8 x2, sum 128.
+  **Proven**: exactly the vertices that are drawn with matrix slot 9 belong to a group, in all models.
+- **Shader** (0x44): colour at 4 for surfaces without texture, alpha 0C, two layers from 0x24: s32 number in the texture list or -1, u8 way of mixing, u8 scrolling;
+  u32 flags at 3C: 8 one-sided, 0x400 alpha test, 0x40000000 blend; 40: 1 normals, 2 colours; 41 number of layers. In the 0x40 record the end is u16 flags at 38
+  (4 one-sided, 0x10 alpha test, 0x40 blend), arrays at 3A, layers at 3B. In the 0x38 and 0x3C records arrays, flags and layers are bytes 4, 3 and 2 from the end; layers in 0x38 start at 0x20.
+  How the second layer is mixed is only noted in the `extras` of the .glb (**Unknown** in detail).
+
+**Drawing commands**: a stream of bits, lowest first (**Proven**).
+
+| Command (4 bits) | Then |
+|---|---|
+| 1 | 6 bits: shader |
+| 2 | 8 bits (6 in the debug and oldest generation): draw this display list |
+| 3 | 1 bit each for position, normal, colour, texture coordinate: numbers of 8 or 16 bits. Models leave out what the shader does not have |
+| 4 | 4 bits count, 8 bits each: joint or joint pair for matrix slot 0, 1, ... |
+| 5 | end |
+
+With two or more joints a vertex starts with the matrix number (slot x 3) and one more for each texture matrix. Front faces are clockwise;
+after turning them, 99.7 % of all triangles agree with their normals.
+
+Texture numbers mean `TEX1` of the same folder. All current folders share one numbering; frontend and swapcircle share another; insidegal, linklevel, Copy of swaphol,
+cloudtreasure and gpshrine have one each (**Proven** by comparing the pictures).
+
+### Terrain: `mod<N>.zlb.bin`, `.lzo.bin`, `.bin`, `BLOCKS.bin`
+
+Blocks follow each other; the size is at 8 and the name `mod<N>.<block>` in the header. Name and place agree in all 6,505 blocks (**Proven**). `BLOCKS.bin` (1,265 blocks) is not
+Nintendo 64 data, but the oldest GameCube form; 37 of its 55 parts are the same 22 placeholder blocks.
+
+| Generation | Name at | Blocks (different) | Where | Shader, list record |
+|---|---|---|---|---|
+| current | A4 | 1,274 | `.zlb.bin` | 0x44, 0x1C |
+| old | A2 | 1,146 | `.lzo.bin`, some `.bin` | 0x44, 0x38 |
+| debug | A1 | 1,868 | most `.bin` | 0x44 and 0x38, or 0x40 and 0x34; list numbers of 8 or 6 bits |
+| test | A7 | 8 | animtest/mod41.bin | 0x40, 0x34 |
+| early | A3 | 22 | mod30.bin | 0x38 |
+| oldest | 9B | 43 + `BLOCKS.bin` | frontend/mod30.bin, swapcircle/mod22.bin | 0x38, in `BLOCKS.bin` 0x3C |
+| Nintendo 64 | 4D (+9) | 36 | mod49.bin | - |
+
+Current: textures 54 (count A0), positions 58 (90), colours 5C (94), texture coordinates 60 (96), shaders 64 (A2), lists 68 (A1), drawing commands 78, 7C (see-through), 80 (water)
+with u16 sizes 84, 86, 88; lowest and highest y 8A, 8C; s16 height 8E, which is added to y. Positions have 3 fraction bits. No normals: the light is in the colours.
+Old: the same with counts at 8E, 92, 94, 9E, 9F, A0, no height, whole numbers. Shader array bit 0x20: each vertex also has a byte in the place of the normal,
+a number in a table that is not in the file (**Unknown**). 4C and 50 are polygons and groups for collision (**Probable**, not decoded).
+
+`mod49.bin` (old Diamond Bay) is in the Nintendo 64 form, each block 9 bytes late: u32 textures (16 bytes: u32 number, u32, u16 width, height), vertices, triangles, shapes; u16 counts at 32, 34, 36, textures at 4C (**Proven**, all counts add up).
+
+**Old texture numbers.** The banks for the terrain in `.bin`, `.lzo.bin` and `BLOCKS.bin` are gone. Where the same triangle exists in a version that still has its bank, its texture is taken when 80 % of the
+matching triangles agree. The .glb names the old number and the source of the picture. Others stay without a picture and are marked `missing`.
+
+### `HITS.bin`, `MODLINES.bin`
+
+u32 offsets; 20 bytes per line: s16 x1, x2, y1, y2, z1, z2, u8 height at both ends, u8 x2 flags, s16 number or -1, s16 0. HITS has one list per block, numbered as in `TRKBLK.tab`: 16,743 lines in 817 blocks.
+**Proven**: 92 % lie inside the height of their block, 77 % if shifted by one. `MODLINES`: 44 lists, named by s16 0x6E of an object definition (**Proven**: pushable blocks, ice floes, lifts).
+
+### `ANIM.BIN`, `PREANIM.BIN`, `MODANIM.BIN`, `AMAP.BIN`
+
+20,084 entries in 60 files, 2,558 different contents. The format is that of the Nintendo 64 game with finer angles (**Proven**: in every entry the channels end exactly at the frames and their bits fill the frame).
+
+| Offset | Meaning |
+|---|---|
+| 1 | u8: 0x10 loops, low half: speed of blending |
+| 2, 4 | u16: offset of the frames; of the movement of the whole object, or 0 |
+| 6, 7, 8 | u8: tracks, frames, bytes per frame |
+| A | u16 words, three axes per track |
+
+Word: bits 0-3 = bits in each frame, the rest a base value. Rotation = (word & FFF0) + (bits << 2), 65536 = full turn. If bit 4 is set, another word follows: with bit 4 also set it is the
+scale, (word & FFC0) + (bits << 1), 1024 = 1, 0 = 1, and bit 5 says that a position follows; otherwise it is the position, (word & FFF0) + bits, in 1/512 unit, added to the joint's offset.
+Order: x, then y, then z. (**Proven**, `animdecode_func00_80006FA4` and `80006724`, and by the poses.)
+
+`MODANIM`: u16 offsets, then the animation numbers of each model, -1 between groups. `AMAP`: u32 offsets, one row per animation: for each joint its track, filled up to 8 bytes.
+**Proven**: all 5,180 rows name tracks that exist. The speed is set by the game; the .glb files use 30 frames per second. `PREANIM` is a bank like the others. `ANIM.INDEX` (35 u16): **Unknown**.
 
 ## Textures
 
