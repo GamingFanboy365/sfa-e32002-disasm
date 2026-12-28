@@ -274,8 +274,155 @@ values can contain zero bytes, so a string cannot be cut at the first 0.
 
 ## Audio
 
-**Streams** (`.adp`): blocks of 32 bytes with 28 stereo samples at 48 kHz, no header. This is the format that the GameCube disc drive plays without help of the
-processor (**Proven**).
+`tools/sfa/sound.py` converts all of this: samples and streams to WAV, songs to MIDI, speech to MP3, lists and instruments to JSON.
+
+| Files | Contents | Used by the game | Becomes |
+|---|---|---|---|
+| `streams/**/*.adp` (749) | Speech and music from the disc drive | 572 are in `Streams.bin`, 177 are not (85 of these without a listed copy) | WAV |
+| `audio/starfoxs.*`, `starfoxm.*` | MusyX: 815 samples of sound effects, 641 of instruments | yes; 40 samples of `starfoxs` are not reached from an instrument or from `Sfx.bin` | WAV, JSON |
+| `audio/midi.wad` | 111 songs | 96 are in `Music.bin`. Of the other 15, 12 have notes | MIDI, JSON |
+| `audio/data/Empty0.bin` to `Empty7.bin` | Filler, all the same | no | |
+| `musyxbin/` | Two earlier projects with 229 and 1353 samples, 51 songs | no | WAV, MIDI, JSON |
+| `SFX`, `MUSIC`, `AMBIENT` | Nintendo 64 banks with 950, 571 and 124 samples | no | WAV, JSON |
+| `AUDIO` | Nintendo 64: sound list, 111 + 38 songs, reverb settings | no | MIDI, JSON |
+| `MPEG` | Nintendo 64: 1037 speech clips, 79 minutes | no | MP3, JSON |
+| `SFXACTIONS.bin`, `SFXEVENTS`, `SFXINDEX.tab`, `INSTRUMENTS.bin` | Numbers without a known meaning; `INSTRUMENTS.bin` is only `FFFF` | no | JSON |
+
+### Streams
+
+No header. Blocks of 32 bytes with 28 samples for each of two channels, 48 kHz (**Proven**: all 749 files, 581,124,096 samples, come out the same as with FFmpeg).
+
+| Offset | Type | Meaning | Evidence |
+|---|---|---|---|
+| 0x00 | u8[2] | Left, right: bits 4-7 filter (0 to 3), bits 0-3 shift | Proven |
+| 0x02 | u8[2] | The same again | Proven |
+| 0x04 | u8[28] | One sample each: bits 0-3 left, bits 4-7 right | Proven |
+
+Factors of the filters for the two samples before, in 1/64: 0 and 0, 60 and 0, 115 and -52, 98 and -55. In 680 files both channels are the same; these become WAV files with one channel.
+
+### MusyX samples: `.sdi`, `.sam`
+
+`.sdi` has 32 bytes for each sample, then `FFFFFFFF`, then 40 bytes for each. `.sam` has the data, each sample on a multiple of 32 bytes. In all four projects the samples follow each other
+without a gap up to the end of the file.
+
+| Offset | Type | Meaning | Evidence |
+|---|---|---|---|
+| 0x00 | u16 | Number | Proven |
+| 0x04 | u32 | Offset in `.sam` | Proven |
+| 0x0C | u8 | Key at which it sounds as recorded | Probable |
+| 0x0E | u16 | Samples per second | Proven |
+| 0x10 | u32 | Bits 0-23 number of samples, bits 24-31 kind (always 0) | Proven, kind Probable |
+| 0x14 | u32[2] | First sample and length of the loop, 0 for none | Proven |
+| 0x1C | u32 | Offset of the second part | Proven |
+
+| Offset, second part | Type | Meaning | Evidence |
+|---|---|---|---|
+| 0x00 | u16 | 8, the bytes in a frame | Proven |
+| 0x02 | u8[2] | First byte of the first frame and of the frame with the start of the loop | Proven |
+| 0x04 | s16[2] | The two samples before the loop, the older one first | Proven |
+| 0x08 | s16[16] | Eight pairs of factors | Proven |
+
+A frame has 8 bytes: bits 4-7 of the first are the pair, bits 0-3 the scale; then 14 codes of 4 bits. `sample = (code << scale + 11) + 1024 + before * factor1 + before_that * factor2 >> 11`, limited to 16 bits.
+In the two projects of the game all 339 loops have exactly the decoded samples in the field at 0x04 (**Proven**). In `musyxbin/` this field is mostly wrong, but the sound at the
+end of the loop still fits its start.
+
+### MusyX projects: `.pro`
+
+Groups that follow each other, then `FFFFFFFF`. All group ends fit in the four files (**Proven**).
+
+| Offset | Type | Meaning | Evidence |
+|---|---|---|---|
+| 0x00 | u32 | End of the group | Proven |
+| 0x04 | u16 | Number | Proven |
+| 0x06 | u16 | 0 songs, 1 sound effects | Proven |
+| 0x08 | u32[5] | Offsets of the lists of macros, samples, tables, key maps and layers in the group. u16 numbers, `FFFF` ends; bit 15 starts a range that ends with the next number | Proven |
+| 0x1C | u32 | Kind 1: sounds. Kind 0: instruments | Proven |
+| 0x20 | u32 | Kind 0: instruments of channel 10 | Probable |
+| 0x24 | u32 | Kind 0: settings of songs | Proven |
+
+- Sounds: u16 count, u16 0, then 10 bytes each: u16 number, u16 object, u8 priority, voices, velocity, pan, key, 0.
+- Instruments: 6 bytes each, `FFFF` ends: u16 object, u8 priority, voices, program, 0.
+- Settings of a song: u16 number, u16 0, then for each of 16 channels u8 program, volume, pan, reverb, chorus. The numbers 0 to 110 are the places in `midi.wad`.
+
+The two top bits of an object give its kind: 0 macro, `0x4000` key map, `0x8000` layer. `starfoxs.pro` has the group of `starfoxm.pro` as well, but not its samples.
+
+### MusyX instruments: `.poo`
+
+Four offsets: macros, tables, key maps, layers. In each part: u32 size with this header, u16 number, u16 0, contents; `FFFFFFFF` ends (**Proven**).
+
+- Macro: commands of two u32 each. Bits 0-6 of the first are the command (**Proven**, the loop at `0x8004D06C` of `default.dol` with the jump table at `0x802E0B80`).
+  Followed by the converter: `0x10` plays a sample (bits 8-23). `0x02`, `0x03`, `0x06`, `0x08`, `0x0A`, `0x13`, `0x25` and `0x28` go on in the macro in bits 16-31. Every sample and macro named this way exists.
+- Key map: 128 entries of 8 bytes: u16 object or `FFFF`, s8 transpose, u8 pan, s16 priority (Probable).
+- Layer: u32 count, then 12 bytes each: u16 object, u8 lowest and highest key, s8 transpose, u8 volume, s8 priority, u8 surround, u8 pan, 3 bytes 0 (Probable after the keys).
+- Table: 20 bytes, an envelope: s32 attack, s32 decay, u16 sustain, u16 release, s32, s32, stored with the lowest byte first (Probable).
+
+### MusyX songs: `.son` and `midi.wad`
+
+**Proven** from the player in `default.dol` (`0x80042BF4` to `0x80043740`); all 162 songs decode, 167,054 notes. 384 ticks are a quarter note.
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x00 | u32 | Offset of the 64 tracks: u32 offset each, 0 for none |
+| 0x04 | u32 | Offset of the list of regions: u32 offset each |
+| 0x08 | u32 | Offset of the channels: u8 for each track |
+| 0x0C | u32 | Offset of changes of tempo or 0: u32 tick, u32 beats per minute; `FFFFFFFF` ends |
+| 0x10 | u32 | Beats per minute. Bit 31: the ticks at 0x14 are given for each channel |
+| 0x14 | u32 or u32[16] | Tick to which the song jumps back |
+
+A track is a list of 12 bytes:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x00 | u32 | Tick |
+| 0x04 | u8[2] | Program and volume to set, `FF` for none |
+| 0x08 | s16 | Region; -1 ends the track, -2 jumps to the entry whose number is at 0x0A |
+| 0x0A | s8[2] | Added to the key and to the velocity of all notes |
+
+A region: u32 8, u32 offset of the changes of pitch, u32 offset of the changes of modulation (0 for none), then events. Each starts with u16 ticks since the last one:
+
+| Bytes 2 and 3 | Meaning |
+|---|---|
+| `FF FF` | End |
+| both below 80 | Key and velocity; a u16 length follows. Both 0: only time passes, no length |
+| `80`+n, `00` | Program n |
+| `80`+n, `80`+c | Controller c gets n |
+
+Changes of pitch: pairs of time and difference; each is 7 bits, or 15 bits if bit 7 of the first byte is set, the difference with a sign. `80 00` ends them. The value starts at 0x2000 for pitch and at 0 for modulation.
+
+The songs in `midi.wad` have no names. 24 of them have at least half of their notes in common with a named file in `musyxbin/`, and get its name after their number.
+
+### Nintendo 64 banks: `SFX`, `MUSIC`, `AMBIENT`
+
+`.tab`: offset of the control part (0), of the samples, of the end. The format is the one of the sound library of the Nintendo 64 development kit ("B1"), also used by
+Diddy Kong Racing and Dinosaur Planet; the author's disassemblies of these describe all fields. All 1645 samples are ADPCM: 9 bytes for 16 samples, with a code book for each. All 447 loops
+have a copy of the decoded frame in which they start, and the converter gives exactly that (**Proven**).
+
+`SFX`: the key of a sound is a change of speed, `22050 * 2^((key - 60) / 12)` samples per second. This agrees with the sample rates of the same recordings in
+`musyxbin/starfox`: 792 of the 950 were found there by their waveform, and keys 48, 54, 60 and 66 are mostly 11025, 16000, 22050 and 32000 Hz there (**Proven**).
+
+### `AUDIO.bin`
+
+| Part | Contents | Evidence |
+|---|---|---|
+| 0 | 4096 sounds of 14 bytes, 2431 with a sample. Counted from 1 | Proven |
+| 1, 2 | 111 and 38 songs ("S1"); 23 and 2 of them have no notes | Proven |
+| 3 to 23 | Reverb: s32 number of sections, s32 length, then 8 s32 for each section. The rest of each is old memory with names of texture files | Probable |
+| 24 | u32 4 | Unknown here; in Dinosaur Planet the setting to use |
+
+A sound: u16 sample in `SFX` counted from 1, or with bit 15 clip in `MPEG` counted from 1; u8 volume, lowest volume, pitch in percent, pan, reverb, flags; u16 unknown; u16 distance of
+full volume; u16 distance of silence (Probable: names from the code of Dinosaur Planet, the values fit).
+
+A song has u32 offsets of 16 tracks, one for each channel, and u32 ticks for a quarter note, then MIDI events in which every note has its length. `FE hh ll nn` repeats nn bytes from hhll before it, `FE FE` is a plain `FE`,
+except in the six bytes after `FF 2D`, the end of a loop, which are not packed. 28 of the songs have more than half of their notes in common with a song of `midi.wad` (**Proven**).
+
+### `MPEG.bin`
+
+`MPEG.tab` has the offset of each clip. A clip is a row of MPEG layer III frames, then 8 or 10 bytes `FF`. 1036 are 22050 Hz with one channel; clip 512 is 11025 Hz with two channels (**Proven**).
+
+Sources: [AGSC, Retro Modding Wiki](https://wiki.axiodl.com/w/AGSC_(File_Format)) for the names of the fields and macro commands of MusyX, and the author's Dinosaur Planet and
+Diddy Kong Racing disassemblies for the fields of the Nintendo 64 files.
+
+### Lists in `audio/data`
 
 **`audio/data/Streams.bin`**: 594 entries of 20 bytes: u16 number, u8 volume (Probable), u8 unknown, char[16] file name without `.adp` (**Proven**).
 
@@ -293,12 +440,6 @@ processor (**Proven**).
 | 0x1E | u8[2] | | Unknown |
 
 **`audio/data/Music.bin`**: 133 entries of 16 bytes: u16 number, u16 song in `midi.wad` counted from 0 (Probable), 12 bytes unknown.
-
-**`audio/midi.wad`**: a list of u32 song sizes that ends with 0, then the songs, each on a multiple of 32 bytes (**Proven**). The songs are in the format of MusyX, the sound
-library of the game.
-
-**`.pro`, `.poo`, `.sam`, `.sdi`**: MusyX project, instruments, samples and sample list. Of these, the sound tables of the `.pro` files are decoded: u16 number,
-u16 macro, u8 priority, voices, velocity, pan, key.
 
 ## Cutscenes: OBJSEQ and ANIMCURV
 

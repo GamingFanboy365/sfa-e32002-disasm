@@ -30,7 +30,9 @@ Confidence is one of:
   found gives the date of the build itself.
 - E3 2001 was held on [17 to 19 May 2001](https://nintendoworldreport.com/event/567/electronic-entertainment-expo-2001), before the
   dates of these libraries. So this is **not** the executable shown there, even if it still has text written for a show.
-- One more date, `03/01/01 16:09`, is at `0x802EADA8`. A function next to the main loop (`0x80077B68`) uses it. What it dates is **Unknown**.
+- One more date, `03/01/01 16:09`, is at `0x802EADA8`, followed by the user name `ptossell`. A function next to the main loop
+  (`0x80077B68`) uses it. The Nintendo 64 ROM has the same pair in its main program, `01/12/00 09:19` and `dragon1`. **Probable:** it is the
+  stamp of the last Nintendo 64 build, carried over into this program. See [the last Nintendo 64 build](leftovers_dinosaur_planet.md#the-last-nintendo-64-build).
 - `Version 2.8 14/12/98 15.30 L.Schuneman` is in both executables. It is much older than the GameCube, so that part of the code came from
   an earlier project. **Probable:** from the Nintendo 64 development of the game.
 

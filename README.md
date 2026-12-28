@@ -52,7 +52,7 @@ python3 tools/extract.py game.iso
 ```
 
 `disc.py` lists and copies the files of your disc image. `extract.py` turns them into files you can open, in `assets/`, which git ignores: so far pictures, text, objects, maps,
-cutscenes and all other tables. What it cannot convert yet, it copies unchanged. `--unused` takes only what the game itself does not use. No game data comes with it: bring your own disc image.
+speech, sounds, music, cutscenes and all other tables. What it cannot convert yet, it copies unchanged. `--unused` takes only what the game itself does not use. No game data comes with it: bring your own disc image.
 
 ## Running it
 
