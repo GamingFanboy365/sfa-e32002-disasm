@@ -2,7 +2,7 @@
 
 Structures of the data files on the `GSAJ01_E3` disc. All numbers are big-endian. Offsets are in bytes from the start of the structure.
 
-`python3 tools/assets.py all` decodes everything marked as decoded here into `assets/`; the readers are in `tools/sfa/`.
+`python3 tools/extract.py game.iso` converts the files of your own disc image into `assets/`; the readers are in `tools/sfa/`.
 
 - **Proven**: the code that reads the field was followed, or every file on the disc was decoded with it and fits exactly (sizes, ends, counts).
 - **Probable**: the values make sense, but the code was not followed.
