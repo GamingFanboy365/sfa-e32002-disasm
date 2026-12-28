@@ -2705,8 +2705,18 @@ dolphin/odemu/odemuexi.c:
 runtime/va_arg.c:
 	.text       start:0x80283930 end:0x802839F8
 
+runtime/global_destructor_chain.c:
+	.text       start:0x802839F8 end:0x80283A40
+	.dtors      start:0x802B2F88 end:0x802B2F8C
+
 runtime/runtime.c:
 	.text       start:0x80283A40 end:0x80284164
+
+runtime/__init_cpp_exceptions.cpp:
+	.text       start:0x80284164 end:0x802841E0
+	.ctors      start:0x802B2F60 end:0x802B2F64
+	.dtors      start:0x802B2F80 end:0x802B2F88
+	.sdata      start:0x803C61E8 end:0x803C61EC
 
 msl/dolphin_heap.c:
 	.text       start:0x80284248 end:0x802842E8
