@@ -54,9 +54,9 @@ Confidence words: **Proven** (shown by data or code), **Probable** (fits, not ce
 The enemy DLL 0xCC is one DLL made of many files. Its `init` function picks a kind of enemy by the object id, and each kind has
 its own constants and ends with its own set-up function. The files in `dlls/0CC/` are named after the objects.
 
-Two pieces have no file. The destructor chain at `0x802839F8` and the exception set-up at `0x80284164` stay automatic units,
-because the tool builds their tables itself. The text "Metrowerks Target Resident Kernel for PowerPC" at `0x80003514` still
-shows as code: the tool allows no data object between functions of a code section.
+The start-up and shutdown code for C++ exceptions, `runtime/global_destructor_chain.c` and `runtime/__init_cpp_exceptions.cpp`, matches
+only when the second file gets both words of `.dtors`: the linker makes the reference to the first one itself. The text "Metrowerks Target
+Resident Kernel for PowerPC" at `0x80003514` shows as code, because the tool allows no data object between functions of a code section.
 
 `OSSync.c` needs `comment:0` in `splits.txt`. Without it the linker hangs on this file, which has a public label inside a function.
 
