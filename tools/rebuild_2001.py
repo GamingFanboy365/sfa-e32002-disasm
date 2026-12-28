@@ -371,7 +371,8 @@ POWERS = [(0x2D, 1), (0x40, 1), (0xA7B, 1)]
 # In the recording of the prison, "CLOUDRUNNER CALL" is in the list of items: bit 0x953 is the thing that has this description.
 PRISON = [(0x953, 1), (0x94E, 1)]
 # Descriptions that the show had in other words than GAMETEXT.bin ("PROJECTILE", "SHARPCLAW ILLUSION"), read from the recordings
-SHOWN = {13: "PROJECTILE SPELL\nShoot stuff", 14: "HOLOGRAM PROJECTOR\nTransforms your spectral\nimage."}
+SHOWN = {88: "THORNTAIL\nInhabitants Of SwapHollow",
+         13: "PROJECTILE SPELL\nShoot stuff", 14: "HOLOGRAM PROJECTOR\nTransforms your spectral\nimage."}
 # map, number of the setuppoint, speaker of the briefing, game bits to set
 START = {
     # 4E4 and 4E5: Tricky is there and follows; sky and fog as the level control of the map starts them
