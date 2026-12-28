@@ -36,7 +36,7 @@ For its own date, `main.dol` has the string `dino_np_internalUTD_090502_1900`, w
 | Test of Fear | Rob, in what is probably its message |
 | [Dark Ice Mines](Dark-Ice-Mines.md) Boss | Slippy |
 
-Pepper says that "The head honchos at Nintendo have set up an exclusive E3 mission for you." So this menu was made for a show. Rob's text is about fighting with the staff, and does not name its level.
+Pepper says that "The head honchos at Nintendo have set up an exclusive E3 mission for you." So this menu was made for a show: the trailer of the [E3 2001 version](E3-2001-version.md) has Slippy's message word for word. (Proven) Rob's text is about fighting with the staff, and does not name its level.
 
 The shipped build has another list instead, on its [Game Front](Game-Front.md). The English text of the set `FrontEnd` is: CHAPTER SELECT, Play Full Game, Ice Mountain, ArWing, ThornTail Hollow (messages 0x450 to 0x454). The French and Japanese texts hold other lists.
 

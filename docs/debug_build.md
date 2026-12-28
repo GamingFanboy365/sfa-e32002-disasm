@@ -29,7 +29,7 @@ Confidence is one of:
 - **Probable:** it is from the middle of 2001. The copyright year, the libraries and the "E3 mission" text below agree, but nothing
   found gives the date of the build itself.
 - E3 2001 was held on [17 to 19 May 2001](https://nintendoworldreport.com/event/567/electronic-entertainment-expo-2001), before the
-  dates of these libraries. So this is **not** the executable shown there, even if it still has text written for a show.
+  dates of these libraries. So this is **not** the executable shown there, but it still has the mission menu of that show: the E3 2001 trailer has the same text (**Proven**), see [e3_2001.md](e3_2001.md).
 - One more date, `03/01/01 16:09`, is at `0x802EADA8`, followed by the user name `ptossell`. A function next to the main loop
   (`0x80077B68`) uses it. The Nintendo 64 ROM has the same pair in its main program, `01/12/00 09:19` and `dragon1`. **Probable:** it is the
   stamp of the last Nintendo 64 build, carried over into this program. See [the last Nintendo 64 build](leftovers_dinosaur_planet.md#the-last-nintendo-64-build).

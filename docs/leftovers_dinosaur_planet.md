@@ -138,7 +138,7 @@ of Discovery Falls (No reference found, see [unused_content.md](unused_content.m
 
 ## Text
 
-`GAMETEXT.bin` is the text file of the Nintendo 64 version. The kiosk game loads it but takes its text from the `gametext` folder. 1220 lines are in both; 738 are only on the disc and 735 only in the ROM.
+`GAMETEXT.bin` has the form of the text file of the Nintendo 64 version, but it was still in use in the spring of 2001: it has the texts of the [E3 2001 version](e3_2001.md). The kiosk game loads it but takes its text from the `gametext` folder. 1220 lines are in both; 738 are only on the disc and 735 only in the ROM.
 The disc's copy is a mixture of two stories:
 
 - The older one: "WIZARD RANDORN| Sabre's father", "Krystal's friend, Sabre, is on the other side of the planet.", "I think you'll make a wonderful queen Kyte,"

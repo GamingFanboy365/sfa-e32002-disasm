@@ -50,6 +50,7 @@ The text of this wiki is [CC0 1.0](https://github.com/GamingFanboy365/sfa-e32002
 | [Unused content](Unused-content.md) | Short overview with links to the detailed documents |
 | [Storyboards](Storyboards.md) | 92 drawn sheets from March 1999 |
 | [Title cards](Title-cards.md) | "Sabre's Adventure" and "Krystal's Adventure" |
+| [E3 2001 version](E3-2001-version.md) | What visitors saw a year earlier, and what is left of it on this disc |
 | [Debug executable](Debug-executable.md) | The older program left on the disc as `default.dol` |
 
 ## How to read the numbers

@@ -156,7 +156,8 @@ What it shows (Proven, seen in the decoded film):
   `ARWSporeCollect` and `ARWMoonSeedColl` are four collectable things for the Arwing, too, so the counters most likely belong to them (Probable). Three empty rings and a line that shows the way
   still to go are at the top.
 
-No date is in the file. The long title and the older display suggest that it was made before the kiosk build (Probable).
+No date is in the file. The long title and the older display suggest that it was made before the kiosk build (Probable). It is younger than the trailer of E3 2001, which has
+another display again (Probable), see [e3_2001.md](e3_2001.md).
 
 ## The older program
 
@@ -176,8 +177,7 @@ What it shows (all Proven, from its own text and tables):
 - **A kiosk menu with four levels**: ThornTail Hollow, CloudRunner Fortress, Test of Fear and Dark Ice Mines Boss, with "Press 'A' To Play Level" and
   "Press 'PAUSE' To Return".
 - **An introduction to each level** by General Pepper, Peppy, ROB and Slippy. Pepper's begins "The head honchos at Nintendo have set up an exclusive E3 mission for you."
-  None of these lines is in `main.dol`. The program was put together
-  between May 2001 and March 2002, and its copyright line says 2001, so the menu more likely belongs to the E3 of 2001 than to that of 2002 (Probable).
+  None of these lines is in `main.dol`. The E3 2001 trailer shows Slippy's text word for word, so this is the menu of that show (Proven), see [e3_2001.md](e3_2001.md).
 - **A developer menu**: "Select Map to Play", "Select savepoint", "romdef view", and a line for the code version.
 - **Dialogue from the earlier story**, stored in the program itself: Krystal talks with a dying Randorn about Sabre, a wormhole and
   how they came to Dinosaur Planet.

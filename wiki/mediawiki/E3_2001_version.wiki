@@ -1,0 +1,83 @@
+{| class="wikitable" style="float: right; width: 22em; margin: 0 0 1em 1em;"
+! colspan="2" | E3 2001 version
+|-
+! scope="row" style="text-align: left;" | Title
+| ''Star Fox Adventures: Dinosaur Planet''
+|-
+! scope="row" style="text-align: left;" | Shown
+| E3, May 2001
+|-
+! scope="row" style="text-align: left;" | Planned release
+| November 2001
+|-
+! scope="row" style="text-align: left;" | Missions
+| ThornTail Hollow, CloudRunner Fortress, Dark Ice Mines Boss, Test of Fear
+|-
+! scope="row" style="text-align: left;" | On this disc
+| Mission menu, script, title picture, voices of one scene
+|}
+
+The '''E3 2001 version''' of the game was shown a year before the kiosk build on this disc. It still had the second title ''Dinosaur Planet'' and its own display, menu and dialogue. The program itself is not on the disc, but a surprising part of its contents is.
+
+== The show ==
+
+The first film was out on 16 May 2001 [1]. It begins with an [[Arwing]] landing on a blue platform and shows [[Peppy Slippy and ROB|Peppy, Slippy and ROB]], a mission menu, and Fox changing into an orange dinosaur in a column of light. Nintendo planned the release for November [2].
+
+Visitors found a "bit limited" demo that ran less than smoothly: "odd and distracting jitters, presumably from loading, occurred every few seconds" [3][4]. The space flights could not be played, and one more level was held back as "very buggy" [4]. Which one is not known.
+
+== Display ==
+
+{| class="wikitable"
+! Part !! What it looked like
+|-
+| Top left || A portrait of [[Fox McCloud|Fox]] in a frame with the word "status", three round emblems for his health, two numbered bars
+|-
+| Top right || A T-shaped panel with three pictures, for left, down and right on the C-stick
+|-
+| Bottom right || Number of [[Scarab|Scarabs]], three digits; a square window with the word "active" for the item in use
+|-
+| Bottom left || A flat yellow map
+|-
+| Message || A blue panel with the name in capitals, a short line and "PRESS" with the A button
+|}
+
+The target was held with the Y button [3]. ROB's message in the [[Debug executable|debug executable]] says the same: "Lock on to the baddies with the Y button and press A to use your staff."
+
+== What is left of it ==
+
+{| class="wikitable"
+! Part !! Where on the disc !! Certainty
+|-
+| Mission menu with four briefings || <code>default.dol</code> || Proven: Slippy's briefing is the same in the film, word for word
+|-
+| Script || <code>GAMETEXT.bin</code> || Proven: item texts and dialogue agree with the films
+|-
+| Title picture || <code>splashScreen.bin</code> || Proven: the film begins with it
+|-
+| Voices of the queen's scene || <code>streams/CRF/cf03a_gn</code> to <code>cf03i_gn</code> || Proven: heard in a recording from the show
+|-
+| Older landscapes of ThornTail Hollow || <code>Copy of swaphol</code>, <code>swaphol/mod13.bin</code> || Unknown whether one of them is that of the show
+|}
+
+The script still calls the first area SwapHollow: a [[ThornTail]] is one of the "Inhabitants Of SwapHollow". The kiosk build says [[ThornTail Hollow]].
+
+The scene that changed most visibly is that of [[Queen CloudRunner]]. Before [[General Scales]] she says "My tribe will never join you Scales..." and is shot at; he ends with "Enough. Show the Queen how we deal with traitor's." The kiosk build has a new dialogue in which he asks for Fox.
+
+== Not from E3 2001 ==
+
+The silent trailer <code>crap starfox.h4m</code> on the disc has the same title but another display, without the portrait and the T-shaped panel. It is probably younger. (Probable)
+
+== More ==
+
+* [https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/e3_2001.md The E3 2001 version, in detail], with the evidence and the plan for a reconstruction from your own disc
+
+== Sources ==
+
+# News, 16 May 2001, [http://archive.thegia.com/news/0105/n16i.html Gaming Intelligence Agency]
+# Joe Fielder, 17 May 2001, [https://www.gamespot.com/articles/e3-2001-first-look-at-star-fox-adventures/1100-2761432/ GameSpot]
+# David Trammell, 21 May 2001, [https://www.nintendoworldreport.com/hands-on-preview/2598/star-fox-adventures-gamecube Nintendo World Report]
+# Jonathan Metts, 28 May 2001, [https://www.nintendoworldreport.com/hands-on-preview/2609 Nintendo World Report]
+# Disc: <code>default.dol</code>, <code>GAMETEXT.bin</code>, <code>splashScreen.bin</code>, <code>streams/CRF</code>, <code>swaphol</code>, <code>Copy of swaphol</code>
+# The E3 2001 trailer and recordings from the show
+
+[[Category:The build]]

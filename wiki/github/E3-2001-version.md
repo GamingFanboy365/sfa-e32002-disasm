@@ -1,0 +1,62 @@
+# E3 2001 version
+
+| E3 2001 version | |
+| --- | --- |
+| Title | *Star Fox Adventures: Dinosaur Planet* |
+| Shown | E3, May 2001 |
+| Planned release | November 2001 |
+| Missions | ThornTail Hollow, CloudRunner Fortress, Dark Ice Mines Boss, Test of Fear |
+| On this disc | Mission menu, script, title picture, voices of one scene |
+
+The **E3 2001 version** of the game was shown a year before the kiosk build on this disc. It still had the second title *Dinosaur Planet* and its own display, menu and dialogue. The program itself is not on the disc, but a surprising part of its contents is.
+
+## The show
+
+The first film was out on 16 May 2001 [1]. It begins with an [Arwing](Arwing.md) landing on a blue platform and shows [Peppy, Slippy and ROB](Peppy-Slippy-and-ROB.md), a mission menu, and Fox changing into an orange dinosaur in a column of light. Nintendo planned the release for November [2].
+
+Visitors found a "bit limited" demo that ran less than smoothly: "odd and distracting jitters, presumably from loading, occurred every few seconds" [3][4]. The space flights could not be played, and one more level was held back as "very buggy" [4]. Which one is not known.
+
+## Display
+
+| Part | What it looked like |
+| --- | --- |
+| Top left | A portrait of [Fox](Fox-McCloud.md) in a frame with the word "status", three round emblems for his health, two numbered bars |
+| Top right | A T-shaped panel with three pictures, for left, down and right on the C-stick |
+| Bottom right | Number of [Scarabs](Scarab.md), three digits; a square window with the word "active" for the item in use |
+| Bottom left | A flat yellow map |
+| Message | A blue panel with the name in capitals, a short line and "PRESS" with the A button |
+
+The target was held with the Y button [3]. ROB's message in the [debug executable](Debug-executable.md) says the same: "Lock on to the baddies with the Y button and press A to use your staff."
+
+## What is left of it
+
+| Part | Where on the disc | Certainty |
+| --- | --- | --- |
+| Mission menu with four briefings | `default.dol` | Proven: Slippy's briefing is the same in the film, word for word |
+| Script | `GAMETEXT.bin` | Proven: item texts and dialogue agree with the films |
+| Title picture | `splashScreen.bin` | Proven: the film begins with it |
+| Voices of the queen's scene | `streams/CRF/cf03a_gn` to `cf03i_gn` | Proven: heard in a recording from the show |
+| Older landscapes of ThornTail Hollow | `Copy of swaphol`, `swaphol/mod13.bin` | Unknown whether one of them is that of the show |
+
+The script still calls the first area SwapHollow: a [ThornTail](ThornTail.md) is one of the "Inhabitants Of SwapHollow". The kiosk build says [ThornTail Hollow](ThornTail-Hollow.md).
+
+The scene that changed most visibly is that of [Queen CloudRunner](Queen-CloudRunner.md). Before [General Scales](General-Scales.md) she says "My tribe will never join you Scales..." and is shot at; he ends with "Enough. Show the Queen how we deal with traitor's." The kiosk build has a new dialogue in which he asks for Fox.
+
+## Not from E3 2001
+
+The silent trailer `crap starfox.h4m` on the disc has the same title but another display, without the portrait and the T-shaped panel. It is probably younger. (Probable)
+
+## More
+
+- [The E3 2001 version, in detail](https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/e3_2001.md), with the evidence and the plan for a reconstruction from your own disc
+
+## Sources
+
+1. News, 16 May 2001, [Gaming Intelligence Agency](http://archive.thegia.com/news/0105/n16i.html)
+2. Joe Fielder, 17 May 2001, [GameSpot](https://www.gamespot.com/articles/e3-2001-first-look-at-star-fox-adventures/1100-2761432/)
+3. David Trammell, 21 May 2001, [Nintendo World Report](https://www.nintendoworldreport.com/hands-on-preview/2598/star-fox-adventures-gamecube)
+4. Jonathan Metts, 28 May 2001, [Nintendo World Report](https://www.nintendoworldreport.com/hands-on-preview/2609)
+5. Disc: `default.dol`, `GAMETEXT.bin`, `splashScreen.bin`, `streams/CRF`, `swaphol`, `Copy of swaphol`
+6. The E3 2001 trailer and recordings from the show
+
+Categories: The build

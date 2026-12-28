@@ -46,10 +46,12 @@ The last one looks like the end of the level, with the whole tribe present. (Act
 
 ## An older version of the interrogation
 
-Eight speech files in a row, `cf03b_qu` to `cf03i_gn`, do not fit message 0x10. They fit the version in `GAMETEXT.bin`, the Nintendo 64 text that is still on the disc:
+Nine speech files in a row, `cf03a_gn` to `cf03i_gn`, do not fit message 0x10. They are the scene of the [E3 2001 version](E3-2001-version.md): all nine are heard in a recording from that show, in this order. (Proven, by comparing the sound) Their text is in `GAMETEXT.bin`, the script of that time, which is
+still on the disc:
 
 | File | Seconds | Line in `GAMETEXT.bin` |
 | --- | --- | --- |
+| `cf03a_gn` | 7.2 | "You dare to bring the Fox here?" "It is something you will live to regret my Queen!" |
 | `cf03b_qu` | 4.2 | "My tribe will never join you Scales..." |
 | `cf03c_qu` | 2.4 | "...you're just a fool." |
 | `cf03d_kt` | 1.8 | "She's the Queen?" |
@@ -59,7 +61,7 @@ Eight speech files in a row, `cf03b_qu` to `cf03i_gn`, do not fit message 0x10. 
 | `cf03h_qu` | 1.2 | "Never." |
 | `cf03i_gn` | 6.0 | "Enough. Show the Queen how we deal with traitor's. ..." |
 
-`qu` is the queen and `gn` is General Scales; `kt` is discussed in [Kyte](Kyte.md). The files were matched by order, speaker and length, and not listened to. (Probable) They are in the stream list, but whether anything plays them was not checked.
+`qu` is the queen and `gn` is General Scales; `kt` is discussed in [Kyte](Kyte.md). Which line belongs to which file follows from order, speaker and length. (Probable) The files are in the stream list, but whether anything plays them was not checked.
 
 ## Dinosaur Planet
 

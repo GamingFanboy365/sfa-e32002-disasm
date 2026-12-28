@@ -75,6 +75,8 @@ The text of this wiki is [https://github.com/GamingFanboy365/sfa-e32002-disasm/b
 |-
 | [[Title cards]] || "Sabre's Adventure" and "Krystal's Adventure"
 |-
+| [[E3 2001 version]] || What visitors saw a year earlier, and what is left of it on this disc
+|-
 | [[Debug executable]] || The older program left on the disc as <code>default.dol</code>
 |}
 

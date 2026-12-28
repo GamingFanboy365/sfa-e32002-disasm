@@ -54,7 +54,7 @@ For its own date, <code>main.dol</code> has the string <code>dino_np_internalUTD
 | [[Dark Ice Mines]] Boss || Slippy
 |}
 
-Pepper says that "The head honchos at Nintendo have set up an exclusive E3 mission for you." So this menu was made for a show. Rob's text is about fighting with the staff, and does not name its level.
+Pepper says that "The head honchos at Nintendo have set up an exclusive E3 mission for you." So this menu was made for a show: the trailer of the [[E3 2001 version]] has Slippy's message word for word. (Proven) Rob's text is about fighting with the staff, and does not name its level.
 
 The shipped build has another list instead, on its [[Game Front]]. The English text of the set <code>FrontEnd</code> is: CHAPTER SELECT, Play Full Game, Ice Mountain, ArWing, ThornTail Hollow (messages 0x450 to 0x454). The French and Japanese texts hold other lists.
 
