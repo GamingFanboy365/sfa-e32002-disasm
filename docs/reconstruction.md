@@ -34,7 +34,7 @@ There is a second way to see the E3 2001 version: the disc also has an original 
 | in `menu`: five pictures for the map screen | `gamefront/TEX0`, numbers 337, 362, 528, 1498 and 1530 of `TEXTABLE.bin`: soft lights, clouds, sky | The program asks for them once when it starts, and 2002 starts with the title, whose folder has them. Without them, coloured squares and strips showed inside the boss |
 | in `hud`: the box "active" | - | It also shows the command that Tricky follows, as in the recording of the boss level. 2002 has a round picture at the top for it |
 | `testoffear` | The hall of the shrine without the pit (`mmshrine/mod41.bin`), name and briefing of the mission | One SharpClaw stands in the hall, as in the recording, and goes in a red cloud when he is beaten. The cloud is made here from the particles of the game (picture 0x605), after the recording. His model and movements are copied from the Fortress; no file places one there. See [below](#test-of-fear) |
-| in `scene`: the prison | Fox's staff lies in the locked cell, and he can jump up to the window from the floor | See [below](#the-way-through-the-prison). The hall is that of 2002 |
+| in `scene`: the prison | Fox's staff lies in the locked cell, and he can jump up to the window from the floor. The prison key: definition 171, model in `darkicemines`. A large basket in the empty cage | See [below](#the-way-through-the-prison). The places of key and basket are those of *Dinosaur Planet*. The words of the freed CloudRunner have new time marks. The rest of the hall is that of 2002 |
 | `font` | Slanted letters from the unused bank | - |
 | `texts` | 160 messages with the words of `GAMETEXT.bin` | "HEEL / Returns your Sidekick back to you" and the line of a ThornTail, "Have you woken the Swapstone yet.", are read from the recordings |
 | `scene` | Nine speech files of the queen's scene and their texts; the trigger in the gap of the wall, which 2002 has switched off, see [e3_2001.md](e3_2001.md#where-the-queens-scene-starts) | Camera and movements are those of 2002. 16 floating crates are only loaded near Fox, because each keeps one of the 20 places for running scenes |
@@ -47,12 +47,12 @@ Options: `letterbox` (black bars in a fight, as in the trailer), `ytarget` (lock
 |---|---|
 | Level select, names and briefings | The heads of General Pepper and Peppy are those of 2002, and whether ROB's was seen in 2001 is not known. A head that is missing for a moment is no fault: the map screen of 2002 leaves it out at random, in one of 26 frames |
 | ThornTail Hollow with Fox, Tricky, map and item window; "lift" and "cancel" at a boulder, "fire" and "cancel" with the projectile | The "PRESS A" window |
-| CloudRunner Fortress: walk to the gap in the wall, the queen's scene with the words of 2001, Fox wakes up in the prison, pushes the stone out, climbs through the window, takes his staff, climbs back and goes to the hall, where the caged CloudRunner talks to him and two of the levers were pulled | The guard, the other two levers, and everything after the hall |
+| CloudRunner Fortress: walk to the gap in the wall, the queen's scene with the words of 2001, Fox wakes up in the prison, pushes the stone out, climbs through the window, takes his staff, climbs back and goes to the hall, where the caged CloudRunner talks to him. All four levers, the guard, the prison key and the door behind the hall work, see [below](#the-hall-the-guard-and-the-key) | The lift room behind the hall |
 | The three lists of the C-stick: staff powers, items, Tricky's commands. The list needs game bit 0xA7B, which 2002 gives later in the story | "CloudRunner Call" plays its scene in the prison, but nothing comes of it there. Other things of the lists were not used |
 | The whole boss fight, won by a test program that only uses stick and buttons, with and without help for Fox's health: Distract, a blow on the tail, three on the tonsil, three on the head, four on the tonsil | Nobody has won it with a controller yet. "Boss Galdon" appears once, at the start; it was not seen in the recording |
 | START and A, Fox's death and the end of the boss level lead back to the level select | - |
 | Test of Fear: Fox stands in the hall, the SharpClaw attacks, blows hit on both sides, and he can be beaten with the staff. He goes in a red cloud, as in the recording | What the mission was about apart from the fight; nothing happens after it |
-| Options: the bars stand through the arrival of the boss and the first part of the fight; Y holds the camera as L does in 2002, and L acts as Y | Y was not tried on an enemy |
+| Options: the bars stand through the arrival of the boss and the first part of the fight; Y holds the camera as L does in 2002, and L acts as Y; with Y held, Fox keeps facing a SharpClaw and hits him | - |
 
 The way to the queen was walked with control stick input from a file; nobody has played it with a controller in the hand yet. In the prison the stone, the climbs, the staff and the levers were done with buttons and stick, the walks between them by a test program.
 
@@ -68,9 +68,30 @@ The recording shows this way, and the rebuilt version follows it:
 | In the open cell at the end of the corridor, jump up to the window and pull yourself through | The line for pulling up starts at 1341, the top of a second stone (294161) that has to be pushed below the window first | The line starts at the floor (1307). The sill is 67 above it, and the line is 63 high, the most Fox can reach |
 | Take the staff from the floor of the locked cell behind it | The staff (274564) lies in the room of the guard, and only when game bit 0x95 is set | Moved to the cell; the exact place is estimated from the recording. Game bit 0x94E takes the staff from Fox at the start |
 | Back over the stone below the window | The same | Not changed |
-| Along the corridor to the hall: the CloudRunner in the cage talks to Fox, levers move the cages | The same. The levers need the staff (bit 0x94F) | Not changed |
+| Along the corridor to the hall: the CloudRunner in the cage talks to Fox, levers open the cages | The same. The levers need the staff (bit 0x94F) | Not changed |
 
 The recording cuts from the locked cell to the hall, so the way between them is the one that the level offers, not one that was seen.
+
+### The hall, the guard and the key
+
+The recording of the hall shows two things that the level of 2002 does not have: Fox's list has "PRISON KEY / CloudRunner Fortress", and a window says "LARGE BASKET / Smash to open" before a basket in one of the cages. In 2002 this cage is empty, and no level has the key. The rest of the key is still there (**Proven**):
+
+- Its definition, `CFPrisonKey` (171), with its text number, and its model in the folder `darkicemines`. The lock for it, `CFPrisonLock`, has no definition any more, so the key opens nothing in 2002.
+- The guard still asks for it: while Fox has the key (game bit 0x44), the guard does not catch him. The cages accept it too, in the code of `CFPrisonCage`.
+- The messages "Grab the key, but don't wake the Sharpclaw." (649) and "Use Prison Key" (1029) of `CRFort`.
+
+The *Dinosaur Planet* of December 2000 has the key beside the guard and a basket in this cage; the rebuilt version puts them there. That they stood there in May 2001 is **Probable** for the basket, which the recording shows in this cage, and a guess for the key, which the recording only shows in the list.
+
+| What Fox does in the hall | What happens |
+|---|---|
+| Comes near the guard as Fox | The guard catches him, and he is back in the first cell |
+| Comes near as a SharpClaw (C-stick left, "HOLOGRAM PROJECTOR") | A scene: the guard wakes up, talks to him and walks off, and the key can be taken. The scene is on the disc of 2002 and needed no change |
+| Pulls the lever of the CloudRunner's cage | The CloudRunner is free, gives him the key of the power room, and the guard is no longer a danger |
+| Goes on to the door behind the hall | A light above it has to be hit with the projectile. It turns green and the door goes up |
+
+Behind the door is the shaft of a wind lift. The lever beside the door switches it on (game bit 0x5B), but only when the generator runs (0x57), as the CloudRunner says. The way on is probably the side room: a pressure switch, a lift and a barrel that is carried up to a wall which can be blown open (read from the placed objects, not tried). No recording shows this part, and nothing was changed there.
+
+**A fault of 2002, repaired here.** The words of the freed CloudRunner (message 11: "The power is down all over the city.") have no time marks, and their speech, stream 75, is not on the disc. The program then takes the number of letters of a line for its second: the first line comes after 36 seconds, when the scene of 25 seconds is over (**Proven**). The rebuilt version gives the lines seconds that follow his mouth; the exact ones are an estimate.
 
 ### Test of Fear
 

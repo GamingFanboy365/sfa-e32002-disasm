@@ -831,8 +831,28 @@ def feature_scene(work):
     work.files["audio/data/Streams.bin"] = bytes(table)
     if not work.message("gametext/CRFort/English.bin").replace(SCENE_TEXT, strings):
         raise ValueError("the message of the queen's scene was not found")
+    time_lines(work.message("gametext/CRFort/English.bin"), *POWER_LINES)
     land = load(PARTS / "land.py")
     work.files.update(land.edit_objects(work.disc, {**QUEEN_TRIGGERS, **STAFF}, work.files))
+    for entry in HALL:
+        work.files.update(land.add_object(work.disc, 16, entry, work.files))
+    add_models(work, "darkicemines", "clouddungeon", [KEY_MODEL])
+
+
+# The freed CloudRunner in the hall. The speech of his scene (stream 75) is not on the disc, and his words (message 11) have no
+# time marks. The program then takes the number of letters of a line for its second, so the first line comes after 36 seconds,
+# when the scene is long over. These seconds follow his mouth and the key that he takes out; the last one is the end.
+POWER_LINES = 11, (3, 7, 10, 14)
+
+
+def time_lines(messages, number, seconds):
+    """Gives the lines of a message their seconds"""
+    text = next(t for t in messages.texts if t[0] == number)
+    head, lines = text[2][0], [s for s in text[2][1:] if s.strip(b"\0 ")]
+    if len(lines) + 1 != len(seconds):
+        raise ValueError(f"message {number} is not as expected")
+    lines = [mark(0xE018, 0, 0, 0) + b" \0"] + [mark(0xE018, 0, at, 0) + line for at, line in zip(seconds, lines + [b" \0"])]
+    text[2] = [head] + lines
 
 
 SILENCE = bytes(32)
@@ -860,6 +880,13 @@ TIERS = {
 # Fox's staff (CFPickKrystalSt) lies in the room of the guard in 2002, and only once bit 0x95 is set. In the recordings it lies on
 # the floor of the locked cell behind the window. The place is estimated from the picture.
 STAFF = {16: {274564: [(8, None, struct.pack(">3f", 870 - 1280, 1309, -16600 + 16640)), (0x24, b"\x00\x95", b"\xff\xff")]}}
+# What the hall of the prison has in the recordings and not in 2002: the prison key in Fox's list, and a large basket in the empty cage.
+# Both stand where Dinosaur Planet has them (December 2000: CFPrisonKey 0x922 and MediumBasket 0x42820); the settings are those
+# of the CFPowerRoomKey of 2002 and of that basket.
+KEY_MODEL = 0x322
+HALL = (struct.pack(">H6B3fI", 192, 12, 0, 4, 4, 0x55, 0x55, 203, 1367, 410, 0x922)
+        + bytes.fromhex("0a0005000044ffff00ff0000ffff0000ffffff00ffff0000"),
+        struct.pack(">H6B3fI", 990, 9, 0, 4, 4, 0x78, 0x78, 74, 1349, 564, 0x42820) + bytes.fromhex("000100040048ffff00000000"))
 FEATURES = {name[8:]: function for name, function in list(globals().items()) if name.startswith("feature_")}
 
 

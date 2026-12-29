@@ -330,6 +330,11 @@ A player of the demo cannot choose it and has to wait: after 3600 frames, one mi
 
 The old bank `cloudtreasure/TEX0` also holds the curled line that stood below the words at the buttons (picture 400), the label "lock-on" (420), a label with "confirm" and "exit" (460) and the picture of the projectile (525). The line and the projectile are seen in the recordings of [E3 2001](e3_2001.md) (**Proven**). "lock-on" is not, so its use is **Unknown**.
 
+### The prison key of CloudRunner Fortress
+
+`CFPrisonKey` (definition 171) is in no level, but the code still knows it: with game bit 0x44 the guard of the dungeon does not catch Fox, and the cages take the key as an item (**Proven**). Its model, 802, survives only in the folder `darkicemines`. The lock, `CFPrisonLock`, is gone from the list of objects. In *Dinosaur Planet* the key lay beside the guard, where 2002 has Fox's staff.
+The messages "Grab the key, but don't wake the Sharpclaw." (649) and "Use Prison Key" (1029) are left in `gametext/CRFort`. The recordings of [E3 2001](e3_2001.md) show the key in Fox's list.
+
 ### Older marker for a target
 
 Object 1261, `LockIcon`, is the marker over the thing that the player has locked. In 2002 it has three models: a heart in four parts that go dark with the life of the enemy (1117), and two marks for other things (1120, 1121). The old folders
@@ -380,5 +385,6 @@ played (Probable).
 - **177 files (61 MB) have no entry**, see [data/audio.md](data/audio.md). 118 of the 177 are the scenes `TTH/th01a_gp` to `th10w_tl` in ThornTail Hollow.
   92 of the 177 have the same contents as a listed file with another name; the other 85 have no listed copy, so the game can probably not play them at all.
 - 48 files in `streams/COMM` exist twice, as `01b_pe` and as `cm01b_pe`, with identical contents. Only the `cm` names are in the list.
+- **Some lines have no speech at all**, such as stream 75, the freed CloudRunner in the dungeon. His words have no time marks either, so they appear only after 36 seconds, long after his scene ([more](reconstruction.md#the-hall-the-guard-and-the-key)) (Proven).
 - **3 entries have no file**: `CRF/cf09f_sa`, `IM/arrive` and `LF/mommyhelp3`. For the last one, the file is there in the folder `LV`; the entry has the wrong folder name.
 - `audio/data/Empty0.bin` to `Empty7.bin` are identical: 256 KB of the same random-looking characters, fillers by name (purpose Probable).

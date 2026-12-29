@@ -46,8 +46,20 @@ The kiosk build and the [E3 2001 version](E3-2001-version.md) differ from there 
 | --- | --- | --- |
 | Window | Fox jumps up to it from the floor | A stone has to be pushed below it first |
 | Staff | On the floor of the locked cell behind the window | In the room of the guard |
+| Prison key | In Fox's list of things | In no level; only its definition, model and messages are left |
+| Cage beside the CloudRunner's | A large basket stands in it | Empty |
 
-In the hall at the end of the corridor hang four cages. A CloudRunner in one of them talks to Fox, and levers in the wall move the cages; they need the staff.
+In the hall at the end of the corridor hang four cages. A CloudRunner in one of them talks to Fox, and levers in the wall open the cages; they need the staff.
+
+A [SharpClaw](SharpClaw.md) guards the hall. If he catches Fox, Fox is back in the first cell. There are three ways past him (Proven, tested in an emulator; the disguise with the staff powers of the [rebuilt version](E3-2001-version.md)):
+
+- **Disguise.** Fox can take the shape of a SharpClaw with his staff. The guard then talks to him and walks off.
+- **Free the CloudRunner.** He gives Fox the key of the power room, and the guard is no longer a danger.
+- **The prison key.** The guard lets Fox pass while he has it, but the kiosk build has this key in no level.
+
+The door behind the hall opens when Fox hits the light above it with the projectile. A wind lift lies behind it; it only works when the generator runs.
+
+A message that is still in the files tells of the older game: "Grab the key, but don't wake the Sharpclaw." In *Dinosaur Planet* the key lies beside the guard. (Proven)
 
 ## Kyte's mother
 
