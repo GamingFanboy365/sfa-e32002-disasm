@@ -26,10 +26,12 @@ import os
 import re
 import struct
 import sys
+import zlib
 from pathlib import Path
 
 import emu
 from sfa import gamedata, textures
+from sfa import models as sfa_models
 from sfa.disc import Disc
 
 PARTS = Path(__file__).resolve().parent / "rebuild"
@@ -257,7 +259,7 @@ def own_pictures():
     return {
         "tframe": paint(112, 80, framed(tee, 3)), "pframe": paint(88, 62, portrait), "pip": paint(20, 20, pip),
         "bar": paint(78, 20, framed(bar, 1.2, 1.8, (20, 70, 130, 170), 1)), "ribbon": paint(80, 16, ribbon),
-        "active": paint(76, 60, framed(rectangle(6, 6, 64, 48), 3)), "cell": paint(64, 8, cell),
+        "active": paint(94, 83, framed(rectangle(6, 6, 82, 71), 3)), "cell": paint(64, 8, cell),
         "arrowh": paint(9, 11, arrow([(0, 5.5), (5, 0), (5, 3), (9, 3), (9, 8), (5, 8), (5, 11)])),
         "arrowv": paint(11, 9, arrow([(5.5, 9), (0, 4), (3, 4), (3, 0), (8, 0), (8, 4), (11, 4)])),
         "knob": paint(16, 16, knob), "lhead": paint(88, 72, framed(head, 1.5, 3)),
@@ -280,6 +282,7 @@ TEXTURES = [
     ("map", "Copy of swaphol", 802),
     # display before E3: stars from empty to full, bar, maps of SwapStone Hollow, CloudRunner Fortress, Northern Wastes
     *((f"early{n}", "frontend", n) for n in (540, 541, 542, 543, 544, 513, 514, 918, 913, 906)),
+    ("tail", OLD, 400), ("bolt", OLD, 525),  # the curled end of the line below what a button does
 ]
 FONT = [  # number in the same bank, its characters from left to right
     (914, "abcdefghijklm"), (915, "nopqrstuvwxyz"), (916, "ABCDEFGHIJKLM"), (917, "NOPQRSTUVWXYZ"),
@@ -417,7 +420,8 @@ def make_assets(disc, parts):
                                           (32, "debug"), (64, "earlyhud")) if name in parts)
     block.set(0, "4I", MAGIC, options, len(order), 0)
     words = [prompts["copyright"], prompts["play"], prompts["return"], prompts["quit"], "status", "scarabs", "PRESS",
-             "active", "Paused", "magic", "inventory", "tricky", "cancel"]
+             "active", "Paused", "magic", "inventory", "tricky", "cancel",
+             "lift\0jump\0throw\0\0fire\0"]  # the actions 2 to 6 of 2002 by their names in GAMETEXT.bin; 5, put down, has none
     for i, text in enumerate(words):
         block.set(16 + 4 * i, "I", block.string(text))
     for c, (strip, left, width, step) in places.items():
@@ -549,6 +553,63 @@ def feature_menu(work):
     dol.patch(0x80210E3C, 0x41820118, 0x41820080)  # do not draw the red arrow
     dol.write(0x803C5D90, bytes(4))  # the first of the list is chosen at first
     dol.write(0x803C5D80, bytes([START[name][0] for name in order] + [41] * (5 - len(order))))  # maps read early
+    add_pepper(work)
+    dol.write(0x803C5D88 + order.index("ThornTail Hollow"), b"\3")  # head for each place: the fourth of WORLDpepper
+
+
+LIFT = 1.8  # General Pepper's head is smaller than those of 2002 and has to be higher in the window
+
+
+def add_pepper(work):
+    """General Pepper's head for the briefings: the 2002 map screen has the heads of the others only.
+
+    The fourth model of the object WORLDpepper is the first again; it becomes the head that the game shows for his
+    messages in the levels. The folder of the map screen gets that model, its picture and its talking animation."""
+    disc, files, source, target = work.disc, work.files, "arwingtoplanet", "worldmap"
+    head, picture, talk = 440, 0x297, 2441
+
+    def read(path):
+        return bytearray(files.get(path) or disc.read(path))
+
+    table, objects = disc.read("OBJECTS.tab"), read("OBJECTS.bin")
+    at = next(o for o, in struct.iter_unpack(">I", table[:len(table) & ~3])
+              if objects[o + 0x58:o + 0x64] == b"WORLDpepper\0")
+    models = at + struct.unpack_from(">I", objects, at + 8)[0]
+    if struct.unpack_from(">4I", objects, models) != (428, 426, 427, 428):
+        raise ValueError("WORLDpepper has other models")
+    struct.pack_into(">I", objects, models + 12, head)
+    files["OBJECTS.bin"] = bytes(objects)
+
+    old, tab, data = disc.read(f"{source}/MODELS.tab"), read(f"{target}/MODELS.tab"), read(f"{target}/MODELS.bin")
+    pack, at = disc.read(f"{source}/MODELS.bin"), struct.unpack_from(">I", old, 4 * head)[0] & 0xFFFFFF
+    model = bytearray(sfa_models.unpack(sfa_models.packed_model(pack, at))[0])
+    root = struct.unpack_from(">I", model, 0x3C)[0] + 8  # height of the first joint
+    struct.pack_into(">f", model, root, struct.unpack_from(">f", model, root)[0] + LIFT)
+    packed = zlib.compress(model, 9)
+    data += bytes(-len(data) % 32)
+    struct.pack_into(">I", tab, 4 * head, 0x10000000 | len(data))
+    data += pack[at:at + 12] + struct.pack(">I", len(packed) + 16) + pack[at + 16:at + 36]
+    data += struct.pack(">4s3I", b"ZLB\0", 1, len(model), len(packed)) + packed
+    files[f"{target}/MODELS.tab"], files[f"{target}/MODELS.bin"] = bytes(tab), bytes(data + bytes(-len(data) % 32))
+
+    land = load(PARTS / "land.py")
+    bank = land.Bank(disc, target)
+    bank.add((source, picture), land.Bank(disc, source).frames(picture), picture)
+    files.update(bank.files())
+
+    # animations lie in the order of their numbers, and the numbers without one hold the place of the next
+    old, tab, data = disc.read(f"{source}/ANIM.TAB"), read(f"{target}/ANIM.TAB"), read(f"{target}/ANIM.BIN")
+    begin, end = (v & 0xFFFFFFF for v in struct.unpack_from(">2I", old, 4 * talk))
+    at = struct.unpack_from(">I", tab, 4 * talk)[0]
+    data[at:at] = disc.read(f"{source}/ANIM.BIN")[begin:end]
+    struct.pack_into(">I", tab, 4 * talk, 0x10000000 | at)
+    for i in range(talk + 1, len(tab) // 4):
+        value = struct.unpack_from(">I", tab, 4 * i)[0]
+        if value == 0xFFFFFFFF:
+            break
+        if value & 0xFFFFFFF:
+            struct.pack_into(">I", tab, 4 * i, value + end - begin)
+    files[f"{target}/ANIM.TAB"], files[f"{target}/ANIM.BIN"] = bytes(tab), bytes(data)
 
 
 def feature_levels(work):

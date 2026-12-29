@@ -23,13 +23,13 @@ typedef struct {
     const u16 *prison;  /* what Fox has when he wakes up in the prison */
 } Assets;
 enum { O_HUD = 1, O_LETTERBOX = 2, O_WINDOW = 8, O_MENU = 16, O_DEBUG = 32, O_EARLY = 64 };
-enum { S_COPYRIGHT, S_PLAY, S_RETURN, S_QUIT, S_STATUS, S_SCARABS, S_PRESS, S_ACTIVE, S_PAUSED, S_MAGIC, S_ITEMS, S_TRICKY, S_CANCEL };
+enum { S_COPYRIGHT, S_PLAY, S_RETURN, S_QUIT, S_STATUS, S_SCARABS, S_PRESS, S_ACTIVE, S_PAUSED, S_MAGIC, S_ITEMS, S_TRICKY, S_CANCEL, S_ACTIONS };
 /* numbers of the pictures, the same order as TEXTURES in the script */
 enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL, T_PLATER, T_WINGR, T_PLATEM,
        T_BIGTL, T_BIGTR, T_BIGBL, T_BIGBR, T_FACE0, T_FACE1, T_FACE2, T_A, T_B, T_SCARAB, T_BADGE, T_MASK,
        T_FOX, T_SNOW, T_TRICKY, T_PACK, T_STAFF, T_CSTICK,
        T_TFRAME, T_PFRAME, T_PIP, T_BAR, T_RIBBON, T_ACTIVE, T_ARROWH, T_ARROWV, T_KNOB, T_CELL, T_LHEAD, T_LFOOT, T_LMARK, T_MAP,
-       T_STAR0, T_STAR4 = T_STAR0 + 4, T_LINE, T_LINEFULL, T_MAPHOLLOW, T_MAPFORT, T_MAPWASTES, T_FONT };
+       T_STAR0, T_STAR4 = T_STAR0 + 4, T_LINE, T_LINEFULL, T_MAPHOLLOW, T_MAPFORT, T_MAPWASTES, T_TAIL, T_BOLT, T_FONT };
 
 #define mainGetBits FN(0x80021AD4, u32, u32)
 #define mainSetBits FN(0x80021BEC, void, u32, u32)
@@ -413,10 +413,12 @@ static void offer(int a, int allowed) {
 }
 static void active(int a) {
     void *icon = (void *)G(u32, 0x803C73B0);
-    if (G(s16, 0x803C73B6) <= 0 || !icon) return;
-    pic1(T_ACTIVE, 512, 350, a);
-    quad(icon, 534, 358, 32, 32, 0, 0, *(u16 *)((u8 *)icon + 10), *(u16 *)((u8 *)icon + 12), 0xFFFFFF00 | a, 0);
-    text(ASSETS->str[S_ACTIVE], 580 - textWidth(ASSETS->str[S_ACTIVE], .85f, -1), 389, .85f, 0xFFFFFF00 | a, -1);
+    int aims = G(s16, 0x803C72FA) == 6;  /* A fires */
+    if (!aims && (G(s16, 0x803C73B6) <= 0 || !icon)) return;
+    pic1(T_ACTIVE, 531, 358, a);
+    if (aims) pic(T_BOLT, 547, 376, 57, 43, a);
+    else quad(icon, 556, 372, 42, 42, 0, 0, *(u16 *)((u8 *)icon + 10), *(u16 *)((u8 *)icon + 12), 0xFFFFFF00 | a, 0);
+    text(ASSETS->str[S_ACTIVE], 616 - textWidth(ASSETS->str[S_ACTIVE], .85f, -1), 418, .85f, 0xFFFFFF00 | a, -1);
 }
 static int cameraMode(void) {
     u32 *table = *(u32 **)G(u32, 0x803C6580);
@@ -468,6 +470,9 @@ static void walk(void) {
         }
     }
 #endif
+#ifdef YAW  /* { frame, direction }: turns Fox */
+    { static const s16 yaw[] = { YAW }; if (st.frames >= yaw[0] && st.frames < yaw[0] + 30) *(s16 *)(*(u8 **)(fox + 0xB8) + 0x444) = yaw[1]; }
+#endif
     if (st.frames < 200 || at >= (int)(sizeof way / sizeof *way) || (*(u16 *)(fox + 0xB0) & 0x1000)) return;
     if (way[at][0] == -1) { if (st.frames >= way[at][1]) at++; return; }  /* { -1, frame }: wait */
     dx = way[at][0] - v[0]; dz = way[at][1] - v[2];
@@ -477,6 +482,15 @@ static void walk(void) {
     v[0] += 2.2f * dx / d; v[2] += 2.2f * dz / d;
 }
 #endif
+/* What a button does: its picture and the word on a line with a curled end, one label a little to the right of the other. */
+static void action(int button, const char *word, f32 x, f32 y, f32 line, int a) {
+    f32 end = x + 24 + textWidth(word, .9f, -1) - 8;
+    quad(T(T_TAIL), x + 17, line + 8, end - x - 17, 10, 0, 0, 1, 10, 0xFFFFFF00 | a, 0);
+    pic1(T_TAIL, end, line + 8, a);
+    pic(button, x, y, 20, 20, a);
+    text(word, x + 24, line, .9f, 0xFFFFFF00 | a, -1);
+}
+
 void hookHud(void *a, void *b, void *c) {
     int alpha = (int)G(f32, 0x803C7380), i, fight, mode, open, items;
     s32 *now = (s32 *)0x80392EC0;
@@ -522,9 +536,15 @@ void hookHud(void *a, void *b, void *c) {
         offer(alpha, !open && !fight && !st.paused && G(u16, 0x803C5430) == 0xFFFF && objGetPlayer()
               && !(*(u16 *)((u8 *)objGetPlayer() + 0xB0) & 0x1000));  /* not in a scene */
         active(alpha);
-        if (objGetPlayer() && FN(0x802940B0, s32, void *)(objGetPlayer()) == 0x40 && !open) {  /* Fox as a SharpClaw */
-            pic(T_B, 412, 46, 18, 18, alpha);
-            text(ASSETS->str[S_CANCEL], 434, 48, .9f, 0xFFFFFF00 | alpha, -1);
+        if (!open) {
+            i = G(s16, 0x803C72FA);  /* what A does, in the numbers of 2002 */
+            if (i >= 2 && i <= 6) {
+                const char *word = ASSETS->str[S_ACTIONS];
+                while (--i > 1) while (*word++);
+                if (*word) action(T_A, word, 347, 25, 28.5f, alpha);
+            }
+            if (G(u8, 0x803C72FC) == 10 || (objGetPlayer() && FN(0x802940B0, s32, void *)(objGetPlayer()) == 0x40))  /* or Fox is a SharpClaw */
+                action(T_B, ASSETS->str[S_CANCEL], 368, 47, 47, alpha);
         }
         if (st.mission >= 0 && ASSETS->mission[st.mission].map == 7) pic1(T_MAP, 18, 368, alpha);
     }
@@ -532,10 +552,14 @@ void hookHud(void *a, void *b, void *c) {
         u8 *w = FN(0x80016B28, u8 *, u32)(0x7C);
         int k = G(s16, 0x803C7410);
         if (k > 255) k = 255;
+        if (st.mission >= 0 && objGetPlayer() && *(u16 *)((u8 *)objGetPlayer() + 0xB0) & 0x1000)  /* in a scene: only the words */
+            pic(T_A, *(s16 *)(w + 0x14) + *(u16 *)(w + 2) + 4, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) - 16, 16, 16, k);
+        else {
         window(*(s16 *)(w + 0x14) - 14, *(s16 *)(w + 0x16) - 10, *(u16 *)(w + 2) + 28, *(u16 *)(w + 10) + 44, k);
         text(ASSETS->str[S_PRESS], *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 - 13 - textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 10,
              1.f, 0xFFFFFF00 | k, -1);
         pic(T_A, *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 - 7 + textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 8, 20, 20, k);
+        }
     }
     if (ASSETS->options & O_DEBUG) {
         if (st.mission >= 0 && padGetPressed(0) & 0x10)

@@ -23,11 +23,11 @@ There is a second way to see the E3 2001 version: the disc also has an original 
 
 | Part | Restored: it is on the disc | Remade: it is not |
 |---|---|---|
-| `menu` | Names and briefings from `default.dol`; plate, logo and labels from an unused picture bank; three pictures of Slippy | Window frames; General Pepper, Peppy and ROB use the heads of the 2002 map screen; START opens a small window that leads back. So do Fox's death and the end of the boss level. The copyright line stands only here: the trailer has it over scenes of play too, the recordings of the show do not |
+| `menu` | Names and briefings from `default.dol`; plate, logo and labels from an unused picture bank; three pictures of Slippy | Window frames; Peppy and ROB use the heads of the 2002 map screen. General Pepper's own head is taken from the flight levels (`arwingtoplanet`, model 440, moved up by 1.8); the map screen of 2002 has none for him; START opens a small window that leads back. So do Fox's death and the end of the boss level. The copyright line stands only here: the trailer has it over scenes of play too, the recordings of the show do not |
 | `levels` | - | Fox's models are read for the boss too, so that this level can be started alone |
 | `land` | Older ThornTail Hollow (`Copy of swaphol/mod13.bin`) and older CloudRunner Fortress (`mod19.bin`) | A few pictures that the older files lack; heights of the objects of 2002 on the older ground, 31 of them put out of sight; sky of the Fortress |
-| `hud` | Scarab, badge and item pictures | Frames, pips, bars and arrows, drawn after the films. Fox's portrait is an older painted head of the disc; the films show a rendered one |
-| `window` | - | Blue message window with "PRESS A" |
+| `hud` | Scarab, badge and item pictures; the curled line below the words at the buttons and the picture of the projectile (`cloudtreasure/TEX0`, 400 and 525); the words lift, jump, throw, fire and cancel | Frames, pips, bars and arrows, drawn after the films. Fox's portrait is an older painted head of the disc; the films show a rendered one |
+| `window` | - | Blue message window with "PRESS A". While a scene plays, only the words are drawn, as in the recordings, with a small A because the program of 2002 waits for the button |
 | in `hud`: the C-stick lists | Names and descriptions of the things, from `GAMETEXT.bin`, by the numbers that the lists of 2002 still have | Blue frame of the list, drawn after the recordings. "PROJECTILE SPELL" and "HOLOGRAM PROJECTOR / Transforms your spectral image." are read from the recordings; the file has "PROJECTILE" and "SHARPCLAW ILLUSION" |
 | in `scene`: the prison | Fox's staff lies in the locked cell, and he can jump up to the window from the floor | See [below](#the-way-through-the-prison). The hall is that of 2002 |
 | `font` | Slanted letters from the unused bank | - |
@@ -40,12 +40,13 @@ Options: `testoffear` (fourth mission; whether visitors could choose it is **Unk
 
 | Seen in the emulator | Not working or not tried |
 |---|---|
-| Level select, names and briefings | The heads of the briefings are those of 2002, except Slippy's |
-| ThornTail Hollow with Fox, Tricky, map and item window | The "PRESS A" window |
+| Level select, names and briefings | The heads of Peppy and ROB are those of 2002. A head that is missing for a moment is no fault: the map screen of 2002 leaves it out at random, in one of 26 frames |
+| ThornTail Hollow with Fox, Tricky, map and item window; "lift" and "cancel" at a boulder, "fire" and "cancel" with the projectile | The "PRESS A" window |
 | CloudRunner Fortress: walk to the gap in the wall, the queen's scene with the words of 2001, Fox wakes up in the prison, pushes the stone out, climbs through the window, takes his staff, climbs back and goes to the hall, where the caged CloudRunner talks to him and two of the levers were pulled | The guard, the other two levers, and everything after the hall |
 | The three lists of the C-stick: staff powers, items, Tricky's commands. The list needs game bit 0xA7B, which 2002 gives later in the story | "CloudRunner Call" plays its scene in the prison, but nothing comes of it there. Other things of the lists were not used |
 | The boss: arrival, and the first blows with status display and Scarab counter as in the recording | The fight was not won by playing. Its later stages (swallowed, inside, out again, end) were started by setting their game bits. "Boss Galdon" appears at the start; it was not seen in the recording |
-| START and A, Fox's death and the end of the boss level lead back to the level select | The three options |
+| START and A, Fox's death and the end of the boss level lead back to the level select | - |
+| Options: Test of Fear starts and Fox can walk; the bars stand through the arrival of the boss and the first part of the fight; Y holds the camera as L does in 2002, and L acts as Y | Test of Fear was not played further. Y was not tried on an enemy |
 
 The way to the queen was walked with control stick input from a file; nobody has played it with a controller in the hand yet. In the prison the stone, the climbs, the staff and the levers were done with buttons and stick, the walks between them by a test program.
 

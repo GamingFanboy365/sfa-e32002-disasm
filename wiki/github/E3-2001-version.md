@@ -21,7 +21,7 @@ Visitors found a "bit limited" demo that ran less than smoothly: "odd and distra
 | Part | What it looked like |
 | --- | --- |
 | Top left | A portrait of [Fox](Fox-McCloud.md) in a frame with the word "status", three round emblems for his health, two numbered bars |
-| Top right | A T-shaped panel with three pictures, for left, down and right on the C-stick |
+| Top right | A T-shaped panel with three pictures, for left, down and right on the C-stick. Beside it the A and B buttons with a word when they do something, such as "lift", "fire" or "cancel" |
 | Bottom right | Number of [Scarabs](Scarab.md), three digits; a square window with the word "active" for the item in use |
 | Top right, list open | A tall blue panel with the things of one kind, the chosen one between four corners. A blue window tells its name and use: "HOLOGRAM PROJECTOR / Transforms your spectral image. / PRESS A" |
 | Bottom left | A flat yellow map |

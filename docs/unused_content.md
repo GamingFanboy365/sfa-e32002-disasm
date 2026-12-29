@@ -317,6 +317,10 @@ How a command is built: [formats.md](formats.md#commands-of-trigger-objects).
 
 The definitions of 46 kinds of objects still hold a number of the [old item list](../wiki/github/Old-item-list.md), and the camera module still looks it up for the thing in front of Fox, but nothing draws a text with it (**Proven**). In the recordings of 2001 this was a blue window: "LARGE CRATE / Smash to open / PRESS A". Examples: `CFPickKrystalSt` 108 "FOX'S STAFF", `SH_thorntail` 88, `LargeBasket` 101, `LargeCrate` 102, `SmallBasket` 103. See [formats.md](formats.md#numbers-in-an-object-definition) and [reconstruction.md](reconstruction.md#the-window-for-things-nearby).
 
+### Pictures of the display of 2001
+
+The old bank `cloudtreasure/TEX0` also holds the curled line that stood below the words at the buttons (picture 400), the label "lock-on" (420), a label with "confirm" and "exit" (460) and the picture of the projectile (525). The line and the projectile are seen in the recordings of [E3 2001](e3_2001.md) (**Proven**). "lock-on" is not, so its use is **Unknown**.
+
 ### Move sets of the SharpClaw
 
 `main.dol` has three complete lists of moves for enemies that nothing uses: `0x8030D11C`, `0x8030D40C` and `0x8030D6CC`. Each lies in front of the damage table of the third, fourth or fifth kind of SharpClaw, but those kinds use the list of the first one (Proven).

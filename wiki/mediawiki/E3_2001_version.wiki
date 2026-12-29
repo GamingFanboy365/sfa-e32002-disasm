@@ -32,7 +32,7 @@ Visitors found a "bit limited" demo that ran less than smoothly: "odd and distra
 |-
 | Top left || A portrait of [[Fox McCloud|Fox]] in a frame with the word "status", three round emblems for his health, two numbered bars
 |-
-| Top right || A T-shaped panel with three pictures, for left, down and right on the C-stick
+| Top right || A T-shaped panel with three pictures, for left, down and right on the C-stick. Beside it the A and B buttons with a word when they do something, such as "lift", "fire" or "cancel"
 |-
 | Bottom right || Number of [[Scarab|Scarabs]], three digits; a square window with the word "active" for the item in use
 |-
