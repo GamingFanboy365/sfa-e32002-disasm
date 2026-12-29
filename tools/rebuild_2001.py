@@ -46,6 +46,7 @@ EXTRAS = {
     "letterbox": "black bars above and below the picture during a fight, as in the film Nintendo handed out",
     "ytarget": "lock on with Y held, as people who played in 2001 describe it; Y and the L trigger change places",
     "power": "a guess: the generator of the Fortress runs, so that the lift behind the last door of the prison carries Fox out",
+    "hwtest": "a test for a real GameCube: four lines on every picture that show what the game is doing, see docs/hardware.md",
     "debug": "numbers of the camera and of the message on the screen",
 }
 
@@ -57,6 +58,7 @@ LABELS = {  # what loaders show: a name of at most 31 letters, and the version
 
 # ---------------------------------------------------------------------------------- main.dol
 
+HWTEST = 0x803E9000
 LOAD, ASSETS = 0x803E4000, 0x803EA000  # the program and its data stand behind the game, at the start of the heap
 MAGIC = 0x45323031
 
@@ -537,6 +539,12 @@ def add_program(work):
     if struct.unpack_from(">I", code)[0] != MAGIC or LOAD + len(code) > ASSETS:
         raise ValueError("payload_2001.bin does not fit")
     data, work.order = make_assets(work.disc, work.parts)
+    if "hwtest" in work.parts:
+        if LOAD + len(code) > HWTEST:
+            raise ValueError("no room for hwtest.bin")
+        code += bytes(HWTEST - LOAD - len(code)) + (PARTS / "hwtest.bin").read_bytes()
+        work.dol.call(0x8004B2EC, 0x8024A698, HWTEST)
+        work.dol.patch(0x801332CC, 0x60000000, 0x4811176D)  # the crash screen of the game would wipe the lines away
     work.dol.add(LOAD, code + bytes(ASSETS - LOAD - len(code)) + data)
     raise_heap(work.dol, ASSETS + len(data))
     work.dol.call(0x8012A660, 0x8011F570, work.entry["hud"])

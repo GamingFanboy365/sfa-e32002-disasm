@@ -49,7 +49,7 @@ static void quad(void *tex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, 
     FN(0x8025A274, void, u32, u32, u32)(0, 0, 0);
     FN(0x80259EC0, void, u32, u32, u32, u32, u32, u32)(0, 0, 0, 0, 1, 0);
     FN(0x80259F80, void, u32, u32, u32, u32, u32, u32)(0, 0, 0, 0, 1, 0);
-    FN(0x80259A6C, void, u32)(0); FN(0x80258150, void, u32)(0);
+    FN(0x80259A6C, void, u32)(0); FN(0x80258150, void, u32)(tex == 0);  /* a real GameCube needs a colour channel or a texture coordinate */
     FN(0x80256680, void, u32)(tex != 0); FN(0x8025A61C, void, u32)(1);
     if (tex) {
         FN(0x802563B0, void, u32, u32, u32, u32, u32, u32)(0, 1, 4, 0x3C, 0, 0x7D);

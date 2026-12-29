@@ -173,7 +173,7 @@ The kiosk disc has no `opening.bnr`. All tiers get one (`tools/rebuild/label.py`
 
 Swiss then asks which program to start, because the disc has a second one, `default.dol`. B starts the normal one.
 
-Not tested by us: a real GameCube. In Dolphin the rebuilt version also runs with the emulation of the MMU and of the data cache switched on.
+On a real GameCube the game starts this way, but `e32001` stops after the logos. [hardware.md](hardware.md) has what is known, and a test display for it.
 
 ## Rules
 

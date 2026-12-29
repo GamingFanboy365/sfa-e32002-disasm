@@ -69,6 +69,16 @@ class Rebuild(unittest.TestCase):
         start, length = struct.unpack_from(">2I", image.getvalue(), 0x434)
         self.assertEqual(start + length, len(image.getvalue()))
 
+    def test_hardware_display(self):
+        """The test display fits between the program and its data, and rectangles have a colour channel."""
+        code = (r.PARTS / "payload_2001.bin").read_bytes()
+        self.assertLessEqual(r.LOAD + len(code), r.HWTEST)
+        self.assertLessEqual(r.HWTEST + (r.PARTS / "hwtest.bin").stat().st_size, r.ASSETS)
+        for name in ("2001", "sw", "dp"):
+            source = (r.PARTS / f"payload_{name}.c").read_text()
+            self.assertIn("FN(0x80258150, void, u32)(tex == 0);", source)
+            self.assertIn("FN(0x80256680, void, u32)(tex != 0);", source)
+
     def test_messages(self):
         strings = [b"one\0", b"\xffold words\0", b"three\0"]
         raw = b"".join(strings)
