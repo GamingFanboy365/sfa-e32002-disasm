@@ -24,6 +24,8 @@ Names in messages 0x3F7 to 0x3FC, with the shorter list in message 0x3AB:
 | 0x3FB | Decoy Move | Decoy |
 | 0x3FC | Tricky Stay! | Stay |
 
+The list on the C-stick has only five of the six. "Decoy Move" is missing, although Tricky can still do it and [Galdon](Galdon.md) can only be hurt that way. The [E3 2001 version](E3-2001-version.md) still had it; the [old item list](Old-item-list.md) calls it "DISTRACT: GuardClaws cannot resist this". (Proven)
+
 He is fed [Blue GrubTub Fungus](GrubTub.md), 15 [scarabs](Scarab.md) each in the shop. With no food at all he stays where he is; with a full stomach (20 of 20) he runs after Fox. (Proven in an emulator, in ThornTail Hollow) His ball costs 25.
 
 ## In this build

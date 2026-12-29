@@ -7,7 +7,7 @@ import zlib
 import land
 from sfa import models as M
 
-FOLDER, SOURCE = "gamefront", "insidegal"
+FOLDERS, SOURCE = ("gamefront", "worldmap"), "insidegal"  # the marker is read in the menu, from the folder that is loaded there
 OLD = {1117: 1117, 1120: 1118, 1121: 1119}      # model of 2002: old model in the same place of the object's list
 TRIANGLES, FORM, BLEND = 0x90, 6, 0x40000000
 CALLS = 0x800FF210, 0x800FF260                  # camcontrolCreateMarker: from here to there it sets the heart's way of drawing
@@ -68,9 +68,18 @@ def convert(like, old, numbers):
 
 def files(disc, before):
     """{path: contents} with the old marker. before: the files that other parts have already changed"""
-    bank, source = land.Bank(disc, FOLDER), land.Bank(disc, SOURCE)
+    out = {}
+    for folder in FOLDERS:
+        out.update(level(disc, folder, {**before, **out}))
+    return out
+
+
+def level(disc, folder, before):
+    """the same for one folder"""
+    disc = land.Changed(disc, before)
+    bank, source = land.Bank(disc, folder), land.Bank(disc, SOURCE)
     free = bank.free_numbers(land.current_banks(disc), before)
-    tab, data = bytearray(disc.read(FOLDER + "/MODELS.tab")), disc.read(FOLDER + "/MODELS.bin")
+    tab, data = bytearray(disc.read(folder + "/MODELS.tab")), disc.read(folder + "/MODELS.bin")
     old_tab, old_data = disc.read(SOURCE + "/MODELS.tab"), disc.read(SOURCE + "/MODELS.bin")
     heart = u32(tab, 4 * 1117) & 0xFFFFFF
     like = M.unpack(M.packed_model(data, heart))[0]
@@ -85,4 +94,4 @@ def files(disc, before):
         struct.pack_into(">I", tab, 4 * number, 0x10000000 | len(data))
         data += struct.pack(">4I", 0xFACEFEED, len(new), u32(data, heart + 8), len(packed) + 0x10) + data[heart + 0x10:heart + 0x24]
         data += struct.pack(">4s3I", b"ZLB\0", 1, len(new), len(packed)) + packed
-    return {FOLDER + "/MODELS.tab": bytes(tab), FOLDER + "/MODELS.bin": data + bytes(-len(data) % 32), **bank.files()}
+    return {folder + "/MODELS.tab": bytes(tab), folder + "/MODELS.bin": data + bytes(-len(data) % 32), **bank.files()}

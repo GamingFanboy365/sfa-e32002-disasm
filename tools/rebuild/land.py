@@ -473,12 +473,22 @@ def texture(data, at):
     raise ValueError(f"no texture at {at:#x}")
 
 
+class Changed:
+    """The disc with the files that other parts have already changed."""
+
+    def __init__(self, disc, files):
+        self.changed, self.disc, self.files = files, disc, disc.files
+
+    def read(self, path):
+        return bytes(self.changed.get(path) or self.disc.read(path))
+
+
 class Bank:
     """TEX1.bin and TEX1.tab of a folder. Pictures of other folders can be added under numbers that are not in use."""
 
-    def __init__(self, disc, folder):
-        self.disc, self.folder = disc, folder
-        self.data, self.tab = disc.read(f"{folder}/TEX1.bin"), words(disc.read(f"{folder}/TEX1.tab"))
+    def __init__(self, disc, folder, name="TEX1"):
+        self.disc, self.folder, self.name = disc, folder, name
+        self.data, self.tab = disc.read(f"{folder}/{name}.bin"), words(disc.read(f"{folder}/{name}.tab"))
         self.count = self.tab.index(0xFFFFFFFF)
         self.added = {}         # (folder, number) -> new number
 
@@ -512,7 +522,7 @@ class Bank:
         self.added[key] = number
 
     def files(self):
-        return {f"{self.folder}/TEX1.bin": self.data, f"{self.folder}/TEX1.tab": struct.pack(f">{len(self.tab)}I", *self.tab)}
+        return {f"{self.folder}/{self.name}.bin": self.data, f"{self.folder}/{self.name}.tab": struct.pack(f">{len(self.tab)}I", *self.tab)}
 
 
 def is_soft(frame):

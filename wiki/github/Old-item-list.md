@@ -25,6 +25,8 @@ Newer items were sometimes given the number of an older one: the Horn has that o
 | 5 | RIDE |  |  |
 | 6 | PLAY | Throw the ball and Tricky will chase it | Throw Ball |
 
+DISTRACT is "Decoy Move" (message 0x3FB). [Tricky](Tricky.md#commands) still knows the command, but the list of the kiosk build has no line for it.
+
 ## Staff and spells
 
 | No. | Name | Description | Kiosk build |

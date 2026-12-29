@@ -37,6 +37,8 @@ The last column is the command that the kiosk build shows for an item with this 
 | 6 || PLAY || Throw the ball and Tricky will chase it || Throw Ball
 |}
 
+DISTRACT is "Decoy Move" (message 0x3FB). [Tricky.md#commands Tricky] still knows the command, but the list of the kiosk build has no line for it.
+
 == Staff and spells ==
 
 {| class="wikitable"

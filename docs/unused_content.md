@@ -317,6 +317,15 @@ How a command is built: [formats.md](formats.md#commands-of-trigger-objects).
 
 The definitions of 46 kinds of objects still hold a number of the [old item list](../wiki/github/Old-item-list.md), and the camera module still looks it up for the thing in front of Fox, but nothing draws a text with it (**Proven**). In the recordings of 2001 this was a blue window: "LARGE CRATE / Smash to open / PRESS A". Examples: `CFPickKrystalSt` 108 "FOX'S STAFF", `SH_thorntail` 88, `LargeBasket` 101, `LargeCrate` 102, `SmallBasket` 103. See [formats.md](formats.md#numbers-in-an-object-definition) and [reconstruction.md](reconstruction.md#the-window-for-things-nearby).
 
+### A command missing from Tricky's list
+
+Tricky has six commands with a name (messages 0x3F7 to 0x3FC), but the C-stick list at `0x8030A3B0` has only five lines. The one for "Decoy Move" (0x3FB) is missing (**Proven**), and so is its picture: a table at `0x8030A450` still
+gives number 464 for it, which `TEXTABLE.bin` sends to picture 480, and no folder of 2002 has a picture 480. The old folder `insidegal` does have one in that place of the row (`TEX0`, 553): a dinosaur's head with a question mark in a bubble.
+The recording of the boss level of [E3 2001](e3_2001.md) shows it in the list and in the box "active".
+
+The command itself still works. Boss Galdon offers it in every frame of the first part of the fight (bit 2 of the commands that Tricky takes), and Tricky then runs off and draws the boss away. Only while he does that, for 780 frames, can the tail be hurt.
+A player of the demo cannot choose it and has to wait: after 3600 frames, one minute, Tricky does it by himself (**Proven** in the emulator).
+
 ### Pictures of the display of 2001
 
 The old bank `cloudtreasure/TEX0` also holds the curled line that stood below the words at the buttons (picture 400), the label "lock-on" (420), a label with "confirm" and "exit" (460) and the picture of the projectile (525). The line and the projectile are seen in the recordings of [E3 2001](e3_2001.md) (**Proven**). "lock-on" is not, so its use is **Unknown**.

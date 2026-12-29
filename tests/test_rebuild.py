@@ -28,12 +28,13 @@ class Rebuild(unittest.TestCase):
         self.assertIn("cannot be combined", run.stderr)
 
     def test_added_program_fits(self):
-        code = (TOOLS / "rebuild/payload_sw.bin").read_bytes()
-        self.assertLessEqual(spaceworld.LOAD + len(code), spaceworld.ASSETS)
-        magic, *entries = struct.unpack_from(">10I", code)
-        self.assertEqual(magic, spaceworld.MAGIC)
-        for entry in entries:
-            self.assertTrue(spaceworld.LOAD <= entry < spaceworld.LOAD + len(code), hex(entry))
+        for name, builder in (("payload_sw.bin", spaceworld), ("payload_2001.bin", r)):
+            code = (TOOLS / "rebuild" / name).read_bytes()
+            self.assertLessEqual(builder.LOAD + len(code), builder.ASSETS)
+            magic, *entries = struct.unpack_from(">10I", code)  # both have nine entries or more
+            self.assertEqual(magic, builder.MAGIC)
+            for entry in entries:
+                self.assertTrue(builder.LOAD <= entry < builder.LOAD + len(code), hex(entry))
 
     def test_added_pictures_get_different_numbers(self):
         land = r.load(TOOLS / "rebuild/land.py")

@@ -29,7 +29,7 @@ enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL
        T_BIGTL, T_BIGTR, T_BIGBL, T_BIGBR, T_FACE0, T_FACE1, T_FACE2, T_A, T_B, T_SCARAB, T_BADGE, T_MASK,
        T_FOX, T_SNOW, T_TRICKY, T_PACK, T_STAFF, T_CSTICK,
        T_TFRAME, T_PFRAME, T_PIP, T_BAR, T_RIBBON, T_ACTIVE, T_ARROWH, T_ARROWV, T_KNOB, T_CELL, T_LHEAD, T_LFOOT, T_LMARK, T_MAP,
-       T_STAR0, T_STAR4 = T_STAR0 + 4, T_LINE, T_LINEFULL, T_MAPHOLLOW, T_MAPFORT, T_MAPWASTES, T_TAIL, T_BOLT, T_FONT };
+       T_STAR0, T_STAR4 = T_STAR0 + 4, T_LINE, T_LINEFULL, T_MAPHOLLOW, T_MAPFORT, T_MAPWASTES, T_TAIL, T_BOLT, T_DISTRACT, T_FONT };
 
 #define mainGetBits FN(0x80021AD4, u32, u32)
 #define mainSetBits FN(0x80021BEC, void, u32, u32)
@@ -43,7 +43,7 @@ enum { T_CHOOSE, T_ROTATE, T_CONFIRM, T_LOGO, T_HOLO, T_NOISE, T_WINGL, T_PLATEL
 #define timeStopKeepsDisplay FN(0x80021FEC, void, s32)
 #define sfxPlay FN(0x8000BB28, u32, void *, u32)
 
-static struct { s32 ready, mission, paused, frames, shown, over, won, bars, status, first, thing, grown; s32 last[4]; u32 rnd; } st = { 0, -1, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, { 0, 0, 0, 0 }, 12345 };
+static struct { s32 ready, mission, paused, frames, shown, over, won, bars, status, first, thing, grown, named; s32 last[4]; u32 rnd; } st = { 0, -1, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0, { 0, 0, 0, 0 }, 12345 };
 
 /* ---------------------------------------------------------------- drawing */
 static void texInit(u8 *t) {
@@ -196,6 +196,14 @@ static void toMenu(void) {
     mainStartMap(41, 0, 1, -1);
     for (bit = 0xA63; bit <= 0xA67; bit++) mainSetBits(bit, 1);
 }
+/* From a mission back to the level select. Scenes such as the end of the boss reserve two folders for what comes next (DarkIce
+ * Mines there); a reserved folder is not given up, and the map screen would read its movements from the files of the wrong one. */
+static void leave(void) {
+    FN(0x80045F28, int, int, int, int)(0, 0, 1);  /* give up both */
+    FN(0x80045B60, void, void)();                 /* and go on loading, if a scene has stopped it */
+    folderLoad(mapGetFolder(41), 0x10000000);
+    toMenu();
+}
 /* in place of mainStartMap, when the front end starts. The files of the title must have been read before: the sun,
  * the moon and the marker above a target are made then, and their models are in no other folder. */
 void hookBoot(void) { folderLoad(mapGetFolder(41), 0x10000000); toMenu(); }
@@ -206,7 +214,7 @@ void hookStart(void) {
     const Mission *m;
     if (n < 0 || n >= (int)ASSETS->missions) n = 0;
     m = &ASSETS->mission[n];
-    st.mission = n; st.over = 0; st.won = 0; st.frames = 0; st.shown = 300; st.first = 1;
+    st.mission = n; st.over = 0; st.won = 0; st.frames = 0; st.shown = 300; st.first = 1; st.named = 0;
     mainStartMap(m->map, m->point, m->player, -1);
     state(m->map, m->bits, 0);
 }
@@ -342,6 +350,18 @@ static __attribute__((noinline)) void clipped(void *tex, f32 x, f32 y, f32 w, f3
 }
 /* The open list of the C-stick: three places, the chosen thing in the middle, and a window that tells what it is.
  * 2002 keeps the things in tables of 64: picture, number of the description, can it be used, how many. */
+/* Tricky's command Distract. The disc of 2002 has the command, but neither its line in the list nor its picture (number 464).
+ * The line takes the place of the ball, which no mission has. The list at the boss was HEEL and DISTRACT in the recording. */
+enum { DISTRACT = 0x3FB };
+static void commands(int boss) {
+    static const s16 line[8] = { 4, -1, 2, 463, 463, 3, DISTRACT, 0 };  /* bit of the command, -, its number, pictures, old text, name */
+    volatile s16 *all = (s16 *)0x8030A3B0;
+    int i;
+    for (i = 0; i < 8; i++) all[8 + i] = line[i];
+    all[16] = boss ? 0 : 2;  /* Find */
+    all[32] = boss ? 0 : 8;  /* Guard */
+    if (boss && !mainGetBits(0xDD)) mainSetBits(0xDD, 1);  /* Heel */
+}
 static void list(int a, int count) {
     int full = G(s16, 0x803C5426), i, id, page = S_ITEMS;
     int chosen = G(s16, 0x803C73F4), move = G(s16, 0x803C72E4);
@@ -368,7 +388,7 @@ static void list(int a, int count) {
         while (n < 0) n += all;
         while (n >= all) n -= all;
         if (n >= count || n > 63 || !icon[n] || (all <= 3 && (i == 2 || i == -2) && !move)) continue;
-        clipped(icon[n], 560, y, 44, 44, top, low, usable[n] ? a : a * 110 / 255);
+        clipped(name[n] == DISTRACT ? T(T_DISTRACT) : icon[n], 560, y, 44, 44, top, low, usable[n] ? a : a * 110 / 255);
         if (many[n] > 1 && y > top && y + 44 < low) text(number(buffer + 6, many[n], many[n] > 9 ? 2 : 1), 598, y + 28, .85f, 0xFFFFFF00 | a, -1);
     }
     if (low < top + 116) return;
@@ -415,7 +435,7 @@ static void active(int a) {
     void *icon = (void *)G(u32, 0x803C73B0);
     int aims = G(s16, 0x803C72FA) == 6;  /* A fires */
     /* in the recordings the box shows the command that Tricky follows; 2002 has a round picture at the top for it */
-    if (!aims && G(u32, 0x803C7378)) icon = (void *)G(u32, 0x803C7378);
+    if (!aims && G(u32, 0x803C7378)) icon = G(s16, 0x803C7374) == 2 ? T(T_DISTRACT) : (void *)G(u32, 0x803C7378);
     else if (!aims && (G(s16, 0x803C73B6) <= 0 || !icon)) return;
     pic1(T_ACTIVE, 531, 358, a);
     if (aims) pic(T_BOLT, 547, 376, 57, 43, a);
@@ -448,6 +468,9 @@ static u32 near(const u8 *fox, int id) {
     return best;
 }
 #endif
+#ifdef BOT  /* a file with `static void bot(u8 *fox)`: a test player, called in every frame */
+#include BOT
+#endif
 static void walk(void) {
     static const s16 way[][2] = { WALK };
     static int at;
@@ -460,6 +483,9 @@ static void walk(void) {
     out[3] = st.mission << 24 | at << 16 | *(u16 *)(fox + 0xB0);
     out[4] = G(u8, 0x803C6B94) << 16 | cameraMode();
     out[5] = PROBE;
+#ifdef BOT
+    bot(fox);
+#endif
 #ifdef EVENTS  /* { frame of the mission, game bit } in order; bit 0 leaves one point of health */
     {
         static const u16 events[][2] = { EVENTS };
@@ -507,6 +533,7 @@ void hookHud(void *a, void *b, void *c) {
         st.first = 0;
         state(ASSETS->mission[st.mission].map, ASSETS->mission[st.mission].bits, 0x2000);
     }
+    if (ASSETS->options & O_HUD && st.mission >= 0 && objGetPlayer()) commands(ASSETS->mission[st.mission].map == 28);
     mode = cameraMode();
     fight = (st.mission != -1 || ASSETS->options & O_EARLY) && (mode == 0x46 || mode == 0x49 || mode == 0x4C);  /* 4C: the boss */
     /* the status comes up in a fight, when one of its values changes and at the start of a mission */
@@ -595,8 +622,7 @@ void hookControl(void) {
     }
     if (st.over) {
         st.over = 0; st.won = 0; st.paused = 0;
-        folderLoad(mapGetFolder(41), 0x10000000);
-        toMenu();
+        leave();
         return;
     }
     /* The panel promises the staff at the left, things at the right and Tricky below. 2002 opens the list that was open last,
@@ -616,8 +642,7 @@ void hookControl(void) {
             if (pressed & 0x1200) { st.paused = 0; timeStop(0); }
             else if (pressed & 0x100) {
                 timeStop(0);
-                folderLoad(mapGetFolder(41), 0x10000000);
-                toMenu();
+                leave();
             }
         } else if (pressed & 0x1000) {
             padDisableButtons(0, 0x1000);
@@ -640,5 +665,46 @@ void hookPads(void) {
     }
 }
 
+/* A beaten enemy goes in a red cloud in the recording, in a burst of white and violet rays in 2002. In place of the call that makes
+ * the rays; `gone` goes from 1 to 2 while the enemy fades. The particles are the game's own: a soft round light (picture 0x605). */
+typedef struct {
+    void *object; s32 sequence, life; s16 turn[4]; f32 scale, place[3], speed[3], offset[3], size;
+    s16 unused, picture; u32 flags, flags2, end[3]; u16 color[3]; u8 id, unused2, alpha, param[3];
+} Particle;
+static f32 around(f32 range) { return FN(0x80023940, int, int, int)(-100, 100) * .01f * range; }
+static void glow(u8 *o, f32 wide, f32 up, f32 size, u32 red, u32 green, u32 blue, int life) {
+    Particle p;
+    u8 *b = (u8 *)&p;
+    unsigned i;
+    void ***all = *(void ****)0x803C65A8;
+    for (i = 0; i < sizeof p; i++) b[i] = 0;
+    p.object = o; p.sequence = -1; p.life = life; p.scale = 1; p.size = size;
+    p.offset[0] = *(f32 *)(o + 0x18) + around(wide);
+    p.offset[1] = *(f32 *)(o + 0x1C) + up;
+    p.offset[2] = *(f32 *)(o + 0x20) + around(wide);
+    p.speed[1] = .15f;
+    p.picture = 0x605; p.flags = 0x20280101; p.flags2 = 0x820;
+    p.color[0] = red << 8; p.color[1] = green << 8; p.color[2] = blue << 8;
+    p.end[0] = red << 7; p.end[1] = green << 6; p.end[2] = blue << 6;
+    p.id = 0xCF; p.alpha = 70;
+    ((int (*)(void *, int, int, int))(*all)[2])(&p, -1, 0x7CF, 0);
+}
+void hookBurst(u8 *o, f32 size, int kind, f32 gone, void *light) {
+    int t = (int)((gone - 1) * 100);
+    if (t < 0 || t > 85) return;
+    if (t < 25) glow(o, 14, 20 + around(16), .02f, 255, 60, 30, 14);
+    else {
+        glow(o, 12, 18 + around(14), .05f, 255, 40, 24, 14);
+        glow(o, 6, 16 + around(8), .028f, 255, 130, 70, 10);
+    }
+    glow(o, 34, 24 + around(30), .004f, 255, 70, 50, 24);
+}
+
+/* in place of gametextShow for "Boss Galdon": 2002 writes it again whenever Fox is swallowed or comes out, the recording does not */
+void hookName(int message) {
+    if (!st.named) st.named = st.frames;
+    if (st.frames <= st.named + 600) FN(0x80015FF4, void, int)(message);
+}
+
 void *const table[] __attribute__((section(".head"), used)) = {
-    (void *)0x45323031, hookBoot, hookStart, hookMenu, hookPlace, hookHud, hookControl, hookPads, hookWarp };
+    (void *)0x45323031, hookBoot, hookStart, hookMenu, hookPlace, hookHud, hookControl, hookPads, hookWarp, hookBurst, hookName };

@@ -35,6 +35,14 @@ The fight goes inside the monster and out again. The tonsil hangs in its throat,
 | 3 | Outside | Three hits. Each counts only early in one of its animations |
 | 4 | Inside | Four more hits on the tonsil, seven in all |
 
+The tail is the weak spot of part 1, and the head that of part 3. (Proven)
+
+### Tricky's part
+
+The light of part 1 only comes on while [Tricky](Tricky.md) distracts the monster. It lasts 13 seconds (780 frames). The monster offers him the command for this, "Decoy Move", all the time, but the command is missing from the list of the kiosk build. The player has to wait: after one minute Tricky does it on his own. (Proven in an emulator)
+
+In the recording of [E3 2001](E3-2001-version.md) the list still has the command, with a picture of a dinosaur's head and a question mark. Fox chooses it, the monster turns after Tricky, and Fox hits the tail.
+
 Outside it can walk, turn, stomp, spit, spit fast, breathe, roar and slam. A stomp shakes the camera. In part 3 it picks its attacks from three lists of seven, one list for each life it has left. The music follows the number of lives as well.
 
 At the end the [SpellStone](SpellStone.md) appears, object `Spellstone` (1235).

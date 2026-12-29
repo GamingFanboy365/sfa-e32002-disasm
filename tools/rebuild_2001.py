@@ -281,6 +281,7 @@ TEXTURES = [
     # display before E3: stars from empty to full, bar, maps of SwapStone Hollow, CloudRunner Fortress, Northern Wastes
     *((f"early{n}", "frontend", n) for n in (540, 541, 542, 543, 544, 513, 514, 918, 913, 906)),
     ("tail", OLD, 400), ("bolt", OLD, 525),  # the curled end of the line below what a button does
+    ("distract", "insidegal", 553),  # Tricky's command that has no picture in the folders of 2002
 ]
 FONT = [  # number in the same bank, its characters from left to right
     (914, "abcdefghijklm"), (915, "nopqrstuvwxyz"), (916, "ABCDEFGHIJKLM"), (917, "NOPQRSTUVWXYZ"),
@@ -519,14 +520,16 @@ class Work:
 def add_program(work):
     """The new code and its pictures; features only send calls of the game to it."""
     code = (PARTS / "payload_2001.bin").read_bytes()
-    work.entry = dict(zip(("boot", "start", "menu", "place", "hud", "control", "pads", "warp"),
-                          struct.unpack_from(">8I", code, 4)))
+    work.entry = dict(zip(("boot", "start", "menu", "place", "hud", "control", "pads", "warp", "burst", "name"),
+                          struct.unpack_from(">10I", code, 4)))
     if struct.unpack_from(">I", code)[0] != MAGIC or LOAD + len(code) > ASSETS:
         raise ValueError("payload_2001.bin does not fit")
     data, work.order = make_assets(work.disc, work.parts)
     work.dol.add(LOAD, code + bytes(ASSETS - LOAD - len(code)) + data)
     raise_heap(work.dol, ASSETS + len(data))
     work.dol.call(0x8012A660, 0x8011F570, work.entry["hud"])
+    if "menu" in work.parts:
+        work.dol.call(0x801B47E4, 0x80015FF4, work.entry["name"])
     if "ytarget" in work.parts:
         for address in (0x8002261C, 0x800228D0):
             work.dol.call(address, 0x800148DC, work.entry["pads"])
@@ -555,8 +558,26 @@ def feature_menu(work):
     for name, head in (("ThornTail Hollow", 1), ("Test of Fear", 3)):
         if name in order:
             dol.write(0x803C5D88 + order.index(name), bytes([head]))
+    add_lasting_pictures(work)
     if "Test of Fear" in order:
         add_rob(work)
+
+
+LASTING = (337, 362, 1498, 528, 1530)  # two soft round lights, clouds and two pictures of the sky
+
+
+def add_lasting_pictures(work):
+    """Pictures for the folder of the map screen that the program asks for once, when it starts, and then keeps. 2002 starts with the
+    title, whose folder has them. Without this, the four-coloured picture for missing ones stays through all missions."""
+    land = load(PARTS / "land.py")
+    table = work.disc.read("TEXTABLE.bin")
+    disc = land.Changed(work.disc, work.files)
+    bank, title = land.Bank(disc, "worldmap", "TEX0"), land.Bank(disc, "gamefront", "TEX0")
+    for picture in LASTING:
+        number = struct.unpack_from(">H", table, 2 * picture)[0]
+        if bank.tab[number] & 0xFFFFFF == 0:  # not there: the entry points to the picture for missing ones
+            bank.add(picture, title.frames(number), number)
+    work.files.update(bank.files())
 
 
 LIFT = 6.0  # ROB's head is smaller than those of the map screen and has to be higher in the window
@@ -692,7 +713,7 @@ def feature_land(work):
 
 
 def feature_testoffear(work):
-    """fourth mission, Test of Fear: the hall with a solid floor and the SharpClaw of the recording"""
+    """fourth mission, Test of Fear: the hall with a solid floor and the SharpClaw of the recording, who goes in a red cloud"""
     land, disc = load(PARTS / "land.py"), work.disc
     changed, old, later = land.shrine(disc)
     work.files.update(changed)
@@ -700,6 +721,7 @@ def feature_testoffear(work):
     moves.update({uid: BURIED for uid in {uid for _, uid, _ in lost} | REMOVE[32]})
     work.files.update(land.move_objects(disc, {32: moves}, work.files))
     work.files.update(land.add_object(disc, 32, ENEMY, work.files))
+    work.dol.call(0x801462B4, 0x80099BD0, work.entry["burst"])  # a red cloud for a beaten enemy
     count = add_models(work, "crfort", "mmshrine", [21, 113])  # the SharpClaw and his mace
     print(f"testoffear: a SharpClaw with {count} animations; {len(lost)} objects of the later pit are out of sight")
 

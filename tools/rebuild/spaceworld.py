@@ -354,3 +354,5 @@ def install(work, base, parts=frozenset(PARTS)):
     """`work` has the disc, main.dol and the files that will be written."""
     patches(work.disc, work.dol, parts, base)
     work.files.update(files(work.disc, parts))
+    if "menu" in parts:
+        base.add_lasting_pictures(work)  # this version starts on the map screen too
