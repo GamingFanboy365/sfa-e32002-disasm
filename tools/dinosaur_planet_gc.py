@@ -18,7 +18,7 @@ sys.path.insert(1, str(Path(__file__).resolve().parent / "rebuild"))
 import dinosaurplanet  # noqa: E402
 import emu  # noqa: E402
 import label  # noqa: E402
-from rebuild_2001 import Dol, check  # noqa: E402
+from rebuild_2001 import Dol, check, repair  # noqa: E402
 from sfa.disc import Disc  # noqa: E402
 
 
@@ -34,6 +34,7 @@ def main():
     print("Converting; this takes about half a minute ...", flush=True)
     files = dinosaurplanet.files(disc, rom)
     dol = Dol(disc.read("sys/main.dol"))
+    repair(dol)
     start = {"folder": 1, "map": dinosaurplanet.GROVE, "point": 0, "player": 0, "mode": 1, "camera": -3 & 0xFFFF}
     for address, name, old in emu.START_MAP:  # Willow Grove behind the title, instead of the front end of 2002
         dol.patch(address, old & 0xFFFF0000 | start[name], old)

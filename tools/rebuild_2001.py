@@ -46,7 +46,7 @@ EXTRAS = {
     "letterbox": "black bars above and below the picture during a fight, as in the film Nintendo handed out",
     "ytarget": "lock on with Y held, as people who played in 2001 describe it; Y and the L trigger change places",
     "power": "a guess: the generator of the Fortress runs, so that the lift behind the last door of the prison carries Fox out",
-    "hwtest": "a test for a real GameCube: four lines on every picture that show what the game is doing, see docs/hardware.md",
+    "hwtest": "a test for a real GameCube: the four lines that otherwise come up when the game has stopped are always there, see docs/hardware.md",
     "debug": "numbers of the camera and of the message on the screen",
 }
 
@@ -99,6 +99,12 @@ class Dol:
         self.words[slot], self.words[18 + slot], self.words[36 + slot] = len(self.data), address, len(data)
         self.data += data
         struct.pack_into(">54I", self.data, 0, *self.words)
+
+
+def repair(dol):
+    """A mistake of 2002: the routine that unpacks files (0x8004CC3C) counts bits in r7 but never sets it to 0. Any function called
+    before may leave something there, such as the memcpy that the loader Swiss puts in. `li r9, 0` in its place had no use."""
+    dol.patch(0x8004CC50, 0x38E00000, 0x39200000)  # li r7, 0
 
 
 def branch(source, target, link=1):
@@ -517,6 +523,7 @@ class Work:
 
     def __init__(self, disc, tier, features, extras):
         self.disc, self.dol, self.files, self.tier = disc, Dol(disc.read("sys/main.dol")), {}, tier
+        repair(self.dol)
         self.parts, self.messages = set(features) | set(extras), {}
         if "earlyhud" in self.parts:  # the film before E3 has both in the same scene
             self.parts.add("letterbox")
@@ -531,6 +538,14 @@ class Work:
         return self.messages[path]
 
 
+def stop_display(always):
+    """The four lines for a game that has stopped, or for every picture."""
+    code, mark = (PARTS / "hwtest.bin").read_bytes(), b"HWT1"
+    if code.count(mark) != 1:
+        raise ValueError("hwtest.bin has no place for its mode")
+    return code.replace(mark, struct.pack(">I", always))
+
+
 def add_program(work):
     """The new code and its pictures; features only send calls of the game to it."""
     code = (PARTS / "payload_2001.bin").read_bytes()
@@ -539,12 +554,11 @@ def add_program(work):
     if struct.unpack_from(">I", code)[0] != MAGIC or LOAD + len(code) > ASSETS:
         raise ValueError("payload_2001.bin does not fit")
     data, work.order = make_assets(work.disc, work.parts)
-    if "hwtest" in work.parts:
-        if LOAD + len(code) > HWTEST:
-            raise ValueError("no room for hwtest.bin")
-        code += bytes(HWTEST - LOAD - len(code)) + (PARTS / "hwtest.bin").read_bytes()
-        work.dol.call(0x8004B2EC, 0x8024A698, HWTEST)
-        work.dol.patch(0x801332CC, 0x60000000, 0x4811176D)  # the crash screen of the game would wipe the lines away
+    if LOAD + len(code) > HWTEST:
+        raise ValueError("no room for hwtest.bin")
+    code += bytes(HWTEST - LOAD - len(code)) + stop_display("hwtest" in work.parts)
+    work.dol.call(0x8004B2EC, 0x8024A698, HWTEST)
+    work.dol.patch(0x801332CC, 0x60000000, 0x4811176D)  # the crash screen of the game would wipe the lines away
     work.dol.add(LOAD, code + bytes(ASSETS - LOAD - len(code)) + data)
     raise_heap(work.dol, ASSETS + len(data))
     work.dol.call(0x8012A660, 0x8011F570, work.entry["hud"])

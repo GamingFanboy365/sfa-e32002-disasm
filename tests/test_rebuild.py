@@ -79,6 +79,24 @@ class Rebuild(unittest.TestCase):
             self.assertIn("FN(0x80258150, void, u32)(tex == 0);", source)
             self.assertIn("FN(0x80256680, void, u32)(tex != 0);", source)
 
+    def test_repair_of_the_unpacker(self):
+        """r7 is set to 0 at the start of the routine that unpacks files, and only if the right program is there."""
+        words = [0] * 64
+        words[0], words[18], words[36] = 0x100, 0x8004CC40, 0x20
+        data = bytearray(struct.pack(">64I", *words) + bytes(0x20))
+        struct.pack_into(">I", data, 0x110, 0x39200000)
+        dol = r.Dol(data)
+        r.repair(dol)
+        self.assertEqual(dol.word(0x8004CC50), 0x38E00000)
+        self.assertRaises(ValueError, r.repair, dol)
+        self.assertIn("repair(dol)", (TOOLS / "dinosaur_planet_gc.py").read_text())
+
+    def test_stop_display_has_two_modes(self):
+        quiet, always = r.stop_display(False), r.stop_display(True)
+        self.assertEqual(len(quiet), len(always))
+        self.assertNotIn(b"HWT1", quiet + always)
+        self.assertEqual(sum(a != b for a, b in zip(quiet, always)), 1)
+
     def test_messages(self):
         strings = [b"one\0", b"\xffold words\0", b"three\0"]
         raw = b"".join(strings)

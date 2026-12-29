@@ -173,7 +173,7 @@ The kiosk disc has no `opening.bnr`. All tiers get one (`tools/rebuild/label.py`
 
 Swiss then asks which program to start, because the disc has a second one, `default.dol`. B starts the normal one.
 
-On a real GameCube the game starts this way, but `e32001` stops after the logos. [hardware.md](hardware.md) has what is known, and a test display for it.
+On a real GameCube `e32001` started this way, but stopped after the logos. The cause was a mistake of 2002 in the routine that unpacks files, and the builders now correct it. [hardware.md](hardware.md) tells how it was found, and what the lines mean that come up when the game stops.
 
 ## Rules
 

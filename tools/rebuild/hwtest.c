@@ -1,6 +1,6 @@
-/* A test display for a real GameCube, chosen with --with hwtest. Freestanding C, linked at 0x803E9000, behind payload_2001.
+/* What the game was doing when it stopped, for a real GameCube. Freestanding C, linked at 0x803E9000, behind payload_2001.
  * Four lines are written into the finished pictures from the interrupt of the picture change, so that they go on when the game
- * itself hangs. See docs/hardware.md for what they mean.
+ * itself hangs: after an error or 10 seconds without a new picture, with --with hwtest always. See docs/hardware.md.
  * clang --target=powerpc-unknown-eabi -mcpu=750 -Os -ffreestanding -fno-builtin -fno-pic -fno-zero-initialized-in-bss \
  *       -fno-jump-tables -c hwtest.c -o h.o
  * ld.lld -T hwtest.ld h.o -o h.elf && llvm-objcopy -O binary h.elf hwtest.bin */
@@ -10,8 +10,9 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 #define print FN(0x80132E00, void, u32, u32, const char *, ...)  /* text of the crash screen, into the picture at 0x803C7564 */
 #define RAM(p) ((u32)(p) >= 0x80003000 && (u32)(p) < 0x81800000 && !((u32)(p) & 3))
 enum { TOP = 384, HEIGHT = 58 };
+static volatile u32 always = 0x48575431;  /* "HWT1": the builder puts 0 or 1 here */
 
-static struct { void (*before)(u32); u32 count, flips, shown, disc, reads, still, error[4], context[0x1A0 / 4]; } st = { 0 };
+static struct { void (*before)(u32); u32 count, flips, shown, disc, reads, still, idle, error[4], context[0x1A0 / 4]; } st = { 0 };
 
 static void lines(u32 picture) {
     u32 *context = (u32 *)0x80397488, *stack, back[5], i, error = st.error[3];  /* the main thread */
@@ -39,7 +40,7 @@ static void retrace(u32 count) {
     u32 keep = G(u32, 0x803C7564), a = G(u32, 0x803C67F4), b = G(u32, 0x803C67F8), shown = G(u32, 0xCC00201C), block, at;
     if (st.before) st.before(count);
     st.count++;
-    if (shown != st.shown) { st.shown = shown; st.flips++; }
+    if (shown != st.shown) { st.shown = shown; st.flips++; st.idle = 0; } else st.idle++;
     block = G(u32, 0x803C7B50);
     at = RAM(block) ? G(u32, block + 0x10) + G(u32, block + 0x20) : 0;  /* place of the read, and how much of it has come */
     if (at != st.disc) { st.disc = at; st.reads++; st.still = 0; } else st.still++;
@@ -48,6 +49,7 @@ static void retrace(u32 count) {
         st.error[0] = G(u16, 0x803C7574); st.error[1] = G(u32, 0x803C7568); st.error[2] = G(u32, 0x803C756C); st.error[3] = 1;
         for (i = 0; i < 0x1A0 / 4; i++) st.context[i] = context[i];
     }
+    if (!always && !st.error[3] && (st.idle < 600 || st.still < 300)) return;  /* all is well, or it is still loading */
     if (RAM(a)) lines(a);
     if (RAM(b)) lines(b);
     G(u32, 0x803C7564) = keep;
