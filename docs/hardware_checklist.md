@@ -13,7 +13,7 @@ Things that work in Dolphin and can fail on a real GameCube, for games that are 
 
 ## Registers and functions
 
-- [ ] **No function reads a register that nobody has set.** Our game stopped after the logos because the routine that unpacks files never set r7 to 0. In Dolphin it always was 0 by chance. Look at routines written by hand in assembly first. **[console]**
+- [ ] **No function reads a register that nobody has set.** Our game stopped after the logos because the routine that unpacks files never set r7 to 0. In Dolphin it always was 0 by chance. Setting it was the whole cure. Look at routines written by hand in assembly first. **[console]**
 - [ ] **The loader may replace functions of the game.** Swiss puts in its own `memcpy`, among others, and it leaves other values in r5 to r12 than the original. Code that relies on what is left in a register after a call breaks. **[source]**
 - [ ] **Test it with junk.** In Dolphin, let `memcpy`, the memory functions and `OSRestoreInterrupts` leave random values in r5 to r12, CTR, XER, CR0, CR1 and CR5 to CR7, and the memory functions also in f0 to f13. The game must still run. **[emulator]**
 - [ ] **A new start order is a new test.** The original order may hide a mistake that a shortcut to the menu brings out. **[console]**

@@ -8,7 +8,8 @@ The [rebuilt versions](reconstruction.md) are made and tested with the emulator 
 | --- | --- |
 | The loader Swiss accepts the image | **Yes**, since the image has its own banner and the true length, see [reconstruction.md](reconstruction.md#banner-icon-and-loaders) |
 | Logos of Nintendo and Rare | **Yes** |
-| Level select | It stopped after the logos (December 2026). The cause is found and [corrected](#why-it-stopped-after-the-logos); the corrected version has not been on a console yet |
+| `e32001` past the logos | **Yes**, since the [correction](#why-it-stopped-after-the-logos) (December 2026). Before it, the game stopped there |
+| Each mission to its end | Not reported yet |
 
 ## Why it stopped after the logos
 
@@ -21,7 +22,7 @@ The cause is a mistake in the program of 2002, which our own start order brought
 
 A photo of the test display on a console showed `P8004CC80 L80049E3C`, `80057C8C 80022210` and `ERROR2 A8C3045A7` (the last digit but one is hard to read). With the `memcpy` of those versions of Swiss put into the game, the emulator stops at the same place, with the same callers and the same error. The address is another one, because the file lies elsewhere in memory, but it fits: r7 is 0x580BF88E, the third word of the last 32 bytes copied, and an eighth of that added to a place aligned to 32 bytes gives the address in the photo. Which version of Swiss the console had is not known.
 
-The builders now change the useless `li r9, 0` at 0x8004CC50 to `li r7, 0`, in all rebuilt versions. With it the level select comes up with the same `memcpy`.
+The builders now change the useless `li r9, 0` at 0x8004CC50 to `li r7, 0`, in all rebuilt versions. With it the level select comes up with the same `memcpy`, and the game works on the console that had stopped before.
 
 To look for more mistakes of this kind:
 
