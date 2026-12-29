@@ -44,6 +44,7 @@ LIMIT = 1459978240  # bytes on a GameCube disc
 EXTRAS = {
     "letterbox": "black bars above and below the picture during a fight, as in the film Nintendo handed out",
     "ytarget": "lock on with Y held, as people who played in 2001 describe it; Y and the L trigger change places",
+    "power": "a guess: the generator of the Fortress runs, so that the lift behind the last door of the prison carries Fox out",
     "debug": "numbers of the camera and of the message on the screen",
 }
 
@@ -369,6 +370,9 @@ GROUP = 0x8000  # with this, the number of a group of objects of the map instead
 EFFECT = 0x2000  # with this, the number of a sky or fog of ENVFXACT.bin
 # two staff powers, or the C-stick has nothing to show (which ones Fox had is not known), and the permission to open the
 # list, which the shipped game only gives later in the story
+# with these the lift behind the last door of the prison carries Fox up: the generator, and the lift itself, which a TriggerPlane
+# at its foot should switch on but never does
+POWER = [(0x57, 1), (0x58, 1)]
 POWERS = [(0x2D, 1), (0x40, 1), (0xA7B, 1)]
 # In the recording of the prison, "CLOUDRUNNER CALL" is in the list of items: bit 0x953 is the thing that has this description.
 PRISON = [(0x953, 1), (0x94E, 1)]
@@ -437,7 +441,8 @@ def make_assets(disc, parts):
     for i, strings in enumerate(old_texts(disc)[3]):
         text = SHOWN.get(i) or "\n".join(part.strip() for part in strings.split("|") if part.strip())
         block.set(1628 + 4 * i, "I", block.string(text))
-    block.set(1628 + 4 * 112, "I", block.put(struct.pack(f">{2 * len(PRISON) + 1}H", *(v for b in PRISON for v in b), 0xFFFF)))
+    prison = PRISON + (POWER if "power" in parts else [])
+    block.set(1628 + 4 * 112, "I", block.put(struct.pack(f">{2 * len(prison) + 1}H", *(v for b in prison for v in b), 0xFFFF)))
     return bytes(block.data), order
 
 

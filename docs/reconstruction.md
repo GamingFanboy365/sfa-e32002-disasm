@@ -33,13 +33,13 @@ There is a second way to see the E3 2001 version: the disc also has an original 
 | in `hud`: Distract among Tricky's commands | The picture, a dinosaur's head with a question mark in a bubble (`insidegal/TEX0`, 553); name and description; the command itself, see [unused_content.md](unused_content.md#a-command-missing-from-trickys-list) | Its line stands in the place of the ball, which no mission has. At the boss the list has only HEEL and DISTRACT, as in the recording |
 | in `menu`: five pictures for the map screen | `gamefront/TEX0`, numbers 337, 362, 528, 1498 and 1530 of `TEXTABLE.bin`: soft lights, clouds, sky | The program asks for them once when it starts, and 2002 starts with the title, whose folder has them. Without them, coloured squares and strips showed inside the boss |
 | in `hud`: the box "active" | - | It also shows the command that Tricky follows, as in the recording of the boss level. 2002 has a round picture at the top for it |
-| `testoffear` | The hall of the shrine without the pit (`mmshrine/mod41.bin`), name and briefing of the mission | One SharpClaw stands in the hall, as in the recording, and goes in a red cloud when he is beaten. The cloud is made here from the particles of the game (picture 0x605), after the recording. His model and movements are copied from the Fortress; no file places one there. See [below](#test-of-fear) |
+| `testoffear` | The hall of the shrine without the pit (`mmshrine/mod41.bin`), name and briefing of the mission | The water in the great ring at the end of the hall is dark, as in the recording; in 2002 it is pale grey. One SharpClaw stands in the hall, as in the recording, and goes in a red cloud when he is beaten. The cloud is made here from the particles of the game (picture 0x605), after the recording. His model and movements are copied from the Fortress; no file places one there. See [below](#test-of-fear) |
 | in `scene`: the prison | Fox's staff lies in the locked cell, and he can jump up to the window from the floor. The prison key: definition 171, model in `darkicemines`. A large basket in the empty cage | See [below](#the-way-through-the-prison). The places of key and basket are those of *Dinosaur Planet*. The words of the freed CloudRunner have new time marks. The rest of the hall is that of 2002 |
 | `font` | Slanted letters from the unused bank | - |
 | `texts` | 160 messages with the words of `GAMETEXT.bin` | "HEEL / Returns your Sidekick back to you" and the line of a ThornTail, "Have you woken the Swapstone yet.", are read from the recordings |
 | `scene` | Nine speech files of the queen's scene and their texts; the trigger in the gap of the wall, which 2002 has switched off, see [e3_2001.md](e3_2001.md#where-the-queens-scene-starts) | Camera and movements are those of 2002. 16 floating crates are only loaded near Fox, because each keeps one of the 20 places for running scenes |
 
-Options: `letterbox` (black bars in a fight, as in the trailer), `ytarget` (lock on with Y, as reports describe it).
+Options: `letterbox` (black bars in a fight, as in the trailer), `ytarget` (lock on with Y, as reports describe it), `power` (a guess: the lift behind the last door of the prison works, see [below](#behind-the-last-door)).
 
 ## State of `e32001`
 
@@ -47,11 +47,11 @@ Options: `letterbox` (black bars in a fight, as in the trailer), `ytarget` (lock
 |---|---|
 | Level select, names and briefings | The heads of General Pepper and Peppy are those of 2002, and whether ROB's was seen in 2001 is not known. A head that is missing for a moment is no fault: the map screen of 2002 leaves it out at random, in one of 26 frames |
 | ThornTail Hollow with Fox, Tricky, map and item window; "lift" and "cancel" at a boulder, "fire" and "cancel" with the projectile | The "PRESS A" window |
-| CloudRunner Fortress: walk to the gap in the wall, the queen's scene with the words of 2001, Fox wakes up in the prison, pushes the stone out, climbs through the window, takes his staff, climbs back and goes to the hall, where the caged CloudRunner talks to him. All four levers, the guard, the prison key and the door behind the hall work, see [below](#the-hall-the-guard-and-the-key) | The lift room behind the hall |
+| CloudRunner Fortress: walk to the gap in the wall, the queen's scene with the words of 2001, Fox wakes up in the prison, pushes the stone out, climbs through the window, takes his staff, climbs back and goes to the hall, where the caged CloudRunner talks to him. All four levers, the guard, the prison key and the door behind the hall work, and the large basket can be smashed, see [below](#the-hall-the-guard-and-the-key) | What came after the hall at the show |
 | The three lists of the C-stick: staff powers, items, Tricky's commands. The list needs game bit 0xA7B, which 2002 gives later in the story | "CloudRunner Call" plays its scene in the prison, but nothing comes of it there. Other things of the lists were not used |
 | The whole boss fight, won by a test program that only uses stick and buttons, with and without help for Fox's health: Distract, a blow on the tail, three on the tonsil, three on the head, four on the tonsil | Nobody has won it with a controller yet. "Boss Galdon" appears once, at the start; it was not seen in the recording |
 | START and A, Fox's death and the end of the boss level lead back to the level select | - |
-| Test of Fear: Fox stands in the hall, the SharpClaw attacks, blows hit on both sides, and he can be beaten with the staff. He goes in a red cloud, as in the recording | What the mission was about apart from the fight; nothing happens after it |
+| Test of Fear: Fox stands in the hall, the SharpClaw attacks, blows hit on both sides, and he can be beaten with the staff. He goes in a red cloud, as in the recording | - |
 | Options: the bars stand through the arrival of the boss and the first part of the fight; Y holds the camera as L does in 2002, and L acts as Y; with Y held, Fox keeps facing a SharpClaw and hits him | - |
 
 The way to the queen was walked with control stick input from a file; nobody has played it with a controller in the hand yet. In the prison the stone, the climbs, the staff and the levers were done with buttons and stick, the walks between them by a test program.
@@ -89,9 +89,18 @@ The *Dinosaur Planet* of December 2000 has the key beside the guard and a basket
 | Pulls the lever of the CloudRunner's cage | The CloudRunner is free, gives him the key of the power room, and the guard is no longer a danger |
 | Goes on to the door behind the hall | A light above it has to be hit with the projectile. It turns green and the door goes up |
 
-Behind the door is the shaft of a wind lift. The lever beside the door switches it on (game bit 0x5B), but only when the generator runs (0x57), as the CloudRunner says. The way on is probably the side room: a pressure switch, a lift and a barrel that is carried up to a wall which can be blown open (read from the placed objects, not tried). No recording shows this part, and nothing was changed there.
-
 **A fault of 2002, repaired here.** The words of the freed CloudRunner (message 11: "The power is down all over the city.") have no time marks, and their speech, stream 75, is not on the disc. The program then takes the number of letters of a line for its second: the first line comes after 36 seconds, when the scene of 25 seconds is over (**Proven**). The rebuilt version gives the lines seconds that follow his mouth; the exact ones are an estimate.
+
+### Behind the last door
+
+No recording shows this part. In the level of 2002 it is a dead end, and the rebuilt version leaves it so (all of it tried in an emulator with a test program at the buttons):
+
+- **The long shaft.** A wind lift goes up to the Fortress, 475 units higher. It needs the generator (game bit 0x57) and its own switch (0x58). The `TriggerPlane` at the foot of the shaft (placement 2390) should set that bit when Fox walks in, but it never did in the tests, not even the second time, and not with the landscape of 2002 either. Its twin at the top (2391) works. The lever beside the door (0x5B) only chooses the direction: set is down.
+- **The side room.** A barrel put on the grating of a second wind lift rides up when Fox steps on the pressure switch, and its explosion breaks the cover of a round hole in the ceiling. Then [Slippy calls](unused_content.md#slippys-silent-call). With a second barrel on the switch, Fox himself is carried up to three magic gems. The hole is out of his reach, and no level lies above it.
+
+A wind lift lets a thing hover at 0.6 times the height in its placement (s16 at 0x1A), less 11 (**Proven** from `CFWindLift_liftObject`): 475 for the shaft (0x32A) and 229 for the side room (0x190). Both were measured as well.
+
+With `--with power` the bits 0x57 and 0x58 are set when Fox wakes up in the prison. The lift then carries him up into the Fortress. That is a guess to give the level a way out, not something the show is known to have had.
 
 ### Test of Fear
 
@@ -101,6 +110,11 @@ light, the columns that stand in urns, the round windows and the tiled border of
 The shrine of 2002 has a pit with water and spikes behind the hall. `mmshrine/mod41.bin` is an older landscape without it: eight blocks instead of thirteen, one closed building with a solid floor. Its blocks lie in the opposite order: number 0 is
 number 12 of the later file, 7 is 5 (**Proven** by position). Its lists of pictures have the same order as the later ones, so each old number has a clear partner. 21 objects of the pit have no ground there and are put out of sight, and so is the
 spirit (`MMSH_Shrine`), which would start the test of 2002.
+
+Nothing happens after the fight, and that seems to be right: in the recording Fox walks around for about twenty seconds after it. ROB's briefing asks for no more than a fight, too.
+
+The ring at the end of the hall is dark in the recording, with faint lights inside. The old file marks this disc, the pool and the falling water on the walls as water and names no picture for it, because the program of that time had one built in (**Proven**: these lists name no surface). The water of 2002 is pale grey
+and hides the ring's inside; it takes no colour from the level. So the disc is drawn as an ordinary see-through surface in a dark colour chosen by eye (`dark_ring` in `tools/rebuild/land.py`).
 
 ### The window for things nearby
 

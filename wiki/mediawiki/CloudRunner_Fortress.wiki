@@ -82,6 +82,8 @@ A [[SharpClaw]] guards the hall. If he catches Fox, Fox is back in the first cel
 
 The door behind the hall opens when Fox hits the light above it with the projectile. A wind lift lies behind it; it only works when the generator runs.
 
+In the kiosk build this is a dead end. (Proven, tested in an emulator) The switch at the foot of the lift never goes on, even with the generator running. A side room has a second wind lift and a generator of barrels: a barrel that rides up blows a round hole into the ceiling, and [[Peppy Slippy and ROB|Slippy]] calls Fox, but without a voice and without words. With another barrel on the pressure switch, Fox floats up to three magic gems. He cannot reach the hole, and no level lies above it. How the prison went on at E3 2001 is not known.
+
 A message that is still in the files tells of the older game: "Grab the key, but don't wake the Sharpclaw." In ''Dinosaur Planet'' the key lies beside the guard. (Proven)
 
 == Kyte's mother ==

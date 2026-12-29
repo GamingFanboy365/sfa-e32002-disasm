@@ -835,12 +835,14 @@ def match_pictures(old, later):
     return {a: max(v, key=v.get) for a, v in votes.items()}
 
 
-def old_level(disc, path, folder, number, water_picture, by_hand, places=None):
+def old_level(disc, path, folder, number, water_picture, by_hand, places=None, change=None):
     """The same as hollow() for a level whose own pictures are only on the disc under later numbers. by_hand: pictures of surfaces
     that the later version no longer has, chosen by looks; None removes the surface. places: {number of a block in the old file: number
-    in the later one}, if they are not the same."""
+    in the later one}, if they are not the same. change: called with the old blocks first."""
     later = [Block(b) for b in current_blocks(disc, folder, number)]
     old = [Block(b) for b in split_blocks(disc.read(path))]
+    if change:
+        change(old)
     for b in old if places else ():
         base, _, n = b.name.partition(".")
         b.name = f"{base}.{places[int(n)]}"
@@ -878,9 +880,48 @@ SHRINE_PICTURES = {1015: 1085, 1017: 1086, 1031: 1104, 1030: 1103, 1027: 1100, 1
                    2718: 1119, 1029: 1102, 1032: 1106, 178: 1099, 1033: 1108, 1038: 1115, 1018: 1087, 1022: 1092, 1014: 1110}
 
 
+DARK_WATER = 0x122F  # red, green, blue and strength, 4 bits each; by eye after the recording
+
+
+def dark_ring(blocks, picture=1119):
+    """The standing disc of water in the great ring at the end of the hall is pale grey in 2002. In the recording it is nearly black,
+    with faint lights. The water of the program takes no colour from the level, so the disc becomes an ordinary see-through surface."""
+    for b in blocks:
+        if b.name not in ("mod41.0", "mod41.1"):
+            continue
+
+        def disc(rows):
+            return all(b.positions[r[0]][1] > 60 and b.positions[r[0]][2] < 288 for r in rows)
+        dark, wide = [], None
+        for p in b.parts:
+            if p.stream != 2:
+                continue
+            kept = []
+            for kind, form, rows in p.primitives:
+                if kind == TRIANGLES:
+                    pieces = [rows[i:i + 3] for i in range(0, len(rows) - 2, 3)]
+                    dark += [(kind, form, r) for r in pieces if disc(r)]
+                    rows = [r for piece in pieces if not disc(piece) for r in piece]
+                elif disc(rows):
+                    dark.append((kind, form, rows))
+                    rows = []
+                if rows:
+                    kept.append((kind, form, rows))
+            p.primitives, wide = kept, p.wide
+        if not dark:
+            raise ValueError(f"{b.name}: no water in the ring")
+        b.colors.append(DARK_WATER)
+        b.textures.append(picture)
+        head = next(s.head for s in b.surfaces if s.layers)
+        b.surfaces.append(Surface(head, [(len(b.textures) - 1, 0x80, 0)], None, b"\xFF" * 4, BLEND | FOG, 6))
+        b.parts.append(Part(1, len(b.surfaces) - 1, (wide[0], 1, wide[2]),
+                            [(kind, form, [(r[0], len(b.colors) - 1, *r[2:3]) for r in rows]) for kind, form, rows in dark]))
+
+
 def shrine(disc):
     """The Test Of Fear without the pit: one hall of 2 x 4 blocks with a solid floor."""
-    return old_level(disc, "mmshrine/mod41.bin", "mmshrine", 41, 1119, SHRINE_PICTURES, {0: 12, 1: 11, 2: 10, 3: 9, 4: 8, 5: 7, 6: 6, 7: 5})
+    return old_level(disc, "mmshrine/mod41.bin", "mmshrine", 41, 1119, SHRINE_PICTURES, {0: 12, 1: 11, 2: 10, 3: 9, 4: 8, 5: 7, 6: 6, 7: 5},
+                     dark_ring)
 
 
 MAP_FILES[32] = "mmshrine", 41

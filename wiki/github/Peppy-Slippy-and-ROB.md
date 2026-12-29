@@ -28,6 +28,10 @@ Pepper introduces it in message 0x501A: choose a speaker and press A, "Each team
 - **ROB** sends supplies down. His Fuel Cells got lost on the way, which is why they lie about everywhere: "Rob had a few problems getting them down" (0x480).
 - **General Pepper** gives the mission and pays for it (0x092).
 
+### A call without words
+
+In the prison of [CloudRunner Fortress](CloudRunner-Fortress.md) Slippy appears for 16 seconds after Fox has blown a hole into the ceiling of a side room. His mouth moves, but nothing is heard or written. (Proven) The [2001 script](Text-files.md) has a text that fits: "Sorry Fox, lost you there for a second. I'm sending you down a new piece of equipment. The hologram Projector will temporarily make you look like one of those sharpclaw guys." (Text: Proven; that it belongs to this scene: Probable)
+
 ## Objects
 
 | Object | Name | Type | DLL | Model | Placed |

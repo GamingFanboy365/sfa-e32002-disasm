@@ -335,6 +335,12 @@ The old bank `cloudtreasure/TEX0` also holds the curled line that stood below th
 `CFPrisonKey` (definition 171) is in no level, but the code still knows it: with game bit 0x44 the guard of the dungeon does not catch Fox, and the cages take the key as an item (**Proven**). Its model, 802, survives only in the folder `darkicemines`. The lock, `CFPrisonLock`, is gone from the list of objects. In *Dinosaur Planet* the key lay beside the guard, where 2002 has Fox's staff.
 The messages "Grab the key, but don't wake the Sharpclaw." (649) and "Use Prison Key" (1029) are left in `gametext/CRFort`. The recordings of [E3 2001](e3_2001.md) show the key in Fox's list.
 
+### Slippy's silent call
+
+In the side room of the prison of CloudRunner Fortress (see [reconstruction.md](reconstruction.md#behind-the-last-door)) Slippy calls Fox when the hole in the ceiling has been blown open: sequence 475, started by a `CFseqobject` (placement 296161) with bit 0xB0F. His head appears over the communicator for 16 seconds and moves its mouth, but there is no voice, and no message is shown. The sequence has neither a sound nor a text among its events, and `gametext/Sequences` has no file for it (**Proven**).
+
+What he said is probably text 617 of the unread `GAMETEXT.bin`: "Sorry Fox, lost you there for a second. I'm sending you down a new piece of equipment. The hologram Projector will temporarily make you look like one of those sharpclaw guys." Only four sequences have his head at all, and in the other three (506, 508 and 1180) he is one of several speakers (**Probable**). At E3 2001 Fox already had the projector in his cell, so the rebuilt version leaves the call silent.
+
 ### Older marker for a target
 
 Object 1261, `LockIcon`, is the marker over the thing that the player has locked. In 2002 it has three models: a heart in four parts that go dark with the life of the enemy (1117), and two marks for other things (1120, 1121). The old folders

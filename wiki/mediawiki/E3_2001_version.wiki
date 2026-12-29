@@ -49,7 +49,7 @@ The target was held with the Y button [3]. ROB's message in the [[Debug executab
 
 == Test of Fear ==
 
-The fourth mission is in one recording from the show, for half a minute. [[Fox McCloud|Fox]] fights a [[SharpClaw]] in the green hall of a [[Krazoa Shrines|Krazoa shrine]], and the enemy goes down in a cloud of red smoke. Then he walks between the columns and fires at the round windows. The kiosk build has a pit with spikes in this shrine; an older landscape file without it is still on the disc.
+The fourth mission is in one recording from the show, for half a minute. [[Fox McCloud|Fox]] fights a [[SharpClaw]] in the green hall of a [[Krazoa Shrines|Krazoa shrine]], and the enemy goes down in a cloud of red smoke. Then he walks between the columns for about twenty seconds and fires at the round windows; nothing else happens. The great ring at the end of the hall is dark, while the kiosk build fills it with pale, moving water. The kiosk build has a pit with spikes in this shrine; an older landscape file without it is still on the disc.
 
 == What is left of it ==
 
