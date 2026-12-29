@@ -41,6 +41,7 @@ He is fed [Blue GrubTub Fungus](GrubTub.md), 15 [scarabs](Scarab.md) each in the
 | 5, 6 | `TrickyBadge`, `TrickyBadgeChea` | none | no |
 | 11, 12, 13 | `TrickyExclamati`, `TrickyQuestion`, `TrickyFood` | none | no |
 
+- `TrickyFood` is a small red mushroom that hops beside Fox for some seconds when Tricky is hungry. Its model is almost without colours, so it looks unfinished. (Seen in an emulator; that hunger starts it is Probable)
 - `TrickyWarp` makes up more than a tenth of all 18,313 placements in the game. By its name and number it is a grid of points where he may reappear near the player. (Probable)
 - `TrickyGuard` has code of its own but is in no map, while `TrickyGuardSpot` is. (Proven; whether code creates `TrickyGuard` was not checked)
 

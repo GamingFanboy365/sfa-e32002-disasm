@@ -93,7 +93,7 @@ So there were eight shrines, and the sixth became the arena for [[General Scales
 | <code>DFSH_Door1Speci</code> to <code>DFSH_Door4Speci</code> (1514, 1515, 1517, 1518) || Special doors, in no map
 |}
 
-Test Of Fear was one of the missions in the menu of the [[Debug executable|debug executable]]. The [[Text files|2001 script]], the unused <code>GAMETEXT.bin</code>, has another line for it: "Will you stand and fight? Or run like a coward."
+Test Of Fear was one of the missions in the menu of the [[Debug executable|debug executable]]. The [[Text files|2001 script]], the unused <code>GAMETEXT.bin</code>, has another line for it: "Will you stand and fight? Or run like a coward." That fits the [[E3 2001 version]]: a recording from the show has Fox fighting a [[SharpClaw]] in the hall of this shrine. The older landscape file <code>mmshrine/mod41.bin</code> has only this hall, with a solid floor and without the pit of the kiosk build. (Proven)
 
 == Sources ==
 

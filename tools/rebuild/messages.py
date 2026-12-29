@@ -37,6 +37,14 @@ class Messages:
                 text[2], done = [s + b"\0" for s in strings], True
         return done
 
+    def reword(self, number, before, after):
+        """Other words in a text; what stands around them, such as the colour, stays."""
+        for text in self.texts:
+            if text[0] == number and any(before in part for part in text[2]):
+                text[2] = [part.replace(before, after) for part in text[2]]
+                return
+        raise ValueError(f"text {number} is not as expected")
+
     def bytes(self):
         strings, starts = bytearray(), []
         for _, _, parts in self.texts:

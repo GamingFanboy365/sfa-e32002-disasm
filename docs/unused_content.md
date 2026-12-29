@@ -321,6 +321,11 @@ The definitions of 46 kinds of objects still hold a number of the [old item list
 
 The old bank `cloudtreasure/TEX0` also holds the curled line that stood below the words at the buttons (picture 400), the label "lock-on" (420), a label with "confirm" and "exit" (460) and the picture of the projectile (525). The line and the projectile are seen in the recordings of [E3 2001](e3_2001.md) (**Proven**). "lock-on" is not, so its use is **Unknown**.
 
+### Older marker for a target
+
+Object 1261, `LockIcon`, is the marker over the thing that the player has locked. In 2002 it has three models: a heart in four parts that go dark with the life of the enemy (1117), and two marks for other things (1120, 1121). The old folders
+`insidegal` and `linklevel` have seven models instead, 1117 to 1123: a glassy pyramid upside down with a core in red, green, yellow, orange, purple, blue and black (**Proven**). The recordings of [E3 2001](e3_2001.md) show such a point over a SharpClaw.
+
 ### Move sets of the SharpClaw
 
 `main.dol` has three complete lists of moves for enemies that nothing uses: `0x8030D11C`, `0x8030D40C` and `0x8030D6CC`. Each lies in front of the damage table of the third, fourth or fifth kind of SharpClaw, but those kinds use the list of the first one (Proven).

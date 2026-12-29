@@ -414,7 +414,9 @@ static void offer(int a, int allowed) {
 static void active(int a) {
     void *icon = (void *)G(u32, 0x803C73B0);
     int aims = G(s16, 0x803C72FA) == 6;  /* A fires */
-    if (!aims && (G(s16, 0x803C73B6) <= 0 || !icon)) return;
+    /* in the recordings the box shows the command that Tricky follows; 2002 has a round picture at the top for it */
+    if (!aims && G(u32, 0x803C7378)) icon = (void *)G(u32, 0x803C7378);
+    else if (!aims && (G(s16, 0x803C73B6) <= 0 || !icon)) return;
     pic1(T_ACTIVE, 531, 358, a);
     if (aims) pic(T_BOLT, 547, 376, 57, 43, a);
     else quad(icon, 556, 372, 42, 42, 0, 0, *(u16 *)((u8 *)icon + 10), *(u16 *)((u8 *)icon + 12), 0xFFFFFF00 | a, 0);
@@ -596,6 +598,16 @@ void hookControl(void) {
         folderLoad(mapGetFolder(41), 0x10000000);
         toMenu();
         return;
+    }
+    /* The panel promises the staff at the left, things at the right and Tricky below. 2002 opens the list that was open last,
+     * whatever the direction; so this sets which one that was, while the list is closed. */
+    if ((ASSETS->options & O_HUD) && G(s16, 0x803C7416) == 0) {
+        int x = (s8)FN(0x800145DC, u32, int)(0), y = (s8)FN(0x80014594, u32, int)(0),  /* unsigned bytes */
+            ax = x < 0 ? -x : x, ay = y < 0 ? -y : y;
+        if (ax > 20 || ay > 20) {
+            if (ax >= ay) G(s8, 0x803C73F6) = x < 0;
+            else if (y < 0) G(s8, 0x803C73F6) = 2;
+        }
     }
     if ((ASSETS->options & O_MENU) && st.mission >= 0 && objGetPlayer()) {
         u32 pressed = padGetPressed(0);

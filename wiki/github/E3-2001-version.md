@@ -25,9 +25,14 @@ Visitors found a "bit limited" demo that ran less than smoothly: "odd and distra
 | Bottom right | Number of [Scarabs](Scarab.md), three digits; a square window with the word "active" for the item in use |
 | Top right, list open | A tall blue panel with the things of one kind, the chosen one between four corners. A blue window tells its name and use: "HOLOGRAM PROJECTOR / Transforms your spectral image. / PRESS A" |
 | Bottom left | A flat yellow map |
+| Over a locked enemy | A white, glassy point that turns. In the kiosk build it is a heart |
 | Message | A blue panel with the name in capitals, a short line and "PRESS" with the A button |
 
 The target was held with the Y button [3]. ROB's message in the [debug executable](Debug-executable.md) says the same: "Lock on to the baddies with the Y button and press A to use your staff."
+
+## Test of Fear
+
+The fourth mission is in one recording from the show, for half a minute. [Fox](Fox-McCloud.md) fights a [SharpClaw](SharpClaw.md) in the green hall of a [Krazoa shrine](Krazoa-Shrines.md), and the enemy goes down in a cloud of red smoke. Then he walks between the columns and fires at the round windows. The kiosk build has a pit with spikes in this shrine; an older landscape file without it is still on the disc.
 
 ## What is left of it
 
@@ -38,6 +43,8 @@ The target was held with the Y button [3]. ROB's message in the [debug executabl
 | Title picture | `splashScreen.bin` | Proven: the film begins with it |
 | Voices of the queen's scene | `streams/CRF/cf03a_gn` to `cf03i_gn` | Proven: heard in a recording from the show |
 | Older landscapes of ThornTail Hollow | `Copy of swaphol/mod13.bin` is the closest | Probable: near to that of the show, not the same |
+| Hall of the Test of Fear | `mmshrine/mod41.bin` | Probable: the same hall without the later pit |
+| Marker over a target | `insidegal` and `linklevel`, models 1117 to 1123 | Proven: the shape is that of the recording |
 | Pictures of the mission menu, slanted letters | An unused bank, `cloudtreasure/TEX0` | Proven: the same as in the trailer |
 | Trigger of the queen's scene | Map 0x0C, in a gap of the wall; switched off | Probable: the scene begins there in the recordings |
 

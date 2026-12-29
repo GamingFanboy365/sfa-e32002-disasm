@@ -141,7 +141,8 @@ Bottom have cells that look like memory that was never filled in.
 
 **Object list**
 
-Entries follow each other; the length is in the entry. All 117 lists end exactly at their size.
+Entries follow each other; the length is in the entry. All 117 lists end exactly at their size. The order matters: first the objects without a group, then those of each group together, then the curves. `mapScanRecords` (`0x80059FF4`) notes where
+each group and the curves begin, and the check for objects near the player stops at the first of these places (**Proven**).
 
 | Offset | Type | Meaning | Evidence |
 |---|---|---|---|

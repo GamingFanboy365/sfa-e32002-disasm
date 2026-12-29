@@ -171,6 +171,7 @@ CURRENT = Kind("current", 0xA4, STREAMS, (0x90, 0x94, 0x96, 0x98, 0x9A, 0xA0, 0x
 OLD = Kind("old", 0xA2, STREAMS, COUNTS, 0x44, 0x38)
 DEBUG = Kind("debug", 0xA1, DEBUG_STREAMS, COUNTS, 0x40, 0x34)
 DEBUG2 = Kind("debug2", 0xA1, DEBUG_STREAMS, COUNTS, 0x44, 0x38)
+DEBUG3 = Kind("debug3", 0xA1, DEBUG_STREAMS, COUNTS, 0x40, 0x38)
 
 # flags of a surface in the current generation
 FOG, ONE_SIDED, HOLES, BLEND, WATER = 4, 8, 0x400, 0x40000000, 0x80000000
@@ -196,7 +197,7 @@ class Block:
     def __init__(self, data):
         self.name = re.search(rb"mod\d+\.\d+", data[0x90:0xC0]).group().decode()
         errors = []
-        for kind in (CURRENT, OLD, DEBUG, DEBUG2):
+        for kind in (CURRENT, OLD, DEBUG, DEBUG2, DEBUG3):
             if data[kind.label:kind.label + 3] != b"mod":
                 continue
             try:
@@ -278,6 +279,8 @@ class Block:
 
     def _list(self, d, at, k, stream, surface, wide):
         start, size = u32(d, at), u16(d, at + 4)
+        if not start or not size:
+            raise ValueError("an empty display list")
         s = self.surfaces[surface or 0]
         count = 1 if s.flags & WATER else len(s.layers)
         extra = "x" if s.arrays & 0x20 else ""      # a byte for each vertex that the shipped program does not read
@@ -488,9 +491,11 @@ class Bank:
         offsets = struct.unpack_from(f">{count}I", self.data, at) if count > 1 else (0,)
         return [texture(self.data, at + o) for o in offsets]
 
-    def free_numbers(self, others):
-        """Numbers that neither this bank nor any of the .tab files `others` uses."""
-        used = {i for path in others for i, v in enumerate(words(self.disc.read(path))[:self.count]) if v >> 31}
+    def free_numbers(self, others, files=None):
+        """Numbers that neither this bank nor any of the .tab files `others` uses. files: {path: new contents} of the parts that were
+        rebuilt before; their added pictures have numbers too, and the same number twice shows one picture in place of the other."""
+        files = files or {}
+        used = {i for path in others for i, v in enumerate(words(files.get(path) or self.disc.read(path))[:self.count]) if v >> 31}
         return iter([i for i in range(self.count - 2, 1, -1) if self.tab[i] == 0x01000000 and i not in used])
 
     def add(self, key, frames, number):
@@ -761,10 +766,16 @@ def move_objects(disc, moves, files=None):
                                for m, wanted in moves.items()}, files)
 
 
-def edit_objects(disc, edits, files=None):
+def add_object(disc, number, entry, files=None):
+    """One more object for a map -> new MAPS.bin and MAPS.tab. It goes to the start of the list: the program looks for objects
+    without a group only up to the first group or curve (mapScanRecords)."""
+    return edit_objects(disc, {number: {}}, files, entry)
+
+
+def edit_objects(disc, edits, files=None, entry=b""):
     """{map: {number of the object: [(offset in its entry, old bytes or None, new bytes)]}} -> new MAPS.bin and MAPS.tab"""
     files = files or {}
-    data, tab = files.get("MAPS.bin", disc.read("MAPS.bin")), words(files.get("MAPS.tab", disc.read("MAPS.tab")))
+    data, tab = files.get("MAPS.bin") or disc.read("MAPS.bin"), words(files.get("MAPS.tab") or disc.read("MAPS.tab"))
     for number, wanted in edits.items():
         objects, start, end = placements(disc, number, data, tab)
         objects, p = bytearray(objects), 0
@@ -774,6 +785,13 @@ def edit_objects(disc, edits, files=None):
                     raise ValueError(f"map {number}: an object is not as expected")
                 objects[p + at:p + at + len(new)] = new
             p += objects[p + 2] * 4
+        if entry:
+            objects = entry + objects[:p] + bytes(-(p + len(entry)) & 7)
+            header = tab[7 * number]
+            data = bytearray(data)
+            struct.pack_into(">H", data, header + 8, p + len(entry))
+            struct.pack_into(">H", data, header + 0x1C, u16(data, header + 0x1C) + 1)
+            data = bytes(data)
         packed = zlb(bytes(objects))
         new = struct.pack(">4I", MAPS_MAGIC, len(objects), 8, len(packed)) + data[start + 16:start + 0x20] + packed
         new += bytes(-len(new) & 15)
@@ -807,11 +825,15 @@ def match_pictures(old, later):
     return {a: max(v, key=v.get) for a, v in votes.items()}
 
 
-def old_level(disc, path, folder, number, water_picture, by_hand):
+def old_level(disc, path, folder, number, water_picture, by_hand, places=None):
     """The same as hollow() for a level whose own pictures are only on the disc under later numbers. by_hand: pictures of surfaces
-    that the later version no longer has, chosen by looks; None removes the surface."""
+    that the later version no longer has, chosen by looks; None removes the surface. places: {number of a block in the old file: number
+    in the later one}, if they are not the same."""
     later = [Block(b) for b in current_blocks(disc, folder, number)]
     old = [Block(b) for b in split_blocks(disc.read(path))]
+    for b in old if places else ():
+        base, _, n = b.name.partition(".")
+        b.name = f"{base}.{places[int(n)]}"
     names = {b.name: b for b in later}
     pictures, bank, blocks = {**by_hand, **match_pictures(old, later)}, Bank(disc, folder), {}
     for b in old:
@@ -840,6 +862,18 @@ def fortress(disc):
 
 
 MAP_FILES[12] = "crfort", 19
+
+# the lists of pictures of both versions have the same order
+SHRINE_PICTURES = {1015: 1085, 1017: 1086, 1031: 1104, 1030: 1103, 1027: 1100, 1035: 1090, 1013: 1084, 1012: 1083, 1021: 1091,
+                   2718: 1119, 1029: 1102, 1032: 1106, 178: 1099, 1033: 1108, 1038: 1115, 1018: 1087, 1022: 1092, 1014: 1110}
+
+
+def shrine(disc):
+    """The Test Of Fear without the pit: one hall of 2 x 4 blocks with a solid floor."""
+    return old_level(disc, "mmshrine/mod41.bin", "mmshrine", 41, 1119, SHRINE_PICTURES, {0: 12, 1: 11, 2: 10, 3: 9, 4: 8, 5: 7, 6: 6, 7: 5})
+
+
+MAP_FILES[32] = "mmshrine", 41
 
 
 def files(disc, plain_stone=True):

@@ -20,7 +20,7 @@ This is the *original program with converted data*. [reconstruction.md](reconstr
 | Level select | Planet, islands, Arwing, Great Fox, name plate, briefing with the speaker's moving picture. Left and right choose, A opens the briefing, A again starts the level (**Proven**) |
 | ThornTail Hollow | Fox walks, runs, collides, casts a shadow and draws the staff; river, waterfall, trees, night sky, map (**Proven**) |
 | CloudRunner Fortress | Fox walks and climbs a ledge (**Proven**) |
-| Test of Fear | Fox stands on the circle of the shrine and can walk; the test itself was not tried (**Proven**) |
+| Test of Fear | Fox stands on the circle of the shrine and can walk; the test itself was not tried (**Proven**). A recording from the show has a fight there, see [reconstruction.md](reconstruction.md#test-of-fear) |
 | Dark Ice Mines Boss | Briefing and loading work, then only a blue gradient with two counters. Cause **Unknown** |
 
 The level select agrees with the E3 2001 trailer in its plate, the layout of the briefing, Slippy's words and the line "TM & © 2001 NINTENDO / RARE". The trailer also has boxes with "level: choose, select" and "map: rotate, zoom"; those words are not in this program (**Proven**).

@@ -2,7 +2,7 @@
 """Rebuild the Star Fox Adventures demos of 2001 from your own disc of the May 2002 demo (StarFox051702).
 
     python3 tools/rebuild_2001.py kiosk.iso build/e32001.iso
-    python3 tools/rebuild_2001.py kiosk.iso build/test.iso --tier e32001 --without hud --with letterbox,testoffear
+    python3 tools/rebuild_2001.py kiosk.iso build/test.iso --tier e32001 --without hud --with letterbox
 
 The game of 2002 still holds a good part of the build that was shown a year earlier: the level names
 and briefings of its mission list (`default.dol`), its pictures and its slanted font (texture banks of
@@ -42,8 +42,6 @@ SHA1 = "f315f7e80e5bc6d37acfaa3442c4762d3b73719b"
 SIZE = 842206057
 LIMIT = 1459978240  # bytes on a GameCube disc
 EXTRAS = {
-    "testoffear": "fourth mission, Test of Fear: its name and briefing are on the disc, but whether it was open in "
-                  "2001 is not known",
     "letterbox": "black bars above and below the picture during a fight, as in the film Nintendo handed out",
     "ytarget": "lock on with Y held, as people who played in 2001 describe it; Y and the L trigger change places",
     "debug": "numbers of the camera and of the message on the screen",
@@ -375,7 +373,7 @@ POWERS = [(0x2D, 1), (0x40, 1), (0xA7B, 1)]
 PRISON = [(0x953, 1), (0x94E, 1)]
 # Descriptions that the show had in other words than GAMETEXT.bin ("PROJECTILE", "SHARPCLAW ILLUSION"), read from the recordings
 SHOWN = {88: "THORNTAIL\nInhabitants Of SwapHollow",
-         13: "PROJECTILE SPELL\nShoot stuff", 14: "HOLOGRAM PROJECTOR\nTransforms your spectral\nimage."}
+         0: "HEEL\nReturns your Sidekick\nback to you", 13: "PROJECTILE SPELL\nShoot stuff", 14: "HOLOGRAM PROJECTOR\nTransforms your spectral\nimage."}
 # map, number of the setuppoint, speaker of the briefing, game bits to set
 START = {
     # 4E4 and 4E5: Tricky is there and follows; sky and fog as the level control of the map starts them
@@ -384,7 +382,7 @@ START = {
     # group 2: the queen's scene behind the gap in the wall; sky and fog of the arrival by Arwing
     "CloudRunner Fortress": (12, 2, "Peppy", [*POWERS, (GROUP | 2, 1), (EFFECT | 0x1FB, 1), (EFFECT | 0x1FD, 1)]),
     "Dark Ice Mines Boss": (28, 0, "Slippy", [*POWERS, (0x4E4, 1), (0x4E5, 1)]),
-    "Test of Fear": (32, 0, "Rob", []),
+    "Test of Fear": (32, 1, "Rob", []),
 }
 ORDER = ["ThornTail Hollow", "CloudRunner Fortress", "Dark Ice Mines Boss", "Test of Fear"]
 
@@ -553,20 +551,72 @@ def feature_menu(work):
     dol.patch(0x80210E3C, 0x41820118, 0x41820080)  # do not draw the red arrow
     dol.write(0x803C5D90, bytes(4))  # the first of the list is chosen at first
     dol.write(0x803C5D80, bytes([START[name][0] for name in order] + [41] * (5 - len(order))))  # maps read early
-    add_pepper(work)
-    dol.write(0x803C5D88 + order.index("ThornTail Hollow"), b"\3")  # head for each place: the fourth of WORLDpepper
+    # head for each place, a number of a model of the object WORLDpepper
+    for name, head in (("ThornTail Hollow", 1), ("Test of Fear", 3)):
+        if name in order:
+            dol.write(0x803C5D88 + order.index(name), bytes([head]))
+    if "Test of Fear" in order:
+        add_rob(work)
 
 
-LIFT = 1.8  # General Pepper's head is smaller than those of 2002 and has to be higher in the window
+LIFT = 6.0  # ROB's head is smaller than those of the map screen and has to be higher in the window
 
 
-def add_pepper(work):
-    """General Pepper's head for the briefings: the 2002 map screen has the heads of the others only.
+def add_animations(work, source, target, numbers):
+    """Copies animations from the folder of one level to that of another. They lie in the order of their numbers, and an entry
+    without one holds the place of the next."""
+    def table(folder):
+        data = work.files.get(f"{folder}/ANIM.TAB") or work.disc.read(f"{folder}/ANIM.TAB")
+        return [v for v, in struct.iter_unpack(">I", data[:len(data) & ~3])]
+
+    old, tab, data = table(source), table(target), work.disc.read(f"{source}/ANIM.BIN")
+    bank = work.files.get(f"{target}/ANIM.BIN") or work.disc.read(f"{target}/ANIM.BIN")
+    end, entry = tab.index(0xFFFFFFFF), 0x10000000
+    new, places, count = bytearray(), [], 0
+    for i in range(end):
+        here = tab[i] & 0xFFFFFFF
+        piece = bank[here:tab[i + 1] & 0xFFFFFFF if i + 1 < end else len(bank)]
+        there = entry if tab[i] & entry else 0
+        if not there and i in numbers and old[i] & entry:
+            piece, there, count = data[old[i] & 0xFFFFFFF:old[i + 1] & 0xFFFFFFF], entry, count + 1
+        places.append(there | len(new))
+        new += piece
+    work.files[f"{target}/ANIM.TAB"] = struct.pack(f">{len(tab)}I", *places, *tab[end:])
+    work.files[f"{target}/ANIM.BIN"] = bytes(new)
+    return count
+
+
+def add_models(work, source, target, numbers):
+    """Copies models with their pictures and animations from the folder of one level to that of another"""
+    disc, files, land = work.disc, work.files, load(PARTS / "land.py")
+    old, pack = disc.read(f"{source}/MODELS.tab"), disc.read(f"{source}/MODELS.bin")
+    tab, data = (bytearray(files.get(f"{target}/MODELS.{end}") or disc.read(f"{target}/MODELS.{end}")) for end in ("tab", "bin"))
+    theirs, bank, moves = land.Bank(disc, source), land.Bank(disc, target), sfa_models.model_animations(disc)
+    animations = set()
+    for number in numbers:
+        entry = struct.unpack_from(">I", old, 4 * number)[0]
+        if entry >> 28 != 1 or struct.unpack_from(">I", tab, 4 * number)[0] >> 28:
+            raise ValueError(f"model {number}: not in {source}, or already in {target}")
+        at = entry & 0xFFFFFF
+        data += bytes(-len(data) % 32)
+        struct.pack_into(">I", tab, 4 * number, 0x10000000 | len(data))
+        data += pack[at:at + 0x24 + struct.unpack_from(">I", pack, at + 12)[0]]
+        for picture in sfa_models.load(sfa_models.unpack(sfa_models.packed_model(pack, at))[0]).textures:
+            if not bank.has(picture):
+                bank.add((source, picture), theirs.frames(picture), picture)
+        animations |= {n for n, _ in moves.get(number, ())}
+    files[f"{target}/MODELS.tab"], files[f"{target}/MODELS.bin"] = bytes(tab), bytes(data + bytes(-len(data) % 32))
+    files.update(bank.files())
+    return add_animations(work, source, target, animations)
+
+
+def add_rob(work):
+    """ROB's head for his briefing: the 2002 map screen has the heads of the others only (Slippy, General Pepper, Peppy).
 
     The fourth model of the object WORLDpepper is the first again; it becomes the head that the game shows for his
-    messages in the levels. The folder of the map screen gets that model, its picture and its talking animation."""
-    disc, files, source, target = work.disc, work.files, "arwingtoplanet", "worldmap"
-    head, picture, talk = 440, 0x297, 2441
+    messages in the levels (commRobHead). The folder of the map screen gets that model, its picture and its talking animation."""
+    disc, files, source, target = work.disc, work.files, "crfort", "worldmap"
+    head, picture, talk = 441, 1790, 2442
 
     def read(path):
         return bytearray(files.get(path) or disc.read(path))
@@ -597,19 +647,7 @@ def add_pepper(work):
     bank.add((source, picture), land.Bank(disc, source).frames(picture), picture)
     files.update(bank.files())
 
-    # animations lie in the order of their numbers, and the numbers without one hold the place of the next
-    old, tab, data = disc.read(f"{source}/ANIM.TAB"), read(f"{target}/ANIM.TAB"), read(f"{target}/ANIM.BIN")
-    begin, end = (v & 0xFFFFFFF for v in struct.unpack_from(">2I", old, 4 * talk))
-    at = struct.unpack_from(">I", tab, 4 * talk)[0]
-    data[at:at] = disc.read(f"{source}/ANIM.BIN")[begin:end]
-    struct.pack_into(">I", tab, 4 * talk, 0x10000000 | at)
-    for i in range(talk + 1, len(tab) // 4):
-        value = struct.unpack_from(">I", tab, 4 * i)[0]
-        if value == 0xFFFFFFFF:
-            break
-        if value & 0xFFFFFFF:
-            struct.pack_into(">I", tab, 4 * i, value + end - begin)
-    files[f"{target}/ANIM.TAB"], files[f"{target}/ANIM.BIN"] = bytes(tab), bytes(data)
+    add_animations(work, source, target, [talk])
 
 
 def feature_levels(work):
@@ -623,8 +661,11 @@ def feature_levels(work):
 # from the floor (1307). 63 is as high as such a line can be: from 64 on he does not try.
 WINDOW = 632, {(135, 136, 83, 46): struct.pack(">6h4B2h", 135, 136, 1307, 1307, 83, 46, 0, 63, 0x8E, 0x86, -1, 0)}
 KEEP = set()  # objects that stay although the old ground does not fit
-REMOVE = {7: {294916}}  # map -> objects; the gate of the cave that did not exist yet
+REMOVE = {7: {294916}, 32: {5657}}  # map -> objects: the gate of the cave that did not exist yet; the spirit of the shrine
 BURIED = -30000.0
+# The SharpClaw of the recorded Test of Fear, where he is seen: type, length, flags, place, number, settings
+ENEMY = struct.pack(">H6B3fI", 0x011, 0x0E, 0, 0x20, 4, 0x96, 0x78, 642, 42, -1100, 299227) + bytes.fromhex(
+    "ffffffffffff00000000000000000001 00ff00000000ff32ffff060000010000")
 
 
 def feature_land(work):
@@ -650,6 +691,19 @@ def feature_land(work):
           "is not known")
 
 
+def feature_testoffear(work):
+    """fourth mission, Test of Fear: the hall with a solid floor and the SharpClaw of the recording"""
+    land, disc = load(PARTS / "land.py"), work.disc
+    changed, old, later = land.shrine(disc)
+    work.files.update(changed)
+    moves, lost = land.moved_objects(disc, 32, old, later)
+    moves.update({uid: BURIED for uid in {uid for _, uid, _ in lost} | REMOVE[32]})
+    work.files.update(land.move_objects(disc, {32: moves}, work.files))
+    work.files.update(land.add_object(disc, 32, ENEMY, work.files))
+    count = add_models(work, "crfort", "mmshrine", [21, 113])  # the SharpClaw and his mace
+    print(f"testoffear: a SharpClaw with {count} animations; {len(lost)} objects of the later pit are out of sight")
+
+
 def feature_hud(work):
     """status display of 2001"""
     dol = work.dol
@@ -657,6 +711,13 @@ def feature_hud(work):
     dol.patch(0x8011FBB0, 0x4800073C, 0x4182073C)  # its display of the buttons
     dol.patch(0x8011EB38, 0x4E800020, dol.word(0x8011EB38))  # its counters
     dol.patch(0x80109F44, 0x38000000, 0x38000030)  # black bars of the camera that looks at a target, as at the boss
+    marker = load(PARTS / "marker.py")  # the white point over a target instead of the heart
+    start, end = marker.CALLS
+    dol.patch(start, branch(start, end, 0), dol.word(start))
+    work.files.update(marker.files(work.disc, work.files))
+    if "menu" in work.parts:  # the direction of the C-stick chooses the list (hookControl), not what the camera has marked
+        dol.patch(0x8012AA4C, 0x480000AC, 0x4BFD4279)
+        dol.patch(0x801219C0, 0x4800003C, 0x4182003C)  # the round picture of Tricky's command: it is in the box "active"
 
 
 def feature_earlyhud(work):
@@ -686,6 +747,9 @@ def feature_texts(work):
             strings = [part.strip().encode("latin1") for part in text.split("|")]
             if messages.heading(10000 + number) == strings[0].split(b" ")[0].upper():
                 count += messages.replace(10000 + number, strings)
+    # What a ThornTail says in the recording of the Hollow; the disc does not have this line, it is read from the picture
+    work.message("gametext/SwapHol/English.bin").reword(
+        633, b"The Fire Weeds are on the tree, summer will soon be here.", b"Have you woken the Swapstone yet.")
     print(f"texts: {count} messages with the words of 2001")
 
 
@@ -768,7 +832,7 @@ TIERS = {
     # a first look only: window and texts are those of the show, the places are not the older ones
     "early2001": ("build of the B-roll film, probably older than the show", ["earlyhud", "window", "font", "texts"]),
     "e32001": ("build that could be played at the E3 of May 2001",
-               ["menu", "levels", "land", "hud", "window", "font", "texts", "scene"]),
+               ["menu", "levels", "land", "hud", "window", "font", "texts", "scene", "testoffear"]),
     "spaceworld2001": ("build of the Space World show of August 2001", ["spaceworld"]),
 }
 # Fox's staff (CFPickKrystalSt) lies in the room of the guard in 2002, and only once bit 0x95 is set. In the recordings it lies on
