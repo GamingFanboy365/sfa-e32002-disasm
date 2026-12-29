@@ -548,19 +548,27 @@ void hookHud(void *a, void *b, void *c) {
         }
         if (st.mission >= 0 && ASSETS->mission[st.mission].map == 7) pic1(T_MAP, 18, 368, alpha);
     }
-    if ((ASSETS->options & O_WINDOW) && G(u16, 0x803C5430) != 0xFFFF && G(s16, 0x803C7410)) {
+    if (ASSETS->options & O_WINDOW) {
         u8 *w = FN(0x80016B28, u8 *, u32)(0x7C);
+        static int scene;  /* stays until the words have faded, also when Fox can already move */
+        int none = G(u16, 0x803C5430) == 0xFFFF || !G(s16, 0x803C7410);
+        if (st.mission >= 0 && objGetPlayer() && *(u16 *)((u8 *)objGetPlayer() + 0xB0) & 0x1000) scene = 1;
+        else if (none || st.mission < 0) scene = 0;
+        /* the box for speech is one line high in 2002 and cuts the second line of a longer text */
+        *(u16 *)(w + 4) = *(u16 *)(w + 6) = *(u16 *)(w + 10) = scene ? 56 : 25;
+        if (none) goto shown;
         int k = G(s16, 0x803C7410);
         if (k > 255) k = 255;
-        if (st.mission >= 0 && objGetPlayer() && *(u16 *)((u8 *)objGetPlayer() + 0xB0) & 0x1000)  /* in a scene: only the words */
+        if (scene)  /* only the words */
             pic(T_A, *(s16 *)(w + 0x14) + *(u16 *)(w + 2) + 4, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) - 16, 16, 16, k);
         else {
-        window(*(s16 *)(w + 0x14) - 14, *(s16 *)(w + 0x16) - 10, *(u16 *)(w + 2) + 28, *(u16 *)(w + 10) + 44, k);
+            window(*(s16 *)(w + 0x14) - 14, *(s16 *)(w + 0x16) - 10, *(u16 *)(w + 2) + 28, *(u16 *)(w + 10) + 44, k);
         text(ASSETS->str[S_PRESS], *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 - 13 - textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 10,
              1.f, 0xFFFFFF00 | k, -1);
         pic(T_A, *(s16 *)(w + 0x14) + *(u16 *)(w + 2) / 2 - 7 + textWidth(ASSETS->str[S_PRESS], 1.f, -1) * .5f, *(s16 *)(w + 0x16) + *(u16 *)(w + 10) + 8, 20, 20, k);
         }
     }
+shown:;
     if (ASSETS->options & O_DEBUG) {
         if (st.mission >= 0 && padGetPressed(0) & 0x10)
             state(ASSETS->mission[st.mission].map, ASSETS->mission[st.mission].bits, 0x4000);
