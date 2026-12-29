@@ -14,14 +14,17 @@ import struct
 import sys
 from pathlib import Path
 
-import emu
-from sfa.disc import Disc
-from sfa.program2001 import WORLD_MAP, build
+sys.path.insert(1, str(Path(__file__).resolve().parent / "rebuild"))
+import emu  # noqa: E402
+import label  # noqa: E402
+from rebuild_2001 import Bank  # noqa: E402
+from sfa.disc import Disc  # noqa: E402
+from sfa.program2001 import WORLD_MAP, build  # noqa: E402
 
 BLOCK = 0x8000
 
 
-def write(source, target, dol, files):
+def write(source, target, dol, files, added=()):
     """A copy of the image with the changed files behind the old ones; all entries of the file table are set at once."""
     emu.copy_image(source, target)
     with open(target, "r+b") as image:
@@ -44,6 +47,9 @@ def write(source, target, dol, files):
         image.write(table)
         image.seek(emu.DOL_OFFSET_FIELD)
         image.write(struct.pack(">I", start))
+        for path, data in added:
+            emu.put_file(image, path, data)
+        label.set_length(image)
 
 
 def entries(table):
@@ -75,7 +81,9 @@ def main():
     print("Converting the data ...", flush=True)
     dol, files = build(disc.read, list(disc.files), None if options.menu else WORLD_MAP)
     options.out.parent.mkdir(parents=True, exist_ok=True)
-    write(options.source, options.out, dol, files)
+    banner = label.banner(Bank(disc), "Star Fox Adventures 2001", "Star Fox Adventures: unused program of 2001",
+                          "The older program of the E3 2002 demo disc,\nwith converted data.")
+    write(options.source, options.out, dol, files, [("opening.bnr", banner)])
     print(f"{options.out}: starts the 2001 program, with {len(files)} converted files")
 
 

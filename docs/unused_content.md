@@ -341,6 +341,12 @@ In the side room of the prison of CloudRunner Fortress (see [reconstruction.md](
 
 What he said is probably text 617 of the unread `GAMETEXT.bin`: "Sorry Fox, lost you there for a second. I'm sending you down a new piece of equipment. The hologram Projector will temporarily make you look like one of those sharpclaw guys." Only four sequences have his head at all, and in the other three (506, 508 and 1180) he is one of several speakers (**Probable**). At E3 2001 Fox already had the projector in his cell, so the rebuilt version leaves the call silent.
 
+### Banner and icon of the save file
+
+When the program makes its save file on a memory card, it reads the banner of the file from `opening.bnr` and four pictures of the icon with their colours from `card/foxicon1.img` to `foxicon4.img` and `card/foxicon.pal` (`savecard.c`, 0x8007E0DC, **Proven**). None of these files is on the disc, so banner and icon of the save are empty (**Proven**, read from a memory card in an emulator).
+
+The folder `card` has eight pictures of Fox's head instead, `foxicon1` to `foxicon8`, 32 x 32 pixels in RGB5A3. The program wants pictures with 256 colours in a table. `foxicon1` is upside down, and the other seven are identical (**Proven**). With the missing files in place the program uses them as it is; [the rebuilt versions](reconstruction.md#banner-icon-and-loaders) have them.
+
 ### Older marker for a target
 
 Object 1261, `LockIcon`, is the marker over the thing that the player has locked. In 2002 it has three models: a heart in four parts that go dark with the life of the enemy (1117), and two marks for other things (1120, 1121). The old folders

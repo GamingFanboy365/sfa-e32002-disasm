@@ -28,7 +28,7 @@ How sure a statement is:
 | `audio` | 20 | 18.7 | Sound effects, songs, and the lists that number songs, sounds and streams | yes |
 | `streams` | 749 | 332.1 | Speech and music that is played straight from the disc | yes, through `audio/data/Streams.bin` |
 | `gametext` | 511 | 35.4 | Text with its own font pictures, in six languages | yes |
-| `card` | 8 | 0.02 | Fox icons, 32 x 32 pixels, for memory card files | only `default.dol` names the folder |
+| `card` | 8 | 0.02 | Fox icons, 32 x 32 pixels, for memory card files | `main.dol` asks for other files in this folder, see [unused_content.md](unused_content.md#banner-and-icon-of-the-save-file) |
 | `modules` | 2 | 0.001 | `testmod.rel`, one small loadable module, and a list that names it | **No reference found** |
 | `musyxbin` | 60 | 16.5 | Earlier sound projects with C headers that name every sound | **No reference found** |
 

@@ -79,6 +79,10 @@ The landscape of Willow Grove still exists in <code>BLOCKS.bin</code>, in an old
 | <code>Copy of swaphol</code>, <code>swapcircle</code> || Level folders whose names are in neither executable || No reference found
 |}
 
+== The save file without a face ==
+
+The kiosk build can make a save file on a memory card, and its program looks for a banner (<code>opening.bnr</code>) and an animated icon (<code>card/foxicon1.img</code> to <code>foxicon4.img</code>) to go with it. None of these files is on the disc, so the save shows nothing. (Proven) What the disc does have is a folder <code>card</code> with eight pictures of [[Fox McCloud|Fox's]] head in a format that the program cannot use. Seven of them are identical, and one is upside down. (Proven)
+
 == Text ==
 
 Message 0x3C3 describes a Krazoa Spirit as "Collected on DarkIce Mines." and goes on: "(Or maybe not, I don't know. I'm just making this up as I go along.)" It is plainly a placeholder. Whether the build can show it is unknown.

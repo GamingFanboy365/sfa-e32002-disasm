@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(1, str(Path(__file__).resolve().parent / "rebuild"))
 import dinosaurplanet  # noqa: E402
 import emu  # noqa: E402
+import label  # noqa: E402
 from rebuild_2001 import Dol, check  # noqa: E402
 from sfa.disc import Disc  # noqa: E402
 
@@ -50,6 +51,7 @@ def main():
         image.write(dol.data + bytes(-len(dol.data) % 0x8000))
         image.seek(emu.DOL_OFFSET_FIELD)
         image.write(struct.pack(">I", start))
+        label.set_length(image)
     print(f"{options.target}: {len(files)} new files, {'with' if rom else 'without'} a ROM")
 
 

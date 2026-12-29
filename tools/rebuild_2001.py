@@ -36,6 +36,7 @@ from sfa.disc import Disc
 
 PARTS = Path(__file__).resolve().parent / "rebuild"
 sys.path.insert(1, str(PARTS))
+import label  # noqa: E402
 from messages import Messages  # noqa: E402
 
 SHA1 = "f315f7e80e5bc6d37acfaa3442c4762d3b73719b"
@@ -46,6 +47,12 @@ EXTRAS = {
     "ytarget": "lock on with Y held, as people who played in 2001 describe it; Y and the L trigger change places",
     "power": "a guess: the generator of the Fortress runs, so that the lift behind the last door of the prison carries Fox out",
     "debug": "numbers of the camera and of the message on the screen",
+}
+
+LABELS = {  # what loaders show: a name of at most 31 letters, and the version
+    "early2001": ("Star Fox Adventures early 2001", "early 2001"),
+    "e32001": ("Star Fox Adventures E3 2001", "E3 2001"),
+    "spaceworld2001": ("Star Fox Adventures SW 2001", "Space World 2001"),
 }
 
 # ---------------------------------------------------------------------------------- main.dol
@@ -959,6 +966,9 @@ def build(source, target, tier, features, extras=(), plugins=()):
         FEATURES[name](work)
     for path, messages in work.messages.items():
         work.files[path] = messages.bytes()
+    title, date = LABELS[tier]
+    work.files.update(label.files(work.disc, Bank(work.disc), title, f"Star Fox Adventures: Dinosaur Planet ({date})",
+                                  f"A look back at the version of {date}.\nRebuilt by fans from the E3 2002 demo."))
     for path in plugins:
         module = load(path)
         new = module.files(work.disc)
@@ -978,6 +988,7 @@ def build(source, target, tier, features, extras=(), plugins=()):
         out.seek(emu.DOL_OFFSET_FIELD)
         out.write(struct.pack(">I", start))
         size = out.seek(0, os.SEEK_END)
+        label.set_length(out)
     if size > LIMIT:
         sys.exit(f"{target}: {size} bytes do not fit on a disc ({LIMIT})")
     print(f"{target}: {size} bytes, {tier}: {', '.join(features)}" + "".join(f", {e}" for e in sorted(extras)))

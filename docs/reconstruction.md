@@ -162,6 +162,19 @@ This tier is one part, `spaceworld`, and cannot be mixed with the parts of the o
 
 The walks were made by a test program that pushes Fox along a list of points, not with a controller.
 
+## Banner, icon and loaders
+
+The kiosk disc has no `opening.bnr`. All tiers get one (`tools/rebuild/label.py`): the early logo "StarFox Adventures: Dinosaur Planet" (`cloudtreasure/TEX0`, 457) on a blue ground, and texts that say that this is a rebuilt version. The save file on the memory card gets the same banner and Fox's head from `card/foxicon2` as its icon. No code was changed for that, see [unused_content.md](unused_content.md#banner-and-icon-of-the-save-file). A save that is already on the card keeps its empty pictures, because the program only writes them when it makes the file.
+
+**"File is a bad dump and is not playable. Please attempt recovery using NKit."** This is a message of the loader [Swiss](https://github.com/emukidid/swiss-gc) on a real GameCube, and nothing is wrong with the image. The disc of 2002 has the number of the finished Japanese game, `GSAJ01`, revision 0. Swiss finds that number in its list, expects the size of that game, and refuses a disc with streamed sound if the size does not fit (**Proven** from its source, `swiss.c` and `nkit.c`, December 2026). An image of the kiosk disc that ends behind its last file is refused in the same way. Two things help, and the builders do both (that of *Dinosaur Planet* only the first):
+
+- the length in the header (0x434 and 0x438) is the true one. Then Swiss at most warns;
+- there is a banner of its own. Swiss compares its check sum with the list too, so that the disc is no longer taken for the finished game.
+
+Swiss then asks which program to start, because the disc has a second one, `default.dol`. B starts the normal one.
+
+Not tested by us: a real GameCube. In Dolphin the rebuilt version also runs with the emulation of the MMU and of the data cache switched on.
+
 ## Rules
 
 - **No game data in this repository.** The script takes everything from your disc. Finished images are game data: do not put them here.
